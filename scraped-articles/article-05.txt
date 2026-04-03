@@ -1,0 +1,101 @@
+ARTICLE 5 of 13
+TITLE: Initiate and process Feedback Requests
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/75d48929-8fd2-4804-a2f1-b3d700732a64
+ID: 75d48929-8fd2-4804-a2f1-b3d700732a64
+Images: 1
+
+══════════════════════════════════════
+HEADINGS
+══════════════════════════════════════
+[H1] Initiate and process Feedback Requests
+[H2] 
+
+══════════════════════════════════════
+PARAGRAPHS
+══════════════════════════════════════
+
+══════════════════════════════════════
+LIST ITEMS / STEPS
+══════════════════════════════════════
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+
+══════════════════════════════════════
+ALL TEXT (deduplicated)
+══════════════════════════════════════
+var interval = setInterval(function () {
+                fetch('/keep-alive', {})
+                    .then(function (response) {
+                        if (!response.ok) {
+                            window.location.reload();
+                        }
+                        return response.json();
+                    })
+                    .then(function (json) {
+                        console.info("The access token is valid until " + json.validTo + '.');
+                    });
+            }, 1 * 60 * 1000);
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+Initiate and process Feedback Requests
+Search inside current result set
+Search inside all articles
+Sort by
+Select...
+Search articles
+You can search by Article ID, Title or Tag.
+Switch to advanced search
+IntellaQuest article
+Reply to a Feedback Request
+KB-06515
+Feedback Requests are usually initiated by Document Owners or Record Admins prior to sending the document for approval. This type of request is intended to prevent documents from being rejected during the approval process. Feedback requests are allowed for Draft documents only and can be initiated from the Draft Document Details page.
+
+From anywhere inside DocuQuest – expand the left navigation menu and click on Feedback. Once the Feedback section is expanded you can choose between the below views:
+Category:
+Edit/Manage
+Tags:
+review
+Feedback Requests
+document owner
+draft document
+collaboration tool
+Feedback Response
+IntellaQuest article
+Request Feedback
+KB-00515
+Feedback is a collaboration tool to be used prior to submitting documents for approval to minimize the likely hood documents will be rejected for things such as missed content, spelling errors or typos etc.
+Feedback Requests can be initiated by the Document Owner or Co-owners for both Draft and Issued Documents. 
+ 
+To Request Feedback for a Document – go to the document properties menu bar and select the Add Feedback Request button:
+Category:
+Edit/Manage
+Tags:
+review
+Feedback Requests
+document owner
+draft document
+issued documents
+collaboration tool
+Reply to a Feedback Request
+Category (click to filter)
+Request Feedback
+
+══════════════════════════════════════
+IMAGES
+══════════════════════════════════════
+  [750x144] alt="Help Center logo" src=../../assets/images/logo.png
+
+══════════════════════════════════════
+LINKS
+══════════════════════════════════════
+  "My Organizational Contacts" -> preview/my-organizational-contacts
+  "IntellaQuest Help" -> preview/home
+  "What's New" -> preview/news
+  "Request Training" -> javascript:void(0)
+  "Software Suggestion" -> javascript:void(0)

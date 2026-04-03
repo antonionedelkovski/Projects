@@ -1,0 +1,22 @@
+TITLE: Conduct Periodic Review
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/a1ecc82e-9273-43a6-957b-b3d700732a70
+ARTICLE ID: a1ecc82e-9273-43a6-957b-b3d700732a70
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+Automatic Periodic Review
+An automated Periodic Review schedule can be set only on Draft Documents by the Document Owner or Co-owners. Setting up the automated review schedule of a document would:
+ 
+Set a running time clock to count the number of days between each periodic review. This runtime clock will be started at the same time when the document gets Issued and will be re-started in case a new revision takes place.
+For example: In case a periodic review is set for 365 days and the document gets revised before the Periodic Review is due, the next periodic review date will be updated to 365 days after today.
+ 
+Once the Periodic Review is set and the document is issued:
+
+        Reminder emails for upcoming Periodic Reviews will be scheduled
+        Document Owners and Co-owners will be notified before the next review date of the document of their interest to plan and complete all reviews on time and prevent any inconsistencies in the document content
+        Periodic Review can be scheduled from the Draft Document Details page by editing the Periodic Review section.
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

@@ -1,0 +1,106 @@
+ARTICLE 7 of 13
+TITLE: Conduct Periodic Review
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/a1ecc82e-9273-43a6-957b-b3d700732a70
+ID: a1ecc82e-9273-43a6-957b-b3d700732a70
+Images: 1
+
+══════════════════════════════════════
+HEADINGS
+══════════════════════════════════════
+[H1] Conduct Periodic Review
+[H2] 
+
+══════════════════════════════════════
+PARAGRAPHS
+══════════════════════════════════════
+
+══════════════════════════════════════
+LIST ITEMS / STEPS
+══════════════════════════════════════
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+
+══════════════════════════════════════
+ALL TEXT (deduplicated)
+══════════════════════════════════════
+var interval = setInterval(function () {
+                fetch('/keep-alive', {})
+                    .then(function (response) {
+                        if (!response.ok) {
+                            window.location.reload();
+                        }
+                        return response.json();
+                    })
+                    .then(function (json) {
+                        console.info("The access token is valid until " + json.validTo + '.');
+                    });
+            }, 1 * 60 * 1000);
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+Conduct Periodic Review
+Search inside current result set
+Search inside all articles
+Sort by
+Select...
+Search articles
+You can search by Article ID, Title or Tag.
+Switch to advanced search
+[KnowledgeQuest].[Article].Type.IntellaQuestSystemArticle
+Conducting Periodic Review
+KB-01519
+Automatic Periodic Review
+An automated Periodic Review schedule can be set only on Draft Documents by the Document Owner or Co-owners. Setting up the automated review schedule of a document would:
+ 
+Set a running time clock to count the number of days between each periodic review. This runtime clock will be started at the same time when the document gets Issued and will be re-started in case a new revision takes place.
+For example: In case a periodic review is set for 365 days and the document gets revised before the Periodic Review is due, the next periodic review date will be updated to 365 days after today.
+ 
+Once the Periodic Review is set and the document is issued:
+
+        Reminder emails for upcoming Periodic Reviews will be scheduled
+        Document Owners and Co-owners will be notified before the next review date of the document of their interest to plan and complete all reviews on time and prevent any inconsistencies in the document content
+        Periodic Review can be scheduled from the Draft Document Details page by editing the Periodic Review section.
+Category:
+Edit/Manage
+Tags:
+review
+document owner
+draft document
+issued documents
+Periodic Review
+document details
+[KnowledgeQuest].[Article].Type.IntellaQuestSystemArticle
+How to perform a quick periodic review
+KB-02529
+Users with the necessary security can perform a Quick review of their documents using the quick action buttons in the Issued Documents views. 
+Once the document is selected and you click the Quick Review button – the system will provide a form to populate the Decision made after the document review and additional comments if necessary:
+1.       Select from the dropdown menu whether the document requires revision or not
+2.       Apply comments on whether the document is up to date or point out any changes required
+Category:
+Edit/Manage
+Tags:
+Quick Action buttons
+review
+draft document
+issued documents
+Periodic Review
+quick review
+Conducting Periodic Review
+Category (click to filter)
+How to perform a quick periodic review
+
+══════════════════════════════════════
+IMAGES
+══════════════════════════════════════
+  [750x144] alt="Help Center logo" src=../../assets/images/logo.png
+
+══════════════════════════════════════
+LINKS
+══════════════════════════════════════
+  "IntellaQuest Help" -> preview/home
+  "What's New" -> preview/news
+  "Request Training" -> javascript:void(0)
+  "Software Suggestion" -> javascript:void(0)

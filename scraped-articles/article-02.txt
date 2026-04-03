@@ -1,0 +1,120 @@
+ARTICLE 2 of 13
+TITLE: Navigate and locate Documents
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/b5b62203-4f7b-420d-9e2e-b3d700732a45
+ID: b5b62203-4f7b-420d-9e2e-b3d700732a45
+Images: 1
+
+══════════════════════════════════════
+HEADINGS
+══════════════════════════════════════
+[H1] Navigate and locate Documents
+[H2] 
+
+══════════════════════════════════════
+PARAGRAPHS
+══════════════════════════════════════
+
+══════════════════════════════════════
+LIST ITEMS / STEPS
+══════════════════════════════════════
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+
+══════════════════════════════════════
+ALL TEXT (deduplicated)
+══════════════════════════════════════
+var interval = setInterval(function () {
+                fetch('/keep-alive', {})
+                    .then(function (response) {
+                        if (!response.ok) {
+                            window.location.reload();
+                        }
+                        return response.json();
+                    })
+                    .then(function (json) {
+                        console.info("The access token is valid until " + json.validTo + '.');
+                    });
+            }, 1 * 60 * 1000);
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+Navigate and locate Documents
+Search inside current result set
+Search inside all articles
+Sort by
+Select...
+Search articles
+You can search by Article ID, Title or Tag.
+Switch to advanced search
+IntellaQuest article
+Document Views Search (Advanced)
+KB-00036
+All Document views allow to look for documents by a combination of multiple filters:
+
+ 
+The Advanced Search feature can be accessed from the top of the document lists (Draft, Issued, Archived) or any of the Document views predefined in the left navigation menu of the Application, and contain the following columns/filter choices:
+Category:
+Navigation
+Tags:
+search feature
+document lists
+specific view
+advanced search
+document views
+multiple filters
+search filters
+IntellaQuest article
+How to locate documents from the FrontPage
+KB-01516
+DocuQuest FrontPage is a bulletin board view showing filtered lists of Documents depending on a simple setup in DocuQuest. This view is used for landing pages for most if not almost all DocuQuest users. The FrontPage is intended to minimize the clicks and user efforts to find the document of interest.
+Category:
+Navigation
+Tags:
+IntellaQuest article
+IntellaQuest Home Page
+KB-02553
+Start by following the link to the production environment provided from your management, or simply type in the URL in your browser.
+ 
+At first the system re-directs you to the IntellaQuest home page containing 2 main sections:
+Category:
+Navigation
+Tags:
+IntellaQuest article
+Quick Dashboard Search and Action buttons
+KB-00516
+All IntellaQuest Dashboards, lists and views are configured to display the most important information regarding a document within the specific view.
+The DocuQuest Dashboard is most frequently used by the Document Owners, Co-owners, Approvers, etc., and is intended to provide quick access to all Documents requiring the attention of the signed-in user.
+Action buttons are in place on the top ribbon to allow easy navigation and quick access to different features and functionalities the users perform on a daily basis:
+Category:
+Navigation
+Tags:
+Dashboard
+Quick Action buttons
+search feature
+document lists
+specific view
+dashboard search
+Document Views Search (Advanced)
+Category (click to filter)
+How to locate documents from the FrontPage
+IntellaQuest Home Page
+Quick Dashboard Search and Action buttons
+
+══════════════════════════════════════
+IMAGES
+══════════════════════════════════════
+  [750x144] alt="Help Center logo" src=../../assets/images/logo.png
+
+══════════════════════════════════════
+LINKS
+══════════════════════════════════════
+  "My Organizational Contacts" -> preview/my-organizational-contacts
+  "IntellaQuest Help" -> preview/home
+  "What's New" -> preview/news
+  "Request Training" -> javascript:void(0)
+  "Software Suggestion" -> javascript:void(0)

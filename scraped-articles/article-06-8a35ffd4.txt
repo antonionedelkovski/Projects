@@ -1,0 +1,16 @@
+TITLE: Conduct Document Approval
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/8a35ffd4-c848-42b0-89b0-b3d700732a6a
+ARTICLE ID: 8a35ffd4-c848-42b0-89b0-b3d700732a6a
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+Once the Approval Request is initiated the system will automatically send email notifications to the Approvers as per the setup of the first Approval Stage. 
+The email notification sent to the Approvers contains additional information regarding the document details and contains two links:
+ 
+Document Title Link
+Clicking on that links re-directs the user to the Document Details page from where the Approver can perform a review of the document and decide whether to Approve or Reject the current version of the file
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

@@ -1,0 +1,14 @@
+TITLE: Initiate and process Feedback Requests
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/75d48929-8fd2-4804-a2f1-b3d700732a64
+ARTICLE ID: 75d48929-8fd2-4804-a2f1-b3d700732a64
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+Feedback Requests are usually initiated by Document Owners or Record Admins prior to sending the document for approval. This type of request is intended to prevent documents from being rejected during the approval process. Feedback requests are allowed for Draft documents only and can be initiated from the Draft Document Details page.
+
+From anywhere inside DocuQuest – expand the left navigation menu and click on Feedback. Once the Feedback section is expanded you can choose between the below views:
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

@@ -1,0 +1,363 @@
+import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const BASE_URL = process.env.BASE_URL || 'https://portalqa.isoquestonline.com';
+
+/** Skip pre-run cleanup for faster iteration: SKIP_CLEANUP=1 npx playwright test */
+const SKIP_CLEANUP = !!process.env.SKIP_CLEANUP;
+
+/** Shared browser + auth config for all test projects */
+const CHROME_WITH_AUTH = {
+  ...devices['Desktop Chrome'],
+  storageState: '.auth/user.json',
+} as const;
+
+export default defineConfig({
+  testDir: './tests',
+  globalTeardown: './src/global-teardown.ts',
+  timeout: 60_000,
+  fullyParallel: false, // default off — projects opt-in below
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 1,
+  workers: process.env.CI ? '75%' : 12, // 12 workers to maximize project overlap
+
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }],
+    ...(process.env.FULL_REPORT ? [
+      ['json', { outputFile: 'results/results.json' }] as ['json', { outputFile: string }],
+      ['junit', { outputFile: 'results/junit.xml' }] as ['junit', { outputFile: string }],
+      ['allure-playwright'] as ['allure-playwright'],
+    ] : []),
+    ...(process.env.CI ? [['github'] as [string]] : []),
+  ],
+
+  expect: {
+    timeout: 10_000,
+  },
+
+  use: {
+    baseURL: BASE_URL,
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'off',
+    actionTimeout: 10_000,
+    navigationTimeout: 60_000,
+    ignoreHTTPSErrors: true,
+  },
+
+  projects: [
+    // ─────────────────────────────────────────────
+    // 🔐 AUTH SETUP
+    // ─────────────────────────────────────────────
+    {
+      name: 'auth-setup',
+      testDir: './tests/setup',
+      testMatch: /auth\.setup\.ts/,
+      workers: 1,
+    },
+
+    // ─────────────────────────────────────────────
+    // 🧹 PRE-RUN CLEANUP (delete leftover E2E-* from interrupted runs)
+    //    Skip with: SKIP_CLEANUP=1 npx playwright test
+    // ─────────────────────────────────────────────
+    ...(!SKIP_CLEANUP ? [{
+      name: 'pre-cleanup',
+      testDir: './tests/setup',
+      testMatch: /pre-run-cleanup\.setup\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    }] : []),
+
+    // ─────────────────────────────────────────────
+    // ✅ APPROVAL WORKFLOW SETUP
+    // ─────────────────────────────────────────────
+    {
+      name: 'approval-setup',
+      testDir: './tests/setup',
+      testMatch: /configure-approval-workflow\.setup\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🌱 DATA SEED
+    // ─────────────────────────────────────────────
+    {
+      name: 'data-seed',
+      testDir: './tests/setup',
+      testMatch: /data-seed\.setup\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: SKIP_CLEANUP ? ['approval-setup'] : ['approval-setup', 'pre-cleanup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🧪 DOCUQUEST (15 files, 275 tests)
+    //    workers=1: serial — files share Draft/Issued tables
+    // ─────────────────────────────────────────────
+    {
+      name: 'docuquest',
+      testMatch: /docuquest\//,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['data-seed'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 👥 PEOPLEQUEST (10 files, 231 tests)
+    //    workers=1: serial — entity creation conflicts at higher parallelism
+    // ─────────────────────────────────────────────
+    {
+      name: 'peoplequest',
+      testMatch: /peoplequest\//,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['data-seed'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🌱 SS SEED (shared Department, Profile, Process)
+    // ─────────────────────────────────────────────
+    {
+      name: 'ss-seed',
+      testDir: './tests/setup',
+      testMatch: /ss-seed\.setup\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: SKIP_CLEANUP ? ['auth-setup'] : ['pre-cleanup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🧹 SS CLEANUP (teardown)
+    // ─────────────────────────────────────────────
+    {
+      name: 'ss-cleanup',
+      testDir: './tests/setup',
+      testMatch: /ss-cleanup\.teardown\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+    },
+
+    // ─────────────────────────────────────────────
+    // ⚙ SYSTEM SETUP (7 files, 107 tests)
+    //    workers=2: sc-tables, sc-crud, business-logic can overlap
+    // ─────────────────────────────────────────────
+    {
+      name: 'system-setup',
+      testMatch: /system-setup\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['ss-seed'],
+      teardown: 'ss-cleanup',
+    },
+
+    // ─────────────────────────────────────────────
+    // 🔍 AUDITQUEST (6 files, 112 tests)
+    //    workers=3: files are mostly independent (read + navigate)
+    // ─────────────────────────────────────────────
+    {
+      name: 'auditquest',
+      testMatch: /auditquest\//,
+      workers: 3,
+      use: CHROME_WITH_AUTH,
+      dependencies: SKIP_CLEANUP ? ['auth-setup'] : ['pre-cleanup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 📋 PPAPQUEST (5 files, 49 tests)
+    //    workers=1: lifecycle must create data before detail tests use it
+    // ─────────────────────────────────────────────
+    {
+      name: 'ppapquest',
+      testMatch: /ppapquest\//,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: SKIP_CLEANUP ? ['auth-setup'] : ['pre-cleanup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 📝 PPRQUEST (5 files, 54 tests)
+    //    workers=1: lifecycle must create data before detail tests use it
+    // ─────────────────────────────────────────────
+    {
+      name: 'pprquest',
+      testMatch: /pprquest\//,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🏭 CIPQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'cipquest',
+      testMatch: /cipquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 📏 GAGEQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'gagequest',
+      testMatch: /gagequest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🔎 INSPECTIONQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'inspectionquest',
+      testMatch: /inspectionquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 📁 RECORDQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'recordquest',
+      testMatch: /recordquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 📊 PROJECTQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'projectquest',
+      testMatch: /projectquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🛠 PMQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'pmquest',
+      testMatch: /pmquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 📝 SURVEYQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'surveyquest',
+      testMatch: /surveyquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 📚 KNOWLEDGEQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'knowledgequest',
+      testMatch: /knowledgequest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🔄 MOCQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'mocquest',
+      testMatch: /mocquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🛡 EHSQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'ehsquest',
+      testMatch: /ehsquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🤝 SUPPLIERQUEST (1 file, 8 tests)
+    //    workers=1: dashboard-only tests
+    // ─────────────────────────────────────────────
+    {
+      name: 'supplierquest',
+      testMatch: /supplierquest\//,
+      workers: 2,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🔗 INTEGRATION (3 files, 33 tests)
+    //    workers=1: cross-module tests are inherently sequential
+    // ─────────────────────────────────────────────
+    {
+      name: 'integration',
+      testMatch: /integration\//,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['data-seed'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 📸 VISUAL REGRESSION (opt-in)
+    // ─────────────────────────────────────────────
+    {
+      name: 'visual-regression',
+      grep: process.env.RUN_VR ? undefined : /@visual-regression-opt-in/,
+      testDir: './tests/visual-regression',
+      testMatch: /vr-.*\.spec\.ts/,
+      workers: 1,
+      use: {
+        ...CHROME_WITH_AUTH,
+        viewport: { width: 1280, height: 720 },
+        video: 'off',
+        trace: 'off',
+      },
+      dependencies: ['data-seed'],
+      expect: {
+        toHaveScreenshot: {
+          maxDiffPixelRatio: 0.01,
+          animations: 'disabled',
+        },
+      },
+    },
+  ],
+});

@@ -1,0 +1,15 @@
+TITLE: Navigate and locate Documents
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/b5b62203-4f7b-420d-9e2e-b3d700732a45
+ARTICLE ID: b5b62203-4f7b-420d-9e2e-b3d700732a45
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+All Document views allow to look for documents by a combination of multiple filters:
+
+ 
+The Advanced Search feature can be accessed from the top of the document lists (Draft, Issued, Archived) or any of the Document views predefined in the left navigation menu of the Application, and contain the following columns/filter choices:
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

@@ -1,0 +1,12 @@
+TITLE: Initiate and process Change Requests
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/39a520f8-ea1b-4d1e-b4cb-b3d700732a80
+ARTICLE ID: 39a520f8-ea1b-4d1e-b4cb-b3d700732a80
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+The dialog surrounding feedback and change requests is captured in a blog or forum style communication under each Feedback or Change Request:
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

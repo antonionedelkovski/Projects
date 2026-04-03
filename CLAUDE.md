@@ -1,0 +1,202 @@
+# DocuQuest E2E Test Suite
+
+Playwright E2E tests for the IntellaQuest portal (DocuQuest, PeopleQuest, System Setup, AuditQuest, PPAPQuest).
+AngularJS frontend with .NET backend. QA environment at `https://portalqa.isoquestonline.com`.
+
+## Commands
+
+```bash
+# Lint & type check (run after every change)
+npm run lint
+npm run typecheck
+
+# Run all tests (parallel: 8 workers, ~1.5h)
+npx playwright test
+
+# Fast iteration (skip pre-cleanup for faster startup)
+SKIP_CLEANUP=1 npx playwright test
+
+# Smoke only (~5 min)
+npx playwright test --grep @critical
+
+# Run by module (1 project per module)
+npx playwright test --project=docuquest
+npx playwright test --project=peoplequest
+npx playwright test --project=system-setup
+npx playwright test --project=auditquest
+npx playwright test --project=ppapquest
+npx playwright test --project=integration
+
+# Run by tag (cross-cutting — replaces smoke/e2e/regression directories)
+npx playwright test --grep @critical
+npx playwright test --grep @smoke
+npx playwright test --grep @regression
+
+# Run a single file
+npx playwright test tests/docuquest/dq-full-lifecycle.spec.ts --project=docuquest
+
+# Run with dependencies (auto-resolved — setup projects run automatically)
+npx playwright test --project=docuquest
+
+# Debug / headed
+npx playwright test --debug
+npx playwright test --headed
+
+# Reports
+npm run report                    # HTML report
+npm run allure:generate && npm run allure:open
+```
+
+## Architecture
+
+### Project Dependency Chain
+```
+auth-setup (OIDC login → .auth/user.json, .auth/admin.json)
+    ↓
+data-seed (UI-based upload — NOT REST API) → docuquest / peoplequest / integration
+    ↓ (from auth-setup directly)
+system-setup, auditquest, ppapquest
+```
+
+### Path Aliases (tsconfig)
+- `@pages/*` → `src/pages/*`
+- `@fixtures/*` → `src/fixtures/*`
+- `@helpers/*` → `src/helpers/*`
+- `@config/*` → `config/*`
+- `@src-types/*` → `src/types/*`
+
+### Key Files
+| File | Purpose |
+|------|---------|
+| `playwright.config.ts` | Projects, timeouts, reporters, base URL |
+| `src/fixtures/index.ts` | All test fixtures (page objects, API clients, test files) |
+| `src/helpers/selectors.ts` | Centralized CSS selectors (`SEL.*`) |
+| `src/helpers/waits.ts` | `waitForAngular`, `dismissWhatsNewModal`, `safeIsVisible`, `expectToast` |
+| `src/helpers/api-client.ts` | API client for seeding/cleanup |
+| `src/helpers/test-data-factory.ts` | Creates documents in specific workflow states |
+| `src/helpers/ui-select.ts` | AngularJS ui-select dropdown interaction |
+| `src/types/index.ts` | Shared types: `WorkflowStatus`, `WORKFLOW_TABS`, etc. |
+| `src/pages/base.page.ts` | Abstract base with `goto()`, `expectLoaded()` |
+| `config/env.qa.ts` | QA environment URLs and paths |
+| `config/timeouts.ts` | Named timeout constants |
+| `config/test-users.ts` | Role-based user profiles from env vars |
+
+## Test Structure
+
+Flat by feature — no smoke/e2e/regression subdirectories. Test level is indicated by tags in describe blocks.
+
+```
+tests/
+├── setup/                              # Auth + data seed (3 files)
+├── fixtures/files/                     # test-document.pdf, etc.
+├── docuquest/                          # 9 flat files (~280 tests)
+│   ├── dq-auth.spec.ts                 # Login, session, user profile
+│   ├── dq-upload.spec.ts               # Upload, drag-drop, file types, validation
+│   ├── dq-search.spec.ts               # Search, discover, advanced search
+│   ├── dq-document-detail.spec.ts      # Control center, metadata, licensing, versioning
+│   ├── dq-full-lifecycle.spec.ts       # Gold standard: upload → draft → approval → issued
+│   ├── dq-workflow.spec.ts             # State machine, batch ops, tabs, quick approval/reject
+│   ├── dq-multi-user.spec.ts           # Multi-user approval + rejection
+│   ├── dq-revision.spec.ts             # Revision UI, comments, archive, change requests
+│   └── dq-lifecycle-features.spec.ts   # Periodic review, follow, feedback, roles
+├── peoplequest/                        # 7 flat files (~303 tests)
+│   ├── pq-dashboard.spec.ts
+│   ├── pq-training.spec.ts
+│   ├── pq-competence.spec.ts
+│   ├── pq-entity-crud.spec.ts
+│   ├── pq-requirements.spec.ts
+│   ├── pq-reports.spec.ts
+│   └── pq-detail-integration.spec.ts
+├── system-setup/                       # 4 flat files (~185 tests)
+│   ├── ss-admin-lifecycle.spec.ts      # Gold standard: Dept → Profile → Site → Process
+│   ├── ss-entity-crud.spec.ts
+│   ├── ss-system-controls.spec.ts
+│   └── ss-roles-settings.spec.ts
+├── auditquest/                         # 5 flat files (~125 tests)
+│   ├── aq-dashboard.spec.ts
+│   ├── aq-audit-lifecycle.spec.ts
+│   ├── aq-schedule-findings.spec.ts
+│   ├── aq-crud.spec.ts
+│   └── aq-system-controls.spec.ts
+├── ppapquest/                          # 4 flat files (~90 tests)
+│   ├── ppap-dashboard.spec.ts          # Dashboard layout, search, navigation
+│   ├── ppap-lifecycle.spec.ts          # Gold standard: create → detail → edit → delete
+│   ├── ppap-detail-features.spec.ts    # Tabs, timeline, actions, field values
+│   └── ppap-system-controls.spec.ts    # System Controls CRUD, Settings, Color Part Number
+└── integration/                        # 2 flat files (~37 tests)
+    ├── cross-module.spec.ts
+    └── quality-manager-daily-workflow.spec.ts
+```
+
+Tags: `@critical`, `@regression`, `@smoke`, `@e2e` in describe block names. Serial suites use `test.describe.configure({ mode: 'serial' })`.
+
+## Code Conventions
+
+### Page Object Model
+All page objects extend `BasePage` with `expectedUrlPattern`, `expectedHeading`, `goto()`, `expectLoaded()`.
+
+### Writing Tests
+- Import fixtures from `@fixtures/index` (NOT `@playwright/test` directly)
+- Use `test.setTimeout(TIMEOUTS.lifecycle)` for long flows
+- Use `waitForAngular(page)` after user interactions
+- Use `page.waitForLoadState('networkidle')` after navigation
+- Use `safeIsVisible(locator, timeout)` for conditional checks (never throws)
+- Use `expectToast(page, /success/i)` to verify toast notifications
+- Unique titles: `` `E2E-${prefix}-${Date.now()}` ``
+- Cleanup in `test.afterAll()` via `ApiClient.deleteDocument()`
+
+### Data Tables
+- Use `DataTableComponent` for ng-table interaction
+- `hasData()` is reliable; `getTableRowCount()` has a false-zero bug
+- `expectRowWithText(title)` for assertions, `clickRowByText(title)` for navigation
+
+### AngularJS-Specific
+- ui-select dropdowns: use `selectFromUiSelect(page, label, value)` from `@helpers/ui-select`
+- The `angularReady` auto-fixture waits for AngularJS digest on every page load
+- PQ sidebar uses expandable sub-menus: use `navigateToSubMenu(parent, child)`
+- PQ pages show "What's new" modal on navigation: use `dismissWhatsNewModal(page)`
+
+### Approval Workflow Fallback
+QA document profiles may not have approval workflows configured. Tests use a fallback pattern:
+- `documentDetailPage.submitOrIssue()` returns `'submitted' | 'issued'`
+- Branch downstream assertions based on which path was taken
+- Skip approval-specific tests with `test.skip(path === 'issued', 'reason')`
+- `TestDataFactory.createApprovedDocument()` falls back to `issueDocument()` automatically
+
+### Data Seeding
+- API endpoints are .NET RPC — speculative REST calls fail with 404
+- Data seed uses browser-based UI upload (NOT API)
+- `TestDataFactory` tracks created IDs for cleanup
+- `ApiClient` methods: `uploadDocument`, `submitForApproval`, `approveDocument`, `issueDocument`, `archiveDocument`, etc.
+
+## Style
+
+- TypeScript strict mode, no `any`
+- Single quotes, trailing commas, 100 char print width
+- Unused params prefixed with `_`
+- Selectors centralized in `SEL` object (`src/helpers/selectors.ts`)
+- Prefer `data-*` attributes, avoid brittle XPath
+
+## Environment Variables
+
+```env
+BASE_URL=https://portalqa.isoquestonline.com
+DQ_USERNAME=...
+DQ_PASSWORD=...
+DQ_ADMIN_USERNAME=...        # optional, falls back to DQ_*
+DQ_ADMIN_PASSWORD=...
+PQ_USERNAME=...              # optional, falls back to DQ_*
+SS_ADMIN_USERNAME=...
+TEST_ENV=qa                  # qa | staging
+```
+
+## DO NOT
+
+- Do not write tests for: Multisite Test Environment, US, Lessons Learned, What's new, Join Our Community, Help Center links
+- Do not use REST API for data seeding (it's .NET RPC, returns 404)
+- Do not use `getTableRowCount()` for reliability checks (use `hasData()`)
+- Do not import from `@playwright/test` in test files (use `@fixtures/index`)
+- Do not hard-code "Submit for Approval" availability (use `submitOrIssue()` fallback)
+
+
+#When you add new tests, just run npm run number-tests and the script will renumber the entire file to keep the sequence clean.

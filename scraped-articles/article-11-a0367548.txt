@@ -1,0 +1,17 @@
+TITLE: Miscellaneous
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/a0367548-c7e4-404a-8322-b3d700732a90
+ARTICLE ID: a0367548-c7e4-404a-8322-b3d700732a90
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+The Document Licensing feature is intended for companies working with external documents such as schedules, plans, etc. where a license agreement for accessing the information has been signed.
+The feature allows to set number of licenses (as per the signed agreement) per each of the concerned documents preventing employees from using more licenses than available resulting in additional/unplanned costs for the company.
+Here is how it works:
+The Licensing feature is available under the “Additional Document Properties” section of each document.
+1.      Click the Edit button to load the Edit additional document properties screen
+2.      Set the number of licenses available for this document
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

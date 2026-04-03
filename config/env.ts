@@ -1,0 +1,8 @@
+import { QA_ENV } from './env.qa';
+import { STAGING_ENV } from './env.staging';
+
+export type { EnvironmentConfig } from './env.types';
+
+const ENVS = { qa: QA_ENV, staging: STAGING_ENV } as const;
+
+export const ENV = ENVS[(process.env.TEST_ENV || 'qa') as keyof typeof ENVS];

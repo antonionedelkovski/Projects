@@ -1,0 +1,19 @@
+TITLE: Create new documents
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/7eed0748-fc05-4a6c-a22e-b3d700732a5b
+ARTICLE ID: 7eed0748-fc05-4a6c-a22e-b3d700732a5b
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+This article applies to users granted DocuQuest Contributor or higher level of access to the system as they have the ability to create new draft documents.
+ 
+For sites where the DocuQuest Wizard is disabled, documents can be created as follows: 
+File Upload - in 3 steps or less:   
+ 
+  Step 1 – Create a New Document:   
+ 
+To upload a new Document in DocuQuest - navigate to the DocuQuest tab, and from the top right corner of the Dashboard and My Draft Documents navigation ribbon – click the Upload Document button:
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

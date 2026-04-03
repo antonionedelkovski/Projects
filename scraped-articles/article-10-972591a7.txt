@@ -1,0 +1,15 @@
+TITLE: Document Archival
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/972591a7-124d-4355-8113-b3d700732a87
+ARTICLE ID: 972591a7-124d-4355-8113-b3d700732a87
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+Once a new draft version (rev. #1) of the document is Approved - the system will automatically move the currently Issued version (rev. #0) of the document to the Archived documents list. That way the newly approved copy (rev. #1) can automatically take the place of the recently Archived copy (rev. #0) as an Issued document.
+
+Important note: Draft documents cannot be directly Archived but can be deleted by Document Owners and users with DocuQuest Administrator or higher level of access to the system.
+To Archive a document from the Issued Document Details page – navigate the top actions ribbon and simply click the Archive button:
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

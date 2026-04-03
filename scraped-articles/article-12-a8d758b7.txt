@@ -1,0 +1,15 @@
+TITLE: All help articles for my security
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/a8d758b7-f468-4af4-94e8-b3d700732a99
+ARTICLE ID: a8d758b7-f468-4af4-94e8-b3d700732a99
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+Select from a list of predefined Personnel Groups set per each application to eliminate the need to hand pick everyone when setting up notification recipients, approvers, co-owners, etc. for projects, tasks, equipment, documents, and training. 
+
+
+To create a new Personnel Group, go to the Application System Controls, select the Personnel Groups view and click the "Add personnel group" button to select the new group's title and status.
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

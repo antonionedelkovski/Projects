@@ -1,0 +1,249 @@
+name: E2E Tests — DocuQuest
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *' # Nightly full regression at 2:00 AM UTC
+    - cron: '0 4 * * 0' # Weekly flakiness detection at 4:00 AM UTC Sunday
+    - cron: '0 5 * * 0' # Weekly data cleanup at 5:00 AM UTC Sunday
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Test suite (smoke, e2e, regression, all)'
+        default: 'smoke'
+        type: choice
+        options:
+          - smoke
+          - e2e
+          - regression
+          - all
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BASE_URL: ${{ secrets.QA_BASE_URL }}
+  DQ_USERNAME: ${{ secrets.DQ_USERNAME }}
+  DQ_PASSWORD: ${{ secrets.DQ_PASSWORD }}
+  DQ_ADMIN_USERNAME: ${{ secrets.DQ_ADMIN_USERNAME }}
+  DQ_ADMIN_PASSWORD: ${{ secrets.DQ_ADMIN_PASSWORD }}
+
+jobs:
+  lint-and-typecheck:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+
+  e2e-tests:
+    name: E2E — ${{ matrix.suite }}${{ matrix.shard && format(' (shard {0})', matrix.shard) || '' }}
+    needs: lint-and-typecheck
+    if: github.event.schedule != '0 4 * * 0' && github.event.schedule != '0 5 * * 0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: smoke
+            projects: 'docuquest-smoke peoplequest-smoke system-setup-smoke auditquest-smoke'
+            shard: ''
+          - suite: e2e
+            projects: 'docuquest-e2e peoplequest-e2e system-setup-e2e auditquest-e2e integration'
+            shard: '1/2'
+          - suite: e2e
+            projects: 'docuquest-e2e peoplequest-e2e system-setup-e2e auditquest-e2e integration'
+            shard: '2/2'
+          - suite: regression
+            projects: 'docuquest-regression peoplequest-regression system-setup-regression auditquest-regression'
+            shard: '1/3'
+          - suite: regression
+            projects: 'docuquest-regression peoplequest-regression system-setup-regression auditquest-regression'
+            shard: '2/3'
+          - suite: regression
+            projects: 'docuquest-regression peoplequest-regression system-setup-regression auditquest-regression'
+            shard: '3/3'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Resolve projects to run
+        id: resolve
+        run: |
+          SUITE="${{ github.event.inputs.suite || '' }}"
+          if [ "$SUITE" = "all" ]; then
+            echo "projects=docuquest-smoke peoplequest-smoke system-setup-smoke auditquest-smoke docuquest-e2e peoplequest-e2e system-setup-e2e auditquest-e2e integration docuquest-regression peoplequest-regression system-setup-regression auditquest-regression" >> "$GITHUB_OUTPUT"
+          elif [ -n "$SUITE" ] && [ "$SUITE" != "${{ matrix.suite }}" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "projects=${{ matrix.projects }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run E2E tests — ${{ matrix.suite }}${{ matrix.shard && format(' shard {0}', matrix.shard) || '' }}
+        if: steps.resolve.outputs.skip != 'true'
+        run: |
+          PROJECT_FLAGS=""
+          for proj in ${{ steps.resolve.outputs.projects }}; do
+            PROJECT_FLAGS="$PROJECT_FLAGS --project=$proj"
+          done
+          SHARD_FLAG=""
+          if [ -n "${{ matrix.shard }}" ]; then
+            SHARD_FLAG="--shard=${{ matrix.shard }}"
+          fi
+          npx playwright test $PROJECT_FLAGS $SHARD_FLAG
+        env:
+          CI: true
+
+      - name: Generate flakiness report
+        if: always()
+        run: npx ts-node scripts/flakiness-report.ts
+        continue-on-error: true
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.suite }}${{ matrix.shard && format('-shard-{0}', matrix.shard) || '' }}
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Upload test results (JSON + JUnit)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.suite }}${{ matrix.shard && format('-shard-{0}', matrix.shard) || '' }}
+          path: |
+            results/
+            test-results/
+          retention-days: 14
+
+      - name: Upload traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: traces-${{ matrix.suite }}${{ matrix.shard && format('-shard-{0}', matrix.shard) || '' }}
+          path: test-results/**/trace.zip
+          retention-days: 7
+
+  # ── Weekly flakiness detection (--repeat-each=3) ──
+  flakiness-detection:
+    name: Flakiness Detection
+    needs: lint-and-typecheck
+    if: github.event.schedule == '0 4 * * 0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run flakiness detection (repeat-each=3)
+        run: >
+          npx playwright test
+          --project=docuquest-smoke --project=docuquest-e2e --project=docuquest-regression
+          --project=peoplequest-smoke --project=peoplequest-e2e --project=peoplequest-regression
+          --project=system-setup-smoke --project=system-setup-e2e --project=system-setup-regression
+          --project=auditquest-smoke --project=auditquest-e2e --project=auditquest-regression
+          --project=integration
+          --repeat-each=3 --reporter=json
+        env:
+          CI: true
+        continue-on-error: true
+      - name: Analyze flakiness
+        run: npx ts-node scripts/flakiness-report.ts
+      - name: Upload flakiness results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flakiness-report
+          path: results/
+          retention-days: 30
+
+  # ── Weekly E2E data cleanup ──
+  weekly-cleanup:
+    name: Weekly E2E Data Cleanup
+    if: github.event.schedule == '0 5 * * 0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run auth setup
+        run: npx playwright test --project=auth-setup
+        env:
+          CI: true
+      - name: Run cleanup script
+        run: npx ts-node scripts/cleanup-e2e-data.ts
+        env:
+          CI: true
+
+  publish-report:
+    name: Publish Report
+    needs: e2e-tests
+    if: always() && needs.e2e-tests.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: playwright-report-*
+          merge-multiple: true
+          path: merged-report
+
+      - name: Deploy report to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: merged-report
+          destination_dir: e2e-reports/${{ github.run_id }}
+
+  # ── Failure notification ──
+  notify-on-failure:
+    name: Notify on Failure
+    needs: e2e-tests
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send failure notification
+        run: |
+          echo "::error::E2E tests failed on ${{ github.ref_name }} (run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          if [ -n "${{ secrets.NOTIFICATION_WEBHOOK_URL }}" ]; then
+            curl -s -X POST "${{ secrets.NOTIFICATION_WEBHOOK_URL }}" \
+              -H "Content-Type: application/json" \
+              -d "{\"text\":\"E2E tests failed on ${{ github.ref_name }}. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" || true
+          fi
+        env:
+          NOTIFICATION_WEBHOOK_URL: ${{ secrets.NOTIFICATION_WEBHOOK_URL }}

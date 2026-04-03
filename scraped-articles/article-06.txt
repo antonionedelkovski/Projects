@@ -1,0 +1,171 @@
+ARTICLE 6 of 13
+TITLE: Conduct Document Approval
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/8a35ffd4-c848-42b0-89b0-b3d700732a6a
+ID: 8a35ffd4-c848-42b0-89b0-b3d700732a6a
+Images: 1
+
+══════════════════════════════════════
+HEADINGS
+══════════════════════════════════════
+[H1] Conduct Document Approval
+[H2] 
+
+══════════════════════════════════════
+PARAGRAPHS
+══════════════════════════════════════
+
+══════════════════════════════════════
+LIST ITEMS / STEPS
+══════════════════════════════════════
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+
+══════════════════════════════════════
+ALL TEXT (deduplicated)
+══════════════════════════════════════
+var interval = setInterval(function () {
+                fetch('/keep-alive', {})
+                    .then(function (response) {
+                        if (!response.ok) {
+                            window.location.reload();
+                        }
+                        return response.json();
+                    })
+                    .then(function (json) {
+                        console.info("The access token is valid until " + json.validTo + '.');
+                    });
+            }, 1 * 60 * 1000);
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+Conduct Document Approval
+Search inside current result set
+Search inside all articles
+Sort by
+Select...
+Search articles
+You can search by Article ID, Title or Tag.
+Switch to advanced search
+IntellaQuest article
+Approve Documents
+KB-00026
+Once the Approval Request is initiated the system will automatically send email notifications to the Approvers as per the setup of the first Approval Stage. 
+The email notification sent to the Approvers contains additional information regarding the document details and contains two links:
+ 
+Document Title Link
+Clicking on that links re-directs the user to the Document Details page from where the Approver can perform a review of the document and decide whether to Approve or Reject the current version of the file
+Category:
+Approval/Publish
+Tags:
+Approval
+draft document
+document details
+approvers
+Approval history
+Approval stages
+IntellaQuest article
+Change Approver
+KB-02528
+The document approver can be changed by any of the Draft and Issued Documents view using the "Change Approver" quick action button.Select document/documents for which the approver needs to change
+and click the Change Approver button to load a pop-up window allowing the
+selection of:  
+-         
+The Old Approver (only users listed
+as Approvers for the selected document will be showing in the Old Approvers
+drop-down menu)  
+-         
+The New Approver (any user granted
+the DocuQuest Approver role can be selected from the New Approver drop-down
+menu
+Category:
+Approval/Publish
+Tags:
+Approval
+issued documents
+change
+approvers
+Approval history
+IntellaQuest article
+Request Approval (Docuquest)
+KB-00025
+Approval can also be requested from the Draft Document Approvals page - next to the Document Details tab:
+Category:
+Approval/Publish
+Tags:
+Approval
+document owner
+draft document
+document details
+Approval history
+Approval stages
+Approval workflow
+Approval status
+IntellaQuest article
+Request Archive Approval
+KB-00039
+Once the setting is enabled, an info message will be displayed each time a user tries to manually archive a document informing that an Archived Approval must be set:
+Category:
+Approval/Publish
+Tags:
+Archive
+IntellaQuest article
+Setup a Document Approval Workflow
+KB-00024
+Setup the document approval workflow in 3 or less steps!
+ 
+
+
+ Step 1 – Initiate Approval:
+Go to the Draft Document properties page and navigate to the second tab > Workflows. From the displayed page – click to Edit the Setup section of the form to select the Approval type:
+ 
+Parallel
+All pre-defined Approvers can Approve simultaneously
+ 
+Parallel (complete on 1st Rejection)
+Parallel Approval providing the option to Cancel the approval workflow on First Rejection
+ 
+Serial
+Users are informed of the pending approval following the order they were entered in the Approvers field!
+ 
+Vote (do not cancel on first rejection)
+Define the number of Approvals needed for a Document to become Issued
+ 
+Vote (cancel on first rejection)
+Define the number of approvals needed for a document to become Issued. If a user rejects the approval at any point throughout the approval process, the approval is cancelled.
+ 
+Vote (all approvers required)
+Define the number of approvals needed for a document to become Issued. The approval process will not be closed until all approvers cast their votes.
+Category:
+Approval/Publish
+Tags:
+Approval
+draft document
+approvers
+Approval stages
+Approval workflow
+Workflow stages
+Approve Documents
+Category (click to filter)
+Change Approver
+Request Approval (Docuquest)
+Request Archive Approval
+Setup a Document Approval Workflow
+
+══════════════════════════════════════
+IMAGES
+══════════════════════════════════════
+  [750x144] alt="Help Center logo" src=../../assets/images/logo.png
+
+══════════════════════════════════════
+LINKS
+══════════════════════════════════════
+  "My Organizational Contacts" -> preview/my-organizational-contacts
+  "IntellaQuest Help" -> preview/home
+  "What's New" -> preview/news
+  "Request Training" -> javascript:void(0)
+  "Software Suggestion" -> javascript:void(0)

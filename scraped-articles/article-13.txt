@@ -1,0 +1,41 @@
+ARTICLE 13 of 13
+TITLE: Unknown
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/25c8ae64-742f-4ac9-bc3f-b3d700732aa1
+ID: 25c8ae64-742f-4ac9-bc3f-b3d700732aa1
+Images: 0
+
+══════════════════════════════════════
+HEADINGS
+══════════════════════════════════════
+
+══════════════════════════════════════
+PARAGRAPHS
+══════════════════════════════════════
+
+══════════════════════════════════════
+LIST ITEMS / STEPS
+══════════════════════════════════════
+
+══════════════════════════════════════
+ALL TEXT (deduplicated)
+══════════════════════════════════════
+var interval = setInterval(function () {
+                fetch('/keep-alive', {})
+                    .then(function (response) {
+                        if (!response.ok) {
+                            window.location.reload();
+                        }
+                        return response.json();
+                    })
+                    .then(function (json) {
+                        console.info("The access token is valid until " + json.validTo + '.');
+                    });
+            }, 1 * 60 * 1000);
+
+══════════════════════════════════════
+IMAGES
+══════════════════════════════════════
+
+══════════════════════════════════════
+LINKS
+══════════════════════════════════════

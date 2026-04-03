@@ -1,0 +1,212 @@
+CATEGORY: Welcome to IntellaQuest Quality & EHS Management System
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/a1ecc82e-9273-43a6-957b-b3d700732a70
+
+RAW TEXT:
+
+    
+
+
+
+    @media (max-width:1199px) {
+        .login-page {
+            flex-flow: column;
+            background: rgba(26,55,89,1);
+            height: auto
+        }
+    }
+
+    @media (max-width:1199px) and (min-width:768px) {
+        .login-page {
+            background: rgba(26,55,89,1);
+        }
+    }
+
+    @media (min-width:1200px) {
+        .login-page {
+            background: rgba(26,55,89,1);
+        }
+
+            .login-page .portal-bg:before {
+                -webkit-mask-image: -webkit-gradient(linear, left top, left bottom, color-stop(60%, rgba(0,0,0,1)), color-stop(45%, rgba(0,0,0,0.5)),color-stop(20%, rgba(0,0,0,0)) );
+                background-image: url( https://stsqa.isoquestonline.com/app-image );
+            }
+
+            .login-page .portal-bg {
+                background: rgba(26,55,89,1);
+            }
+
+                .login-page .portal-bg:after {
+                    content: "";
+                    display: block;
+                    width: calc(100% + 80px);
+                    position: absolute;
+                    height: 40%;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    background: -moz-linear-gradient(top, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 100%); /* FF3.6-15 */
+                    background: -webkit-linear-gradient(top, rgba(0,0,0,0.25) 0%,rgba(0,0,0,0) 100%); /* Chrome10-25,Safari5.1-6 */
+                    background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%,rgba(0,0,0,0) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+                }
+    }
+
+    .password-eye {
+        float: right;
+        margin-top: -25px;
+        margin-right: 10px;
+        cursor: pointer;
+        position: relative;
+    }
+
+
+
+
+    
+        
+            Welcome to IntellaQuest Quality & EHS Management System
+            A system that provides centralized and secure communication on documentation, problem reporting, PPAP management, audits and much more.
+        
+    
+    
+        
+            
+                
+                    
+                        
+                        
+                            The username and/or password you entered are not correct. Please check your credentials and try again.
+                        
+                    
+                    
+                        
+                        
+                            Your account has been locked. Please reset your password to unlock it.
+                        
+                    
+                
+                
+                    
+                
+            
+            
+                Login
+
+                    
+                        
+                                
+                                        
+                                            
+                                        
+                                    Sign in with Office 365
+                                
+                        
+                    
+
+                    
+                        
+                        or sign in with username
+                        
+                    
+
+                    
+                        
+                        
+                            Username
+                            
+                            
+
+                        
+                        
+                            Password
+                            
+                                
+                                
+                                
+                            
+                        
+                        
+                            
+                                Remember me
+                            
+                            Forgot password?
+                        
+                        Login
+                    
+
+                
+                    If you have any trouble logging in or you don't know your credentials, please contact the administrator in your organization.
+                
+                
+                    
+                            
+                                Wordpress
+                            
+                            
+                                Share Point
+                            
+                            
+                                Outlook
+                            
+                            
+                                Google
+                            
+                    
+            
+            
+                Terms
+                Privacy
+                
+                    Language:
+                    
+                        
+                            English (US)
+                            
+                        
+                        
+                                    Македонски (MK)
+                                    English (US)
+                                    Español (ES)
+                                    Nederlands (NL)
+                                    Danish (DK)
+                                    Norwegian (Bokmål) (NO)
+                                    Bulgarian (BG)
+                                    中文 (CN)
+                                    Português (Brazil) (BR)
+                                    Croatian (HR)
+                                    Čeština (CZ)
+                                    Italiano (IT)
+                                    ไทย (TH)
+                                    Deutsch (DE)
+                                    Irish (IE)
+                                    Polish (PL)
+                                    Português (Portugal) (PT)
+                                    Français (FR)
+                                    Français (Canada) (CA)
+                                    Swedish (SE)
+                                    日本語 (JA)
+                        
+                    
+                
+            
+        
+    
+
+
+
+    2015-2026 CONFIDENTIAL: For licensed users only. Presenting or sharing any part of this IntellaQuest Software, with parties external to your organization, is expressly prohibited, except for the purposes of presenting data to external auditors and Customers.
+    Created by IntellaQuest
+
+
+
+
+
+    
+    
+    
+    
+    
+
+
+    
+
+

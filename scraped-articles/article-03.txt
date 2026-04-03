@@ -1,0 +1,77 @@
+ARTICLE 3 of 13
+TITLE: Follow / unfollow a Document
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/5274ca06-73d4-4796-a69b-b3d700732a52
+ID: 5274ca06-73d4-4796-a69b-b3d700732a52
+Images: 1
+
+══════════════════════════════════════
+HEADINGS
+══════════════════════════════════════
+[H1] Follow / unfollow a Document
+[H2] 
+
+══════════════════════════════════════
+PARAGRAPHS
+══════════════════════════════════════
+
+══════════════════════════════════════
+LIST ITEMS / STEPS
+══════════════════════════════════════
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+
+══════════════════════════════════════
+ALL TEXT (deduplicated)
+══════════════════════════════════════
+var interval = setInterval(function () {
+                fetch('/keep-alive', {})
+                    .then(function (response) {
+                        if (!response.ok) {
+                            window.location.reload();
+                        }
+                        return response.json();
+                    })
+                    .then(function (json) {
+                        console.info("The access token is valid until " + json.validTo + '.');
+                    });
+            }, 1 * 60 * 1000);
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+Follow / unfollow a Document
+Search inside current result set
+Search inside all articles
+Sort by
+Select...
+Search articles
+You can search by Article ID, Title or Tag.
+Switch to advanced search
+IntellaQuest article
+How to Follow / Un-follow a document
+KB-02523
+Follow/un-follow a Document within a simple click from the Document Details or the FrontPage. The option to follow a Document is represented by a flag icon. Once you click on the Follow Document flag – DocuQuest will display a friendly message informing that the operation is completed. As a follower, you will be notified when a new revision of the followed document/s  are Issued .
+Category:
+Miscellaneous
+Tags:
+follow/unfollow
+How to Follow / Un-follow a document
+Category (click to filter)
+
+══════════════════════════════════════
+IMAGES
+══════════════════════════════════════
+  [750x144] alt="Help Center logo" src=../../assets/images/logo.png
+
+══════════════════════════════════════
+LINKS
+══════════════════════════════════════
+  "My Organizational Contacts" -> preview/my-organizational-contacts
+  "IntellaQuest Help" -> preview/home
+  "What's New" -> preview/news
+  "Request Training" -> javascript:void(0)
+  "Software Suggestion" -> javascript:void(0)

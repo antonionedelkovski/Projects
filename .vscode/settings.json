@@ -1,0 +1,9 @@
+{
+  // ── Playwright Test for VS Code ──
+  "playwright.configs": ["playwright.config.ts"],
+  "playwright.reuseBrowser": true,
+  "playwright.showTrace": false,
+  "playwright.env": {
+    "BASE_URL": "https://portalqa.isoquestonline.com"
+  }
+}

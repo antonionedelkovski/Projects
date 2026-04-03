@@ -1,0 +1,109 @@
+ARTICLE 9 of 13
+TITLE: Initiate and process Change Requests
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/39a520f8-ea1b-4d1e-b4cb-b3d700732a80
+ID: 39a520f8-ea1b-4d1e-b4cb-b3d700732a80
+Images: 1
+
+══════════════════════════════════════
+HEADINGS
+══════════════════════════════════════
+[H1] Initiate and process Change Requests
+[H2] 
+
+══════════════════════════════════════
+PARAGRAPHS
+══════════════════════════════════════
+
+══════════════════════════════════════
+LIST ITEMS / STEPS
+══════════════════════════════════════
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+
+══════════════════════════════════════
+ALL TEXT (deduplicated)
+══════════════════════════════════════
+var interval = setInterval(function () {
+                fetch('/keep-alive', {})
+                    .then(function (response) {
+                        if (!response.ok) {
+                            window.location.reload();
+                        }
+                        return response.json();
+                    })
+                    .then(function (json) {
+                        console.info("The access token is valid until " + json.validTo + '.');
+                    });
+            }, 1 * 60 * 1000);
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+Initiate and process Change Requests
+Search inside current result set
+Search inside all articles
+Sort by
+Select...
+Search articles
+You can search by Article ID, Title or Tag.
+Switch to advanced search
+[KnowledgeQuest].[Article].Type.IntellaQuestSystemArticle
+Change Request Discussions
+KB-06518
+The dialog surrounding feedback and change requests is captured in a blog or forum style communication under each Feedback or Change Request:
+Category:
+Edit/Manage
+Tags:
+Change Requests
+change request discussion
+[KnowledgeQuest].[Article].Type.IntellaQuestSystemArticle
+How to request a change of a document
+KB-06516
+To initiate a Change Request, go to the document properties menu bar or the FrontPage list of documents.  
+ 
+o   Add Change Request from the Document Properties page
+-          Navigate to the Issued Documents library and open the document for which you would like to send a Change Request
+-          Click the Change Request button
+Category:
+Edit/Manage
+Tags:
+document properties
+document owner
+issued documents
+Change Requests
+[KnowledgeQuest].[Article].Type.IntellaQuestSystemArticle
+Managing Change Requests
+KB-04517
+Change Requests apply to Issued documents only and can be initiated by all users that have read access to the Issued document in question.
+Change Requests are intended to provide feedback and update the Document Owners and Co-Owners if there are inconsistencies in the Issued document version or if it is not up to date, needs to be archived, etc.
+There is a separate, filtered view for Change Requests already set in the System.
+ 
+Change Request can be Accepted or Declined depending on the decision of the Document Owner and Co-owners:
+ 
+Accept a Change Request
+Accepting the Change Request would mean that the document requires review and possibly a revision for the applied changes to take place and the concerned users to be properly notified of the changes.
+Category:
+Edit/Manage
+Tags:
+issued documents
+Change Requests
+change request discussion
+Change Request Discussions
+Category (click to filter)
+How to request a change of a document
+Managing Change Requests
+
+══════════════════════════════════════
+IMAGES
+══════════════════════════════════════
+  [750x144] alt="Help Center logo" src=../../assets/images/logo.png
+
+══════════════════════════════════════
+LINKS
+══════════════════════════════════════
+  "IntellaQuest Help" -> preview/home
+  "What's New" -> preview/news
+  "Request Training" -> javascript:void(0)
+  "Software Suggestion" -> javascript:void(0)

@@ -1,0 +1,12 @@
+TITLE: Follow / unfollow a Document
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/5274ca06-73d4-4796-a69b-b3d700732a52
+ARTICLE ID: 5274ca06-73d4-4796-a69b-b3d700732a52
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+Follow/un-follow a Document within a simple click from the Document Details or the FrontPage. The option to follow a Document is represented by a flag icon. Once you click on the Follow Document flag – DocuQuest will display a friendly message informing that the operation is completed. As a follower, you will be notified when a new revision of the followed document/s  are Issued .
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===

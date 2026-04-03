@@ -1,0 +1,127 @@
+ARTICLE 4 of 13
+TITLE: Create new documents
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/7eed0748-fc05-4a6c-a22e-b3d700732a5b
+ID: 7eed0748-fc05-4a6c-a22e-b3d700732a5b
+Images: 1
+
+══════════════════════════════════════
+HEADINGS
+══════════════════════════════════════
+[H1] Create new documents
+[H2] 
+
+══════════════════════════════════════
+PARAGRAPHS
+══════════════════════════════════════
+
+══════════════════════════════════════
+LIST ITEMS / STEPS
+══════════════════════════════════════
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+
+══════════════════════════════════════
+ALL TEXT (deduplicated)
+══════════════════════════════════════
+var interval = setInterval(function () {
+                fetch('/keep-alive', {})
+                    .then(function (response) {
+                        if (!response.ok) {
+                            window.location.reload();
+                        }
+                        return response.json();
+                    })
+                    .then(function (json) {
+                        console.info("The access token is valid until " + json.validTo + '.');
+                    });
+            }, 1 * 60 * 1000);
+My Organizational Contacts
+IntellaQuest Help
+What's New
+Request Training
+Software Suggestion
+Create new documents
+Search inside current result set
+Search inside all articles
+Sort by
+Select...
+Search articles
+You can search by Article ID, Title or Tag.
+Switch to advanced search
+IntellaQuest article
+Create New Documents (common upload)
+KB-00020
+This article applies to users granted DocuQuest Contributor or higher level of access to the system as they have the ability to create new draft documents.
+ 
+For sites where the DocuQuest Wizard is disabled, documents can be created as follows: 
+File Upload - in 3 steps or less:   
+ 
+  Step 1 – Create a New Document:   
+ 
+To upload a new Document in DocuQuest - navigate to the DocuQuest tab, and from the top right corner of the Dashboard and My Draft Documents navigation ribbon – click the Upload Document button:
+Category:
+New Item
+Tags:
+review
+Approval
+upload document
+document properties
+document type
+templates
+IntellaQuest article
+Create new Documents using the Wizard
+KB-00019
+This article applies to users granted DocuQuest Contributor or higher level of access to the system as they have the ability to create new draft documents.
+ 
+After the DocuQuest Wizard is enabled and configured, the first – General screen will be loaded when creating a new document in the system.   
+ 
+o   General screen 
+Populate all required fields and submit the document. The Draft document is created in DocuQuest during the process of submission of the General screen.   
+ 
+o   Second/additional screens In case a second screen, containing additional document details is set, that screen will be loaded automatically after the first screen is submitted.     
+Note: "Based on how the wizard is configured each screen will have a different setup of metadata to complete."
+ 
+All information populated so far is automatically saved in case something comes up and the user needs to stop the document creation before finishing all wizard screens, In such a case, the “Continue wizard from” button is showing on the document’s top actions ribbon. Clicking the button opens the screen from where the user left it so that they can continue the document setup.
+Category:
+New Item
+Tags:
+review
+Approval
+upload document
+document type
+general screen
+wizard
+IntellaQuest article
+How to request a new document
+KB-00016
+Users granted DocuQuest Reader access can request the creation of new documents when such are missing in DocuQuest.
+Note: The Upload Document button is replaced with a New Document Request button for DocuQuest Readers only!
+Category:
+New Item
+Tags:
+review
+Approval
+upload document
+document properties
+document request
+Create New Documents (common upload)
+Category (click to filter)
+Create new Documents using the Wizard
+How to request a new document
+
+══════════════════════════════════════
+IMAGES
+══════════════════════════════════════
+  [750x144] alt="Help Center logo" src=../../assets/images/logo.png
+
+══════════════════════════════════════
+LINKS
+══════════════════════════════════════
+  "My Organizational Contacts" -> preview/my-organizational-contacts
+  "IntellaQuest Help" -> preview/home
+  "What's New" -> preview/news
+  "Request Training" -> javascript:void(0)
+  "Software Suggestion" -> javascript:void(0)

@@ -1,0 +1,14 @@
+TITLE: Revise documents
+URL: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/help-page/c804c5e4-70dc-474a-b45b-ae9200c99ef7/articles/db2e3113-0a76-4abc-82f8-b3d700732a77
+ARTICLE ID: db2e3113-0a76-4abc-82f8-b3d700732a77
+
+=== HEADINGS ===
+
+=== FULL TEXT ===
+Process an Issued Document revision where changes are need to be applied on active documents or revise an archive document to reuse the reference number and metadata.
+ 
+To revise a document, go to the Document Details page (from the corresponding view) and from the top actions bar – click the Revise button:
+
+=== LIST ITEMS / STEPS ===
+
+=== TABLES ===
