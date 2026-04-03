@@ -2,7 +2,7 @@ import { test as base, expect, type APIRequestContext, type Page } from '@playwr
 import AxeBuilder from '@axe-core/playwright';
 import { LoginPage } from '@pages/login.page';
 import { DashboardPage } from '@pages/docuquest/dashboard.page';
-import { waitForAngular } from '@helpers/waits';
+import { waitForAngular, dismissAllAppsOverlay } from '@helpers/waits';
 import { DocumentsPage } from '@pages/docuquest/documents.page';
 import { SitesPage } from '@pages/docuquest/sites.page';
 import { NavigationPage } from '@pages/navigation.page';
@@ -374,6 +374,8 @@ export const test = base.extend<DocuQuestFixtures>({
   angularReady: [async ({ page }, use) => {
     page.on('load', () => {
       waitForAngular(page).catch(() => {});
+      // Dismiss "All Apps" overlay after every page load
+      dismissAllAppsOverlay(page).catch(() => {});
     });
     await use(undefined);
   }, { auto: true }],

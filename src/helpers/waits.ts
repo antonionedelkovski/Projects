@@ -208,6 +208,52 @@ export async function waitForPQReady(page: Page) {
 }
 
 /**
+ * Dismiss the "All Apps" overlay that may appear on IntellaQuest modules.
+ * The overlay is a blurred blue backdrop with module links that blocks all content.
+ * Tries: Escape key → JS removal of overlay elements.
+ */
+export async function dismissAllAppsOverlay(page: Page) {
+  // Check if the overlay is present (blurred backdrop)
+  const hasOverlay = await page.evaluate(() => {
+    const body = document.body;
+    const style = window.getComputedStyle(body);
+    // The overlay applies filter: blur() or adds a backdrop element
+    const isBlurred = style.filter?.includes('blur') || style.webkitFilter?.includes('blur');
+    const hasBackdrop = !!document.querySelector(
+      '.page-header-menu-apps-wrap, [class*="all-apps-overlay"], ' +
+      '.blur-overlay, [class*="app-overlay"], .page-header-menu.in',
+    );
+    return isBlurred || hasBackdrop;
+  }).catch(() => false);
+
+  if (!hasOverlay) return;
+
+  // Strategy 1: Press Escape
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(500);
+
+  // Strategy 2: Remove overlay via JS
+  await page.evaluate(() => {
+    // Remove any overlay/backdrop elements
+    const selectors = [
+      '.page-header-menu-apps-wrap',
+      '[class*="all-apps-overlay"]',
+      '.blur-overlay',
+      '.page-header-menu.in',
+    ];
+    for (const sel of selectors) {
+      document.querySelectorAll(sel).forEach(el => {
+        (el as HTMLElement).style.display = 'none';
+      });
+    }
+    // Remove blur from body
+    document.body.style.filter = 'none';
+    document.body.style.webkitFilter = 'none';
+    document.body.classList.remove('modal-open');
+  }).catch(() => {});
+}
+
+/**
  * Stable click: waits for visibility, AngularJS stability, and enabled state
  * before clicking. Prevents clicking elements before Angular finishes rendering.
  *
