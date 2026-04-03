@@ -47,7 +47,7 @@ test.describe('@smoke MOCQuest — Dashboard Load & Layout', () => {
 
     // Use the canonical page-sidebar selector to avoid matching global nav/language links
     const sidebarLinks = page.locator(
-      '.page-sidebar-wrapper .page-sidebar ul.page-sidebar-menu > li > a',
+      '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
     );
     const count = await sidebarLinks.count();
     if (count === 0) {
@@ -81,7 +81,7 @@ test.describe('@smoke MOCQuest — Dashboard Load & Layout', () => {
     // MOCQuest has colorful status cards at top and a "SENT FOR APPROVAL" table below
     // Look for tabs, cards, section headings, or status indicators
     const sections = page.locator(
-      '.card, .panel, [class*="status-card"], [class*="card"], .nav-tabs a, [role="tab"], h3, h4, .panel-heading, .card-header, [class*="widget"]',
+      '.page-content table, .page-content .nav-tabs, .page-content h3, .page-content h4, .page-content .panel, .page-content .card',
     );
     const sectionCount = await sections.count();
 

@@ -55,7 +55,7 @@ test.describe('@smoke InspectionQuest — Dashboard Load & Layout', () => {
     test.skip(isError, 'InspectionQuest server error in QA environment');
 
     const sidebarLinks = page.locator(
-      'ul.nav a, nav a, .sidebar a, .side-menu a, [class*="sidebar"] a, [class*="side-nav"] a, .menu-item a',
+      '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
     );
     const count = await sidebarLinks.count();
     expect(count, 'Sidebar should have navigation links').toBeGreaterThan(0);
@@ -80,7 +80,7 @@ test.describe('@smoke InspectionQuest — Dashboard Load & Layout', () => {
     test.skip(isError, 'InspectionQuest server error in QA environment');
 
     const sections = page.locator(
-      '.nav-tabs a, [role="tab"], .panel-heading, .card-header, h3, h4, [class*="section-title"], [class*="widget-header"], table',
+      '.page-content table, .page-content .nav-tabs, .page-content h3, .page-content h4, .page-content .panel, .page-content .card',
     );
     const sectionCount = await sections.count();
 
