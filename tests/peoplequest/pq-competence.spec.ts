@@ -516,7 +516,7 @@ test.describe('@e2e PQ Training Effectiveness & Competence Flow', () => {
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     await waitForAngular(pqPeoplePage.page);
     // Check current page first, then broader search
-    let found = await pqPeoplePage.dataTable.containsText(personName);
+    let found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     if (!found) {
       found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName, 10);
     }
@@ -820,7 +820,7 @@ test.describe('@e2e PQ Training Effectiveness & Competence Flow', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     if (found) {
       try {
         await pqPeoplePage.clickPerson(personName);

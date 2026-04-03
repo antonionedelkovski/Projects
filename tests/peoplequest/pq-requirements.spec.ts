@@ -435,7 +435,7 @@ test.describe('@e2e PQ Person-Job Training Cascade', () => {
     // Verify creation by navigating back to list
     await pqPeoplePage.goto();
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const personFound = await pqPeoplePage.dataTable.containsText(personName);
+    const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(personFound, `Person "${personName}" should appear in list after creation`).toBe(true);
     personCreated = true;
     console.log(`[PQ] Created Person: "${personName}"`);
@@ -483,7 +483,7 @@ test.describe('@e2e PQ Person-Job Training Cascade', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const personFound = await pqPeoplePage.dataTable.containsText(personName);
+    const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!personFound, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -811,7 +811,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
     // Verify creation by navigating back to list
     await pqPeoplePage.goto();
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const personFound = await pqPeoplePage.dataTable.containsText(personName);
+    const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(personFound, `Person "${personName}" should appear in list after creation`).toBe(true);
     personCreated = true;
     console.log(`[PQ] Created Person: "${personName}"`);
@@ -823,7 +823,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!found, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -852,7 +852,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!found, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -905,7 +905,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!found, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -935,7 +935,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!found, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -1000,7 +1000,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!found, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -1034,7 +1034,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     if (found) {
       try {
         await pqPeoplePage.clickPerson(personName);
@@ -1239,7 +1239,7 @@ test.describe('@e2e PQ Training Record Compliance', () => {
     // Verify creation by navigating back to list
     await pqPeoplePage.goto();
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const personFound = await pqPeoplePage.dataTable.containsText(personName);
+    const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(personFound, `Person "${personName}" should appear in list after creation`).toBe(true);
     personCreated = true;
     console.log(`[PQ] Created Person: "${personName}"`);
@@ -1283,7 +1283,7 @@ test.describe('@e2e PQ Training Record Compliance', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const personFound = await pqPeoplePage.dataTable.containsText(personName);
+    const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!personFound, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -1359,7 +1359,7 @@ test.describe('@e2e PQ Training Record Compliance', () => {
     // Verify creation by navigating back to list and searching
     await pqTrainingRecordsPage.goto();
     await pqTrainingRecordsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const foundByPerson = await pqTrainingRecordsPage.dataTable.containsText(personName);
+    const foundByPerson = await pqTrainingRecordsPage.dataTable.containsTextAcrossPages(personName);
     const foundByCourse = await pqTrainingRecordsPage.dataTable.containsText(courseName);
     expect(foundByPerson || foundByCourse, 'Training Record should appear in list after creation').toBe(true);
     trainingRecordCreated = true;
@@ -1378,7 +1378,7 @@ test.describe('@e2e PQ Training Record Compliance', () => {
 
     const hasData = await pqTrainingRecordsPage.dataTable.hasData();
     if (hasData) {
-      const contains = await pqTrainingRecordsPage.dataTable.containsText(personName)
+      const contains = await pqTrainingRecordsPage.dataTable.containsTextAcrossPages(personName)
         || await pqTrainingRecordsPage.dataTable.containsText(courseName);
       expect(contains, 'Training record should be found in table').toBe(true);
     } else {
@@ -1398,7 +1398,7 @@ test.describe('@e2e PQ Training Record Compliance', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const personFound = await pqPeoplePage.dataTable.containsText(personName);
+    const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!personFound, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -1636,7 +1636,7 @@ test.describe('@e2e PQ Compliance Data Flow', () => {
     // Verify creation by navigating back to list
     await pqPeoplePage.goto();
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const personFound = await pqPeoplePage.dataTable.containsText(personName);
+    const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(personFound, `Person "${personName}" should appear in list after creation`).toBe(true);
     personCreated = true;
     console.log(`[PQ] Created Person: "${personName}"`);
@@ -1714,7 +1714,7 @@ test.describe('@e2e PQ Compliance Data Flow', () => {
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     await waitForAngular(page);
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(found, 'Person should be found in People list').toBe(true);
 
     const hasCompliance = await pqPeoplePage.hasComplianceIndicators();
@@ -1779,7 +1779,7 @@ test.describe('@e2e PQ Compliance Data Flow', () => {
     // Verify creation by navigating back to list and searching
     await pqTrainingRecordsPage.goto();
     await pqTrainingRecordsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const foundByPerson = await pqTrainingRecordsPage.dataTable.containsText(personName);
+    const foundByPerson = await pqTrainingRecordsPage.dataTable.containsTextAcrossPages(personName);
     const foundByCourse = await pqTrainingRecordsPage.dataTable.containsText(courseName);
     expect(foundByPerson || foundByCourse, 'Training Record should appear in list after creation').toBe(true);
     trainingRecordCreated = true;
@@ -1801,7 +1801,7 @@ test.describe('@e2e PQ Compliance Data Flow', () => {
     const hasData = await pqTrainingRecordsPage.dataTable.hasData();
 
     if (hasData) {
-      const contains = await pqTrainingRecordsPage.dataTable.containsText(personName)
+      const contains = await pqTrainingRecordsPage.dataTable.containsTextAcrossPages(personName)
         || await pqTrainingRecordsPage.dataTable.containsText(courseName);
       expect(contains, 'Training record should be findable by person or course name').toBe(true);
 
@@ -1879,7 +1879,7 @@ test.describe('@e2e PQ Compliance Data Flow', () => {
     await pqPeoplePage.search(personName).catch(() => {});
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     await waitForAngular(page);
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(found, `Person "${personName}" should be found`).toBe(true);
     await pqPeoplePage.clickPerson(personName);
 

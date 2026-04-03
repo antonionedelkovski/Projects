@@ -565,7 +565,7 @@ export function generateCrudTests(config: CrudEntityConfig) {
         await dismissAutoModal(entityPage.page);
         await entityPage.dataTable.sortByDateModifiedDesc().catch(() => {});
         await waitForAngular(entityPage.page);
-        const stillPresent = await entityPage.dataTable.containsText(UPDATED_NAME);
+        const stillPresent = await entityPage.dataTable.containsTextAcrossPages(UPDATED_NAME);
         expect(stillPresent, `${entityName} "${UPDATED_NAME}" should be removed after deletion`).toBe(false);
       });
 
@@ -581,7 +581,7 @@ export function generateCrudTests(config: CrudEntityConfig) {
         await entityPage.dataTable.sortByDateModifiedDesc().catch(() => {});
         await waitForAngular(entityPage.page);
 
-        const stillExists = await entityPage.dataTable.containsText(UPDATED_NAME);
+        const stillExists = await entityPage.dataTable.containsTextAcrossPages(UPDATED_NAME);
         expect(stillExists, `${entityName} "${UPDATED_NAME}" should no longer be in list after deletion`).toBe(false);
       });
     }

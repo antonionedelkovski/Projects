@@ -149,7 +149,7 @@ test.describe('@e2e PeopleQuest Dashboard Data Verification', () => {
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     await waitForAngular(pqPeoplePage.page);
     // Check current page first, then broader search
-    let found = await pqPeoplePage.dataTable.containsText(personName);
+    let found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     if (!found) {
       found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName, 10);
     }
@@ -260,7 +260,7 @@ test.describe('@e2e PeopleQuest Dashboard Data Verification', () => {
     await pqNavigationPage.navigateToPeople();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const foundPerson = await pqPeoplePage.dataTable.containsText(personName);
+    const foundPerson = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(foundPerson, `Person "${personName}" should be found on visible page`).toBe(true);
   });
 

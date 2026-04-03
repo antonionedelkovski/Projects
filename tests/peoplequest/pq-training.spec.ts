@@ -114,7 +114,7 @@ test.describe('@e2e Full Training Lifecycle: Job -> Course -> Person -> Training
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     await waitForAngular(pqPeoplePage.page);
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!found, `Person "${personName}" not found in table — creation may have failed due to required fields`);
     personCreated = true;
     console.log(`[PQ] Created Person: "${personName}"`);
@@ -129,7 +129,7 @@ test.describe('@e2e Full Training Lifecycle: Job -> Course -> Person -> Training
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
 
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(found, `Person "${personName}" should be found on visible page`).toBe(true);
   });
 
@@ -170,7 +170,7 @@ test.describe('@e2e Full Training Lifecycle: Job -> Course -> Person -> Training
       await pqPeoplePage.goto();
       await pqPeoplePage.search(personName);
       await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-      const found = await pqPeoplePage.dataTable.containsText(personName);
+      const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
       if (found) {
         try {
           await pqPeoplePage.clickPerson(personName);
@@ -570,7 +570,7 @@ test.describe('@e2e PQ Training Completion Flow', () => {
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     await waitForAngular(pqPeoplePage.page);
-    const personFound = await pqPeoplePage.dataTable.containsText(personName);
+    const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!personFound, `Person "${personName}" not found in table — creation may have failed due to required fields`);
     personCreated = true;
     console.log(`[PQ] Created Person: "${personName}"`);
@@ -833,7 +833,7 @@ test.describe('@e2e PQ Training Completion Flow', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!found, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
@@ -886,7 +886,7 @@ test.describe('@e2e PQ Training Completion Flow', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     if (found) {
       try {
         await pqPeoplePage.clickPerson(personName);

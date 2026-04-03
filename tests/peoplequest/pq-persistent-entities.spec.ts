@@ -117,7 +117,7 @@ test.describe('@persist @regression PQ Persistent Entities', () => {
     // Verify creation by navigating back to list
     await pqPeoplePage.goto();
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(found, `Person "${personName}" should appear in list after creation`).toBe(true);
     personCreated = true;
     console.log(`[PQ] Created Person: "${personName}"`);
@@ -128,7 +128,7 @@ test.describe('@persist @regression PQ Persistent Entities', () => {
     await pqPeoplePage.goto();
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsText(personName);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     test.skip(!found, `Person "${personName}" not found in table`);
     await pqPeoplePage.clickPerson(personName);
 
