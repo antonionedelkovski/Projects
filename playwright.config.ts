@@ -193,25 +193,25 @@ export default defineConfig({
     },
 
     // ─────────────────────────────────────────────
-    // 🏭 CIPQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 🏭 CIPQUEST (2 files, 20 tests)
+    //    workers=1: lifecycle creates data before subsequent tests use it
     // ─────────────────────────────────────────────
     {
       name: 'cipquest',
       testMatch: /cipquest\//,
-      workers: 2,
+      workers: 1,
       use: CHROME_WITH_AUTH,
       dependencies: ['auth-setup'],
     },
 
     // ─────────────────────────────────────────────
-    // 📏 GAGEQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 📏 GAGEQUEST (2 files, 20 tests)
+    //    workers=1: lifecycle creates data before subsequent tests use it
     // ─────────────────────────────────────────────
     {
       name: 'gagequest',
       testMatch: /gagequest\//,
-      workers: 2,
+      workers: 1,
       use: CHROME_WITH_AUTH,
       dependencies: ['auth-setup'],
     },
@@ -229,13 +229,13 @@ export default defineConfig({
     },
 
     // ─────────────────────────────────────────────
-    // 📁 RECORDQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 📁 RECORDQUEST (2 files, 18 tests)
+    //    workers=1: lifecycle creates data before subsequent tests use it
     // ─────────────────────────────────────────────
     {
       name: 'recordquest',
       testMatch: /recordquest\//,
-      workers: 2,
+      workers: 1,
       use: CHROME_WITH_AUTH,
       dependencies: ['auth-setup'],
     },
