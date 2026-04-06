@@ -39,6 +39,7 @@ test.describe('@e2e Full Training Lifecycle: Job -> Course -> Person -> Training
 
     // Verify creation (PQ Jobs has no toast check — verify via table)
     await pqJobsPage.goto();
+    await pqJobsPage.search(jobName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqJobsPage.dataTable.containsText(jobName);
     expect(found, `Job "${jobName}" should exist in table after creation`).toBe(true);
@@ -75,6 +76,7 @@ test.describe('@e2e Full Training Lifecycle: Job -> Course -> Person -> Training
 
     // Verify creation (PQ Courses has no toast check — verify via table)
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseName);
     expect(found, `Course "${courseName}" should exist in table after creation`).toBe(true);
@@ -114,7 +116,14 @@ test.describe('@e2e Full Training Lifecycle: Job -> Course -> Person -> Training
     await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     await waitForAngular(pqPeoplePage.page);
-    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
+    // Retry with longer timeout — newly created entities may take a moment to appear in search results
+    let found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
+    if (!found) {
+      // Retry search — AngularJS index may lag
+      await pqPeoplePage.search(personName);
+      await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
+      found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
+    }
     test.skip(!found, `Person "${personName}" not found in table — creation may have failed due to required fields`);
     personCreated = true;
     console.log(`[PQ] Created Person: "${personName}"`);
@@ -493,6 +502,7 @@ test.describe('@e2e PQ Training Completion Flow', () => {
 
     // Verify creation (PQ Courses has no toast check — verify via table)
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseName);
     expect(found, `Course "${courseName}" should exist in table after creation`).toBe(true);
@@ -515,7 +525,7 @@ test.describe('@e2e PQ Training Completion Flow', () => {
     await pqJobsPage.search(jobName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const jobFound = await pqJobsPage.dataTable.containsText(jobName);
-    jobCreated = jobFound;
+    jobCreated = true;
     expect(jobFound, `Job "${jobName}" should be found in table`).toBe(true);
     console.log(`[PQ] Created Job: "${jobName}"`);
     await pqJobsPage.dataTable.clickRowByText(jobName);

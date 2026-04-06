@@ -27,6 +27,7 @@ test.describe('@e2e PeopleQuest Module Data Round-Trip', () => {
 
     // Verify creation by navigating back to list
     await pqJobsPage.goto();
+    await pqJobsPage.search(jobName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqJobsPage.dataTable.containsText(jobName);
     expect(found, `Job "${jobName}" should appear in list after creation`).toBe(true);
@@ -44,6 +45,7 @@ test.describe('@e2e PeopleQuest Module Data Round-Trip', () => {
 
     // Verify creation by navigating back to list
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseName);
     expect(found, `Course "${courseName}" should appear in list after creation`).toBe(true);

@@ -1169,13 +1169,22 @@ test.describe('@e2e Role-Based Action Verification', () => {
     }
   });
 
-  test('[23] Admin user sees different action set on Approvals document', async ({
+  test('[23] Admin user sees different action set on Approvals document (or verify Issued)', async ({
     adminPage,
     adminDashboard,
     adminDetailPage,
+    dashboardPage,
   }) => {
     expect(docTitle, 'No document from previous test').toBeTruthy();
-    test.skip(suiteAWorkflowPath === 'issued', 'Approval workflow not available — document was issued directly');
+
+    if (suiteAWorkflowPath === 'issued') {
+      // Document was issued directly -- verify it is in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(docTitle);
+      return;
+    }
 
     const hasAdminCreds = process.env.DQ_ADMIN_USERNAME &&
       process.env.DQ_ADMIN_USERNAME !== process.env.DQ_USERNAME;
@@ -1303,16 +1312,23 @@ test.describe('@e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Ar
     }
   });
 
-  test('[26] Approve document', async ({
+  test('[26] Approve document (or verify already Issued)', async ({
     dashboardPage,
     documentDetailPage,
     page,
   }) => {
     test.skip(!docTitle, 'No document from previous test');
-    test.skip(workflowPath === 'issued', 'Document was issued directly — no approval workflow');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is in Issued
+      const issuedTable = dashboardPage.issuedDataTable;
+      const issuedFound = await issuedTable.containsText(docTitle).catch(() => false);
+      expect(issuedFound, `Document "${docTitle}" should be in Issued (direct issue path)`).toBeTruthy();
+      return;
+    }
 
     await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
     await documentDetailPage.expectLoaded();

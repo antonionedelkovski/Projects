@@ -114,7 +114,6 @@ test.describe('@e2e PQ Competence Assessment & Tracking', () => {
     await pqCoursesPage.goto();
     await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    await waitForAngular(pqCoursesPage.page);
     const found = await pqCoursesPage.dataTable.containsText(courseName);
     expect(found, `Course "${courseName}" should exist in table after creation`).toBe(true);
     courseCreated = true;
@@ -425,6 +424,7 @@ test.describe('@e2e PQ Training Effectiveness & Competence Flow', () => {
 
     // Verify creation (PQ Courses has no toast check — verify via table)
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseName);
     expect(found, `Course "${courseName}" should exist in table after creation`).toBe(true);
@@ -448,7 +448,6 @@ test.describe('@e2e PQ Training Effectiveness & Competence Flow', () => {
     await pqJobsPage.goto();
     await pqJobsPage.search(jobName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    await waitForAngular(page);
     const found = await pqJobsPage.dataTable.containsText(jobName);
     test.skip(!found, `Job "${jobName}" not found in table`);
     await pqJobsPage.clickJob(jobName);
@@ -509,15 +508,14 @@ test.describe('@e2e PQ Training Effectiveness & Competence Flow', () => {
 
     // Verify creation (PQ People has no toast check + catch-block fallback needs verification)
     await pqPeoplePage.goto();
-    await page.waitForLoadState('networkidle').catch(() => {});
     await pqPeoplePage.search(personName);
-    await page.waitForLoadState('networkidle').catch(() => {});
-    await waitForAngular(pqPeoplePage.page);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    await waitForAngular(pqPeoplePage.page);
-    // Check current page first, then broader search
+    // Check current page first, then broader search with retry
     let found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     if (!found) {
+      // Retry — AngularJS search index may lag after creation
+      await pqPeoplePage.search(personName);
+      await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
       found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName, 10);
     }
     test.skip(!found, `Person "${personName}" not found in table — creation may have failed due to required fields`);

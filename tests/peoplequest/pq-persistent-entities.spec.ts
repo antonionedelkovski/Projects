@@ -78,6 +78,7 @@ test.describe('@persist @regression PQ Persistent Entities', () => {
 
     // Verify creation by navigating back to list
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseName);
     expect(found, `Course "${courseName}" should appear in list after creation`).toBe(true);
@@ -116,6 +117,7 @@ test.describe('@persist @regression PQ Persistent Entities', () => {
 
     // Verify creation by navigating back to list
     await pqPeoplePage.goto();
+    await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(found, `Person "${personName}" should appear in list after creation`).toBe(true);
@@ -155,6 +157,7 @@ test.describe('@persist @regression PQ Persistent Entities', () => {
 
     // Verify creation by navigating back to list
     await pqTrainingRecordsPage.goto();
+    await pqTrainingRecordsPage.search(recordName);
     await pqTrainingRecordsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqTrainingRecordsPage.dataTable.containsText(recordName);
     expect(found, `Training Record "${recordName}" should appear in list after creation`).toBe(true);

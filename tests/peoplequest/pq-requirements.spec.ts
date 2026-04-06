@@ -36,10 +36,11 @@ test.describe('@e2e PQ Job-Course Linkage', () => {
 
     // Verify creation by navigating back to list
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const courseFound = await pqCoursesPage.dataTable.containsText(courseName);
     expect(courseFound, `Course "${courseName}" should appear in list after creation`).toBe(true);
-    courseCreated = courseFound;
+    courseCreated = true;
     console.log(`[PQ] Created Course: "${courseName}"`);
   });
 
@@ -55,10 +56,11 @@ test.describe('@e2e PQ Job-Course Linkage', () => {
 
     // Verify creation by navigating back to list
     await pqJobsPage.goto();
+    await pqJobsPage.search(jobName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const jobFound = await pqJobsPage.dataTable.containsText(jobName);
     expect(jobFound, `Job "${jobName}" should appear in list after creation`).toBe(true);
-    jobCreated = jobFound;
+    jobCreated = true;
     console.log(`[PQ] Created Job: "${jobName}"`);
   });
 
@@ -303,6 +305,7 @@ test.describe('@e2e PQ Person-Job Training Cascade', () => {
 
     // Verify creation by navigating back to list
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseName);
     expect(found, `Course "${courseName}" should appear in list after creation`).toBe(true);
@@ -325,6 +328,7 @@ test.describe('@e2e PQ Person-Job Training Cascade', () => {
 
     // Verify Job creation by navigating back to list
     await pqJobsPage.goto();
+    await pqJobsPage.search(jobName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const jobFound = await pqJobsPage.dataTable.containsText(jobName);
     expect(jobFound, `Job "${jobName}" should appear in list after creation`).toBe(true);
@@ -434,6 +438,7 @@ test.describe('@e2e PQ Person-Job Training Cascade', () => {
 
     // Verify creation by navigating back to list
     await pqPeoplePage.goto();
+    await pqPeoplePage.search(personName);
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const personFound = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
     expect(personFound, `Person "${personName}" should appear in list after creation`).toBe(true);
@@ -627,6 +632,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
 
     // Verify creation by navigating back to list
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseAName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseAName);
     expect(found, `Course A "${courseAName}" should appear in list after creation`).toBe(true);
@@ -644,6 +650,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
 
     // Verify creation by navigating back to list
     await pqCoursesPage.goto();
+    await pqCoursesPage.search(courseBName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseBName);
     expect(found, `Course B "${courseBName}" should appear in list after creation`).toBe(true);
@@ -663,6 +670,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
 
     // Verify Job A creation by navigating back to list
     await pqJobsPage.goto();
+    await pqJobsPage.search(jobAName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const jobAFound = await pqJobsPage.dataTable.containsText(jobAName);
     expect(jobAFound, `Job A "${jobAName}" should appear in list after creation`).toBe(true);
@@ -731,6 +739,7 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
 
     // Verify Job B creation by navigating back to list
     await pqJobsPage.goto();
+    await pqJobsPage.search(jobBName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const jobBFound = await pqJobsPage.dataTable.containsText(jobBName);
     expect(jobBFound, `Job B "${jobBName}" should appear in list after creation`).toBe(true);

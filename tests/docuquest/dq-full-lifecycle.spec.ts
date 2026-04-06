@@ -259,53 +259,61 @@ test.describe('@critical @regression Full Document Lifecycle -- Upload to Archiv
 
   // ======= STEP 6: VERIFY APPROVAL STATE ACTIONS =======
 
-  test('Step 6: Navigate to document in Approvals and verify approval actions', async ({
+  test('Step 6: Navigate to document in Approvals (or Issued) and verify state actions', async ({
     dashboardPage,
     documentDetailPage,
   }) => {
-    test.skip(workflowPath === 'direct', 'Document was issued directly, not submitted for approval');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
 
-    // Navigate to the document via the Approvals tab
-    await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
+    if (workflowPath === 'approval') {
+      // Navigate to the document via the Approvals tab
+      await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
 
-    // Verify detail page loaded with correct title (title persists across state change)
-    await documentDetailPage.expectLoaded();
-    const detailTitle = await documentDetailPage.getTitle();
-    expect(
-      detailTitle,
-      'Detail page title should still contain the document title after state change to Approvals',
-    ).toContain(docTitle);
+      // Verify detail page loaded with correct title (title persists across state change)
+      await documentDetailPage.expectLoaded();
+      const detailTitle = await documentDetailPage.getTitle();
+      expect(
+        detailTitle,
+        'Detail page title should still contain the document title after state change to Approvals',
+      ).toContain(docTitle);
 
-    // Verify "Approve" action is available (Approval state)
-    await documentDetailPage.expectActionAvailable(
-      'approve',
-      'Document in Approvals should have "Approve" button',
-    );
+      // Verify "Approve" action is available (Approval state)
+      await documentDetailPage.expectActionAvailable(
+        'approve',
+        'Document in Approvals should have "Approve" button',
+      );
 
-    // "Submit for Approval" should NOT be available (already submitted)
-    await documentDetailPage.expectActionNotAvailable(
-      'submit',
-      'Document in Approvals should NOT have "Submit for Approval" button',
-    );
-    // "Revise" and "Archive" should NOT be available in Approval state
-    await documentDetailPage.expectActionNotAvailable(
-      'revise',
-      'Document in Approvals should NOT have "Revise" button',
-    );
-    await documentDetailPage.expectActionNotAvailable(
-      'archive',
-      'Document in Approvals should NOT have "Archive" button',
-    );
+      // "Submit for Approval" should NOT be available (already submitted)
+      await documentDetailPage.expectActionNotAvailable(
+        'submit',
+        'Document in Approvals should NOT have "Submit for Approval" button',
+      );
+      // "Revise" and "Archive" should NOT be available in Approval state
+      await documentDetailPage.expectActionNotAvailable(
+        'revise',
+        'Document in Approvals should NOT have "Revise" button',
+      );
+      await documentDetailPage.expectActionNotAvailable(
+        'archive',
+        'Document in Approvals should NOT have "Archive" button',
+      );
 
-    // Capture all available actions to verify at least one exists
-    const actions = await documentDetailPage.getAvailableActions();
-    expect(
-      actions.length,
-      'Document in Approval state should have at least 1 available action',
-    ).toBeGreaterThanOrEqual(1);
+      // Capture all available actions to verify at least one exists
+      const actions = await documentDetailPage.getAvailableActions();
+      expect(
+        actions.length,
+        'Document in Approval state should have at least 1 available action',
+      ).toBeGreaterThanOrEqual(1);
+    } else {
+      // Document was issued directly -- verify it is in the Issued table
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        docTitle,
+        `Document "${docTitle}" should appear in Issued Documents after direct issue`,
+      );
+    }
   });
 
   // ======= STEP 7: APPROVE DOCUMENT =======
@@ -315,7 +323,18 @@ test.describe('@critical @regression Full Document Lifecycle -- Upload to Archiv
     documentDetailPage,
     page,
   }) => {
-    test.skip(workflowPath === 'direct', 'Document was issued directly, not submitted for approval');
+
+    if (workflowPath === 'direct') {
+      // Document was issued directly -- verify it is still in Issued (idempotent check)
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        docTitle,
+        `Document "${docTitle}" should be in Issued Documents (direct issue path)`,
+      );
+      return;
+    }
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();

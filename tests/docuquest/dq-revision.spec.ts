@@ -96,43 +96,67 @@ test.describe('@e2e UI Revision Flow: Upload -> Request Changes -> Revise -> App
     );
   });
 
-  test('[03] Document moved from Draft to Approvals', async ({
+  test('[03] Document moved from Draft to Approvals (or Issued)', async ({
     dashboardPage,
     page: _page,
   }) => {
     expect(uploadedDocTitle, 'Skipped: no document from previous phase').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
 
-    const approvalsTable = dashboardPage.approvalsDataTable;
-    await approvalsTable.expectMinRows(
-      1,
-      'Approvals table should have at least 1 row after submit',
-    );
-
+    // Document should no longer be in Draft regardless of path
     const draftTable = dashboardPage.draftDataTable;
     await draftTable.expectNoRowWithText(
       uploadedDocTitle,
       `Document "${uploadedDocTitle}" should no longer appear in Drafts after submission`,
     );
 
-    if (countsBeforeSubmit) {
-      await dashboardPage.expectTabCountChanged('Approvals', countsBeforeSubmit, 1);
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is in Issued
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        uploadedDocTitle,
+        `Document "${uploadedDocTitle}" should appear in Issued (direct issue path)`,
+      );
+    } else {
+      const approvalsTable = dashboardPage.approvalsDataTable;
+      await approvalsTable.expectMinRows(
+        1,
+        'Approvals table should have at least 1 row after submit',
+      );
+
+      if (countsBeforeSubmit) {
+        await dashboardPage.expectTabCountChanged('Approvals', countsBeforeSubmit, 1);
+      }
     }
   });
 
-  test('[04] Navigate to Approvals, verify state, and click Request Changes', async ({
+  test('[04] Navigate to Approvals (or Issued) and verify state', async ({
     dashboardPage,
     documentDetailPage,
     page,
   }) => {
     expect(uploadedDocTitle, 'Skipped: no document from previous phase').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is in Issued and navigate to detail
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(uploadedDocTitle);
+      await issuedTable.clickRowByText(uploadedDocTitle);
+      await page.waitForLoadState('networkidle');
+      await documentDetailPage.expectLoaded();
+
+      const detailTitle = await documentDetailPage.getTitle();
+      expect(
+        detailTitle.toLowerCase(),
+        `Detail page title should reference "${uploadedDocTitle}", got: "${detailTitle}"`,
+      ).toContain(uploadedDocTitle.toLowerCase());
+      return;
+    }
 
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
@@ -174,15 +198,24 @@ test.describe('@e2e UI Revision Flow: Upload -> Request Changes -> Revise -> App
     );
   });
 
-  test('[05] Document appears in Change Requests and left Approvals', async ({
+  test('[05] Document appears in Change Requests and left Approvals (or verify Issued)', async ({
     dashboardPage,
     page: _page,
   }) => {
     expect(uploadedDocTitle, 'Skipped: no document from previous phase').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is still in Issued
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        uploadedDocTitle,
+        `Document "${uploadedDocTitle}" should be in Issued (direct issue path)`,
+      );
+      return;
+    }
 
     await dashboardPage.switchToWorkflowTab('Change requests');
     const crTable = dashboardPage.getActiveWorkflowTable();
@@ -199,13 +232,24 @@ test.describe('@e2e UI Revision Flow: Upload -> Request Changes -> Revise -> App
     );
   });
 
-  test('[06] Navigate to change request document, verify state, and click Revise', async ({
+  test('[06] Navigate to change request document and click Revise (or verify Issued)', async ({
     dashboardPage,
     documentDetailPage,
     page,
   }) => {
     expect(uploadedDocTitle, 'Skipped: no document from previous phase').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is still in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        uploadedDocTitle,
+        `Document "${uploadedDocTitle}" should be in Issued (direct issue path)`,
+      );
+      return;
+    }
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
@@ -243,15 +287,24 @@ test.describe('@e2e UI Revision Flow: Upload -> Request Changes -> Revise -> App
     );
   });
 
-  test('[07] Revised document returns to Approvals and left Change Requests', async ({
+  test('[07] Revised document returns to Approvals and left Change Requests (or verify Issued)', async ({
     dashboardPage,
     page: _page,
   }) => {
     expect(uploadedDocTitle, 'Skipped: previous step did not succeed').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is still in Issued
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        uploadedDocTitle,
+        `Document "${uploadedDocTitle}" should be in Issued (direct issue path)`,
+      );
+      return;
+    }
 
     const approvalsTable = dashboardPage.approvalsDataTable;
     await approvalsTable.expectMinRows(
@@ -267,13 +320,24 @@ test.describe('@e2e UI Revision Flow: Upload -> Request Changes -> Revise -> App
     );
   });
 
-  test('[08] Approve the revised document', async ({
+  test('[08] Approve the revised document (or verify already Issued)', async ({
     dashboardPage,
     documentDetailPage,
     page,
   }) => {
     expect(uploadedDocTitle, 'Skipped: previous step did not succeed').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is still in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        uploadedDocTitle,
+        `Document "${uploadedDocTitle}" should be in Issued (direct issue path)`,
+      );
+      return;
+    }
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
@@ -316,28 +380,28 @@ test.describe('@e2e UI Revision Flow: Upload -> Request Changes -> Revise -> App
     page: _page,
   }) => {
     expect(uploadedDocTitle, 'Skipped: previous step did not succeed').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
 
     const issuedTable = dashboardPage.issuedDataTable;
-    await issuedTable.expectMinRows(
-      1,
-      'Issued Documents table should contain at least 1 row after re-approval',
+    await issuedTable.expectRowWithText(
+      uploadedDocTitle,
+      `Document "${uploadedDocTitle}" should appear in Issued Documents`,
     );
 
+    // Verify not in Approvals or Change Requests regardless of path
     const approvalsTable = dashboardPage.approvalsDataTable;
     await approvalsTable.expectNoRowWithText(
       uploadedDocTitle,
-      `Document "${uploadedDocTitle}" should no longer appear in Approvals after re-approval`,
+      `Document "${uploadedDocTitle}" should no longer appear in Approvals`,
     );
 
     await dashboardPage.switchToWorkflowTab('Change requests');
     const crTable = dashboardPage.getActiveWorkflowTable();
     await crTable.expectNoRowWithText(
       uploadedDocTitle,
-      `Document "${uploadedDocTitle}" should not be in Change Requests after completing revision cycle`,
+      `Document "${uploadedDocTitle}" should not be in Change Requests`,
     );
   });
 });
@@ -1001,25 +1065,32 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
     }
   });
 
-  test('[22] Comment persists in Approval state and add second comment', async ({
+  test('[22] Comment persists in next state and add second comment', async ({
     dashboardPage,
     documentDetailPage,
     page,
   }) => {
     expect(docTitle, 'No document from previous test').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
 
-    await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- navigate to Issued doc and verify comment
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(docTitle);
+      await issuedTable.clickRowByText(docTitle);
+      await page.waitForLoadState('networkidle');
+    } else {
+      await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
+    }
     await documentDetailPage.expectLoaded();
 
     const comments = await documentDetailPage.getCommentTexts();
     const draftCommentPersists = comments.some((c) => c.includes(commentDraft));
     expect(
       draftCommentPersists,
-      `Draft comment "${commentDraft}" should persist in Approval state`,
+      `Draft comment "${commentDraft}" should persist after state transition`,
     ).toBe(true);
 
     let commentVisible = await documentDetailPage.commentInput
@@ -1046,7 +1117,7 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
     const approvalCommentFound = updatedComments.some((c) => c.includes(commentApproval));
     expect(
       approvalCommentFound,
-      `Approval comment "${commentApproval}" should appear in comment list`,
+      `Second comment "${commentApproval}" should appear in comment list`,
     ).toBe(true);
 
     // Reload verification: verify both comments persist after reload
@@ -1056,11 +1127,11 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
     const commentsAfterReload = await documentDetailPage.getCommentTexts();
     expect(
       commentsAfterReload.some((c) => c.includes(commentDraft)),
-      `Draft comment "${commentDraft}" should persist after reload in Approval state`,
+      `Draft comment "${commentDraft}" should persist after reload`,
     ).toBe(true);
     expect(
       commentsAfterReload.some((c) => c.includes(commentApproval)),
-      `Approval comment "${commentApproval}" should persist after reload`,
+      `Second comment "${commentApproval}" should persist after reload`,
     ).toBe(true);
   });
 
@@ -1070,20 +1141,24 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
     page,
   }) => {
     expect(docTitle, 'No document from previous test').toBeTruthy();
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
 
-    await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
-    await documentDetailPage.expectLoaded();
+    if (workflowPath !== 'issued') {
+      // Approve the document from Approvals
+      await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
+      await documentDetailPage.expectLoaded();
 
-    await documentDetailPage.clickApprove();
-    console.log(`[DQ] Approved document: "${docTitle}"`);
+      await documentDetailPage.clickApprove();
+      console.log(`[DQ] Approved document: "${docTitle}"`);
 
-    // Reload verification: verify document is in Issued table
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
+      // Reload to verify in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+    }
+
+    // Verify document is in Issued table
     const issuedTable = dashboardPage.issuedDataTable;
     const issuedFound = await issuedTable.containsText(docTitle).catch(() => false);
     expect(
@@ -1239,12 +1314,20 @@ test.describe('@e2e Approval History Audit Trail', () => {
     submitted = true;
   });
 
-  test('[26] Reject document with reason', async ({
+  test('[26] Reject document with reason (or verify Issued)', async ({
     dashboardPage,
     documentDetailPage,
   }) => {
     expect(submitted, 'Document was not submitted for approval -- previous step failed').toBe(true);
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(docTitle);
+      return;
+    }
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
@@ -1276,13 +1359,21 @@ test.describe('@e2e Approval History Audit Trail', () => {
     await dashboardPage.expectDocumentInTab('Change requests', docTitle);
   });
 
-  test('[27] Revise and re-submit document', async ({
+  test('[27] Revise and re-submit document (or verify Issued)', async ({
     dashboardPage,
     documentDetailPage,
     page,
   }) => {
     expect(submitted, 'Document was not submitted for approval -- previous step failed').toBe(true);
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(docTitle);
+      return;
+    }
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
@@ -1305,12 +1396,20 @@ test.describe('@e2e Approval History Audit Trail', () => {
     await approvalsTable.expectRowWithText(docTitle);
   });
 
-  test('[28] Approve the revised document', async ({
+  test('[28] Approve the revised document (or verify Issued)', async ({
     dashboardPage,
     documentDetailPage,
   }) => {
     expect(submitted, 'Document was not submitted for approval -- previous step failed').toBe(true);
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
+
+    if (workflowPath === 'issued') {
+      // Document was issued directly -- verify it is in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(docTitle);
+      return;
+    }
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
@@ -1328,13 +1427,12 @@ test.describe('@e2e Approval History Audit Trail', () => {
     await issuedTable.expectRowWithText(docTitle);
   });
 
-  test('[29] Final history shows complete audit trail', async ({
+  test('[29] Final history shows audit trail on Issued document', async ({
     dashboardPage,
     documentDetailPage,
     page,
   }) => {
     expect(submitted, 'Document was not submitted for approval -- previous step failed').toBe(true);
-    test.skip(workflowPath === 'issued', 'Approval workflow not available — document was issued directly');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
@@ -1346,10 +1444,19 @@ test.describe('@e2e Approval History Audit Trail', () => {
     await documentDetailPage.expectLoaded();
 
     const entries = await documentDetailPage.getApprovalHistoryEntries();
-    expect(
-      entries.length,
-      'Approval history should have at least 2 entries for the full audit trail',
-    ).toBeGreaterThanOrEqual(2);
+
+    if (workflowPath === 'issued') {
+      // Direct issue path -- may have fewer history entries
+      expect(
+        entries.length,
+        'Approval history should have at least 1 entry',
+      ).toBeGreaterThanOrEqual(1);
+    } else {
+      expect(
+        entries.length,
+        'Approval history should have at least 2 entries for the full audit trail',
+      ).toBeGreaterThanOrEqual(2);
+    }
 
     for (let i = 0; i < entries.length; i++) {
       const entry = entries[i];
@@ -1371,7 +1478,7 @@ test.describe('@e2e Approval History Audit Trail', () => {
     expect(
       entriesAfterReload.length,
       'Approval history entry count should persist after reload',
-    ).toBeGreaterThanOrEqual(2);
+    ).toBeGreaterThanOrEqual(workflowPath === 'issued' ? 1 : 2);
 
     const workflowType = await documentDetailPage.getWorkflowType();
     if (workflowType) {

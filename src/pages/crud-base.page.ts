@@ -86,6 +86,9 @@ export abstract class CrudBasePage extends BasePage {
           await searchSubmit.click();
           await waitForAngular(this.page);
         }
+        // Wait for server-filtered results to arrive before callers check table content
+        await this.page.waitForLoadState('networkidle').catch(() => {});
+        await waitForAngular(this.page);
         return true;
       }
       return false;
@@ -93,6 +96,9 @@ export abstract class CrudBasePage extends BasePage {
 
     // 4. Fill the search input
     await this.searchInput.fill(query);
+    await waitForAngular(this.page);
+    // Wait for server-filtered results to arrive before callers check table content
+    await this.page.waitForLoadState('networkidle').catch(() => {});
     await waitForAngular(this.page);
     return true;
   }
