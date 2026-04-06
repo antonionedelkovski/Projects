@@ -115,7 +115,6 @@ test.describe('@e2e PeopleQuest Dashboard Data Verification', () => {
 
     // Verify the Course exists (saveAndExpectSuccess on PQ Courses has no toast check)
     await pqCoursesPage.goto();
-    await pqCoursesPage.search(courseName);
     await pqCoursesPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqCoursesPage.dataTable.containsText(courseName);
     expect(found, `Course "${courseName}" should exist in table after creation`).toBe(true);

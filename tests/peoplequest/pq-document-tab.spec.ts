@@ -27,7 +27,6 @@ test.describe('@e2e PeopleQuest Document Tab Integration', () => {
 
     // Verify creation by navigating back to list
     await pqJobsPage.goto();
-    await pqJobsPage.search(jobName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const found = await pqJobsPage.dataTable.containsText(jobName);
     expect(found, `Job "${jobName}" should appear in list after creation`).toBe(true);

@@ -131,22 +131,9 @@ export class DataTableComponent {
     return -1;
   }
 
-  /** Check if any row contains the given text (current page only).
-   *  Retries briefly to handle async AngularJS table refreshes. */
-  async containsText(searchText: string, retryMs = 5_000): Promise<boolean> {
-    const found = await this.findRowIndexByText(searchText);
-    if (found >= 0) return true;
-    if (retryMs <= 0) return false;
-    // Retry with polling — table may still be loading after search/navigation
-    const deadline = Date.now() + retryMs;
-    const intervals = [500, 1_000, 1_500];
-    for (const interval of intervals) {
-      if (Date.now() >= deadline) break;
-      await this.page.waitForTimeout(interval);
-      const idx = await this.findRowIndexByText(searchText);
-      if (idx >= 0) return true;
-    }
-    return false;
+  /** Check if any row contains the given text (current page only). */
+  async containsText(searchText: string): Promise<boolean> {
+    return (await this.findRowIndexByText(searchText)) >= 0;
   }
 
   /** Check if any row contains the given text, searching across paginated pages. */

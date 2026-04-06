@@ -309,14 +309,10 @@ export function generateCrudTests(config: CrudEntityConfig) {
         await entityPage.page.waitForLoadState('networkidle').catch(() => {});
       }
 
-      // Verify creation: reload list, search by name, and confirm entity exists
+      // Verify creation: reload list and confirm entity exists
       await entityPage.goto();
       await entityPage.page.waitForLoadState('networkidle').catch(() => {});
       await dismissAutoModal(entityPage.page);
-      // Search narrows results to the created entity, avoiding pagination misses
-      if (typeof entityPage.search === 'function') {
-        await entityPage.search(TEST_NAME).catch(() => {});
-      }
       await entityPage.dataTable.sortByDateModifiedDesc().catch(() => {});
       await waitForAngular(entityPage.page);
       const created = await pollContainsText(entityPage.dataTable, TEST_NAME, 25_000);
