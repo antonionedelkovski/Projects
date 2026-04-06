@@ -243,8 +243,12 @@ test.describe('@e2e Double Rejection Cycle — Reject, Revise, Reject Again, App
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
 
-    const inIssued = await dashboardPage.isDocumentInWorkflowTab('Issued', docTitle);
-    expect(inIssued, `Document "${docTitle}" should be in Issued`).toBe(true);
+    // Verify document is in the Issued Documents table (standalone table, not a workflow tab)
+    const issuedTable = dashboardPage.issuedDataTable;
+    await issuedTable.expectRowWithText(
+      docTitle,
+      `Document "${docTitle}" should be in Issued Documents`,
+    );
 
     // Should NOT be in Approvals or Change Requests
     const inApprovals = await dashboardPage.isDocumentInWorkflowTab('Approvals', docTitle);

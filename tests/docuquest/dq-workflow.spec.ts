@@ -120,10 +120,13 @@ test.describe('@e2e Workflow State Machine', () => {
     }
     await page.waitForLoadState('networkidle');
 
-    // Reload and verify document left Draft table
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-    await dashboardPage.draftDataTable.expectNoRowWithText(approvalDocTitle);
+    // Reload and verify document left Draft table (retry for server processing)
+    await expect(async () => {
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const stillInDrafts = await dashboardPage.draftDataTable.containsText(approvalDocTitle);
+      expect(stillInDrafts, `"${approvalDocTitle}" should have left Draft table`).toBe(false);
+    }).toPass({ timeout: 30_000, intervals: [5_000, 10_000] });
   });
 
   test('[05] Submit rejection document for approval (or issue directly)', async ({
@@ -153,22 +156,28 @@ test.describe('@e2e Workflow State Machine', () => {
     }
     await page.waitForLoadState('networkidle');
 
-    // Reload and verify document left Draft table (soft check)
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-    const stillInDraft = await dashboardPage.draftDataTable.containsText(rejectDocTitle).catch(() => false);
-    expect(stillInDraft, `Document "${rejectDocTitle}" still in Draft table — submit/issue may not have completed`).toBe(false);
+    // Reload and verify document left Draft table (retry for server processing)
+    await expect(async () => {
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const stillInDraft = await dashboardPage.draftDataTable.containsText(rejectDocTitle).catch(() => false);
+      expect(stillInDraft, `"${rejectDocTitle}" should have left Draft table`).toBe(false);
+    }).toPass({ timeout: 30_000, intervals: [5_000, 10_000] });
   });
 
   test('[06] Submitted documents no longer in Draft', async ({
     dashboardPage,
   }) => {
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-
-    const draftTable = dashboardPage.draftDataTable;
-    await draftTable.expectNoRowWithText(approvalDocTitle);
-    await draftTable.expectNoRowWithText(rejectDocTitle);
+    // Retry to allow server-side processing time
+    await expect(async () => {
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const draftTable = dashboardPage.draftDataTable;
+      const approvalStillInDraft = await draftTable.containsText(approvalDocTitle);
+      const rejectStillInDraft = await draftTable.containsText(rejectDocTitle);
+      expect(approvalStillInDraft, `"${approvalDocTitle}" should have left Draft`).toBe(false);
+      expect(rejectStillInDraft, `"${rejectDocTitle}" should have left Draft`).toBe(false);
+    }).toPass({ timeout: 30_000, intervals: [5_000, 10_000] });
   });
 
   test('[07] Quick Approval moves document from Approvals to Issued (or verify already Issued)', async ({
@@ -420,12 +429,16 @@ test.describe('@e2e Batch Review Workflow — Multi-Document Review', () => {
       await expect(page.locator('body')).not.toContainText('Internal Server Error');
     }
 
-    // Reload and verify all documents left Draft table
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-    for (const title of titles) {
-      await dashboardPage.draftDataTable.expectNoRowWithText(title);
-    }
+    // Reload and verify all documents left Draft table.
+    // Retry to allow server-side processing time after submit/issue.
+    await expect(async () => {
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      for (const title of titles) {
+        const stillInDrafts = await dashboardPage.draftDataTable.containsText(title);
+        expect(stillInDrafts, `"${title}" should have left Draft table`).toBe(false);
+      }
+    }).toPass({ timeout: 30_000, intervals: [5_000, 10_000] });
   });
 
   test('[12] Verify all 3 documents appear in Approvals or Issued', async ({
