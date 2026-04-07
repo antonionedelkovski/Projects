@@ -60,6 +60,18 @@ export default defineConfig({
     },
 
     // ─────────────────────────────────────────────
+    // 📦 ENSURE TEST DATA (idempotent — creates entities only if tables are empty)
+    // ─────────────────────────────────────────────
+    {
+      name: 'ensure-data',
+      testDir: './tests/setup',
+      testMatch: /ensure-test-data\.setup\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // ─────────────────────────────────────────────
     // 🧹 PRE-RUN CLEANUP (delete leftover E2E-* from interrupted runs)
     //    Skip with: SKIP_CLEANUP=1 npx playwright test
     // ─────────────────────────────────────────────
@@ -93,7 +105,7 @@ export default defineConfig({
       testMatch: /data-seed\.setup\.ts/,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: SKIP_CLEANUP ? ['approval-setup'] : ['approval-setup', 'pre-cleanup'],
+      dependencies: SKIP_CLEANUP ? ['approval-setup', 'ensure-data'] : ['approval-setup', 'pre-cleanup', 'ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -129,7 +141,7 @@ export default defineConfig({
       testMatch: /ss-seed\.setup\.ts/,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: SKIP_CLEANUP ? ['auth-setup'] : ['pre-cleanup'],
+      dependencies: SKIP_CLEANUP ? ['ensure-data'] : ['pre-cleanup', 'ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -165,7 +177,7 @@ export default defineConfig({
       testMatch: /auditquest\//,
       workers: 3,
       use: CHROME_WITH_AUTH,
-      dependencies: SKIP_CLEANUP ? ['auth-setup'] : ['pre-cleanup'],
+      dependencies: SKIP_CLEANUP ? ['ensure-data'] : ['pre-cleanup', 'ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -177,7 +189,7 @@ export default defineConfig({
       testMatch: /ppapquest\//,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: SKIP_CLEANUP ? ['auth-setup'] : ['pre-cleanup'],
+      dependencies: SKIP_CLEANUP ? ['ensure-data'] : ['pre-cleanup', 'ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -189,7 +201,7 @@ export default defineConfig({
       testMatch: /pprquest\//,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -201,7 +213,7 @@ export default defineConfig({
       testMatch: /cipquest\//,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -213,7 +225,7 @@ export default defineConfig({
       testMatch: /gagequest\//,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -225,7 +237,7 @@ export default defineConfig({
       testMatch: /inspectionquest\//,
       workers: 2,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -237,7 +249,7 @@ export default defineConfig({
       testMatch: /recordquest\//,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -249,7 +261,7 @@ export default defineConfig({
       testMatch: /projectquest\//,
       workers: 2,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -261,7 +273,7 @@ export default defineConfig({
       testMatch: /pmquest\//,
       workers: 2,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -273,7 +285,7 @@ export default defineConfig({
       testMatch: /surveyquest\//,
       workers: 2,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -285,7 +297,7 @@ export default defineConfig({
       testMatch: /knowledgequest\//,
       workers: 2,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -297,7 +309,7 @@ export default defineConfig({
       testMatch: /mocquest\//,
       workers: 2,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -309,7 +321,7 @@ export default defineConfig({
       testMatch: /ehsquest\//,
       workers: 2,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
@@ -321,7 +333,7 @@ export default defineConfig({
       testMatch: /supplierquest\//,
       workers: 2,
       use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
+      dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
