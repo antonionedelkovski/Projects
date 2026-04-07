@@ -21,7 +21,7 @@ export default defineConfig({
   fullyParallel: false, // default off — projects opt-in below
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 1,
-  workers: process.env.CI ? '75%' : 12, // 12 workers to maximize project overlap
+  workers: process.env.CI ? '50%' : 4, // 4 workers to avoid overloading QA server
 
   reporter: [
     ['list'],
@@ -175,7 +175,7 @@ export default defineConfig({
     {
       name: 'auditquest',
       testMatch: /auditquest\//,
-      workers: 3,
+      workers: 1,
       use: CHROME_WITH_AUTH,
       dependencies: SKIP_CLEANUP ? ['ensure-data'] : ['pre-cleanup', 'ensure-data'],
     },
