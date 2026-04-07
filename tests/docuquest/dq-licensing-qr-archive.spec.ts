@@ -358,11 +358,6 @@ test.describe('@regression QR Code Modal — Sharing & Download', () => {
     try {
       await documentDetailPage.qrCodeModal.open();
       const hasOption = await documentDetailPage.qrCodeModal.hasCurrentVersionOption();
-      if (!hasOption) {
-        // QR modal structure may differ across document profiles —
-        // skip rather than hard-fail if option is not present
-        test.skip(true, 'QR modal does not have current-version option — modal structure may differ on this document profile');
-      }
       expect(hasOption, 'QR modal should have current-version option').toBe(true);
     } finally {
       await documentDetailPage.qrCodeModal.dismiss().catch(() => {});

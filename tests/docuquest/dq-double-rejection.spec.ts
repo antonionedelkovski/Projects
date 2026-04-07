@@ -355,18 +355,11 @@ test.describe('@regression Duplicate Filename Upload — System Handles Graceful
 
   test('[10] both documents exist independently in Draft table', async ({
     dashboardPage,
-    page,
   }) => {
     test.setTimeout(TIMEOUTS.e2e);
     test.skip(!firstTitle || !secondTitle, 'Documents not created');
 
     await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-    await waitForAngular(page);
-
-    // Sort by newest so recently created documents appear on page 1
-    await dashboardPage.draftDataTable.sortByDateModifiedDesc().catch(() => {});
-    await waitForAngular(page);
 
     const hasFirst = await dashboardPage.draftDataTable.containsText(firstTitle);
     const hasSecond = await dashboardPage.draftDataTable.containsText(secondTitle);

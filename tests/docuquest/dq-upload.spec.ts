@@ -1339,7 +1339,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     const testProfileTitle = `E2E-TestProfile-${Date.now()}`;
 
     await dashboardPage.clickUploadDocument();
-    await waitForModal(page, 30_000);
+    await waitForModal(page);
 
     // Upload using the "Test" profile by name
     const status = await dashboardPage.uploadModal.fillAndSubmit(testFiles.pdf, {
@@ -1349,9 +1349,6 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
 
     expect(status, 'Upload with Test profile should succeed').toBe(200);
     await expectToast(page, /success/i).catch(() => {});
-    // Wait for upload wizard to fully close — QA upload can be slow
-    await expect(page.locator('.modal.in')).toBeHidden({ timeout: 60_000 }).catch(() => {});
-    await page.waitForLoadState('networkidle').catch(() => {});
 
     // Navigate to the created document
     await dashboardPage.goto();
