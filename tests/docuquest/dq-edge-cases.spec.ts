@@ -60,11 +60,15 @@ test.describe('@regression Unicode & Special Character Handling', () => {
     });
 
     if (status === 200) {
+      // Allow extra time for server-side processing before navigating back
+      await page.waitForTimeout(3_000);
       await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
       await page.waitForLoadState('networkidle').catch(() => {});
       await waitForAngular(page);
       await dashboardPage.draftDataTable.sortByDateModifiedDesc().catch(() => {});
       await waitForAngular(page);
+      await page.waitForTimeout(2_000);
 
       // Check current page first, then search across pages (newly uploaded should be on first page after sort)
       let found = await dashboardPage.draftDataTable.containsText(accentTitle);

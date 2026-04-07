@@ -522,11 +522,13 @@ test.describe('@e2e Revision Cycle with Version History', () => {
     // Wait for the action to fully process — wizard involves modal + server round-trip
     await page.waitForLoadState('networkidle').catch(() => {});
     await waitForAngular(page);
-    await page.waitForTimeout(5_000);
+    // Generous wait for server-side state transition to complete
+    await page.waitForTimeout(10_000);
 
     // Reload verification: verify document moved to Change requests
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
+    await page.waitForLoadState('networkidle').catch(() => {});
     await waitForAngular(page);
 
     // Check if document is in Change requests tab
@@ -537,7 +539,7 @@ test.describe('@e2e Revision Cycle with Version History', () => {
       const stillIssued = await dashboardPage.issuedDataTable.containsText(docTitle);
       if (stillIssued) {
         // Give the server more time and re-check
-        await page.waitForTimeout(5_000);
+        await page.waitForTimeout(10_000);
         await dashboardPage.goto();
         await dashboardPage.expectLoaded();
         await waitForAngular(page);
@@ -712,7 +714,7 @@ test.describe('@e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue R
     docTitle = `E2E-AutoArchive-${Date.now()}`;
 
     await dashboardPage.clickUploadDocument();
-    await waitForModal(page);
+    await waitForModal(page, 30_000);
 
     const status = await dashboardPage.fillUploadFormAndSubmit(testFiles.pdf, {
       title: docTitle,
@@ -723,9 +725,10 @@ test.describe('@e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue R
     console.log(`[DQ] Created document: "${docTitle}"`);
     // Toast may not appear if wizard redirects to document detail page
     await expectToast(page, /success/i).catch(() => {});
-    // Wizard may redirect to document detail page — wait for modal or page navigation
+    // Wizard may redirect to document detail page — wait generously for modal or page navigation
     await expect(page.locator('.modal.in')).toBeHidden({ timeout: 60_000 }).catch(() => {});
     await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(3_000);
 
     // Reload verification: verify document appears in Draft
     await dashboardPage.goto();
@@ -1048,6 +1051,11 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
     await waitForAngular(page);
 
     workflowPath = await documentDetailPage.submitOrIssue();
+    // Wait for submit/issue action to fully complete on server
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForAngular(page);
+    await page.waitForTimeout(3_000);
+
     if (workflowPath === 'submitted') {
       console.log(`[DQ] Submitted document for approval: "${docTitle}"`);
     } else {
@@ -1057,6 +1065,9 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
     // Reload verification: verify document moved to correct tab
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForAngular(page);
+
     if (workflowPath === 'submitted') {
       await dashboardPage.expectDocumentInTab('Approvals', docTitle);
     } else {

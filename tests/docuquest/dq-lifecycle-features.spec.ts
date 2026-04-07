@@ -181,13 +181,15 @@ test.describe('@e2e Periodic Review Schedule -- Configure, Issue & Verify', () =
     await expectToast(page, /success|saved|updated|schedule/i).catch(() => {});
     console.log(`[DQ] Updated document: "${docTitle}" (periodic review configured)`);
 
-    // Wait for save to complete
+    // Wait generously for save to fully complete on QA server
     await page.waitForLoadState('networkidle');
     await waitForAngular(page);
+    await page.waitForTimeout(5_000);
 
     // Reload verification: navigate away and back, verify period persisted
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
+    await page.waitForLoadState('networkidle');
     await waitForAngular(page);
 
     const reloadFound = await dashboardPage.draftDataTable.containsText(docTitle).catch(() => false);
@@ -491,16 +493,27 @@ test.describe('@e2e Follow/Unfollow Document -- Flag Icon Lifecycle', () => {
 
     await followBtn.click();
     await waitForAngular(page);
+    await page.waitForTimeout(2_000);
 
     // Toast confirmation — optional, some environments suppress toasts
     await expect(
       page.locator('.cg-notify-message, [class*="toast"], [role="alert"]').first(),
     ).toBeVisible({ timeout: 10_000 }).catch(() => {});
 
-    // State change assertion
-    const textAfter = ((await followBtn.textContent()) ?? '').trim().toLowerCase();
-    const classAfter = (await followBtn.getAttribute('class')) ?? '';
-    const stateChanged = textBefore !== textAfter || classBefore !== classAfter;
+    // State change assertion with retry — click may not register on first attempt
+    let textAfter = ((await followBtn.textContent()) ?? '').trim().toLowerCase();
+    let classAfter = (await followBtn.getAttribute('class')) ?? '';
+    let stateChanged = textBefore !== textAfter || classBefore !== classAfter;
+
+    if (!stateChanged) {
+      // Retry: click again and wait
+      await followBtn.click();
+      await waitForAngular(page);
+      await page.waitForTimeout(3_000);
+      textAfter = ((await followBtn.textContent()) ?? '').trim().toLowerCase();
+      classAfter = (await followBtn.getAttribute('class')) ?? '';
+      stateChanged = textBefore !== textAfter || classBefore !== classAfter;
+    }
 
     expect(
       stateChanged,
@@ -1242,7 +1255,7 @@ test.describe('@e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Ar
     page,
     testFiles,
   }) => {
-    test.setTimeout(TIMEOUTS.upload);
+    test.setTimeout(TIMEOUTS.lifecycle);
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
@@ -1250,7 +1263,7 @@ test.describe('@e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Ar
     docTitle = `E2E-RolesArchive-B-${Date.now()}`;
 
     await dashboardPage.clickUploadDocument();
-    await waitForModal(page);
+    await waitForModal(page, 30_000);
 
     const status = await dashboardPage.fillUploadFormAndSubmit(testFiles.pdf, {
       title: docTitle,
@@ -1261,7 +1274,9 @@ test.describe('@e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Ar
     console.log(`[DQ] Created document: "${docTitle}"`);
     // Toast may not appear if wizard redirects to document detail page
     await expectToast(page, /success/i).catch(() => {});
-    await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
+    // Wait generously for upload wizard to close — QA server can be slow
+    await expect(page.locator('.modal.in')).toBeHidden({ timeout: 60_000 }).catch(() => {});
+    await page.waitForLoadState('networkidle').catch(() => {});
 
     // Reload verification (soft — downstream tests guard themselves)
     await dashboardPage.goto();

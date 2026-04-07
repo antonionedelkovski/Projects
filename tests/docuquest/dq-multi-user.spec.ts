@@ -280,7 +280,7 @@ test.describe('@e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycl
 
     // Upload
     await dashboardPage.clickUploadDocument();
-    await waitForModal(page);
+    await waitForModal(page, 30_000);
     const status = await dashboardPage.uploadModal.fillAndSubmit(testFiles.pdf, {
       title: docTitle,
     });
@@ -288,6 +288,9 @@ test.describe('@e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycl
     console.log(`[DQ] Created document: "${docTitle}"`);
     // Toast may not appear if wizard redirects to document detail page
     await expectToast(page, /success/i).catch(() => {});
+    // Wait for upload wizard to fully close — QA upload can be slow
+    await expect(page.locator('.modal.in')).toBeHidden({ timeout: 60_000 }).catch(() => {});
+    await page.waitForLoadState('networkidle').catch(() => {});
 
     // Navigate to the document and submit for approval
     await dashboardPage.goto();
