@@ -141,7 +141,7 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
     // Click the first audit row to open detail
     const firstRow = page.locator('table tbody tr a, table tbody tr td a').first();
     const hasRows = await safeIsVisible(firstRow, 15_000);
-    test.skip(!hasRows, 'No audit rows available to open detail view');
+    expect(hasRows, 'Audit rows must be visible (factory guarantees AQ data)').toBe(true);
 
     await firstRow.click();
     await page.waitForLoadState('domcontentloaded');
@@ -180,7 +180,7 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
 
     const firstRow = page.locator('table tbody tr a, table tbody tr td a').first();
     const hasRows = await safeIsVisible(firstRow, 15_000);
-    test.skip(!hasRows, 'No audit rows available');
+    expect(hasRows, 'Audit rows must be visible (factory guarantees AQ data)').toBe(true);
 
     await firstRow.click();
     await page.waitForLoadState('domcontentloaded');

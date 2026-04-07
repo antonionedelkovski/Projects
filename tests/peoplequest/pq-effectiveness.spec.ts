@@ -139,7 +139,7 @@ test.describe('@e2e PQ Training Effectiveness & Reporting', () => {
     }
 
     const hasData = await pqReportsPage.dataTable.hasData();
-    test.skip(!hasData, 'Job report has no data rows');
+    expect(hasData, 'Job report must have data (factory guarantees PQ data)').toBe(true);
 
     const headers = await pqReportsPage.dataTable.getColumnHeaders();
     expect(headers.length, 'Job report should have meaningful columns').toBeGreaterThanOrEqual(2);
@@ -221,7 +221,7 @@ test.describe('@e2e PQ Training Effectiveness & Reporting', () => {
     await waitForAngular(page);
 
     const hasData = await pqReportsPage.dataTable.hasData();
-    test.skip(!hasData, 'Training report has no data rows');
+    expect(hasData, 'Training report must have data (factory guarantees PQ data)').toBe(true);
 
     const headers = await pqReportsPage.dataTable.getColumnHeaders();
     expect(headers.length, 'Training report should have meaningful columns').toBeGreaterThanOrEqual(2);

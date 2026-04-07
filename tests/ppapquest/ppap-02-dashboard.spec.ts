@@ -106,7 +106,7 @@ test.describe('@e2e PPAPQuest — Dashboard Search & Navigation', () => {
 
     const firstLink = page.locator('table tbody tr a, [role="grid"] a, .data-grid a').first();
     const hasRow = await safeIsVisible(firstLink, 10_000);
-    test.skip(!hasRow, 'No PPAP data rows on dashboard to click');
+    expect(hasRow, 'PPAP dashboard must have data rows (factory guarantees PPAP data)').toBe(true);
 
     await firstLink.click();
     await page.waitForLoadState('domcontentloaded');

@@ -49,7 +49,7 @@ test.describe('@regression AuditQuest — Checklist Groups', () => {
     await aqChecklistsPage.goto();
 
     const hasData = await aqChecklistsPage.dataTable.hasData();
-    test.skip(!hasData, 'No checklist group data rows available in QA environment');
+    expect(hasData, 'Checklist groups table must have data (factory guarantees AQ data)').toBe(true);
 
     const firstLink = page.locator('table tbody tr a, [role="grid"] a, .data-grid a').first();
     const firstLinkVisible = await firstLink.isVisible().catch(() => false);

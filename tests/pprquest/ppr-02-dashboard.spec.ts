@@ -153,7 +153,7 @@ test.describe('@e2e PPRQuest — Dashboard Search & Navigation', () => {
       firstLink = page.locator('table tbody tr a, [role="grid"] a, .data-grid a').first();
       hasRow = await safeIsVisible(firstLink, 10_000);
     }
-    test.skip(!hasRow, 'No problem data rows on dashboard to click');
+    expect(hasRow, 'PPR dashboard must have problem rows (factory guarantees PPR data)').toBe(true);
 
     await firstLink.click();
     await page.waitForLoadState('domcontentloaded');

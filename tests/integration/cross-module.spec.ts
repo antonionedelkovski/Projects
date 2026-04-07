@@ -198,7 +198,7 @@ test.describe('@e2e DocuQuest ↔ PeopleQuest: Document-Training Integration', (
     test.skip(headers.length === 0, 'Jobs table has no column headers');
 
     const hasData = await pqJobsPage.dataTable.hasData().catch(() => false);
-    test.skip(!hasData, 'Jobs table has no data rows');
+    expect(hasData, 'PQ Jobs table must have data (factory guarantees PQ data)').toBe(true);
 
     const firstRow = await pqJobsPage.dataTable.getRowData(0).catch(() => [] as string[]);
     const nonEmpty = firstRow.filter((cell) => cell.trim().length > 0);

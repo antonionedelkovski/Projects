@@ -516,7 +516,7 @@ test.describe('@regression PeopleQuest — Training Records Business Logic', () 
     await pqTrainingRecordsPage.goto();
 
     const hasData = await pqTrainingRecordsPage.dataTable.hasData();
-    test.skip(!hasData, 'No training records to search');
+    expect(hasData, 'Training records table must have data (factory guarantees PQ data)').toBe(true);
 
     // Search for a non-existent term to verify filter reduces results
     await pqTrainingRecordsPage.search('ZZZZZ-NONEXISTENT-QUERY');
@@ -546,7 +546,7 @@ test.describe('@regression PeopleQuest — Person Detail Business Logic', () => 
     await pqPeoplePage.goto();
 
     const hasData = await pqPeoplePage.dataTable.hasData();
-    test.skip(!hasData, 'No people in table');
+    expect(hasData, 'People table must have data (factory guarantees PQ data)').toBe(true);
 
     // Click the first visible person row
     const firstLink = page.locator(`${SEL.pqDataTable} tbody tr a`).first();
@@ -568,7 +568,7 @@ test.describe('@regression PeopleQuest — Person Detail Business Logic', () => 
     await pqPeoplePage.goto();
 
     const hasData = await pqPeoplePage.dataTable.hasData();
-    test.skip(!hasData, 'No people in table');
+    expect(hasData, 'People table must have data (factory guarantees PQ data)').toBe(true);
 
     // Click first person
     const firstLink = page.locator(`${SEL.pqDataTable} tbody tr a`).first();

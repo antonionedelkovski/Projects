@@ -354,7 +354,7 @@ test.describe('@e2e AQ Logic — Findings Search & Detail Workflow', () => {
     // Avoid matching group row expanders — target table body row links specifically
     const findingRows = page.locator('table tbody tr td:first-child a');
     const hasRows = await findingRows.count().then(c => c > 0).catch(() => false);
-    test.skip(!hasRows, 'No findings in the table');
+    expect(hasRows, 'Findings table must have data (factory guarantees AQ data)').toBe(true);
 
     findingTitle = ((await findingRows.first().textContent())?.trim() ?? '').substring(0, 30);
     test.skip(!findingTitle, 'Could not extract finding title');

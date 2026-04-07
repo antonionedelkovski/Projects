@@ -236,7 +236,7 @@ test.describe('@regression PPRQuest — Detail Page Deep Validation', () => {
     // Get problem ID from dashboard table
     const firstLink = page.locator('table tbody tr a').first();
     const hasRow = await safeIsVisible(firstLink, 10_000);
-    test.skip(!hasRow, 'No problems on dashboard');
+    expect(hasRow, 'PPR dashboard must have problems (factory guarantees PPR data)').toBe(true);
 
     const dashboardText = await firstLink.textContent() ?? '';
     const idMatch = dashboardText.match(/\d{4}-\d{2}-\d{4,}/);

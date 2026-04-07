@@ -87,7 +87,7 @@ test.describe('@e2e PQ Reports — Page Structure & Report Types', () => {
     await waitForAngular(page);
 
     const hasData = await pqReportsPage.dataTable.hasData();
-    test.skip(!hasData, 'Job report has no data rows');
+    expect(hasData, 'Job report must have data (factory guarantees PQ data)').toBe(true);
 
     availableReports.push('Job');
     const headers = await pqReportsPage.dataTable.getColumnHeaders();
@@ -388,7 +388,7 @@ test.describe('@e2e PQ Reports — Drill-Down & Export', () => {
     await waitForAngular(page);
 
     const hasData = await pqReportsPage.dataTable.hasData();
-    test.skip(!hasData, 'No report data available to test export');
+    expect(hasData, 'Report must have data (factory guarantees PQ data)').toBe(true);
 
     const hasExport = await pqReportsPage.hasExportButton();
     test.skip(!hasExport, 'Export button not available in QA');
@@ -623,7 +623,7 @@ test.describe('@e2e PQ Reports — Data Validation', () => {
     test.skip(!reportTableVisible, 'Report table not visible after selection');
 
     const hasData = await pqReportsPage.dataTable.hasData();
-    test.skip(!hasData, 'Report has no data rows');
+    expect(hasData, 'Report must have data (factory guarantees PQ data)').toBe(true);
 
     const containsJob = await pqReportsPage.dataTable.containsText(jobName);
     test.skip(!containsJob, `Job "${jobName}" not found in report table`);
@@ -657,7 +657,7 @@ test.describe('@e2e PQ Reports — Data Validation', () => {
     test.skip(!courseReportVisible, 'Report table not visible after selection');
 
     const hasData = await pqReportsPage.dataTable.hasData();
-    test.skip(!hasData, 'Report has no data rows');
+    expect(hasData, 'Report must have data (factory guarantees PQ data)').toBe(true);
 
     const containsCourse = await pqReportsPage.dataTable.containsText(courseName);
     test.skip(!containsCourse, `Course "${courseName}" not found in report table`);
