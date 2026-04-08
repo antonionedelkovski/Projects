@@ -21,7 +21,7 @@ export default defineConfig({
   fullyParallel: false, // default off — projects opt-in below
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 1,
-  workers: process.env.CI ? '50%' : 4, // 4 workers to avoid overloading QA server
+  workers: process.env.CI ? '50%' : 2, // 2 workers — QA server can't handle more
 
   reporter: [
     ['list'],
