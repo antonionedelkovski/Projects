@@ -85,14 +85,17 @@ export default defineConfig({
     }] : []),
 
     // ─────────────────────────────────────────────
-    // ✅ APPROVAL WORKFLOW SETUP
+    // ✅ APPROVAL WORKFLOW SETUP (needs admin permissions)
     // ─────────────────────────────────────────────
     {
       name: 'approval-setup',
       testDir: './tests/setup',
       testMatch: /configure-approval-workflow\.setup\.ts/,
       workers: 1,
-      use: CHROME_WITH_AUTH,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/admin.json',
+      },
       dependencies: ['auth-setup'],
     },
 
