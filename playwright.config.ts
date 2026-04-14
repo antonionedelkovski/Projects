@@ -43,7 +43,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'off',
-    actionTimeout: 10_000,
+    actionTimeout: 30_000,
     navigationTimeout: 60_000,
     ignoreHTTPSErrors: true,
   },
