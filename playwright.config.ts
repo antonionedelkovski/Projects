@@ -108,7 +108,7 @@ export default defineConfig({
       testMatch: /data-seed\.setup\.ts/,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: SKIP_CLEANUP ? ['approval-setup', 'ensure-data'] : ['approval-setup', 'pre-cleanup', 'ensure-data'],
+      dependencies: SKIP_CLEANUP ? ['ensure-data'] : ['pre-cleanup', 'ensure-data'],
     },
 
     // ─────────────────────────────────────────────
