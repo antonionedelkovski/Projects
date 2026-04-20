@@ -260,7 +260,7 @@ test.describe('@regression System Setup — Workflows Business Logic', () => {
     await ssWorkflowsPage.goto();
 
     const hasData = await ssWorkflowsPage.dataTable.hasData();
-    test.skip(!hasData, 'No workflows to click');
+    expect(hasData, 'Workflows table must have data (ss-seed creates a shared Process)').toBe(true);
 
     // Find a workflow name from the table
     const firstEditLink = page.locator(`${SEL.ssDataTable} tbody tr a:has-text("Edit")`).first();
@@ -295,7 +295,7 @@ test.describe('@regression System Setup — Workflows Business Logic', () => {
     await ssWorkflowsPage.goto();
 
     const hasData = await ssWorkflowsPage.dataTable.hasData();
-    test.skip(!hasData, 'No workflows to search');
+    expect(hasData, 'Workflows table must have data (ss-seed creates a shared Process)').toBe(true);
 
     // Attempt search — may be behind collapsed panel
     await ssWorkflowsPage.search('ZZZZZ-NO-MATCH');
@@ -328,7 +328,7 @@ test.describe('@regression System Setup — Departments Business Logic', () => {
     await ssDepartmentsPage.goto();
 
     const hasData = await ssDepartmentsPage.dataTable.hasData();
-    test.skip(!hasData, 'No departments to click');
+    expect(hasData, 'Departments table must have data (ss-seed creates a shared Department)').toBe(true);
 
     // Find a department with an Edit link
     const firstEditLink = page.locator(`${SEL.ssDataTable} tbody tr a:has-text("Edit")`).first();

@@ -196,7 +196,7 @@ test.describe('@regression Navigation Edge Cases — Browser Behavior', () => {
     await dashboardPage.goto();
 
     const hasData = await dashboardPage.draftDataTable.hasData();
-    test.skip(!hasData, 'No draft documents');
+    expect(hasData, 'Draft table must have data (data-seed creates Doc A as Draft)').toBe(true);
 
     // Navigate to first document
     await dashboardPage.draftDataTable.clickFirstRow();

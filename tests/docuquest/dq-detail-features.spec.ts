@@ -207,7 +207,7 @@ test.describe('@regression Revision History — Versions, Dates & Authors', () =
     await dashboardPage.expectLoaded();
 
     const hasData = await dashboardPage.issuedDataTable.hasData();
-    test.skip(!hasData, 'No issued documents available — revision tests cannot run in this QA environment');
+    expect(hasData, 'Issued table must have data (data-seed creates Doc C as Issued)').toBe(true);
 
     await dashboardPage.navigateToFirstDocumentInTable(dashboardPage.issuedDocumentsTable);
     await documentDetailPage.expectLoaded();

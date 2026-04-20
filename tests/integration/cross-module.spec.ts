@@ -158,12 +158,18 @@ test.describe('@e2e DocuQuest ↔ PeopleQuest: Document-Training Integration', (
     }
   });
 
-  test('[08] verify document appears in DocuQuest drafts', async ({ dashboardPage }) => {
-    await dashboardPage.goto();
-
-    const draftTable = dashboardPage.draftDataTable;
-    const hasData = await draftTable.hasData();
-    test.skip(!hasData, 'Draft table has no data');
+  test('[08] verify document appears in DocuQuest drafts', async ({ dashboardPage, page }) => {
+    // Poll for the draft to appear — cross-app navigation in prior tests can
+    // briefly desync the dashboard's cached table state.
+    let hasData = false;
+    for (let i = 0; i < 3; i++) {
+      await dashboardPage.goto();
+      await page.waitForLoadState('networkidle').catch(() => {});
+      hasData = await dashboardPage.draftDataTable.hasData();
+      if (hasData) break;
+      await page.waitForTimeout(2_000);
+    }
+    test.skip(!hasData, 'Draft table has no data after [07] upload — upload may have failed silently in cross-app session');
   });
 
   test('[09] PeopleQuest dashboard loads with content after DocuQuest upload', async ({ pqDashboardPage }) => {

@@ -507,7 +507,7 @@ test.describe('@regression Approval History — Audit Trail Verification', () =>
       ? dashboardPage.issuedDataTable
       : await dashboardPage.getFirstTableWithData();
     const hasData = table ? await table.hasData() : false;
-    test.skip(!hasData, 'No documents available to check approval history');
+    expect(hasData, 'Some dashboard table must have data (data-seed creates 3 docs)').toBe(true);
 
     await table!.clickFirstRow();
     await page.waitForLoadState('networkidle');
@@ -691,7 +691,7 @@ test.describe('@regression Archive Workflow — Button & State Verification', ()
       ? dashboardPage.issuedDataTable
       : await dashboardPage.getFirstTableWithData();
     const hasData = table ? await table.hasData() : false;
-    test.skip(!hasData, 'No issued documents available');
+    expect(hasData, 'Some dashboard table must have data (data-seed creates 3 docs)').toBe(true);
 
     await table!.clickFirstRow();
     await page.waitForLoadState('networkidle');

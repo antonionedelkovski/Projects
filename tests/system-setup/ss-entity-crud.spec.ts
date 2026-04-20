@@ -691,7 +691,7 @@ test.describe('System Setup Search & Filter Flow @e2e', () => {
     await waitForAngular(ssWorkflowsPage.page);
 
     const hasData = await ssWorkflowsPage.dataTable.hasData();
-    test.skip(!hasData, 'Processes table has no data');
+    expect(hasData, 'Processes table must have data (ss-seed creates a shared Process)').toBe(true);
 
     // Base search() now handles expanding collapsed search panels
     // Search for non-existent to verify filtering works
