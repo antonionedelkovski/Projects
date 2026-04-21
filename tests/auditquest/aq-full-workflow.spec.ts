@@ -138,8 +138,11 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    // Click the first audit row to open detail
-    const firstRow = page.locator('table tbody tr a, table tbody tr td a').first();
+    // Click the first audit row to open detail. AQ uses modern div-grid
+    // alongside classic tables — match both.
+    const firstRow = page.locator(
+      'table tbody tr a, table tbody tr td a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
+    ).first();
     const hasRows = await safeIsVisible(firstRow, 15_000);
     expect(hasRows, 'Audit rows must be visible (factory guarantees AQ data)').toBe(true);
 
@@ -169,7 +172,7 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
 
   test('[03] switch between all detail tabs (Plan, Execute, Report, Follow-up)', async ({
     aqNavigationPage,
-    aqAuditDetailPage,
+    aqAuditDetailPage: _aqAuditDetailPage,
     page,
   }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
@@ -178,7 +181,10 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
     await aqNavigationPage.navigateToDashboard();
     await aqNavigationPage.navigateToAudits();
 
-    const firstRow = page.locator('table tbody tr a, table tbody tr td a').first();
+    // AQ uses modern div-grid alongside classic tables — match both.
+    const firstRow = page.locator(
+      'table tbody tr a, table tbody tr td a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
+    ).first();
     const hasRows = await safeIsVisible(firstRow, 15_000);
     expect(hasRows, 'Audit rows must be visible (factory guarantees AQ data)').toBe(true);
 
@@ -186,13 +192,22 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Try switching to each expected tab
-    const tabsToCheck = ['Plan', 'Execute', 'Report', 'Follow-up', 'Findings', 'History'];
+    // Try switching to each expected tab. Modern AQ detail page uses verbose
+    // tab names with suffix counts (e.g., "Audit Details 4", "Execution 10");
+    // click directly via substring match instead of the exact-text helper.
+    const tabsToCheck = ['Audit Details', 'Execution', 'Summary', 'Follow up', 'Improvement', 'Attachments', 'History'];
     const successfulTabs: string[] = [];
 
     for (const tabName of tabsToCheck) {
       try {
-        await aqAuditDetailPage.clickTab(tabName);
+        const tab = page.locator('[role="tab"], a, button, li')
+          .filter({ hasText: new RegExp(tabName, 'i') })
+          .first();
+        if (!(await tab.isVisible().catch(() => false))) {
+          console.log(`[aq-workflow] Tab "${tabName}" not visible`);
+          continue;
+        }
+        await tab.click();
         await waitForAngular(page);
 
         // Verify the page still shows a heading (tab loaded without error)

@@ -77,29 +77,31 @@ test.describe('@smoke MOCQuest — Dashboard Load & Layout', () => {
     await page.goto(ENV.mocDashboardPath);
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
+    // MOC renders via the modern non-AngularJS framework — wait for the
+    // action buttons to hydrate before counting (networkidle waits past
+    // XHR-triggered renders that domcontentloaded misses).
+    await page.waitForLoadState('networkidle').catch(() => {});
 
-    // MOCQuest has colorful status cards at top and a "SENT FOR APPROVAL" table below
-    // Look for tabs, cards, section headings, or status indicators
-    const sections = page.locator(
-      '.page-content table, .page-content .nav-tabs, .page-content h3, .page-content h4, .page-content .panel, .page-content .card',
-    );
-    const sectionCount = await sections.count();
+    // MOCQuest dashboard uses custom card-style divs (not .card class) with status counters
+    // and action buttons. Robust check: dashboard rendered if it has any heading PLUS
+    // multiple action buttons OR meaningful body content. Level-agnostic — different modules
+    // use h1 (MOC) or h3 (ProjectQuest) for the dashboard heading.
+    const heading = page.getByRole('heading');
+    await heading.first().waitFor({ state: 'attached', timeout: 15_000 }).catch(() => {});
+    const headingCount = await heading.count();
+    const buttonCount = await page.getByRole('button').count().catch(() => 0);
+    // Prefer .page-content (AngularJS), fall back to body for modern layouts.
+    const pageContentEl = page.locator('.page-content').first();
+    const hasPageContent = await pageContentEl.count().catch(() => 0) > 0;
+    const contentText = hasPageContent
+      ? (await pageContentEl.textContent().catch(() => '')) ?? ''
+      : (await page.locator('main, [role="main"], body').first().textContent().catch(() => '')) ?? '';
 
-    if (sectionCount === 0) {
-      // Fallback: check for any meaningful content containers
-      const containers = page.locator('.card, .panel, .widget, [class*="dashboard-section"], table');
-      const containerCount = await containers.count();
-      expect(containerCount, 'Dashboard should have content sections or cards').toBeGreaterThan(0);
-      return;
-    }
-
-    const sectionNames: string[] = [];
-    for (let i = 0; i < Math.min(sectionCount, 15); i++) {
-      const text = await sections.nth(i).textContent();
-      if (text?.trim()) sectionNames.push(text.trim());
-    }
-    console.log(`[moc-dashboard] Sections: ${sectionNames.join(', ')}`);
-    expect(sectionNames.length, 'Dashboard should have labeled sections').toBeGreaterThan(0);
+    console.log(`[moc-dashboard] heading=${headingCount} buttons=${buttonCount} contentLen=${contentText.length}`);
+    expect(
+      headingCount > 0 && (buttonCount >= 2 || contentText.length > 50),
+      'Dashboard should render heading and either action buttons or meaningful content',
+    ).toBe(true);
   });
 
   test('[04] click first row navigates to detail', async ({ page }) => {

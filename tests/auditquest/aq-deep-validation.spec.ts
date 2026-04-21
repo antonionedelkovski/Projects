@@ -1,6 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
-import { safeIsVisible } from '@helpers/waits';
+import { safeIsVisible, waitForAngular } from '@helpers/waits';
 
 /** Try to filter an AQ list page by searching for a specific entity name. */
 async function aqFilterList(page: import('@playwright/test').Page, query: string) {
@@ -349,10 +349,23 @@ test.describe('@e2e AQ Logic — Findings Search & Detail Workflow', () => {
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
+    // The findings landing page often defaults to an empty aggregated view.
+    // Click the "Improvements" tab (which shows the count) to load actual rows.
+    // Prefer href-based match to avoid icon-char interference in visible text.
+    const improvementsTab = page.locator('a[href*="/all-improvements/imp"], a[href*="/improvements/imp"]').first();
+    if (await improvementsTab.isVisible().catch(() => false)) {
+      await improvementsTab.click();
+      await page.waitForLoadState('domcontentloaded');
+      await waitForAngular(page);
+      await page.waitForLoadState('networkidle').catch(() => {});
+    }
+
     // Screenshot shows findings table has columns: Improvement, Audit, Lead auditor, etc.
-    // Individual finding links are like "123321-001" in the first column
-    // Avoid matching group row expanders — target table body row links specifically
-    const findingRows = page.locator('table tbody tr td:first-child a');
+    // Individual finding links are like "123321-001" in the first column.
+    // Also match modern AQ div-grid layouts (.page-content a[href*="/detail"]).
+    const findingRows = page.locator(
+      'table tbody tr td:first-child a, .page-content a[href*="/detail"], .page-content a[href*="/edit"], .page-content a[href*="/improvement"]',
+    );
     const hasRows = await findingRows.count().then(c => c > 0).catch(() => false);
     expect(hasRows, 'Findings table must have data (factory guarantees AQ data)').toBe(true);
 
