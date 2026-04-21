@@ -141,17 +141,20 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Expect either a modal form or navigation to a create page
-    const modal = page.locator('.modal.in, .modal.show, [role="dialog"]').first();
+    // Expect a modal, <form>, side-drawer, or modern div-based create view.
+    // Modern SurveyQuest uses div-only forms — match inputs too.
+    const modal = page.locator('.modal.in, .modal.show, [role="dialog"], .drawer, .offcanvas, [aria-modal="true"]').first();
     const formPage = page.locator('form, .form-horizontal, [class*="wizard"]').first();
+    const createView = page.locator('input[type="text"]:not([readonly]), textarea:not([readonly])').first();
     const modalVisible = await safeIsVisible(modal, 5_000);
     const formVisible = await safeIsVisible(formPage, 5_000);
+    const createViewVisible = await safeIsVisible(createView, 5_000);
     expect(
-      modalVisible || formVisible,
-      'Clicking create button should open a form or navigate to create page',
+      modalVisible || formVisible || createViewVisible,
+      'Clicking create button should open a modal, form, or editable create view',
     ).toBe(true);
 
-    console.log(`[survey-lifecycle] Form opened: modal=${modalVisible}, form=${formVisible}`);
+    console.log(`[survey-lifecycle] Form opened: modal=${modalVisible}, form=${formVisible}, create=${createViewVisible}`);
 
     // Dismiss modal if opened (don't save yet)
     if (modalVisible) {
