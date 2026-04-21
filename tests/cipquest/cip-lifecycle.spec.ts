@@ -265,18 +265,20 @@ test.describe('@critical @e2e CIPQuest — Full Lifecycle', () => {
 
     const projectsLink = page.locator('.page-sidebar-menu > li > a').filter({ hasText: /project/i }).first();
     let hasLink = await safeIsVisible(projectsLink, 10_000);
+    let linkToClick = projectsLink;
 
     if (!hasLink) {
-      const fallback = page.locator('a').filter({ hasText: /project/i }).first();
-      hasLink = await safeIsVisible(fallback, 5_000);
-      if (hasLink) {
-        await fallback.click();
-      } else {
+      // Narrow fallback to sidebar-scoped links so we don't pick up a
+      // footer/content link that scrolls out of viewport during retries.
+      linkToClick = page.locator('.page-sidebar a, nav a, [role="navigation"] a').filter({ hasText: /project/i }).first();
+      hasLink = await safeIsVisible(linkToClick, 5_000);
+      if (!hasLink) {
         test.skip(true, 'Projects link not found in CIPQuest sidebar');
       }
-    } else {
-      await projectsLink.click();
     }
+
+    await linkToClick.scrollIntoViewIfNeeded().catch(() => {});
+    await linkToClick.click({ force: true });
 
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
