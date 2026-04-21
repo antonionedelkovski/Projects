@@ -70,7 +70,11 @@ test.describe('@regression PPAPQuest — Detail Page Rapid Tab Switching', () =>
     await ppapDashboardPage.goto();
 
     // Navigate to first PPAP detail
-    const firstLink = page.locator('table tbody tr a, [role="grid"] a').first();
+    // Match any clickable PPAP row — table rows, grid cells, or dashboard
+    // card links (PPAP uses div-grid sections, not always `<table>`).
+    const firstLink = page.locator(
+      'table tbody tr a, [role="grid"] a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
+    ).first();
     const hasRow = await safeIsVisible(firstLink, 10_000);
     expect(hasRow, 'PPAP dashboard must have entries (factory guarantees PPAP data)').toBe(true);
 
@@ -102,7 +106,11 @@ test.describe('@regression PPAPQuest — Detail Page Rapid Tab Switching', () =>
     test.setTimeout(TIMEOUTS.e2e);
     await ppapDashboardPage.goto();
 
-    const firstLink = page.locator('table tbody tr a, [role="grid"] a').first();
+    // Match any clickable PPAP row — table rows, grid cells, or dashboard
+    // card links (PPAP uses div-grid sections, not always `<table>`).
+    const firstLink = page.locator(
+      'table tbody tr a, [role="grid"] a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
+    ).first();
     const hasRow = await safeIsVisible(firstLink, 10_000);
     expect(hasRow, 'PPAP must have entries (factory guarantees PPAP data)').toBe(true);
 
