@@ -301,8 +301,9 @@ test.describe('@critical @e2e CIPQuest — Full Lifecycle', () => {
       const found = expectedColumns.filter(col => allHeaders.includes(col));
       expect(found.length, 'Projects table should have Title and Status columns').toBeGreaterThanOrEqual(1);
     } else {
-      // Projects page may show cards or empty state
-      const pageContent = page.locator('.page-content').first();
+      // Projects page may show cards or empty state. Modern CIP doesn't
+      // have `.page-content` — accept main/body as the top-level container.
+      const pageContent = page.locator('.page-content, main, [role="main"]').first();
       await expect(pageContent).toBeVisible({ timeout: 10_000 });
       console.log('[cip-lifecycle] Projects page loaded but no table headers found');
     }

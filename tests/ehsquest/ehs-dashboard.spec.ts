@@ -80,11 +80,15 @@ test.describe('@smoke EHSQuest — Dashboard Load & Layout', () => {
     await page.goto(ENV.ehsDashboardPath);
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
 
     // EHSQuest dashboard has tabs (MY IN PROCESS: INCIDENTS, Tickets, Tasks, Inspections)
-    // and tables like "My incidents by incident type" and "My incidents by maturity status"
+    // and tables like "My incidents by incident type" and "My incidents by maturity status".
+    // Modern EHS UI doesn't use `.page-content` — fall back to main/body scope.
+    const hasPageContent = await page.locator('.page-content').count().catch(() => 0) > 0;
+    const scope = hasPageContent ? '.page-content' : 'main, [role="main"], body';
     const sections = page.locator(
-      '.page-content table, .page-content .nav-tabs, .page-content h3, .page-content h4, .page-content .panel, .page-content .card',
+      `${scope} table, ${scope} .nav-tabs, ${scope} h3, ${scope} h4, ${scope} .panel, ${scope} .card, ${scope} [role="tab"], ${scope} [role="heading"]`,
     );
     const sectionCount = await sections.count();
 

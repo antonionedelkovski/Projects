@@ -611,9 +611,13 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     await page.goto(ENV.ehsDashboardPath);
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
     await page.keyboard.press('Escape');
 
-    const bodyText = await page.locator('.page-content').first().textContent().catch(() => '') ?? '';
+    // Modern EHS dashboard doesn't use `.page-content` — fall back to main/body.
+    const hasPageContent = await page.locator('.page-content').count().catch(() => 0) > 0;
+    const scope = hasPageContent ? '.page-content' : 'main, [role="main"], body';
+    const bodyText = (await page.locator(scope).first().textContent().catch(() => '')) ?? '';
     const bodyLower = bodyText.toLowerCase();
 
     // BUSINESS LOGIC: Dashboard should have "My incidents by maturity status" section
@@ -625,7 +629,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     console.log(`[ehs-lifecycle] Maturity section: ${hasMaturitySection}, Type section: ${hasTypeSection}`);
 
     // Look for section headings
-    const sectionHeadings = page.locator('.page-content h3, .page-content h4, .page-content h5');
+    const sectionHeadings = page.locator(`${scope} h3, ${scope} h4, ${scope} h5, ${scope} [role="heading"]`);
     const headingCount = await sectionHeadings.count();
     const headingTexts: string[] = [];
     for (let i = 0; i < headingCount; i++) {
@@ -635,7 +639,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     console.log(`[ehs-lifecycle] Section headings: ${headingTexts.join(', ')}`);
 
     // Check tables for actual data rows
-    const tables = page.locator('.page-content table');
+    const tables = page.locator(`${scope} table`);
     const tableCount = await tables.count();
     let totalDataRows = 0;
 

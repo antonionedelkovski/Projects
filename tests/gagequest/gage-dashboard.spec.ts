@@ -198,10 +198,12 @@ test.describe('@e2e GageQuest — Dashboard Actions & Navigation', () => {
     await scLink.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
 
-    // May expand a sub-menu or navigate to a page
+    // May expand a sub-menu or navigate to a page. Modern GQ uses plain
+    // `<li><ul>` (not `ul.sub-menu`), so match any sub-menu link or heading.
     const subMenuOrPage = page.locator(
-      'h1, h2, h3, h4, [role="heading"], ul.sub-menu a, .page-sidebar-menu ul.sub-menu a',
+      'h1, h2, h3, h4, [role="heading"], ul.sub-menu a, .page-sidebar-menu ul.sub-menu a, .page-sidebar li.active ul a, .page-sidebar-menu a[href*="system-controls"]',
     ).first();
     await expect(subMenuOrPage).toBeVisible({ timeout: 15_000 });
   });

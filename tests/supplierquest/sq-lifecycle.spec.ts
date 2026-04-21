@@ -289,28 +289,29 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await page.goto(ENV.supplierDashboardPath);
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
     await page.keyboard.press('Escape');
 
-    // BUSINESS LOGIC: Dashboard Performance tab has colored score cards (even if 0 values)
-    // Check dashboard first for scorecards
-    const bodyText = await page.locator('.page-content').first().textContent().catch(() => '') ?? '';
+    // BUSINESS LOGIC: Dashboard Performance tab has colored score cards (even if 0 values).
+    // Modern SupplierQuest UI doesn't use `.page-content` — fall back to main/body.
+    const pageContentEl = page.locator('.page-content').first();
+    const hasPageContent = await pageContentEl.count().catch(() => 0) > 0;
+    const scope = hasPageContent ? '.page-content' : 'main, [role="main"], body';
+    const bodyText = (await page.locator(scope).first().textContent().catch(() => '')) ?? '';
 
-    // Look for score cards with numeric values
     const scorecards = page.locator(
-      '.page-content [class*="score"], .page-content [class*="card"], ' +
-      '.page-content [class*="metric"], .page-content [class*="stat"], ' +
-      '.page-content .portlet, .page-content .panel',
+      `${scope} [class*="score"], ${scope} [class*="card"], ` +
+      `${scope} [class*="metric"], ${scope} [class*="stat"], ` +
+      `${scope} .portlet, ${scope} .panel`,
     );
     const cardCount = await scorecards.count();
     console.log(`[sq-lifecycle] Dashboard scorecards/panels: ${cardCount}`);
 
-    // Check for bar chart (canvas or SVG)
-    const charts = page.locator('.page-content canvas, .page-content svg:not(:empty), .page-content [class*="chart"]');
+    const charts = page.locator(`${scope} canvas, ${scope} svg:not(:empty), ${scope} [class*="chart"]`);
     const chartCount = await charts.count();
     console.log(`[sq-lifecycle] Charts on dashboard: ${chartCount}`);
 
-    // Check for tables
-    const tables = page.locator('.page-content table');
+    const tables = page.locator(`${scope} table`);
     const tableCount = await tables.count();
     console.log(`[sq-lifecycle] Tables on dashboard: ${tableCount}`);
 
