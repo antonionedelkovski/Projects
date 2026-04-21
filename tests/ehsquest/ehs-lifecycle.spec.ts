@@ -628,8 +628,9 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
     console.log(`[ehs-lifecycle] Maturity section: ${hasMaturitySection}, Type section: ${hasTypeSection}`);
 
-    // Look for section headings
-    const sectionHeadings = page.locator(`${scope} h3, ${scope} h4, ${scope} h5, ${scope} [role="heading"]`);
+    // Look for section headings — page-wide to catch modern layouts that
+    // render headings outside any .page-content wrapper.
+    const sectionHeadings = page.locator('h1, h2, h3, h4, h5, [role="heading"]');
     const headingCount = await sectionHeadings.count();
     const headingTexts: string[] = [];
     for (let i = 0; i < headingCount; i++) {
@@ -638,8 +639,8 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     }
     console.log(`[ehs-lifecycle] Section headings: ${headingTexts.join(', ')}`);
 
-    // Check tables for actual data rows
-    const tables = page.locator(`${scope} table`);
+    // Check tables for actual data rows — page-wide.
+    const tables = page.locator('table');
     const tableCount = await tables.count();
     let totalDataRows = 0;
 
