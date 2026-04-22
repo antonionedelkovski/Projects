@@ -3,6 +3,7 @@ import { waitForAngular, dismissWhatsNewModal, safeIsVisible } from '@helpers/wa
 import { selectFromUiSelect } from '@helpers/ui-select';
 import { TIMEOUTS } from '@config/timeouts';
 import { SEL } from '@helpers/selectors';
+import { DataTableComponent } from '@pages/components/data-table.component';
 
 // =============================================================================
 // Section 1 — Competence Assessment & Tracking (from pq-competence-tracking)
@@ -81,12 +82,25 @@ test.describe('@e2e PQ Competence Assessment & Tracking', () => {
     const table = page.locator(SEL.pqDataTable).first();
     await expect(table).toBeVisible({ timeout: 10_000 });
 
-    // Reload and verify persistence
+    // Reload and verify persistence. System Controls tables paginate, so
+    // check current page text first, then scan across pages via the helper.
     await pqNavigationPage.navigateToSystemControls('Competence Level');
     const reloadedTable = page.locator(SEL.pqDataTable).first();
     await expect(reloadedTable).toBeVisible({ timeout: 10_000 });
-    const text = await reloadedTable.textContent();
-    competenceLevelCreated = text?.includes(competenceLevelName) ?? false;
+
+    // Fast path: whole-table textContent (current page).
+    const text = (await reloadedTable.textContent()) ?? '';
+    competenceLevelCreated = text.includes(competenceLevelName);
+
+    // Fallback: use the DataTableComponent pagination-aware search before
+    // skipping — hundreds of E2E Competence Levels may accumulate in QA.
+    if (!competenceLevelCreated) {
+      const dt = new DataTableComponent(page, reloadedTable);
+      await dt.sortByDateModifiedDesc().catch(() => {});
+      await waitForAngular(page);
+      competenceLevelCreated = await dt.containsTextAcrossPages(competenceLevelName, 10).catch(() => false);
+    }
+
     test.skip(!competenceLevelCreated, `Competence Level "${competenceLevelName}" not found in table after creation — save may have failed`);
     console.log(`[PQ] Created Competence Level: "${competenceLevelName}"`);
 
