@@ -55,13 +55,17 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
     await newEquipBtn.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
 
-    // Modal or page should appear
-    const modal = page.locator('.modal.in, .modal.show, [role="dialog"]').first();
+    // Accept modal, side-drawer, URL change, OR a div-based create view
+    // with a writable text input (modern GageQuest uses the last pattern).
+    const modal = page.locator('.modal.in, .modal.show, [role="dialog"], .drawer, .offcanvas, [aria-modal="true"]').first();
+    const createInput = page.locator('input[type="text"]:not([readonly]):not([disabled]):not(.ui-select-search)').first();
     const modalVisible = await safeIsVisible(modal, 10_000);
+    const createInputVisible = await safeIsVisible(createInput, 5_000);
     const urlChanged = !page.url().includes('dashboard');
 
-    if (!modalVisible && !urlChanged) {
+    if (!modalVisible && !urlChanged && !createInputVisible) {
       test.skip(true, '"New equipment" did not open a form or navigate — cannot create');
     }
 
