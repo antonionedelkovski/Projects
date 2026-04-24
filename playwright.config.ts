@@ -59,6 +59,30 @@ export default defineConfig({
       workers: 1,
     },
 
+    // One-off: create the 3 automation users (run on-demand only)
+    {
+      name: 'create-automation-users',
+      testDir: './tests/setup',
+      testMatch: /create-automation-users\.setup\.ts/,
+      workers: 1,
+    },
+
+    // One-off: probe qa-auto tenant structure
+    {
+      name: 'probe-qa-auto',
+      testDir: './tests/setup',
+      testMatch: /probe-qa-auto\.setup\.ts/,
+      workers: 1,
+    },
+
+    // One-off: probe user form fields
+    {
+      name: 'probe-user-form',
+      testDir: './tests/setup',
+      testMatch: /probe-user-form\.setup\.ts/,
+      workers: 1,
+    },
+
     // ─────────────────────────────────────────────
     // 📦 ENSURE TEST DATA (idempotent — creates entities only if tables are empty)
     // ─────────────────────────────────────────────
@@ -349,6 +373,41 @@ export default defineConfig({
       workers: 1,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🖥 FRONTEND (UI validation — file types, permalink, download)
+    //    Self-contained: each spec uploads its own data, no data-seed needed.
+    //    npx playwright test --project=frontend
+    // ─────────────────────────────────────────────
+    {
+      name: 'frontend',
+      testDir: './tests/docuquest',
+      testMatch: /dq-(upload|share-permalink|download-issued)\.spec\.ts/,
+      grep: /@file-types|@share-permalink|@download/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['ensure-data'],
+    },
+
+    // ─────────────────────────────────────────────
+    // ⏱ PERFORMANCE (Layer 1 — frontend UX timings)
+    //    Opt-in: npx playwright test --project=performance
+    //    Or tag-filter:   npx playwright test --grep @perf
+    //    Tune iterations: PERF_ITERATIONS=10 npx playwright test --project=performance
+    // ─────────────────────────────────────────────
+    {
+      name: 'performance',
+      testDir: './tests/performance',
+      testMatch: /perf-.*\.spec\.ts/,
+      workers: 1,
+      retries: 0,
+      use: {
+        ...CHROME_WITH_AUTH,
+        trace: 'on',
+        video: 'off',
+      },
+      dependencies: ['auth-setup'],
     },
 
     // ─────────────────────────────────────────────
