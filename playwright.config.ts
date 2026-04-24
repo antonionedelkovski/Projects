@@ -46,6 +46,10 @@ export default defineConfig({
     actionTimeout: 30_000,
     navigationTimeout: 60_000,
     ignoreHTTPSErrors: true,
+    // qa-auto WAF blocks requests with "HeadlessChrome" in the UA. Override
+    // with a normal Chrome UA so tests can hit the tenant.
+    userAgent:
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.7632.6 Safari/537.36',
   },
 
   projects: [
