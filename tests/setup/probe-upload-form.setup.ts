@@ -1,14 +1,14 @@
 /**
- * Probe qa-auto upload modal — open it once, dump every visible field/button
- * across all parts. Use to design env-aware fillUploadFormAndSubmit().
+ * Probe qa-auto upload modal — open it, scroll through ALL parts, capture
+ * the entire form structure (all required fields across Part 1, 2, 3).
  */
 import { test } from '@playwright/test';
 import { ENV } from '@config/env';
 
 const authProviderHost = new URL(ENV.authProvider).hostname;
 
-test.describe('Probe upload form', () => {
-  test('open upload modal and dump full structure', async ({ page }) => {
+test.describe('Probe upload form (all parts)', () => {
+  test('capture full modal structure including scrolled content', async ({ page }) => {
     test.setTimeout(180_000);
 
     await page.goto(ENV.dashboardPath, { waitUntil: 'domcontentloaded' });
@@ -21,75 +21,93 @@ test.describe('Probe upload form', () => {
     await page.waitForLoadState('domcontentloaded');
     await page.waitForTimeout(3_000);
 
-    // Click Upload Document
     const uploadBtn = page.locator('button, a').filter({ hasText: /upload document/i }).first();
     await uploadBtn.click();
     await page.waitForTimeout(3_000);
 
     const modal = page.locator('.modal.in, .modal.show, [role="dialog"]').last();
 
-    // Dump all section headings
-    const headings = await modal.evaluate((root) => {
-      return Array.from(root.querySelectorAll('h1, h2, h3, h4, h5, [role="heading"]'))
-        .map((h) => ({ level: h.getAttribute('aria-level') ?? h.tagName.toLowerCase(), text: (h.textContent ?? '').trim().slice(0, 100) }));
-    });
-    console.log('\n=== HEADINGS ===');
-    for (const h of headings) console.log(`  [${h.level}] ${h.text}`);
+    // Scroll modal body fully and capture every label seen across the scroll positions.
+    const allFieldsAcrossScroll = await modal.evaluate((root) => {
+      const body = root.querySelector('.modal-body, .modal-content') as HTMLElement | null;
+      const seenLabels = new Set<string>();
+      const out: Array<{
+        partHeading: string;
+        labelText: string;
+        required: boolean;
+        widget: string;
+      }> = [];
+      let currentPart = '';
 
-    // Dump all labels with their adjacent input/select metadata
-    const fieldMap = await modal.evaluate((root) => {
-      const labels = Array.from(root.querySelectorAll('label, .control-label, .field-label'));
-      return labels.map((l) => {
-        const text = (l.textContent ?? '').trim();
-        const required = text.includes('*');
-        // Find nearest input/select after this label
-        let next: Element | null = l.nextElementSibling;
-        let attempts = 0;
-        let widget: { tag: string; type: string; name: string; uiSelectName: string } | null = null;
-        while (next && attempts++ < 10) {
-          const inp = next.matches('input, select, textarea')
-            ? next
-            : next.querySelector('input, select, textarea');
-          if (inp) {
-            widget = {
-              tag: inp.tagName.toLowerCase(),
-              type: (inp as HTMLInputElement).type ?? '',
-              name: inp.getAttribute('name') ?? '',
-              uiSelectName: inp.closest('[class*="ui-select-container"]')?.getAttribute('name') ?? '',
-            };
-            break;
-          }
-          const ui = next.matches('[class*="ui-select-container"]') ? next : next.querySelector('[class*="ui-select-container"]');
-          if (ui) {
-            widget = {
-              tag: 'ui-select',
-              type: '',
-              name: '',
-              uiSelectName: ui.getAttribute('name') ?? '',
-            };
-            break;
-          }
-          next = next.nextElementSibling;
+      function captureCurrentView() {
+        // Capture all visible part-headings
+        for (const h of Array.from(root.querySelectorAll('h3, h4, h5'))) {
+          const txt = (h.textContent ?? '').trim();
+          if (/Part \d/i.test(txt)) currentPart = txt;
         }
-        return { text: text.slice(0, 80), required, widget };
-      });
+        // Capture all visible labels
+        for (const l of Array.from(root.querySelectorAll('label, .control-label, .field-label'))) {
+          const text = (l.textContent ?? '').trim();
+          if (!text || text.length > 80 || seenLabels.has(text)) continue;
+          if (!(l as HTMLElement).offsetParent) continue;
+          seenLabels.add(text);
+          // Find adjacent widget
+          let widget = '(unknown)';
+          let next: Element | null = l.nextElementSibling;
+          let attempts = 0;
+          while (next && attempts++ < 6) {
+            const w =
+              next.matches('input, select, textarea')
+                ? next
+                : next.querySelector('input, select, textarea, [class*="ui-select-container"]');
+            if (w) {
+              const tag = w.tagName.toLowerCase();
+              const type = (w as HTMLInputElement).type ?? '';
+              const name = w.getAttribute('name') ?? '';
+              const ng = w.getAttribute('ng-model') ?? '';
+              const ui = w.classList.contains('ui-select-container')
+                ? `ui-select name="${w.getAttribute('name') ?? ''}"`
+                : '';
+              widget = ui || `${tag}[${type}] name="${name}" ng-model="${ng}"`;
+              break;
+            }
+            next = next.nextElementSibling;
+          }
+          out.push({ partHeading: currentPart, labelText: text, required: text.includes('*'), widget });
+        }
+      }
+
+      if (!body) {
+        captureCurrentView();
+        return out;
+      }
+      // Scroll through body
+      const scrollHeight = body.scrollHeight;
+      const step = body.clientHeight * 0.6;
+      for (let pos = 0; pos <= scrollHeight; pos += step) {
+        body.scrollTop = pos;
+        captureCurrentView();
+      }
+      body.scrollTop = scrollHeight;
+      captureCurrentView();
+      return out;
     });
 
-    console.log('\n=== FIELDS (label → widget) ===');
-    for (const f of fieldMap) {
-      const w = f.widget ? `${f.widget.tag}[${f.widget.type}] name="${f.widget.name}" ui="${f.widget.uiSelectName}"` : '(none)';
-      console.log(`  ${f.required ? '*' : ' '} "${f.text}" → ${w}`);
+    // Group by part
+    const grouped: Record<string, typeof allFieldsAcrossScroll> = {};
+    for (const f of allFieldsAcrossScroll) {
+      const key = f.partHeading || '(no part heading)';
+      grouped[key] ??= [];
+      grouped[key].push(f);
     }
 
-    // Dump buttons (Save, Next, Submit, etc.)
-    const buttons = await modal.evaluate((root) =>
-      Array.from(root.querySelectorAll('button')).map((b) => ({
-        text: (b.textContent ?? '').trim().slice(0, 40),
-        type: (b as HTMLButtonElement).type,
-        disabled: (b as HTMLButtonElement).disabled,
-      })),
-    );
-    console.log('\n=== BUTTONS ===');
-    for (const b of buttons) console.log(`  [${b.type}${b.disabled ? ' DISABLED' : ''}] "${b.text}"`);
+    console.log('\n=== UPLOAD MODAL FULL STRUCTURE ===');
+    for (const [part, fields] of Object.entries(grouped)) {
+      console.log(`\n  ${part}:`);
+      for (const f of fields) {
+        console.log(`    ${f.required ? '*' : ' '} "${f.labelText.replace(/\s+/g, ' ').trim()}" → ${f.widget}`);
+      }
+    }
+    console.log(`\nTotal labels captured: ${allFieldsAcrossScroll.length}`);
   });
 });

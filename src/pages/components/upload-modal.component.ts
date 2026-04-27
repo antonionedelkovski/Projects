@@ -338,6 +338,13 @@ export class UploadModalComponent {
       }
     }
 
+    // 3b. Facility — required on qa-auto's upload form (absent on portalqa).
+    // Use first option as default (typically a per-tenant placeholder).
+    const facilityRow = getRow('Facility');
+    if (await safeIsVisible(facilityRow.locator('.ui-select-container').first(), 1_500)) {
+      await this.pickRequired(facilityRow.locator('.ui-select-container').first());
+    }
+
     // 4. Department
     if (skip !== 'department') {
       await this.pickRequired(getRow('Department').locator('.ui-select-container').first());
