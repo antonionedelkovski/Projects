@@ -377,13 +377,28 @@ export class UploadModalComponent {
       }
     }
 
-    // 10. Document owner (requires search)
+    // 10. Document owner (requires search). Label may be "Document owner"
+    // (portalqa) or "Document Owner" (qa-auto) — case-insensitive lookup via
+    // hasText handles both.
     if (skip !== 'owner') {
-      const ownerPicker = getRow('Document owner').locator('.ui-select-container').first();
+      const ownerPicker = getRow('Document owner').or(getRow('Document Owner')).locator('.ui-select-container').first();
       let picked = await this.pickRequired(ownerPicker);
       if (!picked) {
         picked = await this.pickRequired(ownerPicker, 'a');
       }
+    }
+
+    // 10b. Date Created (qa-auto-only required datepicker — absent on portalqa).
+    // Type the date and Tab to commit. Don't press Escape (closes the modal).
+    const dateCreatedRow = getRow('Date Created');
+    if (await safeIsVisible(dateCreatedRow.locator('input[name^="datepicker_"]').first(), 1_500)) {
+      const today = new Date();
+      const dateStr = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`;
+      const dp = dateCreatedRow.locator('input[name^="datepicker_"]').first();
+      await dp.click().catch(() => {});
+      await dp.fill('').catch(() => {});
+      await dp.type(dateStr, { delay: 20 }).catch(() => {});
+      await dp.press('Tab').catch(() => {});
     }
 
     // 11. Attach file

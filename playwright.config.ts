@@ -87,6 +87,14 @@ export default defineConfig({
       workers: 1,
     },
 
+    // One-off: probe upload modal structure
+    {
+      name: 'probe-upload-form',
+      testDir: './tests/setup',
+      testMatch: /probe-upload-form\.setup\.ts/,
+      workers: 1,
+    },
+
     // ─────────────────────────────────────────────
     // 📦 ENSURE TEST DATA (idempotent — creates entities only if tables are empty)
     // ─────────────────────────────────────────────
