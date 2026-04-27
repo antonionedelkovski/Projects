@@ -345,19 +345,30 @@ export class UploadModalComponent {
       await this.pickRequired(facilityRow.locator('.ui-select-container').first());
     }
 
-    // 4. Department
+    // 4. Department.
+    // qa-auto auto-populates Department after Document Type selection. Only
+    // pick a value if the ui-select is still empty after the auto-populate.
     if (skip !== 'department') {
-      await this.pickRequired(getRow('Department').locator('.ui-select-container').first());
+      const deptContainer = getRow('Department').locator('.ui-select-container').first();
+      const alreadyFilled = await deptContainer
+        .evaluate((el) => el.classList.contains('ng-not-empty'))
+        .catch(() => false);
+      if (!alreadyFilled) {
+        await this.pickRequired(deptContainer);
+      }
     }
 
-    // 5. Reference Number (enabled after Document Type is selected)
+    // 5. Reference Number (enabled after Document Type is selected).
+    // qa-auto auto-populates this — preserve the auto-populated value if any.
     if (skip !== 'referenceNumber') {
       const refInput = this.activeModal.locator('input[name="referenceNumber"]:visible').first();
-      // Wait for the field to become enabled (depends on Document Type)
       await refInput.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
       const enabled = await refInput.isEnabled().catch(() => false);
       if (enabled) {
-        await refInput.fill(`REF-${uniqueId}`);
+        const existing = (await refInput.inputValue().catch(() => '')) ?? '';
+        if (!existing.trim()) {
+          await refInput.fill(`REF-${uniqueId}`);
+        }
       }
     }
 
@@ -384,28 +395,35 @@ export class UploadModalComponent {
       }
     }
 
-    // 10. Document owner (requires search). Label may be "Document owner"
-    // (portalqa) or "Document Owner" (qa-auto) — case-insensitive lookup via
-    // hasText handles both.
+    // 10. Document owner. qa-auto auto-populates this after Document Type;
+    // preserve auto-populated value rather than overwriting it.
     if (skip !== 'owner') {
       const ownerPicker = getRow('Document owner').or(getRow('Document Owner')).locator('.ui-select-container').first();
-      let picked = await this.pickRequired(ownerPicker);
-      if (!picked) {
-        picked = await this.pickRequired(ownerPicker, 'a');
+      const ownerFilled = await ownerPicker
+        .evaluate((el) => el.classList.contains('ng-not-empty'))
+        .catch(() => false);
+      if (!ownerFilled) {
+        let picked = await this.pickRequired(ownerPicker);
+        if (!picked) {
+          picked = await this.pickRequired(ownerPicker, 'a');
+        }
       }
     }
 
     // 10b. Date Created (qa-auto-only required datepicker — absent on portalqa).
-    // Type the date and Tab to commit. Don't press Escape (closes the modal).
+    // qa-auto auto-populates this after Document Type. Only fill if empty.
     const dateCreatedRow = getRow('Date Created');
-    if (await safeIsVisible(dateCreatedRow.locator('input[name^="datepicker_"]').first(), 1_500)) {
-      const today = new Date();
-      const dateStr = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`;
-      const dp = dateCreatedRow.locator('input[name^="datepicker_"]').first();
-      await dp.click().catch(() => {});
-      await dp.fill('').catch(() => {});
-      await dp.type(dateStr, { delay: 20 }).catch(() => {});
-      await dp.press('Tab').catch(() => {});
+    const dpInput = dateCreatedRow.locator('input[name^="datepicker_"]').first();
+    if (await safeIsVisible(dpInput, 1_500)) {
+      const existingDate = (await dpInput.inputValue().catch(() => '')) ?? '';
+      if (!existingDate.trim()) {
+        const today = new Date();
+        const dateStr = `${today.getMonth() + 1}/${today.getDate()}/${today.getFullYear()}`;
+        await dpInput.click().catch(() => {});
+        await dpInput.fill('').catch(() => {});
+        await dpInput.type(dateStr, { delay: 20 }).catch(() => {});
+        await dpInput.press('Tab').catch(() => {});
+      }
     }
 
     // 11. Attach file
