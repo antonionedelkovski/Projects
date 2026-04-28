@@ -791,6 +791,55 @@ export class UploadModalComponent {
             `${new Date().toISOString()} step=${step} uiSelects=${filled} texts=${textsFilled} radios=${radiosFilled} checks=${checksFilled} nativeSelects=${nativeSelectsFilled}\n`);
           await page.waitForTimeout(500);
 
+          // qa-auto Approval CONFIRMATION step: signature is "Add stage" +
+          // "Request Approval" + validation "Approvers for dynamic approval".
+          // Pick the first available approver in any required-approvers picker
+          // before clicking the progress button (else "Save and close" is the
+          // only option and it leaves the doc in "Continue wizard form" state).
+          const isApprovalConfirmation =
+            formState.buttons.some((b) => /Add stage/i.test(b)) &&
+            formState.buttons.some((b) => /Request Approval/i.test(b));
+          if (isApprovalConfirmation) {
+            const approverPicked = await page.evaluate(() => {
+              const modal = document.querySelector('.modal.in, .modal.show');
+              if (!modal) return false;
+              // Find the Approvers ui-select container.
+              const labels = Array.from(modal.querySelectorAll('label, .control-label, .field-label, div'));
+              const approverLabel = labels.find((l) => {
+                const t = (l.textContent ?? '').trim();
+                return /^Approver(s)?\b/i.test(t);
+              });
+              if (!approverLabel) return false;
+              // Walk to nearest ui-select-container after the label.
+              let next: Element | null = approverLabel;
+              for (let i = 0; i < 20 && next; i++) {
+                const ui = next.querySelector?.('.ui-select-container');
+                if (ui && (ui as HTMLElement).offsetParent && !ui.classList.contains('ui-select-disabled')) {
+                  const toggle = ui.querySelector('.ui-select-toggle, .ui-select-match');
+                  ((toggle ?? ui) as HTMLElement).click();
+                  return true;
+                }
+                next = next.nextElementSibling ?? next.parentElement;
+                if (next?.tagName === 'FORM' || next?.tagName === 'BODY') break;
+              }
+              return false;
+            });
+            if (approverPicked) {
+              fs2.appendFileSync('.test-data/wizard-debug.log',
+                `${new Date().toISOString()} step=${step} opened Approvers picker\n`);
+              await page.waitForTimeout(800);
+              // Click the first visible choice row.
+              await page.evaluate(() => {
+                const choice = Array.from(document.querySelectorAll('.ui-select-choices-row'))
+                  .find((c) => (c as HTMLElement).offsetParent);
+                if (choice) (choice as HTMLElement).click();
+              });
+              await page.waitForTimeout(800);
+              fs2.appendFileSync('.test-data/wizard-debug.log',
+                `${new Date().toISOString()} step=${step} picked first approver\n`);
+            }
+          }
+
           // Close any open dropdowns before clicking wizard button
           const hdr = this.activeModal.locator('.modal-header').first();
           if (await hdr.isVisible().catch(() => false)) {
@@ -823,7 +872,11 @@ export class UploadModalComponent {
             const clicked = await page.evaluate(() => {
               const modal = document.querySelector('.modal.in, .modal.show');
               if (!modal) return '';
-              const targets = ['Submit', 'Finish', 'Confirm', 'Save'];
+              // Try Request Approval before generic Submit/Finish so the
+              // qa-auto CONFIRMATION step transitions the doc into a usable
+              // submitted-for-approval state instead of "Save and close" which
+              // leaves it as an incomplete wizard.
+              const targets = ['Request Approval', 'Submit', 'Finish', 'Confirm', 'Save'];
               for (const target of targets) {
                 const btn = Array.from(modal.querySelectorAll('button, a.btn'))
                   .find((b) => {
