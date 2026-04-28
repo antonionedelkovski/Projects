@@ -426,12 +426,26 @@ export class UploadModalComponent {
       }
     }
 
-    // 11. Attach file
+    // 11. Attach file. qa-auto's "Upload Document" widget uses an ng-file-upload
+      // pseudo-button which proxies to a hidden <input type="file">. Make the
+      // input visible briefly so setInputFiles can target it reliably, then
+      // dispatch a `change` event to trigger ng-file-upload's handler.
     if (skip !== 'file' && filePath) {
-      await this.activeModal.locator('input[type="file"]').setInputFiles(filePath);
-      await this.activeModal.locator('input[type="file"]').evaluate(
-        (el) => (el as HTMLInputElement).files?.length ?? 0,
-      );
+      const fileInput = this.activeModal.locator('input[type="file"]').last();
+      await fileInput.evaluate((el) => {
+        const inp = el as HTMLInputElement;
+        inp.style.display = 'block';
+        inp.style.opacity = '1';
+        inp.style.position = 'static';
+        inp.removeAttribute('disabled');
+      }).catch(() => {});
+      await fileInput.setInputFiles(filePath);
+      await fileInput.evaluate((el) => {
+        (el as HTMLInputElement).dispatchEvent(new Event('change', { bubbles: true }));
+        return (el as HTMLInputElement).files?.length ?? 0;
+      });
+      // Wait for the upload to register in the widget (file row should appear).
+      await page.waitForTimeout(1_500);
     }
 
     // Close any open dropdowns by clicking the modal header area
@@ -802,31 +816,35 @@ export class UploadModalComponent {
               return '';
             });
           } else {
-            // Submit/Finish — use Playwright's click() for proper event dispatching
-            for (const label of ['Submit', 'Finish', 'Confirm']) {
-              const btn = this.activeModal.locator(`button:has-text("${label}")`).first();
-              if (await btn.isVisible().catch(() => false)) {
-                // Capture network response AND request body
-                const responsePromise = page.waitForResponse(
-                  resp => resp.request().method() === 'POST' && !/Get[A-Z]/i.test(resp.url()),
-                  { timeout: 15_000 },
-                ).catch(() => null);
-                await btn.click();
-                const resp = await responsePromise;
-                clickedBtn = label;
-                if (resp) {
-                  const respBody = await resp.text().catch(() => '');
-                  const reqBody = resp.request().postData() ?? '';
-                  fs2.appendFileSync('.test-data/wizard-debug.log',
-                    `${new Date().toISOString()} step=${step} ${label} response: ${resp.status()} ${resp.url().substring(0, 100)}\n` +
-                    `  reqBody: ${reqBody.substring(0, 1000)}\n` +
-                    `  respBody: ${respBody.substring(0, 500)}\n`);
-                } else {
-                  fs2.appendFileSync('.test-data/wizard-debug.log',
-                    `${new Date().toISOString()} step=${step} ${label} — no POST response captured\n`);
+            // Submit/Finish/Save — qa-auto uses "Save" (NOT "Save and close")
+            // to advance wizard parts. Find a visible button whose trimmed text
+            // matches one of these labels exactly via JS evaluate (Playwright's
+            // :text-is pseudo proved unreliable here).
+            const clicked = await page.evaluate(() => {
+              const modal = document.querySelector('.modal.in, .modal.show');
+              if (!modal) return '';
+              const targets = ['Submit', 'Finish', 'Confirm', 'Save'];
+              for (const target of targets) {
+                const btn = Array.from(modal.querySelectorAll('button, a.btn'))
+                  .find((b) => {
+                    const el = b as HTMLElement;
+                    if (!el.offsetParent) return false;
+                    if ((el as HTMLButtonElement).disabled) return false;
+                    const txt = (el.textContent ?? '').trim();
+                    return txt === target;
+                  });
+                if (btn) {
+                  (btn as HTMLElement).click();
+                  return target;
                 }
-                break;
               }
+              return '';
+            });
+            if (clicked) {
+              clickedBtn = clicked;
+              fs2.appendFileSync('.test-data/wizard-debug.log',
+                `${new Date().toISOString()} step=${step} clicked exact-text "${clicked}"\n`);
+              await page.waitForTimeout(2_000);
             }
           }
           fs2.appendFileSync('.test-data/wizard-debug.log',
