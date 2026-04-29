@@ -800,43 +800,56 @@ export class UploadModalComponent {
             formState.buttons.some((b) => /Add stage/i.test(b)) &&
             formState.buttons.some((b) => /Request Approval/i.test(b));
           if (isApprovalConfirmation) {
-            const approverPicked = await page.evaluate(() => {
+            // Approvers on qa-auto's CONFIRMATION step is a TYPEAHEAD text
+            // input (not a .ui-select-container). Find the input scoped to the
+            // "Stage # N" section's "Approvers *" label, focus it, type the
+            // admin user (isoadmin), wait for the dropdown, then click the
+            // first matching choice.
+            const approverInputName = await page.evaluate(() => {
               const modal = document.querySelector('.modal.in, .modal.show');
-              if (!modal) return false;
-              // Find the Approvers ui-select container.
-              const labels = Array.from(modal.querySelectorAll('label, .control-label, .field-label, div'));
+              if (!modal) return '';
+              // Find label whose text begins with "Approvers"
+              const labels = Array.from(modal.querySelectorAll('label, .control-label, .field-label, span, div'));
               const approverLabel = labels.find((l) => {
-                const t = (l.textContent ?? '').trim();
-                return /^Approver(s)?\b/i.test(t);
+                const ownText = Array.from(l.childNodes)
+                  .filter((n) => n.nodeType === Node.TEXT_NODE)
+                  .map((n) => n.textContent ?? '')
+                  .join('').trim();
+                return /^Approvers?\b/i.test(ownText) && ownText.length < 60;
               });
-              if (!approverLabel) return false;
-              // Walk to nearest ui-select-container after the label.
-              let next: Element | null = approverLabel;
-              for (let i = 0; i < 20 && next; i++) {
-                const ui = next.querySelector?.('.ui-select-container');
-                if (ui && (ui as HTMLElement).offsetParent && !ui.classList.contains('ui-select-disabled')) {
-                  const toggle = ui.querySelector('.ui-select-toggle, .ui-select-match');
-                  ((toggle ?? ui) as HTMLElement).click();
+              if (!approverLabel) return '';
+              // Search forward in DOM for the next visible text/search input.
+              const root = approverLabel.parentElement?.parentElement ?? approverLabel.parentElement;
+              if (!root) return '';
+              const inputs = Array.from(root.querySelectorAll<HTMLInputElement>(
+                'input[type="text"]:not([readonly]):not([disabled]), input[type="search"]:not([readonly]):not([disabled])',
+              ));
+              const target = inputs.find((i) => i.offsetParent !== null && !i.classList.contains('ui-select-focusser'));
+              if (!target) return '';
+              target.focus();
+              target.scrollIntoView({ block: 'center' });
+              return target.getAttribute('name') ?? target.id ?? 'approver-input';
+            });
+            if (approverInputName) {
+              fs2.appendFileSync('.test-data/wizard-debug.log',
+                `${new Date().toISOString()} step=${step} found approver input "${approverInputName}"\n`);
+              await page.keyboard.type(process.env.DQ_ADMIN_USERNAME ?? 'isoadmin', { delay: 50 });
+              await page.waitForTimeout(1_500);
+              const choicePicked = await page.evaluate(() => {
+                // ng-tags-input renders suggestions as .suggestion-list .suggestion-item or similar.
+                const candidates = Array.from(document.querySelectorAll(
+                  '.suggestion-item, .suggestion-list li, .typeahead .dropdown-menu li, .ui-select-choices-row, [role="option"]',
+                ));
+                const visible = candidates.find((c) => (c as HTMLElement).offsetParent);
+                if (visible) {
+                  (visible as HTMLElement).click();
                   return true;
                 }
-                next = next.nextElementSibling ?? next.parentElement;
-                if (next?.tagName === 'FORM' || next?.tagName === 'BODY') break;
-              }
-              return false;
-            });
-            if (approverPicked) {
-              fs2.appendFileSync('.test-data/wizard-debug.log',
-                `${new Date().toISOString()} step=${step} opened Approvers picker\n`);
-              await page.waitForTimeout(800);
-              // Click the first visible choice row.
-              await page.evaluate(() => {
-                const choice = Array.from(document.querySelectorAll('.ui-select-choices-row'))
-                  .find((c) => (c as HTMLElement).offsetParent);
-                if (choice) (choice as HTMLElement).click();
+                return false;
               });
-              await page.waitForTimeout(800);
               fs2.appendFileSync('.test-data/wizard-debug.log',
-                `${new Date().toISOString()} step=${step} picked first approver\n`);
+                `${new Date().toISOString()} step=${step} approver suggestion clicked: ${choicePicked}\n`);
+              await page.waitForTimeout(500);
             }
           }
 
