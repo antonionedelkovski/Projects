@@ -101,7 +101,10 @@ export class DocumentFactory {
     const draftTable = this.dashboardPage.draftDataTable;
     await draftTable.expectRowWithText(title);
     const rowIndex = await draftTable.findRowIndexByText(title);
-    if (rowIndex < 0) return '';
+    if (rowIndex < 0) {
+      this.warnUncleanable(title, 'no row matching title in Draft table');
+      return '';
+    }
     const rowLink = draftTable.root
       .locator('tbody tr')
       .nth(rowIndex)
@@ -109,6 +112,18 @@ export class DocumentFactory {
       .first();
     const href = await rowLink.getAttribute('href').catch(() => '');
     const match = href?.match(/document[s]?\/(\d+|[a-f0-9-]+)/i);
-    return match?.[1] ?? '';
+    if (!match) {
+      this.warnUncleanable(title, `href="${href ?? '(none)'}" did not match document/<id> pattern`);
+      return '';
+    }
+    return match[1];
+  }
+
+  /** Log a clear warning when ID capture fails so the leak is visible. */
+  private warnUncleanable(title: string, reason: string): void {
+    console.warn(
+      `[documentFactory] Could not capture ID for "${title}" (${reason}). ` +
+      `Doc will leak in Drafts until pre-run-cleanup or orphan sweeper deletes it.`,
+    );
   }
 }

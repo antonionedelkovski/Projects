@@ -831,80 +831,198 @@ export class UploadModalComponent {
               // Mirrors the rule in configure-approval-workflow.setup.ts.
               const adminUser = 'automation_admin';
 
-              // Type the search term and pick the highlighted choice via Enter.
-              // qa-auto's <DQ-RECORD-ADMINISTRATOR-PICKER-MULTIPLE> uses a custom item
-              // shape ({IsGroup, Personel, Group}) and the picker's $select.items array
-              // is empty by the time any scope-walk runs. So we drive the keyboard:
-              // ui-select highlights the first match (.ui-select-choices-row.active)
-              // and Enter confirms — no scope manipulation needed.
+              // Type the search term so the picker's typeahead populates its
+              // backing user list. We need at least one visible choice row to
+              // confirm items have loaded before the scope walk runs.
               const searchInput = page.locator('.ui-select-search:visible').first();
-              const hasSearch = await searchInput.isVisible({ timeout: 2_000 }).catch(() => false);
-              let enterCommitted = false;
-              if (hasSearch) {
+              if (await searchInput.isVisible({ timeout: 2_000 }).catch(() => false)) {
                 await searchInput.fill(adminUser);
-                // Wait for an active highlight row to appear (the typeahead's first match).
-                const activeRow = page.locator('.ui-select-choices-row.active:visible').first();
-                const activeReady = await activeRow.waitFor({ state: 'visible', timeout: 5_000 })
-                  .then(() => true).catch(() => false);
-                if (activeReady) {
-                  // Canonical ui-select keyboard flow: ArrowDown to ensure the
-                  // first match is the "active" row (defensive — ui-select
-                  // usually auto-highlights, but can lose it on re-render),
-                  // then Enter to select it, then Tab to blur the search input
-                  // (this triggers the directive's ng-change/ng-blur handlers
-                  // which propagate the selection up to the form's ng-model).
-                  await searchInput.press('ArrowDown');
-                  await page.waitForTimeout(150);
-                  await searchInput.press('Enter');
-                  await page.waitForTimeout(300);
-                  await searchInput.press('Tab');
-                  fs2.appendFileSync('.test-data/wizard-debug.log',
-                    `${new Date().toISOString()} step=${step} approver enter-key: ArrowDown+Enter+Tab on active row\n`);
-                  await page.waitForTimeout(500);
+                await page.locator('.ui-select-choices-row:visible').first()
+                  .waitFor({ state: 'visible', timeout: 5_000 })
+                  .catch(() => {});
+              }
 
-                  // Belt + suspenders: dispatch a synthetic 'change' DOM event
-                  // on the picker container in case the custom directive uses
-                  // ng-change to sync to the outer form model.
-                  await page.evaluate(() => {
-                    const containers = document.querySelectorAll('.ui-select-container.ui-select-multiple');
-                    for (const c of containers) {
-                      if (!(c as HTMLElement).offsetParent) continue;
-                      c.dispatchEvent(new Event('change', { bubbles: true }));
-                      // Also dispatch input on any matched item input — some forms watch this.
-                      const inp = c.querySelector('input');
-                      if (inp) inp.dispatchEvent(new Event('input', { bubbles: true }));
+              // Commit path: walk $rootScope to find the empty
+              // <DQ-RECORD-ADMINISTRATOR-PICKER-MULTIPLE> wrapper, recursively
+              // scan its descendants for the user item, then call the inner
+              // ui-select's $select.select(item) — same code path ng-click on a
+              // visible row invokes. Necessary because qa-auto sets
+              // $compileProvider.debugInfoEnabled(false), so we can't use
+              // angular.element(el).scope() and clicking the row visually fires
+              // the event handler but the synthetic-click context doesn't pass
+              // the right item reference. Discovered via WRAPPER-DIAG dump
+              // 2026-05-05; full investigation in project memory.
+              const wrapperResult = await page.evaluate((searchTerm: string) => {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const ng = (window as any).angular;
+                  if (!ng) return { ok: false, reason: 'no angular' };
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const $rootScope = ng.element(document.body).injector().get('$rootScope') as any;
+                  if (!$rootScope) return { ok: false, reason: 'no rootScope' };
+
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  type Scope = any;
+                  const wrappers: Scope[] = [];
+                  const seen = new Set<Scope>();
+                  function walk(s: Scope): void {
+                    if (!s || seen.has(s)) return;
+                    seen.add(s);
+                    if (typeof s.OnSelectIntl === 'function' && 'model' in s && 'data' in s) {
+                      wrappers.push(s);
                     }
-                  });
-                  await page.waitForTimeout(500);
+                    let c = s.$$childHead;
+                    while (c) { walk(c); c = c.$$nextSibling; }
+                  }
+                  walk($rootScope);
+                  if (wrappers.length === 0) {
+                    return { ok: false, reason: 'no DQ picker wrapper scope found' };
+                  }
 
-                  // Click on a neutral element well outside the picker (modal
-                  // heading) to fully blur the search input and trigger any
-                  // pending digest. The modal-body click in the legacy path was
-                  // sometimes inside the picker scope and didn't blur it.
-                  const heading = this.activeModal.locator('.modal-header').first();
-                  await heading.click({ position: { x: 5, y: 5 }, force: true })
-                    .catch(() => {});
-                  await page.waitForTimeout(500);
+                  // Pick the empty wrapper that's a multiple-select (the Approvers picker).
+                  // model is null/undefined/empty-array when nothing's selected.
+                  const target = wrappers.find((s) => {
+                    const m = s.model;
+                    const empty = !m || (Array.isArray(m) && m.length === 0);
+                    return empty && s.isMultiple !== false;
+                  }) ?? wrappers[0];
+                  if (!target) return { ok: false, reason: 'no empty wrapper' };
 
-                  // Verify against the visible "selected" tags shown in the picker match area.
-                  const tagCount = await this.activeModal
-                    .locator('.ui-select-multiple .ui-select-match-item:visible, .ui-select-match .ui-select-match-item:visible')
-                    .count().catch(() => 0);
-                  enterCommitted = tagCount > 0;
-                  fs2.appendFileSync('.test-data/wizard-debug.log',
-                    `${new Date().toISOString()} step=${step} approver enter-verify: tagCount=${tagCount}\n`);
-                }
-              }
-              if (enterCommitted) {
-                fs2.appendFileSync('.test-data/wizard-debug.log',
-                  `${new Date().toISOString()} step=${step} approver scope-write: ${JSON.stringify({ ok: true, reason: 'committed via Enter key on active row' })}\n`);
-              }
+                  // qa-auto items have shape { IsGroup, Personel, Group, ... } where
+                  // Personel can be a nested object with custom field names. Brute-force
+                  // by stringifying the item and searching for the term — any item whose
+                  // JSON form contains "automation_admin" anywhere matches.
+                  const lower = searchTerm.toLowerCase();
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  function matches(it: any): boolean {
+                    if (!it || typeof it !== 'object') return false;
+                    try {
+                      const seenObjs = new WeakSet();
+                      const json = JSON.stringify(it, (_k, v) => {
+                        if (v && typeof v === 'object') {
+                          if (seenObjs.has(v as object)) return undefined;
+                          seenObjs.add(v as object);
+                        }
+                        return v;
+                      });
+                      return json.toLowerCase().includes(lower);
+                    } catch {
+                      return false;
+                    }
+                  }
 
-              // If the Enter-key path didn't commit, fall back to scope-graph manipulation.
-              // (Path retained for environments where the keyboard interaction races against
-              // an empty typeahead.)
-              const writeResult = enterCommitted
-                ? { ok: true, reason: 'already committed via Enter' }
+                  // Recursively walk every descendant scope of the wrapper, plus
+                  // the wrapper's own properties, finding ANY array of user-shaped
+                  // objects. The qa-auto picker stores the typeahead-fetched users
+                  // in a deep child scope (ng-repeat creates a scope chain) — not
+                  // on the wrapper itself.
+                  const sourcesFound: { path: string; len: number }[] = [];
+
+                  function scanScope(s: Scope, path: string, depth: number, seen: Set<Scope>): unknown {
+                    if (!s || seen.has(s) || depth > 20) return null;
+                    seen.add(s);
+                    // Inspect own properties
+                    for (const k of Object.keys(s)) {
+                      if (k.startsWith('$$') || k === '$root' || k === '$parent') continue;
+                      const v = s[k];
+                      if (Array.isArray(v) && v.length > 0) {
+                        const first = v[0];
+                        if (first && typeof first === 'object') {
+                          const o = first as Record<string, unknown>;
+                          // Heuristic: look for user-shape (Personel/IsGroup/username)
+                          if ('Personel' in o || 'IsGroup' in o || 'username' in o
+                              || 'userName' in o || 'displayName' in o) {
+                            sourcesFound.push({ path: `${path}.${k}`, len: v.length });
+                            const m = (v as unknown[]).find(matches);
+                            if (m) return m;
+                          }
+                        }
+                      }
+                    }
+                    // Walk children (depth-first)
+                    let c = s.$$childHead;
+                    while (c) {
+                      const found = scanScope(c, `${path}.<child>`, depth + 1, seen);
+                      if (found) return found;
+                      c = c.$$nextSibling;
+                    }
+                    return null;
+                  }
+
+                  // Scan the wrapper subtree first; if the user isn't there,
+                  // scan from $rootScope (in case the picker's data store lives
+                  // on a sibling controller). Each scan owns its own seen-set.
+                  let item = scanScope(target, 'wrapper', 0, new Set());
+                  if (!item) item = scanScope($rootScope, 'root', 0, new Set());
+
+                  if (!item) {
+                    const desc = (v: unknown): string => {
+                      if (v === null) return 'null';
+                      if (v === undefined) return 'undef';
+                      if (Array.isArray(v)) return `arr[${v.length}]`;
+                      if (typeof v === 'function') return 'fn';
+                      if (typeof v === 'object') return `obj{${Object.keys(v as object).slice(0, 5).join(',')}}`;
+                      return typeof v;
+                    };
+                    return {
+                      ok: false,
+                      reason: `no user matching "${searchTerm}" — data=${desc(target.data)} static=${desc(target.staticData)} userArrays found=${JSON.stringify(sourcesFound.slice(0, 6))}`,
+                    };
+                  }
+
+                  // Commit via the inner ui-select's $select.select(item) — same
+                  // path ng-click on a row uses. The wrapper's OnSelectIntl tries
+                  // to access this.$select but $select lives on a CHILD scope, not
+                  // on the wrapper. Find the inner $select by walking descendants
+                  // and call its select() method directly.
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  function findInnerSelect(s: Scope): any {
+                    if (!s) return null;
+                    if (s.$select && typeof s.$select.select === 'function') return s.$select;
+                    let c = s.$$childHead;
+                    while (c) {
+                      const found = findInnerSelect(c);
+                      if (found) return found;
+                      c = c.$$nextSibling;
+                    }
+                    return null;
+                  }
+                  const innerSelect = findInnerSelect(target);
+                  let commitPath: string;
+                  if (!innerSelect) {
+                    // Fallback: try OnSelectIntl on the wrapper anyway (some
+                    // wrapper variants do work this way).
+                    try {
+                      target.OnSelectIntl(item);
+                      if (typeof $rootScope.$apply === 'function') $rootScope.$apply();
+                      commitPath = 'wrapper.OnSelectIntl';
+                    } catch (e) {
+                      return { ok: false, reason: `no inner $select; OnSelectIntl threw: ${String(e).slice(0, 100)}` };
+                    }
+                  } else {
+                    try {
+                      innerSelect.select(item, true);
+                      if (typeof $rootScope.$apply === 'function') $rootScope.$apply();
+                      commitPath = 'inner $select.select';
+                    } catch (e) {
+                      return { ok: false, reason: `inner $select.select threw: ${String(e).slice(0, 100)}` };
+                    }
+                  }
+
+                  const o = item as Record<string, unknown>;
+                  const named = String(
+                    o.name ?? o.username ?? o.userName
+                    ?? (o.Personel as Record<string, unknown> | undefined)?.username
+                    ?? '<unknown>'
+                  ).slice(0, 60);
+                  return { ok: true, reason: `${commitPath} committed: ${named}` };
+                }, adminUser);
+              fs2.appendFileSync('.test-data/wizard-debug.log',
+                `${new Date().toISOString()} step=${step} approver wrapper-write: ${JSON.stringify(wrapperResult)}\n`);
+
+              // If the wrapper path didn't commit, fall back to the scope-graph
+              // $select.select() approach (kept for any non-DQ-wrapped pickers).
+              const writeResult = wrapperResult.ok
+                ? wrapperResult
                 : await page.evaluate((searchTerm: string) => {
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 const ng = (window as any).angular;
@@ -1136,6 +1254,82 @@ export class UploadModalComponent {
                 }, adminUser);
                 fs2.appendFileSync('.test-data/wizard-debug.log',
                   `${new Date().toISOString()} step=${step} APPROVER-DIAG: ${JSON.stringify(diag)}\n`);
+
+                // Wrapper-directive scope walker — looks for the custom
+                // <DQ-RECORD-ADMINISTRATOR-PICKER-MULTIPLE>'s controller and dumps
+                // any property/method that might be the actual commit path.
+                const wrapperDiag = await page.evaluate(() => {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const ng = (window as any).angular;
+                  if (!ng) return { error: 'no angular' };
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const $rootScope = ng.element(document.body).injector().get('$rootScope') as any;
+                  if (!$rootScope) return { error: 'no rootScope' };
+
+                  // Walk every scope from $rootScope, collect "interesting" ones —
+                  // those with array properties shaped like a user-list, or with
+                  // methods named add*/select*/approver*/assign*.
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  type Scope = any;
+                  const interesting: Array<Record<string, unknown>> = [];
+                  const seen = new Set<Scope>();
+
+                  function describe(s: Scope, depth: number): void {
+                    if (!s || seen.has(s) || depth > 25) return;
+                    seen.add(s);
+
+                    const own = Object.keys(s).filter((k) => !k.startsWith('$$') && k !== '$root' && k !== '$parent');
+                    const methodKeys = own.filter((k) => typeof s[k] === 'function');
+                    const arrayKeys = own.filter((k) => Array.isArray(s[k]));
+                    const objKeys = own.filter((k) => s[k] && typeof s[k] === 'object' && !Array.isArray(s[k]));
+
+                    // Heuristics
+                    const namedLikeApprover = methodKeys.filter((k) =>
+                      /add|select|approver|assign|commit|save|set|push/i.test(k));
+                    const arrayHoldingUserlikeObjects = arrayKeys.filter((k) => {
+                      const a = s[k] as unknown[];
+                      if (a.length === 0) return false;
+                      const first = a[0];
+                      if (!first || typeof first !== 'object') return false;
+                      const o = first as Record<string, unknown>;
+                      return ('Personel' in o || 'IsGroup' in o || 'username' in o || 'userName' in o);
+                    });
+                    const ctrlPath = objKeys.filter((k) => /vm|ctrl|model|form/i.test(k));
+
+                    if (namedLikeApprover.length > 0 || arrayHoldingUserlikeObjects.length > 0 || ctrlPath.length > 0) {
+                      // Inspect the controller-like objects deeper
+                      const ctrlInspect: Record<string, unknown> = {};
+                      for (const k of ctrlPath.slice(0, 3)) {
+                        const v = s[k] as Record<string, unknown>;
+                        const innerKeys = Object.keys(v || {}).slice(0, 25);
+                        const innerMethods = innerKeys.filter((kk) => typeof v[kk] === 'function');
+                        const innerArrays = innerKeys.filter((kk) => Array.isArray(v[kk]));
+                        ctrlInspect[k] = { keys: innerKeys.slice(0, 15), methods: innerMethods, arrays: innerArrays };
+                      }
+                      interesting.push({
+                        depth,
+                        ownKeys: own.slice(0, 25),
+                        methodKeys: methodKeys.slice(0, 15),
+                        approverLikeMethods: namedLikeApprover,
+                        userArrayKeys: arrayHoldingUserlikeObjects,
+                        userArraySamples: arrayHoldingUserlikeObjects.slice(0, 2).map((k) => {
+                          const a = s[k] as unknown[];
+                          return { key: k, len: a.length, first: a[0] ? Object.keys(a[0] as object).slice(0, 8) : null };
+                        }),
+                        ctrlPath,
+                        ctrlInspect,
+                      });
+                    }
+
+                    let c = s.$$childHead;
+                    while (c) { describe(c, depth + 1); c = c.$$nextSibling; }
+                  }
+
+                  describe($rootScope, 0);
+                  return { count: interesting.length, scopes: interesting.slice(0, 12) };
+                });
+                fs2.appendFileSync('.test-data/wizard-debug.log',
+                  `${new Date().toISOString()} step=${step} WRAPPER-DIAG: ${JSON.stringify(wrapperDiag).slice(0, 4000)}\n`);
               }
 
               let clickedFirst = writeResult.ok;
@@ -1163,7 +1357,7 @@ export class UploadModalComponent {
                 // Commit dance only after the click path — the scope-write already triggered
                 // $apply so it doesn't need this.
                 if (clickedFirst) {
-                  if (hasSearch && await searchInput.isVisible({ timeout: 1_000 }).catch(() => false)) {
+                  if (await searchInput.isVisible({ timeout: 1_000 }).catch(() => false)) {
                     await searchInput.press('Tab').catch(() => {});
                   }
                   const modalBody = this.activeModal.locator('.modal-body').first();
