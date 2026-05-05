@@ -1,0 +1,267 @@
+import { type Page, type Locator, expect } from '@playwright/test';
+
+/**
+ * Wait for an API response matching a URL pattern and return it.
+ */
+export async function waitForApi(page: Page, urlPattern: string | RegExp, method = 'GET') {
+  return page.waitForResponse(
+    (resp) =>
+      (typeof urlPattern === 'string'
+        ? resp.url().includes(urlPattern)
+        : urlPattern.test(resp.url())) && resp.request().method() === method,
+  );
+}
+
+/**
+ * Wait for a cg-notify toast / notification banner to appear, then verify its text.
+ * The app uses angular cg-notify: `<div class="cg-notify-message alert alert-success">`.
+ */
+export async function expectToast(page: Page, textPattern: RegExp, timeout = 10_000) {
+  const toast = page.locator('.cg-notify-message, [class*="toast"], [role="alert"]');
+  await expect(toast.filter({ hasText: textPattern }).first()).toBeVisible({ timeout });
+}
+
+/**
+ * Wait for a modal/dialog to appear.
+ * Pass an optional `selector` to target a specific modal instead of the first match.
+ */
+export async function waitForModal(page: Page, timeoutOrSelector?: number | string, timeout = 10_000) {
+  // Default selector targets ANY visible Bootstrap modal (including upload modal
+  // which has [modal-dialog-dragable]). The whatsNewDismisser auto-fixture handles
+  // "What's new" dismissal separately via addLocatorHandler.
+  let selector = '.modal.in, .modal.show, [role="dialog"]';
+  if (typeof timeoutOrSelector === 'string') {
+    selector = timeoutOrSelector;
+  } else if (typeof timeoutOrSelector === 'number') {
+    timeout = timeoutOrSelector;
+  }
+  const modal = page.locator(selector);
+  await expect(modal.first()).toBeVisible({ timeout });
+  return modal.first();
+}
+
+/**
+ * Dismiss a confirmation dialog by clicking the confirm button.
+ */
+export async function confirmDialog(page: Page) {
+  const confirm = page.getByRole('button', { name: /confirm|yes|ok/i });
+  await expect(confirm).toBeVisible();
+  await confirm.click();
+}
+
+/**
+ * Safely check if a locator is visible without throwing.
+ * Replaces the common `.isVisible().catch(() => false)` pattern.
+ */
+export async function safeIsVisible(locator: Locator, timeout?: number): Promise<boolean> {
+  try {
+    if (timeout) {
+      await locator.waitFor({ state: 'visible', timeout });
+      return true;
+    }
+    return await locator.isVisible();
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Dismiss the "What's new" modal that may appear on AngularJS page navigation.
+ * Tries three strategies: close button click, Escape key, force-hide via JS.
+ * No-op if no modal is present.
+ */
+export async function dismissWhatsNewModal(page: Page) {
+  const modal = page.locator('.modal.in, .modal.show, [role="dialog"]').first();
+  try {
+    await modal.waitFor({ state: 'visible', timeout: 3_000 });
+  } catch {
+    return; // No modal appeared — nothing to dismiss
+  }
+  // Strategy 1: click close / dismiss button
+  const closeBtn = modal.locator('button.close, [data-dismiss="modal"], button:has-text("Close"), button:has-text("OK"), button:has-text("Got it")').first();
+  try {
+    await closeBtn.click({ timeout: 2_000 });
+    await modal.waitFor({ state: 'hidden', timeout: 3_000 });
+    return;
+  } catch { /* fall through */ }
+  // Strategy 2: press Escape
+  try {
+    await page.keyboard.press('Escape');
+    await modal.waitFor({ state: 'hidden', timeout: 2_000 });
+    return;
+  } catch { /* fall through */ }
+  // Strategy 3: force-hide via JS
+  await page.evaluate(() => {
+    document.querySelectorAll('.modal.in, .modal.show, .modal-backdrop').forEach(el => {
+      (el as HTMLElement).style.display = 'none';
+    });
+    document.body.classList.remove('modal-open');
+  });
+}
+
+/**
+ * Quick, non-blocking dismiss of any currently visible Bootstrap modal.
+ * Unlike dismissWhatsNewModal, this does NOT wait for a modal to appear —
+ * it only dismisses one that is already visible right now (0ms overhead if none).
+ * Safe to call before button clicks to clear stale "What's new" dialogs.
+ */
+export async function dismissModalIfPresent(page: Page) {
+  const modal = page.locator('.modal.in, .modal.show').first();
+  const isVisible = await modal.isVisible().catch(() => false);
+  if (!isVisible) return;
+
+  // Try close/dismiss buttons (includes wizard "Save and close", "Cancel", and standard close buttons)
+  const closeBtnSelectors = [
+    'button.close',
+    '[data-dismiss="modal"]',
+    'button:has-text("Close")',
+    'button:has-text("Cancel")',
+    'button:has-text("Save and close")',
+    'a:has-text("Save and close")',
+    'button:has-text("OK")',
+    'button:has-text("Got it")',
+    '[aria-label="Close"]',
+    '.btn-close',
+  ];
+
+  for (const sel of closeBtnSelectors) {
+    const btn = modal.locator(sel).first();
+    const btnVisible = await btn.isVisible().catch(() => false);
+    if (btnVisible) {
+      await btn.click({ timeout: 3_000 }).catch(() => {});
+      // Handle "Discard changes?" confirmation that may appear
+      await page.waitForTimeout(500);
+      const confirmBtn = page.locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK")').first();
+      const confirmVisible = await confirmBtn.isVisible().catch(() => false);
+      if (confirmVisible) {
+        await confirmBtn.click({ timeout: 2_000 }).catch(() => {});
+      }
+      await modal.waitFor({ state: 'hidden', timeout: 3_000 }).catch(() => {});
+      return;
+    }
+  }
+
+  // Fallback: press Escape
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(500);
+  // Handle discard confirmation after Escape
+  const discardBtn = page.locator('button:has-text("Discard"), button:has-text("Yes")').first();
+  if (await discardBtn.isVisible().catch(() => false)) {
+    await discardBtn.click({ timeout: 2_000 }).catch(() => {});
+  }
+  await modal.waitFor({ state: 'hidden', timeout: 3_000 }).catch(() => {});
+}
+
+/**
+ * Wait for AngularJS to finish all pending HTTP requests and digest cycles.
+ * No-op if angular is not present on the page.
+ * @param timeout Max wait in ms (default 15 000). Resolves silently on timeout
+ *   so tests are not blocked by perpetually-pending AngularJS requests.
+ */
+export async function waitForAngular(page: Page, timeout = 10_000) {
+  // Use native setTimeout (not page.waitForTimeout) so it reliably races against
+  // page.evaluate() — page.waitForTimeout is tied to Playwright internals and
+  // does not guarantee the race resolves when a page has perpetually-pending requests.
+  const timeoutPromise = new Promise<void>(resolve => setTimeout(resolve, timeout));
+  await Promise.race([
+    page.evaluate(() => new Promise<void>(resolve => {
+      const ng = (window as unknown as Record<string, unknown>).angular as
+        | { element: (el: Element) => { injector: () => { get: (name: string) => { notifyWhenNoOutstandingRequests: (cb: () => void) => void } } | null } }
+        | undefined;
+      if (!ng) { resolve(); return; }
+      const injector = ng.element(document.body).injector();
+      if (!injector) { resolve(); return; }
+      injector.get('$browser').notifyWhenNoOutstandingRequests(resolve);
+    })).catch(() => {}),
+    timeoutPromise,
+  ]);
+}
+
+/**
+ * Wait for network to become idle, with a short max timeout.
+ * PQ pages may have persistent connections (long-polling, WebSocket)
+ * that prevent networkidle from ever resolving. This wrapper ensures
+ * we don't block the test for more than `maxMs` milliseconds.
+ */
+export async function waitForNetworkIdle(page: Page, maxMs = 5_000) {
+  await Promise.race([
+    page.waitForLoadState('networkidle').catch(() => {}),
+    page.waitForTimeout(maxMs),
+  ]);
+}
+
+/**
+ * Combined PQ page-ready wait — replaces the sequential triple-wait chain:
+ *   waitForNetworkIdle(10s) → dismissWhatsNewModal(3s) → waitForAngular(15s) → dismissWhatsNewModal(3s)
+ * with a parallel wait + single modal dismiss:
+ *   Promise.all(networkIdle(5s), angular(8s)) → dismissWhatsNewModal
+ *
+ * Worst-case: ~8s (max of parallel waits) + 3s modal = ~11s vs ~31s sequential.
+ * Typical: 2-4s total.
+ */
+export async function waitForPQReady(page: Page) {
+  await Promise.all([
+    waitForNetworkIdle(page, 5_000),
+    waitForAngular(page, 8_000),
+  ]);
+  await dismissWhatsNewModal(page);
+}
+
+/**
+ * Dismiss the "All Apps" overlay that may appear on IntellaQuest modules.
+ * The overlay is a blurred blue backdrop with module links that blocks all content.
+ * Tries: Escape key → JS removal of overlay elements.
+ */
+export async function dismissAllAppsOverlay(page: Page) {
+  // Check if the overlay is present (blurred backdrop)
+  const hasOverlay = await page.evaluate(() => {
+    const body = document.body;
+    const style = window.getComputedStyle(body);
+    // The overlay applies filter: blur() or adds a backdrop element
+    const isBlurred = style.filter?.includes('blur') || style.webkitFilter?.includes('blur');
+    const hasBackdrop = !!document.querySelector(
+      '.page-header-menu-apps-wrap, [class*="all-apps-overlay"], ' +
+      '.blur-overlay, [class*="app-overlay"], .page-header-menu.in',
+    );
+    return isBlurred || hasBackdrop;
+  }).catch(() => false);
+
+  if (!hasOverlay) return;
+
+  // Strategy 1: Press Escape
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(500);
+
+  // Strategy 2: Remove overlay via JS
+  await page.evaluate(() => {
+    // Remove any overlay/backdrop elements
+    const selectors = [
+      '.page-header-menu-apps-wrap',
+      '[class*="all-apps-overlay"]',
+      '.blur-overlay',
+      '.page-header-menu.in',
+    ];
+    for (const sel of selectors) {
+      document.querySelectorAll(sel).forEach(el => {
+        (el as HTMLElement).style.display = 'none';
+      });
+    }
+    // Remove blur from body
+    document.body.style.filter = 'none';
+    document.body.style.webkitFilter = 'none';
+    document.body.classList.remove('modal-open');
+  }).catch(() => {});
+}
+
+/**
+ * Stable click: waits for visibility, AngularJS stability, and enabled state
+ * before clicking. Prevents clicking elements before Angular finishes rendering.
+ *
+ *   visible → Angular stable → enabled → click
+ */
+export async function stableClick(page: Page, locator: Locator, timeout = 10_000) {
+  await expect(locator).toBeVisible({ timeout });
+  await waitForAngular(page);
+  await expect(locator).toBeEnabled({ timeout: 5_000 });
+  await locator.click();
+}

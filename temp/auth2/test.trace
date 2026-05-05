@@ -1,0 +1,55 @@
+{"version":8,"type":"context-options","origin":"testRunner","browserName":"","playwrightVersion":"1.58.2","options":{},"platform":"win32","wallTime":1777273557992,"monotonicTime":70781.977,"sdkLanguage":"javascript"}
+{"type":"before","callId":"hook@1","stepId":"hook@1","startTime":70786.011,"class":"Test","method":"hook","title":"Before Hooks","params":{},"stack":[]}
+{"type":"before","callId":"fixture@30","stepId":"fixture@30","parentId":"hook@1","startTime":70797.148,"class":"Test","method":"fixture","title":"Fixture \"browser\"","params":{},"stack":[]}
+{"type":"before","callId":"pw:api@31","stepId":"pw:api@31","parentId":"fixture@30","startTime":70801.695,"class":"Test","method":"pw:api","title":"Launch browser","params":{"handleSIGINT":"false","tracesDir":"C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\test-results\\.playwright-artifacts-2\\traces","headless":"true","ignoreDefaultArgs":"undefined","ignoreAllDefaultArgs":"false","env":"undefined","timeout":"180000"},"stack":[]}
+{"type":"after","callId":"pw:api@31","endTime":70946.746,"annotations":[]}
+{"type":"after","callId":"fixture@30","endTime":70946.986,"annotations":[]}
+{"type":"before","callId":"fixture@34","stepId":"fixture@34","parentId":"hook@1","startTime":70949.953,"class":"Test","method":"fixture","title":"Fixture \"context\"","params":{},"stack":[]}
+{"type":"before","callId":"pw:api@35","stepId":"pw:api@35","parentId":"fixture@34","startTime":70953.688,"class":"Test","method":"pw:api","title":"Create context","params":{"selectorEngines":"[]","testIdAttributeName":"data-testid","acceptDownloads":"accept","bypassCSP":"false","colorScheme":"light","hasTouch":"false","ignoreHTTPSErrors":"true","isMobile":"false","javaScriptEnabled":"true","locale":"en-US","offline":"false","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.7632.6 Safari/537.36","viewport":"Object","baseURL":"https://qa-auto.intellaquest.com","serviceWorkers":"allow","noDefaultViewport":"false","extraHTTPHeaders":"undefined","storageState":"undefined","reducedMotion":"undefined","forcedColors":"undefined","contrast":"undefined","clientCertificates":"undefined"},"stack":[]}
+{"type":"after","callId":"pw:api@35","endTime":70965.324,"annotations":[]}
+{"type":"after","callId":"fixture@34","endTime":70973.28,"annotations":[]}
+{"type":"before","callId":"fixture@36","stepId":"fixture@36","parentId":"hook@1","startTime":70974.151,"class":"Test","method":"fixture","title":"Fixture \"page\"","params":{},"stack":[]}
+{"type":"before","callId":"pw:api@37","stepId":"pw:api@37","parentId":"fixture@36","startTime":70976.723,"class":"Test","method":"pw:api","title":"Create page","params":{},"stack":[]}
+{"type":"after","callId":"pw:api@37","endTime":71071.972,"annotations":[]}
+{"type":"after","callId":"fixture@36","endTime":71072.086,"annotations":[]}
+{"type":"after","callId":"hook@1","endTime":71072.182,"annotations":[]}
+{"type":"before","callId":"pw:api@38","stepId":"pw:api@38","startTime":71075.057,"class":"Test","method":"pw:api","title":"Navigate to \"/docuquest/sites/qa-auto/dashboard\"","params":{"url":"/docuquest/sites/qa-auto/dashboard","waitUntil":"domcontentloaded","timeout":"60000"},"stack":[{"file":"C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts","line":52,"column":18}]}
+{"type":"after","callId":"pw:api@38","endTime":126390.766,"annotations":[]}
+{"type":"before","callId":"pw:api@39","stepId":"pw:api@39","startTime":126393.812,"class":"Test","method":"pw:api","title":"Wait for load state \"load\"","params":{"info":"Object"},"stack":[{"file":"C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts","line":55,"column":18}]}
+{"type":"after","callId":"pw:api@39","endTime":126394.874,"annotations":[]}
+{"type":"before","callId":"pw:api@40","stepId":"pw:api@40","startTime":126397.472,"class":"Test","method":"pw:api","title":"Wait for load state \"load\"","params":{"info":"Object"},"stack":[{"file":"C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts","line":60,"column":20}]}
+{"type":"after","callId":"pw:api@40","endTime":126397.834,"annotations":[]}
+{"type":"before","callId":"pw:api@41","stepId":"pw:api@41","startTime":126399.102,"class":"Test","method":"pw:api","title":"Wait for load state \"domcontentloaded\"","params":{"info":"Object"},"stack":[{"file":"C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts","line":61,"column":20}]}
+{"type":"after","callId":"pw:api@41","endTime":126399.323,"annotations":[]}
+{"type":"before","callId":"pw:api@42","stepId":"pw:api@42","startTime":126405.212,"class":"Test","method":"pw:api","title":"Wait for selector locator('#userName')","params":{"selector":"#userName","strict":"true","omitReturnValue":"true","state":"visible","timeout":"15000"},"stack":[{"file":"C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts","line":20,"column":23,"function":"fillLoginForm"}]}
+{"type":"error","message":"\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m","stack":[]}
+{"type":"before","callId":"hook@43","stepId":"hook@43","startTime":130964.717,"class":"Test","method":"hook","title":"After Hooks","params":{},"stack":[]}
+{"type":"before","callId":"fixture@44","stepId":"fixture@44","parentId":"hook@43","startTime":131026.489,"class":"Test","method":"fixture","title":"Fixture \"page\"","params":{},"stack":[]}
+{"type":"after","callId":"fixture@44","endTime":131026.648,"annotations":[]}
+{"type":"before","callId":"fixture@45","stepId":"fixture@45","parentId":"hook@43","startTime":131026.927,"class":"Test","method":"fixture","title":"Fixture \"context\"","params":{},"stack":[]}
+{"type":"before","callId":"pw:api@46","stepId":"pw:api@46","parentId":"fixture@45","startTime":131128.959,"class":"Test","method":"pw:api","title":"Close context","params":{"reason":"Test timeout of 60000ms exceeded."},"stack":[]}
+{"type":"after","callId":"pw:api@42","endTime":131147.071,"annotations":[],"error":{"name":"","message":"Error: locator.waitFor: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#userName') to be visible\u001b[22m\n","stack":"Error: locator.waitFor: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#userName') to be visible\u001b[22m\n\n    at fillLoginForm (C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts:20:23)\n    at C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts:73:15"}}
+{"type":"stdout","timestamp":131147.642,"text":"[auth-setup] Attempt 1 failed, retrying...\n"}
+{"type":"before","callId":"pw:api@47","stepId":"pw:api@47","parentId":"fixture@45","startTime":131149.709,"class":"Test","method":"pw:api","title":"Clear cookies","params":{"name":"undefined","nameRegexSource":"undefined","nameRegexFlags":"undefined","domain":"undefined","domainRegexSource":"undefined","domainRegexFlags":"undefined","path":"undefined","pathRegexSource":"undefined","pathRegexFlags":"undefined"},"stack":[{"file":"C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts","line":85,"column":28}],"group":"configuration"}
+{"type":"after","callId":"pw:api@46","endTime":131155.156,"annotations":[]}
+{"type":"after","callId":"fixture@45","endTime":131155.293,"annotations":[]}
+{"type":"before","callId":"fixture@52","stepId":"fixture@52","parentId":"hook@43","startTime":131159.044,"class":"Test","method":"fixture","title":"Fixture \"baseURL\"","params":{},"stack":[{"file":"project#auth-setup","line":1,"column":1}],"group":"configuration"}
+{"type":"after","callId":"fixture@52","endTime":131159.091,"annotations":[]}
+{"type":"before","callId":"fixture@53","stepId":"fixture@53","parentId":"hook@43","startTime":131159.4,"class":"Test","method":"fixture","title":"Fixture \"userAgent\"","params":{},"stack":[{"file":"project#auth-setup","line":1,"column":1}],"group":"configuration"}
+{"type":"after","callId":"fixture@53","endTime":131159.426,"annotations":[]}
+{"type":"before","callId":"fixture@63","stepId":"fixture@63","parentId":"hook@43","startTime":131164.172,"class":"Test","method":"fixture","title":"Fixture \"ignoreHTTPSErrors\"","params":{},"stack":[{"file":"project#auth-setup","line":1,"column":1}],"group":"configuration"}
+{"type":"after","callId":"fixture@63","endTime":131164.227,"annotations":[]}
+{"type":"before","callId":"fixture@76","stepId":"fixture@76","parentId":"hook@43","startTime":131171.472,"class":"Test","method":"fixture","title":"Fixture \"navigationTimeout\"","params":{},"stack":[{"file":"project#auth-setup","line":1,"column":1}],"group":"configuration"}
+{"type":"after","callId":"fixture@76","endTime":131171.504,"annotations":[]}
+{"type":"before","callId":"fixture@77","stepId":"fixture@77","parentId":"hook@43","startTime":131171.781,"class":"Test","method":"fixture","title":"Fixture \"actionTimeout\"","params":{},"stack":[{"file":"project#auth-setup","line":1,"column":1}],"group":"configuration"}
+{"type":"after","callId":"fixture@77","endTime":131171.803,"annotations":[]}
+{"type":"after","callId":"hook@43","endTime":131172.259,"attachments":[{"name":"screenshot","contentType":"image/png","sha1":"7a33d5db6370b6de345e990751aa1f1da65ad675"}],"annotations":[]}
+{"type":"before","callId":"hook@78","stepId":"hook@78","startTime":131172.87,"class":"Test","method":"hook","title":"Worker Cleanup","params":{},"stack":[]}
+{"type":"before","callId":"fixture@81","stepId":"fixture@81","parentId":"hook@78","startTime":131174.234,"class":"Test","method":"fixture","title":"Fixture \"video\"","params":{},"stack":[{"file":"project#auth-setup","line":1,"column":1}],"group":"configuration"}
+{"type":"after","callId":"fixture@81","endTime":131174.257,"annotations":[]}
+{"type":"before","callId":"fixture@82","stepId":"fixture@82","parentId":"hook@78","startTime":131174.602,"class":"Test","method":"fixture","title":"Fixture \"browser\"","params":{},"stack":[]}
+{"type":"error","message":"Error: browserContext.clearCookies: Target page, context or browser has been closed","stack":[{"file":"C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\tests\\setup\\auth.setup.ts","line":85,"column":28}]}
+{"type":"after","callId":"fixture@82","endTime":131276.235,"annotations":[]}
+{"type":"before","callId":"fixture@87","stepId":"fixture@87","parentId":"hook@78","startTime":131278.135,"class":"Test","method":"fixture","title":"Fixture \"screenshot\"","params":{},"stack":[{"file":"project#auth-setup","line":1,"column":1}],"group":"configuration"}
+{"type":"after","callId":"fixture@87","endTime":131278.164,"annotations":[]}
+{"type":"after","callId":"hook@78","endTime":131280.02,"annotations":[]}

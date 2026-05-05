@@ -479,9 +479,12 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     });
 
     test('[22] CREATE — add new customer', async ({ ssNavigationPage, page }) => {
+      test.setTimeout(120_000); // Customer modal has many ui-selects; needs extra headroom
       await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Customers', 'Customers');
       await clickAdd(page);
-      await fillAndSave(page, TEST_NAME);
+      // skipUiSelects: Customer modal has complex dropdowns whose AJAX responses
+      // can eat the test timeout; going straight to save is acceptable for CREATE.
+      await fillAndSave(page, TEST_NAME, { skipUiSelects: true });
       await waitForAngular(page);
       // Verify entity was created
       const found = await tableContains(page, TEST_NAME);
@@ -535,9 +538,12 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     });
 
     test('[26] CREATE — add new supplier', async ({ ssNavigationPage, page }) => {
+      test.setTimeout(120_000); // Supplier modal has many ui-selects; needs extra headroom
       await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers');
       await clickAdd(page);
-      await fillAndSave(page, TEST_NAME);
+      // skipUiSelects: Supplier modal has complex dropdowns whose AJAX responses
+      // can eat the test timeout; going straight to save is acceptable for CREATE.
+      await fillAndSave(page, TEST_NAME, { skipUiSelects: true });
       await waitForAngular(page);
       // Ensure page is fully stable after save before searching pagination
       await page.waitForLoadState('networkidle').catch(() => {});

@@ -8,7 +8,10 @@
       "Glob(*)",
       "Grep(*)",
       "Agent(*)",
-      "Skill(*)"
+      "Skill(*)",
+      "Bash(grep -E --line-buffered \"✘|flaky|did not run|passed \\\\\\(|failed\\\\s*$\")",
+      "PowerShell(Stop-Process *)",
+      "PowerShell(Get-CimInstance *)"
     ]
   }
 }

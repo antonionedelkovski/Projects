@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+
+    <title>IntellaQuest</title>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="/css/normalize.css" />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link href="/css/all.css" rel="stylesheet">
+</head>
+<body>
+    
+
+
+<style scoped>
+    @media (max-width:1199px) {
+        .login-page {
+            flex-flow: column;
+            background: #032137;
+            height: auto
+        }
+    }
+
+    @media (max-width:1199px) and (min-width:768px) {
+        .login-page {
+            background: #032137;
+        }
+    }
+
+    @media (min-width:1200px) {
+        .login-page {
+            background: #032137;
+        }
+
+            .login-page .portal-bg:before {
+                -webkit-mask-image: -webkit-gradient(linear, left top, left bottom, color-stop(60%, rgba(0,0,0,1)), color-stop(45%, rgba(0,0,0,0.5)),color-stop(20%, rgba(0,0,0,0)) );
+                background-image: url( https://qa-autosso.intellaquest.com/app-image );
+            }
+
+            .login-page .portal-bg {
+                background: #032137;
+            }
+
+                .login-page .portal-bg:after {
+                    content: "";
+                    display: block;
+                    width: calc(100% + 80px);
+                    position: absolute;
+                    height: 40%;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    background: -moz-linear-gradient(top, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 100%); /* FF3.6-15 */
+                    background: -webkit-linear-gradient(top, rgba(0,0,0,0.25) 0%,rgba(0,0,0,0) 100%); /* Chrome10-25,Safari5.1-6 */
+                    background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%,rgba(0,0,0,0) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+                }
+    }
+
+    .password-eye {
+        float: right;
+        margin-top: -25px;
+        margin-right: 10px;
+        cursor: pointer;
+        position: relative;
+    }
+</style>
+
+
+<div class="login-page">
+    <div class="portal-bg">
+        <div class="portal-bg_content">
+            <h1>Welcome to IntellaQuest Quality Management System</h1>
+            <p class="hidden-xs">A system that provides centralized and secure communication on documentation, problem reporting, PPAP management, audits and much more.</p>
+        </div>
+    </div>
+    <div class="portal-login-form">
+        <div class="form-wrapper">
+            <div class="top-part">
+                <div class="login-alert-wrapper" style="display: none ">
+                    <div class="toast-icon toast-danger
+                        hide ">
+                        <i class="fa-regular fa-exclamation-triangle"></i>
+                        <p>
+                            The username and/or password you entered are not correct. Please check your credentials and try again.
+                        </p>
+                    </div>
+                    <div class="toast-icon toast-danger
+                        hide ">
+                        <i class="fa-regular fa-exclamation-triangle"></i>
+                        <p>
+                            Your account has been locked. Please reset your password to unlock it.
+                        </p>
+                    </div>
+                </div>
+                <div class="logo-part">
+                    <img src="https://qa-autosso.intellaquest.com/app-logo" alt="logo" />
+                </div>
+            </div>
+            <div class="form-cont">
+                <h2 class="text-center">Login</h2>
+
+                    <div class="form-group">
+                        <div class="login-providers-wrapper">
+                                <a class="external-login-link" href="/External/Challenge?scheme=aad&amp;returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0">
+                                        <span class="provider-icon">
+                                            <img src="/img/provider-icons/microsoft-icon.svg" />
+                                        </span>
+                                    Sign in with Office 365
+                                </a>
+                        </div>
+                    </div>
+
+                    <div class="login-separator text-center">
+                        <span class="line"></span>
+                        <h6>or sign in with username</h6>
+                        <span class="line"></span>
+                    </div>
+
+                    <form action="" method="post">
+                        <input type="hidden" data-val="true" data-val-required="The ReturnUrl field is required." id="ReturnUrl" name="ReturnUrl" value="/connect/authorize/callback?client_id=web_intellaquest&amp;redirect_uri=https%3A%2F%2Fqa-auto.intellaquest.com%2Fsignin-oidc&amp;response_type=code&amp;scope=openid%20profile%20web_intellaquest%20offline_access%20email&amp;code_challenge=iFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY&amp;code_challenge_method=S256&amp;response_mode=form_post&amp;nonce=639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5&amp;state=CfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w&amp;x-client-SKU=ID_NET9_0&amp;x-client-ver=8.6.1.0" />
+                        <div class="form-group">
+                            <label for="Username">Username</label>
+                            <input class="form-control" id="userName" name="Username" autofocus type="text" data-val="true" data-val-required="Please enter a username" value="">
+                            <span class="help-block text-danger field-validation-valid" data-valmsg-for="Username" data-valmsg-replace="true"></span>
+
+                        </div>
+                        <div class="form-group">
+                            <label for="Password">Password</label>
+                            <div class="password-input">
+                                <input class="form-control" type="password" id="id_password" name="Password" autocomplete="off" data-val="true" data-val-required="Please enter a password">
+                                <i toggle="#id_password" class="toggle-password d-inline-block password-eye fa-light fa-eye" title="Show password"></i>
+                                <span class="help-block text-danger field-validation-valid" data-valmsg-for="Password" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="form-group has-error two-columns">
+                            <div class="simple-checkbox">
+                                <input class="form-control" type="checkbox" data-val="true" data-val-required="The RememberLogin field is required." id="RememberLogin" name="RememberLogin" value="true"><label>Remember me</label>
+                            </div>
+                            <a tabindex="-1" href="/ResetPassword?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0">Forgot password?</a>
+                        </div>
+                        <button name="button" class="btn btn-block btn-default btn-default-blue" value="login">Login</button>
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8M9yWgK_wRhPkhMQqMjOQ-cM0GLBuUcZRAo7QPqIgc6u1beFKKicZhd_5W99hGS-9Wk01VVprH8fwOHnvXJV_57bUC_68WuPyRZbnVf4vE5NGL3jIWeykb90vUux20lDe0Zanv6_q5ihp5iZUoqxX34" /><input name="RememberLogin" type="hidden" value="false"></form>
+
+                <div class="text-center">
+                    <small class="disclaimer">If you have any trouble logging in or you don't know your credentials, please contact the administrator in your organization.</small>
+                </div>
+                
+                    <div class="links-wrapper">
+                    </div>
+            </div>
+            <div class="terms">
+                <a href="/Account/Terms?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0">Terms</a>
+                <a href="/Account/Privacy?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0">Privacy</a>
+                <div>
+                    <label>Language:</label>
+                    <div class="dropdown language-dropdown pull-right">
+                        <button id="dLabel" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            English (US)
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="dLabel">
+                                    <li class="active"><a>English (US)</a></li>
+                                    <li><a href="/Account/ChangeLanguage?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0&amp;langId=ee21d1dd-ee14-e511-9e85-00155d01aa05">Espa&#xF1;ol (ES)</a></li>
+                                    <li><a href="/Account/ChangeLanguage?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0&amp;langId=c9e890bc-ecba-40c6-b920-48394d187c4f">&#x4E2D;&#x6587; (CN)</a></li>
+                                    <li><a href="/Account/ChangeLanguage?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0&amp;langId=1e726a32-ec8e-48cd-9be9-a1f6b548ee72">Italiano (IT)</a></li>
+                                    <li><a href="/Account/ChangeLanguage?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0&amp;langId=dd7464ae-cc7c-4ecb-befc-b4398c61019d">Deutsch (DE)</a></li>
+                                    <li><a href="/Account/ChangeLanguage?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0&amp;langId=dec342c6-ba03-4470-8158-d7333b3d89bd">Fran&#xE7;ais (FR)</a></li>
+                                    <li><a href="/Account/ChangeLanguage?returnUrl=%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dweb_intellaquest%26redirect_uri%3Dhttps%253A%252F%252Fqa-auto.intellaquest.com%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520web_intellaquest%2520offline_access%2520email%26code_challenge%3DiFr-gmoJDXfUaA5YV9f0Km4cZJ-Ab9RMXG0lJ9EkKSY%26code_challenge_method%3DS256%26response_mode%3Dform_post%26nonce%3D639125524999679125.MDlmZDAwNDktNWZiZS00MjU0LThjYmQtMGVkODRjMjIzNGQ5M2Q4MGY3ZGMtNmFlNC00YjUzLWFlNTgtODEzNGVmMGU5NmU5%26state%3DCfDJ8H0ruE9hxT1JnX6u40Af41V1RVjR57pirwrLDgKu0pqyelFPgFDXxeh6QV9nhcpnWH4ibvwPSdp24ifrBEmU7FaETTZkYUpkGh7DdLCuBY_Uj9b0dp7NgwBOTJf35SusODJ1Y_Sl6pNZOnr9Xt3t7yEWDBRCJZL0diPhbUhW3Wuk229SbTq_WTjfdxFdIOw3-24_mZB5Lq7c6spvmB8tXWx8sJXeqD1_Nwexh_3DzDRxZPqTjeCmO94dG-mCzF7pOQ52N8g5nsu5JzyyNkjPebP2yzIx3vpnA4rYxuLnNTXD10BTqRbKN4oNAJIuo_3fshsFnHTtRqXeG2meW2-9AOstETXT7Jyb_tsLcVg4yv2MQ0W0ir5esj53S4L6ieeCOA85iuD7JVAb4lPBtCU_zuTms_7Q795IQZTg3eDkQRlR6Wum2ld0ABDZwG1rzuBg2w%26x-client-SKU%3DID_NET9_0%26x-client-ver%3D8.6.1.0&amp;langId=1ed218ba-a1f7-498f-8973-f44d1c573a36">&#x65E5;&#x672C;&#x8A9E; (JA)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="login-footer">
+    <p class="legal">2015-2026 CONFIDENTIAL: For licensed users only. Presenting or sharing any part of this IntellaQuest Software, with parties external to your organization, is expressly prohibited, except for the purposes of presenting data to external auditors and Customers.</p>
+    <p class="created-by">Created by <a href="https://intellaquest.com/" target="_blank">IntellaQuest</a></p>
+</footer>
+
+
+
+
+    <script src="/lib/jquery/dist/jquery.slim.min.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="/js/site.js"></script>
+
+
+    
+</body>
+</html>

@@ -800,56 +800,523 @@ export class UploadModalComponent {
             formState.buttons.some((b) => /Add stage/i.test(b)) &&
             formState.buttons.some((b) => /Request Approval/i.test(b));
           if (isApprovalConfirmation) {
-            // Approvers on qa-auto's CONFIRMATION step is a TYPEAHEAD text
-            // input (not a .ui-select-container). Find the input scoped to the
-            // "Stage # N" section's "Approvers *" label, focus it, type the
-            // admin user (isoadmin), wait for the dropdown, then click the
-            // first matching choice.
-            const approverInputName = await page.evaluate(() => {
-              const modal = document.querySelector('.modal.in, .modal.show');
-              if (!modal) return '';
-              // Find label whose text begins with "Approvers"
-              const labels = Array.from(modal.querySelectorAll('label, .control-label, .field-label, span, div'));
-              const approverLabel = labels.find((l) => {
-                const ownText = Array.from(l.childNodes)
-                  .filter((n) => n.nodeType === Node.TEXT_NODE)
-                  .map((n) => n.textContent ?? '')
-                  .join('').trim();
-                return /^Approvers?\b/i.test(ownText) && ownText.length < 60;
-              });
-              if (!approverLabel) return '';
-              // Search forward in DOM for the next visible text/search input.
-              const root = approverLabel.parentElement?.parentElement ?? approverLabel.parentElement;
-              if (!root) return '';
-              const inputs = Array.from(root.querySelectorAll<HTMLInputElement>(
-                'input[type="text"]:not([readonly]):not([disabled]), input[type="search"]:not([readonly]):not([disabled])',
-              ));
-              const target = inputs.find((i) => i.offsetParent !== null && !i.classList.contains('ui-select-focusser'));
-              if (!target) return '';
-              target.focus();
-              target.scrollIntoView({ block: 'center' });
-              return target.getAttribute('name') ?? target.id ?? 'approver-input';
-            });
-            if (approverInputName) {
-              fs2.appendFileSync('.test-data/wizard-debug.log',
-                `${new Date().toISOString()} step=${step} found approver input "${approverInputName}"\n`);
-              await page.keyboard.type(process.env.DQ_ADMIN_USERNAME ?? 'isoadmin', { delay: 50 });
-              await page.waitForTimeout(1_500);
-              const choicePicked = await page.evaluate(() => {
-                // ng-tags-input renders suggestions as .suggestion-list .suggestion-item or similar.
-                const candidates = Array.from(document.querySelectorAll(
-                  '.suggestion-item, .suggestion-list li, .typeahead .dropdown-menu li, .ui-select-choices-row, [role="option"]',
-                ));
-                const visible = candidates.find((c) => (c as HTMLElement).offsetParent);
-                if (visible) {
-                  (visible as HTMLElement).click();
-                  return true;
+            // qa-auto's Approvers picker is a .ui-select-container that's
+            // empty/pristine at the approval-confirmation step. Use Playwright
+            // Locators with auto-waiting (more reliable than page.evaluate).
+            const emptyApproverPicker = this.activeModal.locator(
+              '.ui-select-container.ng-empty:visible',
+            ).first();
+            const pickerVisible = await emptyApproverPicker.isVisible().catch(() => false);
+            const approverFillResult: { found: boolean; reason: string; name?: string } = pickerVisible
+              ? { found: true, reason: 'ui-select-container-locator' }
+              : { found: false, reason: 'no empty/pristine ui-select-container' };
+
+            if (pickerVisible) {
+              await emptyApproverPicker.scrollIntoViewIfNeeded().catch(() => {});
+              // Click the toggle to open the dropdown.
+              const toggle = emptyApproverPicker.locator('.ui-select-toggle, .ui-select-match').first();
+              await toggle.click({ force: true }).catch(() => emptyApproverPicker.click({ force: true }));
+              await page.waitForTimeout(800);
+            }
+
+            fs2.appendFileSync('.test-data/wizard-debug.log',
+              `${new Date().toISOString()} step=${step} approver-fill: ${JSON.stringify(approverFillResult)}\n`);
+
+            if (approverFillResult.found) {
+              // The Approvers picker excludes the currently logged-in user — you can't be
+              // your own approver. The data-seed flow is logged in as DQ_USERNAME, so we
+              // search for the OTHER admin (`automation_admin`). Hard-coded because both
+              // DQ_USERNAME and DQ_ADMIN_USERNAME may resolve to the same value (`isoadmin`)
+              // in some envs, making "the other admin" non-derivable from env vars alone.
+              // Mirrors the rule in configure-approval-workflow.setup.ts.
+              const adminUser = 'automation_admin';
+
+              // Type the search term and pick the highlighted choice via Enter.
+              // qa-auto's <DQ-RECORD-ADMINISTRATOR-PICKER-MULTIPLE> uses a custom item
+              // shape ({IsGroup, Personel, Group}) and the picker's $select.items array
+              // is empty by the time any scope-walk runs. So we drive the keyboard:
+              // ui-select highlights the first match (.ui-select-choices-row.active)
+              // and Enter confirms — no scope manipulation needed.
+              const searchInput = page.locator('.ui-select-search:visible').first();
+              const hasSearch = await searchInput.isVisible({ timeout: 2_000 }).catch(() => false);
+              let enterCommitted = false;
+              if (hasSearch) {
+                await searchInput.fill(adminUser);
+                // Wait for an active highlight row to appear (the typeahead's first match).
+                const activeRow = page.locator('.ui-select-choices-row.active:visible').first();
+                const activeReady = await activeRow.waitFor({ state: 'visible', timeout: 5_000 })
+                  .then(() => true).catch(() => false);
+                if (activeReady) {
+                  // Canonical ui-select keyboard flow: ArrowDown to ensure the
+                  // first match is the "active" row (defensive — ui-select
+                  // usually auto-highlights, but can lose it on re-render),
+                  // then Enter to select it, then Tab to blur the search input
+                  // (this triggers the directive's ng-change/ng-blur handlers
+                  // which propagate the selection up to the form's ng-model).
+                  await searchInput.press('ArrowDown');
+                  await page.waitForTimeout(150);
+                  await searchInput.press('Enter');
+                  await page.waitForTimeout(300);
+                  await searchInput.press('Tab');
+                  fs2.appendFileSync('.test-data/wizard-debug.log',
+                    `${new Date().toISOString()} step=${step} approver enter-key: ArrowDown+Enter+Tab on active row\n`);
+                  await page.waitForTimeout(500);
+
+                  // Belt + suspenders: dispatch a synthetic 'change' DOM event
+                  // on the picker container in case the custom directive uses
+                  // ng-change to sync to the outer form model.
+                  await page.evaluate(() => {
+                    const containers = document.querySelectorAll('.ui-select-container.ui-select-multiple');
+                    for (const c of containers) {
+                      if (!(c as HTMLElement).offsetParent) continue;
+                      c.dispatchEvent(new Event('change', { bubbles: true }));
+                      // Also dispatch input on any matched item input — some forms watch this.
+                      const inp = c.querySelector('input');
+                      if (inp) inp.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                  });
+                  await page.waitForTimeout(500);
+
+                  // Click on a neutral element well outside the picker (modal
+                  // heading) to fully blur the search input and trigger any
+                  // pending digest. The modal-body click in the legacy path was
+                  // sometimes inside the picker scope and didn't blur it.
+                  const heading = this.activeModal.locator('.modal-header').first();
+                  await heading.click({ position: { x: 5, y: 5 }, force: true })
+                    .catch(() => {});
+                  await page.waitForTimeout(500);
+
+                  // Verify against the visible "selected" tags shown in the picker match area.
+                  const tagCount = await this.activeModal
+                    .locator('.ui-select-multiple .ui-select-match-item:visible, .ui-select-match .ui-select-match-item:visible')
+                    .count().catch(() => 0);
+                  enterCommitted = tagCount > 0;
+                  fs2.appendFileSync('.test-data/wizard-debug.log',
+                    `${new Date().toISOString()} step=${step} approver enter-verify: tagCount=${tagCount}\n`);
                 }
-                return false;
+              }
+              if (enterCommitted) {
+                fs2.appendFileSync('.test-data/wizard-debug.log',
+                  `${new Date().toISOString()} step=${step} approver scope-write: ${JSON.stringify({ ok: true, reason: 'committed via Enter key on active row' })}\n`);
+              }
+
+              // If the Enter-key path didn't commit, fall back to scope-graph manipulation.
+              // (Path retained for environments where the keyboard interaction races against
+              // an empty typeahead.)
+              const writeResult = enterCommitted
+                ? { ok: true, reason: 'already committed via Enter' }
+                : await page.evaluate((searchTerm: string) => {
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                const ng = (window as any).angular;
+                const modal = document.querySelector('.modal.in, .modal.show');
+                if (!ng || !modal) return { ok: false, reason: 'no angular or modal' };
+
+                // 1. Get $rootScope via the injector — this works even when
+                //    debugInfoEnabled is false. Walk the scope graph from the root
+                //    to collect every scope that has a $select controller.
+                let $rootScope: { $$childHead?: unknown; $apply?: (fn?: () => void) => void } | null = null;
+                try {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  $rootScope = ng.element(document.body).injector().get('$rootScope') as any;
+                } catch {
+                  return { ok: false, reason: 'could not get $rootScope from injector' };
+                }
+                if (!$rootScope) return { ok: false, reason: 'no $rootScope' };
+
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                type Scope = any;
+                const pickerScopes: Scope[] = [];
+                function walk(s: Scope) {
+                  if (!s) return;
+                  if (s.$select && typeof s.$select.select === 'function') {
+                    pickerScopes.push(s);
+                  }
+                  let c = s.$$childHead;
+                  while (c) { walk(c); c = c.$$nextSibling; }
+                }
+                walk($rootScope as Scope);
+                if (pickerScopes.length === 0) {
+                  return { ok: false, reason: 'no scope with $select found' };
+                }
+
+                // 2. Choose the picker that is currently OPEN (the dropdown the user
+                //    just typed into). If multiple are open, pick the one whose
+                //    $select.search matches our term (or first as fallback).
+                const lower = searchTerm.toLowerCase();
+                let target: Scope = null;
+                for (const s of pickerScopes) {
+                  const $sel = s.$select;
+                  if ($sel.open === true && typeof $sel.search === 'string'
+                      && $sel.search.toLowerCase().includes(lower)) {
+                    target = s; break;
+                  }
+                }
+                if (!target) {
+                  for (const s of pickerScopes) {
+                    if (s.$select.open === true) { target = s; break; }
+                  }
+                }
+                // Last fallback: any picker whose $select has populated items[]/refresh items
+                if (!target) {
+                  for (const s of pickerScopes) {
+                    const items = s.$select.items;
+                    if (Array.isArray(items) && items.length > 0) { target = s; break; }
+                  }
+                }
+                if (!target) {
+                  const summary = pickerScopes.slice(0, 5).map((s) => ({
+                    open: !!s.$select.open,
+                    search: s.$select.search ?? '(none)',
+                    items: Array.isArray(s.$select.items) ? s.$select.items.length : typeof s.$select.items,
+                    multiple: !!s.$select.multiple,
+                  }));
+                  return { ok: false, reason: `no suitable picker among ${pickerScopes.length}: ${JSON.stringify(summary)}` };
+                }
+
+                // 3. Find the matching item on the target picker. ui-select stores
+                //    the visible/filtered rows in $select.items; the unfiltered set
+                //    is in $select.parserResult.source or $select.refreshItems().
+                const itemSources: unknown[][] = [];
+                const $sel = target.$select;
+                if (Array.isArray($sel.items)) itemSources.push($sel.items as unknown[]);
+                if ($sel.parserResult && Array.isArray($sel.parserResult.source)) {
+                  itemSources.push($sel.parserResult.source as unknown[]);
+                }
+                if (Array.isArray($sel.choices)) itemSources.push($sel.choices as unknown[]);
+
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                let match: any = null;
+                for (const arr of itemSources) {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const m = arr.find((it: any) => {
+                    if (!it || typeof it !== 'object') return false;
+                    const o = it as Record<string, unknown>;
+                    const fields = [o.username, o.userName, o.name, o.userPrincipalName, o.displayName];
+                    return fields.some((f) => typeof f === 'string' && f.toLowerCase().includes(lower));
+                  });
+                  if (m) { match = m; break; }
+                }
+                if (!match) {
+                  // Dump the items so we can see why nothing matched.
+                  const sizes = itemSources.map((a) => a.length).join(',');
+                  const sample = itemSources.flat().slice(0, 5).map((it) => {
+                    if (!it || typeof it !== 'object') return String(it).slice(0, 60);
+                    const o = it as Record<string, unknown>;
+                    const keys = Object.keys(o).slice(0, 8).join(',');
+                    const named = String(o.name ?? o.username ?? o.userName ?? o.displayName ?? o.id ?? '?');
+                    return `{name:"${named.slice(0, 40)}",keys:[${keys}]}`;
+                  }).join(' | ');
+                  const pickers = pickerScopes.slice(0, 5).map((s) => ({
+                    open: !!s.$select.open,
+                    search: s.$select.search ?? '(none)',
+                    items: Array.isArray(s.$select.items) ? s.$select.items.length : typeof s.$select.items,
+                    multiple: !!s.$select.multiple,
+                  }));
+                  return { ok: false, reason: `no match for "${searchTerm}" across [${sizes}] items. pickers=${JSON.stringify(pickers)} sample=${sample}` };
+                }
+
+                // 4. Call $select.select() — same handler ng-click would invoke.
+                try {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  ((target.$select as any).select as (item: unknown, skipFocusser?: boolean) => void)(match, true);
+                  if (typeof $rootScope.$apply === 'function') $rootScope.$apply();
+                } catch (e) {
+                  return { ok: false, reason: `select() threw: ${String(e).slice(0, 100)}` };
+                }
+
+                const o = match as Record<string, unknown>;
+                const matchedName = String(o.name ?? o.username ?? o.userName ?? o.displayName ?? '<unknown>').slice(0, 60);
+                return { ok: true, reason: `selected via injector path: ${matchedName}` };
+              }, adminUser);
+
+              fs2.appendFileSync('.test-data/wizard-debug.log',
+                `${new Date().toISOString()} step=${step} approver scope-write: ${JSON.stringify(writeResult)}\n`);
+
+              // One-time diagnostic dump on first failure — gives us scope shape,
+              // items-array candidates, and the row->container chain so we can
+              // write a correct fix without trial-and-error.
+              if (!writeResult.ok) {
+                const diag = await page.evaluate((searchTerm: string) => {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const ng = (window as any).angular;
+                  const modal = document.querySelector('.modal.in, .modal.show');
+                  if (!modal) return { reason: 'no modal' };
+
+                  // Visibility helper
+                  function vis(el: Element): boolean {
+                    const e = el as HTMLElement;
+                    if (e.offsetParent !== null) return true;
+                    const r = e.getBoundingClientRect();
+                    return r.width > 0 && r.height > 0;
+                  }
+
+                  // Find any visible "row-like" element using all reasonable selectors
+                  const selectors = [
+                    '.ui-select-choices-row',
+                    '.ui-select-choices-row-inner',
+                    '[role="option"]',
+                    '.ui-select-choices li',
+                  ];
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const findings: any = { selectorsFound: {} };
+                  let sampleRow: Element | null = null;
+                  for (const sel of selectors) {
+                    const found = Array.from(modal.querySelectorAll(sel)).filter(vis);
+                    findings.selectorsFound[sel] = found.length;
+                    if (!sampleRow && found.length > 0) sampleRow = found[0];
+                  }
+
+                  // Dump sample row info if any
+                  if (sampleRow) {
+                    findings.sampleRowTag = sampleRow.tagName;
+                    findings.sampleRowClass = sampleRow.className;
+                    findings.sampleRowText = (sampleRow.textContent ?? '').trim().slice(0, 80);
+                    findings.sampleRowOuterHtmlLength = sampleRow.outerHTML.length;
+                    // Try .scope() at each ancestor up to the modal
+                    const chain: { tag: string; cls: string; hasScope: boolean; scopeKeys?: string[] }[] = [];
+                    let cur: Element | null = sampleRow;
+                    let hops = 0;
+                    while (cur && cur !== modal && hops < 12) {
+                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                      const sc = ng ? (ng.element(cur).scope() as any) : null;
+                      chain.push({
+                        tag: cur.tagName,
+                        cls: (cur.className || '').toString().slice(0, 60),
+                        hasScope: !!sc,
+                        scopeKeys: sc ? Object.keys(sc).filter(k => !k.startsWith('$$')).slice(0, 25) : undefined,
+                      });
+                      cur = cur.parentElement;
+                      hops++;
+                    }
+                    findings.ancestorChain = chain;
+                  }
+
+                  // Find the active picker container and dump $select shape
+                  const containers = Array.from(modal.querySelectorAll('.ui-select-container')).filter(vis);
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  findings.containers = containers.map((c, i) => {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    const s = ng ? (ng.element(c).scope() as any) : null;
+                    if (!s) return { i, hasScope: false };
+                    const $sel = s.$select;
+                    if (!$sel) return { i, hasScope: true, hasSelect: false, scopeKeys: Object.keys(s).filter(k => !k.startsWith('$$')).slice(0, 20) };
+                    const selectedRaw = $sel.selected;
+                    const selectedCount = Array.isArray(selectedRaw) ? selectedRaw.length : (selectedRaw ? 1 : 0);
+                    return {
+                      i,
+                      classes: c.className.slice(0, 60),
+                      open: !!$sel.open,
+                      multiple: !!$sel.multiple,
+                      selectedCount,
+                      search: $sel.search ?? '(undefined)',
+                      // Try every plausible items path
+                      items_len: Array.isArray($sel.items) ? $sel.items.length : (typeof $sel.items),
+                      choices_len: Array.isArray($sel.choices) ? $sel.choices.length : (typeof $sel.choices),
+                      allChoices_len: Array.isArray($sel.allChoices) ? $sel.allChoices.length : (typeof $sel.allChoices),
+                      parserResult_keys: $sel.parserResult ? Object.keys($sel.parserResult).slice(0, 10) : '(none)',
+                      $selectKeys: Object.keys($sel).filter(k => !k.startsWith('$$')).slice(0, 30),
+                      hasSelectMethod: typeof $sel.select === 'function',
+                    };
+                  });
+
+                  findings.searchTerm = searchTerm;
+                  findings.angularVersion = ng?.version?.full ?? '(no version)';
+                  findings.debugInfoEnabled = (() => {
+                    try {
+                      // angular debug info: when off, .scope() returns undefined for non-debug elements
+                      // but $rootScope.$$debugAvailable is a heuristic
+                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                      const root = ng?.element(document.body).injector?.()?.get?.('$rootScope') as any;
+                      return root ? '(rootScope retrieved)' : '(no rootScope)';
+                    } catch (e) {
+                      return `(err: ${String(e).slice(0, 50)})`;
+                    }
+                  })();
+                  return findings;
+                }, adminUser);
+                fs2.appendFileSync('.test-data/wizard-debug.log',
+                  `${new Date().toISOString()} step=${step} APPROVER-DIAG: ${JSON.stringify(diag)}\n`);
+              }
+
+              let clickedFirst = writeResult.ok;
+
+              // Fallback: if scope-write failed (e.g. items[] empty / search didn't trigger),
+              // try the legacy click path. This preserves behavior for forms whose typeahead
+              // works differently.
+              if (!clickedFirst) {
+                const choiceRow = page.locator(
+                  '.ui-select-choices-row:visible, [role="option"]:visible, ' +
+                  '.ui-select-choices .ui-select-choices-row-inner:visible',
+                ).first();
+                try {
+                  await choiceRow.waitFor({ state: 'visible', timeout: 5_000 });
+                  const rowText = await choiceRow.textContent().catch(() => '');
+                  await choiceRow.click({ force: true });
+                  clickedFirst = true;
+                  fs2.appendFileSync('.test-data/wizard-debug.log',
+                    `${new Date().toISOString()} step=${step} approver click-fallback: clicked="${(rowText ?? '').trim().slice(0, 60)}"\n`);
+                } catch {
+                  fs2.appendFileSync('.test-data/wizard-debug.log',
+                    `${new Date().toISOString()} step=${step} approver-no-rows: ${writeResult.reason ?? 'unknown'}\n`);
+                }
+
+                // Commit dance only after the click path — the scope-write already triggered
+                // $apply so it doesn't need this.
+                if (clickedFirst) {
+                  if (hasSearch && await searchInput.isVisible({ timeout: 1_000 }).catch(() => false)) {
+                    await searchInput.press('Tab').catch(() => {});
+                  }
+                  const modalBody = this.activeModal.locator('.modal-body').first();
+                  await modalBody.click({ position: { x: 5, y: 5 }, force: true }).catch(() => {});
+                  await page.waitForTimeout(500);
+                }
+              }
+              await page.waitForTimeout(800);
+
+              // Diagnostic check + AngularJS-scope rescue:
+              // Multi-select ui-select widgets often refuse to commit a selection from a
+              // synthetic click — the choice row click registers visually but $select.selected
+              // stays empty, so the form payload omits the approver and validation fails server-side.
+              // If our click didn't commit, fall back to writing directly into $select.selected
+              // via AngularJS scope + $apply. This bypasses the picker UI entirely and binds the
+              // approver into the form model the same way a real user click eventually would.
+              const preCheck = await page.evaluate(() => {
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                const ng = (window as any).angular;
+                const modal = document.querySelector('.modal.in, .modal.show');
+                if (!ng || !modal) return { selectedCount: 0 };
+                const containers = Array.from(modal.querySelectorAll('.ui-select-container'))
+                  .filter((el) => (el as HTMLElement).offsetParent !== null);
+                for (const c of containers) {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const scope = ng.element(c).scope() as any;
+                  const sel = scope?.$select?.selected;
+                  if (Array.isArray(sel) && sel.length > 0) return { selectedCount: sel.length };
+                  if (sel && !Array.isArray(sel)) return { selectedCount: 1 };
+                }
+                return { selectedCount: 0 };
+              });
+
+              if (preCheck.selectedCount === 0) {
+                fs2.appendFileSync('.test-data/wizard-debug.log',
+                  `${new Date().toISOString()} step=${step} approver-rescue: click did not commit, attempting scope-write\n`);
+
+                const rescueResult = await page.evaluate((searchTerm: string) => {
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const ng = (window as any).angular;
+                  const modal = document.querySelector('.modal.in, .modal.show');
+                  if (!ng || !modal) return { ok: false, reason: 'no angular or modal' };
+
+                  // Find the empty Approvers ui-select container.
+                  const containers = Array.from(modal.querySelectorAll('.ui-select-container'))
+                    .filter((el) => (el as HTMLElement).offsetParent !== null);
+                  let target: Element | null = null;
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  let targetScope: any = null;
+                  for (const c of containers) {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    const s = ng.element(c).scope() as any;
+                    const sel = s?.$select?.selected;
+                    const isEmpty = !sel || (Array.isArray(sel) && sel.length === 0);
+                    if (isEmpty && s?.$select?.items) {
+                      target = c;
+                      targetScope = s;
+                      break;
+                    }
+                  }
+                  if (!target || !targetScope) return { ok: false, reason: 'no empty container with items found' };
+
+                  const items: unknown[] = targetScope.$select.items ?? [];
+                  if (items.length === 0) return { ok: false, reason: 'items list is empty' };
+
+                  // Find an item whose username/userName/name matches our search term.
+                  const lower = searchTerm.toLowerCase();
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const match = items.find((it: any) => {
+                    if (!it || typeof it !== 'object') return false;
+                    const o = it as Record<string, unknown>;
+                    const fields = [o.username, o.userName, o.name, o.userPrincipalName, o.displayName];
+                    return fields.some((f) => typeof f === 'string' && f.toLowerCase().includes(lower));
+                  });
+                  if (!match) {
+                    const sample = items.slice(0, 3).map((it) => {
+                      if (!it || typeof it !== 'object') return String(it).slice(0, 40);
+                      const o = it as Record<string, unknown>;
+                      return JSON.stringify({ name: o.name, username: o.username, userName: o.userName }).slice(0, 80);
+                    }).join(' | ');
+                    return { ok: false, reason: `no match for "${searchTerm}" in ${items.length} items. Sample: ${sample}` };
+                  }
+
+                  // Commit by setting $select.selected then triggering AngularJS digest.
+                  if (Array.isArray(targetScope.$select.selected)) {
+                    targetScope.$select.selected.push(match);
+                  } else {
+                    targetScope.$select.selected = match;
+                  }
+                  // Close the dropdown so the wizard validator runs against the committed value.
+                  if (typeof targetScope.$select.close === 'function') {
+                    targetScope.$select.close();
+                  }
+                  targetScope.$apply();
+
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  const m = match as any;
+                  const matchedName = String(m.name ?? m.username ?? m.userName ?? '<unknown>').slice(0, 60);
+                  return { ok: true, reason: `committed via $apply: ${matchedName}` };
+                }, 'automation_admin');
+
+                fs2.appendFileSync('.test-data/wizard-debug.log',
+                  `${new Date().toISOString()} step=${step} approver-rescue: ${JSON.stringify(rescueResult)}\n`);
+                await page.waitForTimeout(500);
+              }
+
+              // Verify by inspecting the actual AngularJS model — NOT the ng-not-empty class.
+              // For multi-select, ng-not-empty can be set by typing in the search input even
+              // when the underlying selected[] array is still empty. We need to read the
+              // bound array directly.
+              const verified = await page.evaluate(() => {
+                const modal = document.querySelector('.modal.in, .modal.show');
+                if (!modal) return { committed: false, classes: '', selectedCount: 0, model: '' };
+                const containers = Array.from(modal.querySelectorAll('.ui-select-container'))
+                  .filter((el) => (el as HTMLElement).offsetParent !== null);
+                const ngNotEmpty = containers.find((c) => c.className.includes('ng-not-empty'));
+
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                const ng = (window as any).angular;
+                let selectedCount = 0;
+                let modelDump = '';
+                if (ng) {
+                  for (const c of containers) {
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    const scope = ng.element(c).scope() as any;
+                    const sel = scope?.$select?.selected;
+                    if (Array.isArray(sel) && sel.length > 0) {
+                      selectedCount = sel.length;
+                      modelDump = sel.map((s: unknown) => {
+                        if (s && typeof s === 'object') {
+                          const o = s as Record<string, unknown>;
+                          return String(o.name ?? o.username ?? o.userName ?? o.id ?? JSON.stringify(s).slice(0, 60));
+                        }
+                        return String(s);
+                      }).join(', ');
+                      break;
+                    } else if (sel && !Array.isArray(sel)) {
+                      selectedCount = 1;
+                      const o = sel as Record<string, unknown>;
+                      modelDump = String(o.name ?? o.username ?? o.userName ?? o.id ?? JSON.stringify(sel).slice(0, 60));
+                      break;
+                    }
+                  }
+                }
+                return {
+                  committed: selectedCount > 0,
+                  classes: ngNotEmpty?.className.slice(0, 80) ?? '(none ng-not-empty)',
+                  selectedCount,
+                  model: modelDump.slice(0, 120),
+                };
               });
               fs2.appendFileSync('.test-data/wizard-debug.log',
-                `${new Date().toISOString()} step=${step} approver suggestion clicked: ${choicePicked}\n`);
-              await page.waitForTimeout(500);
+                `${new Date().toISOString()} step=${step} approver verified: ${JSON.stringify(verified)}\n`);
             }
           }
 

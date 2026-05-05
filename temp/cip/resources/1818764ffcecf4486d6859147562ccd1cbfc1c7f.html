@@ -1,0 +1,41 @@
+<html>
+<head>
+    <title>CIPQuest</title>
+
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link rel="shortcut icon" href="/Handlers/SiteFavicon?siteKey=lawrence-qa" />
+    <base href="/cipquest/sites/lawrence-qa/" />
+    <link href="/assets/theme/themes/vendors.bundle.css?v=7.138.001" rel="stylesheet" asp-append-version="false" />
+    <link href="/cipquest/assets/css/all.css" rel="stylesheet">
+            <link href="/host/theme/themes/blue/style.css?v=7.138.001" rel="stylesheet" asp-append-version="false" />
+</head>
+<body class="m-page--fluid m--skin- m-content--skin-light2 m-header--fixed m-header--fixed-mobile m-aside-left--enabled m-aside-left--skin-dark m-aside-left--offcanvas m-footer--push m-aside--offcanvas-default" ng-class="{'page-container-bg-solid': pageBodySolid, 'page-sidebar-closed': pageSidebarClosed}">
+
+    <script type="text/javascript">
+        var interval = setInterval(function () {
+            fetch('/keep-alive', {})
+                .then(function (response) {
+                    if (response.status == 401) {
+                        window.location.reload();
+                    }
+                    return response.json();
+                })
+                .then(function (json) {
+                    console.info("The access token is valid until " + json.validTo + '.');
+                });
+        }, 1 * 60 * 1000);
+
+    </script>
+
+    
+<app-root></app-root>
+<script src="/cipquest/runtime.js?v=7.138.001" asp-append-version="false"></script>
+<script src="/cipquest/polyfills.js?v=7.138.001" asp-append-version="false"></script>
+<script src="/cipquest/styles.js?v=7.138.001" asp-append-version="false"></script>
+<script src="/cipquest/main.js?v=7.138.001" asp-append-version="false"></script>
+<script src="/cipquest/vendor.js?v=7.138.001" asp-append-version="false"></script>
+
+</body>
+</html>

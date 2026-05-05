@@ -1,0 +1,297 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - img [ref=e8] [cursor=pointer]
+          - strong [ref=e10]: All Apps
+        - generic [ref=e11]: CIPQuest
+      - navigation [ref=e14]:
+        - list [ref=e16]:
+          - listitem [ref=e17]:
+            - link "site-building " [ref=e19] [cursor=pointer]:
+              - /url: "javascript: void(0);"
+              - img "site-building" [ref=e20]
+              - generic [ref=e21]: 
+          - listitem [ref=e22]:
+            - link "US " [ref=e24] [cursor=pointer]:
+              - /url: "javascript: void(0);"
+              - img "US" [ref=e25]
+              - generic [ref=e26]: 
+          - listitem [ref=e27]:
+            - link "" [ref=e29] [cursor=pointer]:
+              - /url: "javascript: void(0);"
+              - generic [ref=e30]: 
+          - listitem [ref=e31]:
+            - link "" [ref=e33] [cursor=pointer]:
+              - /url: "javascript: void(0);"
+              - generic [ref=e34]: 
+          - listitem [ref=e35]:
+            - link "" [ref=e37] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/intellaquest/
+              - generic [ref=e38]: 
+          - listitem [ref=e39]:
+            - link "" [ref=e41] [cursor=pointer]:
+              - /url: https://portalqa.isoquestonline.com/knowledgebase/sites/lawrence-qa/preview/home
+              - generic [ref=e42]: 
+          - listitem [ref=e43]:
+            - generic [ref=e44]:
+              - link "user-profile-image " [ref=e45] [cursor=pointer]:
+                - /url: "javascript: void(0);"
+                - img "user-profile-image" [ref=e46]
+                - generic [ref=e47]: 
+              - text:   
+          - listitem [ref=e48]:
+            - generic "Announcements" [ref=e51] [cursor=pointer]:
+              - generic [ref=e52]: 
+    - generic:
+      - generic:
+        - generic:
+          - generic [ref=e53]:
+            - text: My Apps
+            - generic [ref=e54]: Your intelligent solutions.
+          - generic "ISOQuest" [ref=e55]:
+            - link "" [ref=e56] [cursor=pointer]:
+              - /url: /isoquest/sites/lawrence-qa/dashboard
+              - generic [ref=e57]: 
+        - generic:
+          - link "S System Setup" [ref=e59] [cursor=pointer]:
+            - /url: /isoquest/sites/lawrence-qa/dashboard
+            - generic [ref=e60]: S
+            - text: System Setup
+          - link "D DocuQuest" [ref=e62] [cursor=pointer]:
+            - /url: /docuquest/sites/lawrence-qa/dashboard
+            - generic [ref=e63]: D
+            - text: DocuQuest
+          - link "F Frontpage" [ref=e65] [cursor=pointer]:
+            - /url: /frontpage/sites/lawrence-qa/dashboard
+            - generic [ref=e66]: F
+            - text: Frontpage
+          - link "R RecordQuest" [ref=e68] [cursor=pointer]:
+            - /url: /recordquest/sites/lawrence-qa/dashboard
+            - generic [ref=e69]: R
+            - text: RecordQuest
+          - link "P PeopleQuest" [ref=e71] [cursor=pointer]:
+            - /url: /peoplequest/sites/lawrence-qa/dashboard
+            - generic [ref=e72]: P
+            - text: PeopleQuest
+          - link "P ProjectQuest" [ref=e74] [cursor=pointer]:
+            - /url: /projectquest/sites/lawrence-qa/dashboard
+            - generic [ref=e75]: P
+            - text: ProjectQuest
+          - link "P PMQuest" [ref=e77] [cursor=pointer]:
+            - /url: /pmquest/sites/lawrence-qa/dashboard
+            - generic [ref=e78]: P
+            - text: PMQuest
+          - link "G GageQuest" [ref=e80] [cursor=pointer]:
+            - /url: /gagequest/sites/lawrence-qa/dashboard
+            - generic [ref=e81]: G
+            - text: GageQuest
+          - link "P PRRQuest" [ref=e83] [cursor=pointer]:
+            - /url: /prrquest/sites/lawrence-qa/dashboard
+            - generic [ref=e84]: P
+            - text: PRRQuest
+          - link "F FMEAQuest" [ref=e86] [cursor=pointer]:
+            - /url: /apqpquest/sites/lawrence-qa/dashboard
+            - generic [ref=e87]: F
+            - text: FMEAQuest
+          - link "S SurveyQuest" [ref=e89] [cursor=pointer]:
+            - /url: /surveyquest/sites/lawrence-qa/dashboard
+            - generic [ref=e90]: S
+            - text: SurveyQuest
+          - link "K KnowledgeQuest" [ref=e92] [cursor=pointer]:
+            - /url: /knowledgequest/sites/lawrence-qa/dashboard
+            - generic [ref=e93]: K
+            - text: KnowledgeQuest
+          - link "C CIPQuest" [ref=e95] [cursor=pointer]:
+            - /url: /cipquest/sites/lawrence-qa/dashboard
+            - generic [ref=e96]: C
+            - text: CIPQuest
+          - link "S SupplierQuest" [ref=e98] [cursor=pointer]:
+            - /url: /supplierquest/sites/lawrence-qa/dashboard
+            - generic [ref=e99]: S
+            - text: SupplierQuest
+          - link "A AuditQuest" [ref=e101] [cursor=pointer]:
+            - /url: /auditquest/sites/lawrence-qa/dashboard
+            - generic [ref=e102]: A
+            - text: AuditQuest
+          - link "M MOCQuest" [ref=e104] [cursor=pointer]:
+            - /url: /mocquest/sites/lawrence-qa/dashboard
+            - generic [ref=e105]: M
+            - text: MOCQuest
+          - link "E EHSQuest" [ref=e107] [cursor=pointer]:
+            - /url: /ehsquest/sites/lawrence-qa/dashboard
+            - generic [ref=e108]: E
+            - text: EHSQuest
+          - link "P PPAPQuest" [ref=e110] [cursor=pointer]:
+            - /url: /ppapquest/sites/lawrence-qa/dashboard
+            - generic [ref=e111]: P
+            - text: PPAPQuest
+        - separator
+        - generic [ref=e112]:
+          - text: Available Apps
+          - generic: Licensed & installed at your site. Click to learn more.
+        - generic:
+          - link "P ProcessQuest" [ref=e114]:
+            - /url: javascript:void(0)
+            - generic [ref=e115]: P
+            - text: ProcessQuest
+          - link "I InspectionQuest" [ref=e117]:
+            - /url: javascript:void(0)
+            - generic [ref=e118]: I
+            - text: InspectionQuest
+      - generic:
+        - text: Go to the IntellaQuest Collaboration Portal
+        - generic [ref=e119] [cursor=pointer]: 
+  - generic [ref=e120]:
+    - generic [ref=e121]:
+      - generic [ref=e124]:
+        - img "site-module-logo" [ref=e126]
+        - list [ref=e128]:
+          - listitem [ref=e129]:
+            - link " Dashboard" [ref=e130] [cursor=pointer]:
+              - /url: /cipquest/sites/lawrence-qa/dashboard
+              - generic [ref=e132]: 
+              - generic [ref=e133]: Dashboard
+          - listitem [ref=e134]:
+            - link " Ideations " [ref=e135] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=e136]: 
+              - generic [ref=e137]: Ideations
+              - generic [ref=e138]: 
+          - listitem [ref=e139]:
+            - link " Projects " [ref=e140] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=e141]: 
+              - generic [ref=e142]: Projects
+              - generic [ref=e143]: 
+          - listitem [ref=e144]:
+            - link " Benefits " [ref=e145] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=e146]: 
+              - generic [ref=e147]: Benefits
+              - generic [ref=e148]: 
+          - listitem [ref=e149]:
+            - link " 􏒡 Standard work" [ref=e150] [cursor=pointer]:
+              - /url: /cipquest/sites/lawrence-qa/standard-work
+              - generic [ref=e151]:  􏒡
+              - generic [ref=e152]: Standard work
+          - listitem [ref=e153]:
+            - link " Kaizen events/tasks " [ref=e154] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=e155]: 
+              - generic [ref=e156]: Kaizen events/tasks
+              - generic [ref=e157]: 
+          - listitem [ref=e158]:
+            - link " System Controls " [ref=e159] [cursor=pointer]:
+              - /url: javascript:void(0)
+              - generic [ref=e160]: 
+              - generic [ref=e161]: System Controls
+              - generic [ref=e162]: 
+          - listitem [ref=e163]:
+            - link " Settings" [ref=e164] [cursor=pointer]:
+              - /url: /cipquest/sites/lawrence-qa/settings
+              - generic [ref=e165]: 
+              - generic [ref=e166]: Settings
+        - generic [ref=e168] [cursor=pointer]:
+          - generic: 
+      - generic [ref=e170]:
+        - generic [ref=e174]:
+          - generic [ref=e175]:
+            - heading "Dashboard" [level=1] [ref=e177]
+            - generic [ref=e180]:
+              - button " My facility records" [ref=e185] [cursor=pointer]:
+                - generic: 
+                - text: My facility records
+              - listbox [ref=e193]:
+                - generic [ref=e195]:
+                  - generic [ref=e196]: Search by Project reference number or Title
+                  - combobox [ref=e198]
+              - button " New Project Charter" [ref=e204] [cursor=pointer]:
+                - generic: 
+                - text: New Project Charter
+              - button " Add new idea" [ref=e209] [cursor=pointer]:
+                - generic: 
+                - text: Add new idea
+          - navigation "breadcrumb" [ref=e211]:
+            - list [ref=e212]:
+              - listitem [ref=e213]:
+                - generic [ref=e214]: Dashboard
+        - generic [ref=e215]:
+          - generic [ref=e218] [cursor=pointer]:
+            - generic:
+              - generic: Projects
+              - generic: Reports
+          - text: 
+        - generic [ref=e223]:
+          - tablist [ref=e224]:
+            - listitem [ref=e225]:
+              - tab "Ideas assigned to me 0" [expanded] [ref=e226] [cursor=pointer]:
+                - generic [ref=e228]:
+                  - text: Ideas assigned to me
+                  - generic [ref=e229]: "0"
+            - listitem [ref=e230]:
+              - tab "My ideation approvals 0" [ref=e231] [cursor=pointer]:
+                - generic [ref=e233]:
+                  - text: My ideation approvals
+                  - generic [ref=e234]: "0"
+            - listitem [ref=e235]:
+              - tab "My active projects 0" [ref=e236] [cursor=pointer]:
+                - generic [ref=e238]:
+                  - text: My active projects
+                  - generic [ref=e239]: "0"
+            - listitem [ref=e240]:
+              - tab "My project approvals 0" [ref=e241] [cursor=pointer]:
+                - generic [ref=e243]:
+                  - text: My project approvals
+                  - generic [ref=e244]: "0"
+            - listitem [ref=e245]:
+              - tab "Projects waiting for my feedback response 0" [ref=e246] [cursor=pointer]:
+                - generic [ref=e248]:
+                  - text: Projects waiting for my feedback response
+                  - generic [ref=e249]: "0"
+            - listitem [ref=e250]:
+              - tab "My kaizen events/tasks 0" [ref=e251] [cursor=pointer]:
+                - generic [ref=e253]:
+                  - text: My kaizen events/tasks
+                  - generic [ref=e254]: "0"
+          - tabpanel "Ideas assigned to me 0" [ref=e256]:
+            - generic [ref=e264]:
+              - generic [ref=e267]:
+                - generic "Title" [ref=e268]:
+                  - generic [ref=e269]:
+                    - generic [ref=e271] [cursor=pointer]: Title
+                    - generic [ref=e272] [cursor=pointer]: 
+                - generic "Facility" [ref=e273]:
+                  - generic [ref=e274]:
+                    - generic [ref=e276] [cursor=pointer]: Facility
+                    - generic [ref=e277] [cursor=pointer]:  
+                - generic "Status" [ref=e278]:
+                  - generic [ref=e279]:
+                    - generic [ref=e281] [cursor=pointer]: Status
+                    - generic [ref=e282] [cursor=pointer]:  
+                - generic "Approval Status" [ref=e283]:
+                  - generic [ref=e284]:
+                    - generic [ref=e286] [cursor=pointer]: Approval Status
+                    - generic [ref=e287] [cursor=pointer]:  
+                - generic "Ideation Category" [ref=e288]:
+                  - generic [ref=e289]:
+                    - generic [ref=e291] [cursor=pointer]: Ideation Category
+                    - generic [ref=e292] [cursor=pointer]:  
+              - generic [ref=e295]: No records found
+    - contentinfo [ref=e299]:
+      - generic [ref=e300]: "2015-2026 CONFIDENTIAL: For licensed users only. Presenting or sharing any part of this IntellaQuest Software, with parties external to your organization, is expressly prohibited, except for the purposes of presenting data to external auditors and Customers."
+      - list [ref=e301]:
+        - listitem [ref=e302]:
+          - link " +1 561-501-8944" [ref=e303] [cursor=pointer]:
+            - /url: unsafe:unsafe:callto:+1 561-501-8944
+            - generic [ref=e304]: 
+            - text: +1 561-501-8944
+        - listitem [ref=e305]:
+          - generic [ref=e306]:
+            - generic [ref=e307]: 
+            - text: E2E-Updated-1773303869056
+```

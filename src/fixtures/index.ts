@@ -50,6 +50,7 @@ import { PPRDetailPage } from '@pages/pprquest/ppr-detail.page';
 import { PPRWizardComponent } from '@pages/pprquest/ppr-wizard.component';
 import { ApiClient } from '@helpers/api-client';
 import { ApiMonitor } from '@helpers/api-monitor';
+import { DocumentFactory } from '@helpers/dq-test-data-factory';
 import { installSessionGuard } from '@helpers/session-guard';
 import { ENV } from '@config/env';
 import path from 'path';
@@ -57,6 +58,49 @@ import fs from 'fs';
 
 function getAdminStorageState(): string {
   return fs.existsSync('.auth/admin.json') ? '.auth/admin.json' : '.auth/user.json';
+}
+
+/**
+ * Storage-state resolver for permission-sensitive roles (reader, contributor).
+ *
+ * Falling back silently to user.json would mask permission-test failures —
+ * a test asserting "reader cannot upload" would pass-as-standard-user (who CAN upload),
+ * giving a false negative. So:
+ *   - by default, log a deduped warning when the role's auth file is missing,
+ *   - and if STRICT_ROLE_AUTH=1, throw instead so CI fails loudly.
+ */
+const ROLE_AUTH_FALLBACK_WARNED = new Set<string>();
+
+function resolveRoleStorage(
+  role: 'reader' | 'contributor',
+  preferredPath: string,
+): string {
+  if (fs.existsSync(preferredPath)) return preferredPath;
+
+  const envVar = role === 'reader' ? 'DQ_READER_USERNAME' : 'DQ_CONTRIBUTOR_USERNAME';
+  const message =
+    `[fixtures] ${preferredPath} not found — ${role}Page will fall back to .auth/user.json. ` +
+    `Permission tests against the ${role} role will run as the standard user and may give ` +
+    `false negatives. Set ${envVar} (and the matching _PASSWORD) and re-run the auth-setup ` +
+    `project to fix; set STRICT_ROLE_AUTH=1 to fail loudly instead of warning.`;
+
+  if (process.env.STRICT_ROLE_AUTH === '1') {
+    throw new Error(message);
+  }
+
+  if (!ROLE_AUTH_FALLBACK_WARNED.has(role)) {
+    ROLE_AUTH_FALLBACK_WARNED.add(role);
+    console.warn(message);
+  }
+  return '.auth/user.json';
+}
+
+function getReaderStorageState(): string {
+  return resolveRoleStorage('reader', '.auth/reader.json');
+}
+
+function getContributorStorageState(): string {
+  return resolveRoleStorage('contributor', '.auth/contributor.json');
 }
 
 /**
@@ -74,6 +118,12 @@ type DocuQuestFixtures = {
   frontpagePage: FrontpagePage;
   apiClient: ApiClient;
   adminApiClient: ApiClient;
+  /**
+   * Per-test DocuQuest document factory. Creates documents via the UI and
+   * deletes them via the API on test teardown -- replaces per-file
+   * `createdDocIds[]` + `test.afterAll` cleanup boilerplate.
+   */
+  documentFactory: DocumentFactory;
   testFiles: {
     pdf: string;
     largeFile: string;
@@ -90,6 +140,18 @@ type DocuQuestFixtures = {
   adminDashboard: DashboardPage;
   /** Admin DocumentDetailPage POM (multi-user tests). */
   adminDetailPage: DocumentDetailPage;
+  /** Separate browser context for reader user (permission/role tests). Falls back to user.json if reader auth not configured (warns; throws if STRICT_ROLE_AUTH=1). */
+  readerPage: Page;
+  /** Reader DashboardPage POM. */
+  readerDashboard: DashboardPage;
+  /** API client authenticated as reader (permission tests against backend). */
+  readerApiClient: ApiClient;
+  /** Separate browser context for contributor user (permission/role tests). Falls back to user.json if contributor auth not configured (warns; throws if STRICT_ROLE_AUTH=1). */
+  contributorPage: Page;
+  /** Contributor DashboardPage POM. */
+  contributorDashboard: DashboardPage;
+  /** API client authenticated as contributor. */
+  contributorApiClient: ApiClient;
 
   // ── PeopleQuest page objects ──
   pqDashboardPage: PQDashboardPage;
@@ -199,6 +261,12 @@ export const test = base.extend<DocuQuestFixtures>({
     await context.dispose();
   },
 
+  documentFactory: async ({ page, dashboardPage, apiClient }, use) => {
+    const factory = new DocumentFactory(page, dashboardPage, apiClient);
+    await use(factory);
+    await factory.cleanup();
+  },
+
   // eslint-disable-next-line no-empty-pattern
   testFiles: async ({}, use) => {
     const fixturesDir = path.resolve('tests/fixtures/files');
@@ -235,6 +303,56 @@ export const test = base.extend<DocuQuestFixtures>({
 
   adminDetailPage: async ({ adminPage }, use) => {
     await use(new DocumentDetailPage(adminPage));
+  },
+
+  // ── Reader fixtures (role-permission tests) ──
+  readerPage: async ({ browser }, use) => {
+    const storage = getReaderStorageState();
+    const context = await browser.newContext({ storageState: storage });
+    const page = await context.newPage();
+    await installSessionGuard(page, { role: 'reader', storageStatePath: storage });
+    await use(page);
+    await context.close();
+  },
+
+  readerDashboard: async ({ readerPage }, use) => {
+    await use(new DashboardPage(readerPage));
+  },
+
+  readerApiClient: async ({ playwright }, use) => {
+    const baseUrl = process.env.BASE_URL || ENV.baseUrl;
+    const context: APIRequestContext = await playwright.request.newContext({
+      baseURL: baseUrl,
+      storageState: getReaderStorageState(),
+    });
+    const client = new ApiClient(context, baseUrl);
+    await use(client);
+    await context.dispose();
+  },
+
+  // ── Contributor fixtures (role-permission tests) ──
+  contributorPage: async ({ browser }, use) => {
+    const storage = getContributorStorageState();
+    const context = await browser.newContext({ storageState: storage });
+    const page = await context.newPage();
+    await installSessionGuard(page, { role: 'contributor', storageStatePath: storage });
+    await use(page);
+    await context.close();
+  },
+
+  contributorDashboard: async ({ contributorPage }, use) => {
+    await use(new DashboardPage(contributorPage));
+  },
+
+  contributorApiClient: async ({ playwright }, use) => {
+    const baseUrl = process.env.BASE_URL || ENV.baseUrl;
+    const context: APIRequestContext = await playwright.request.newContext({
+      baseURL: baseUrl,
+      storageState: getContributorStorageState(),
+    });
+    const client = new ApiClient(context, baseUrl);
+    await use(client);
+    await context.dispose();
   },
 
   // ── PeopleQuest fixtures ──

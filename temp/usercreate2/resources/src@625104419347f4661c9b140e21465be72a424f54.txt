@@ -1,0 +1,199 @@
+/**
+ * One-off user-creation script for qa-auto env.
+ *
+ * Creates 3 automation users via the ISOQuest Personnel (Users) page
+ * using isoadmin credentials from `.env`.
+ *
+ * Run with:
+ *   npx playwright test scripts/create-automation-users.spec.ts --project=auth-setup --config=playwright.config.ts
+ * or standalone:
+ *   npx playwright test scripts/create-automation-users.spec.ts --headed --project=auth-setup
+ *
+ * The script is intentionally exploratory — it probes for common form
+ * fields (username, password, role) and logs what it finds. Review the
+ * log output and adjust field selectors if the form layout differs.
+ */
+import { test, expect, type Page, type Locator } from '@playwright/test';
+import { ENV } from '@config/env';
+
+interface UserToCreate {
+  username: string;
+  password: string;
+  role: string; // human-readable role to select from a dropdown
+  displayName?: string;
+  email?: string;
+}
+
+const USERS: UserToCreate[] = [
+  {
+    username: 'automation_admin',
+    password: 'Asd123!@#',
+    role: 'Admin',
+    displayName: 'Automation Admin',
+    email: 'automation_admin@intellaquest.com',
+  },
+  {
+    username: 'automation_reader',
+    password: 'Asd123!@#',
+    role: 'Reader',
+    displayName: 'Automation Reader',
+    email: 'automation_reader@intellaquest.com',
+  },
+  {
+    username: 'automation_isoadmin',
+    password: 'Asd123!@#',
+    role: 'ISO Admin',
+    displayName: 'Automation ISO Admin',
+    email: 'automation_isoadmin@intellaquest.com',
+  },
+];
+
+const authProviderHost = new URL(ENV.authProvider).hostname;
+
+async function loginAsIsoadmin(page: Page) {
+  await page.goto(`${ENV.ssSitePath}/system-controls/personel`, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+  await page.waitForLoadState('load', { timeout: 30_000 }).catch(() => {});
+
+  if (page.url().includes(authProviderHost)) {
+    const username = process.env.DQ_ADMIN_USERNAME || process.env.DQ_USERNAME;
+    const password = process.env.DQ_ADMIN_PASSWORD || process.env.DQ_PASSWORD;
+    if (!username || !password) {
+      throw new Error('DQ_ADMIN_USERNAME / DQ_ADMIN_PASSWORD must be set in .env');
+    }
+    await page.locator('#userName').fill(username);
+    await page.locator('#id_password').fill(password);
+    await page.getByRole('button', { name: /login/i }).click();
+    await page.waitForURL((u) => new URL(u).hostname !== authProviderHost, { timeout: 90_000 });
+    await page.waitForLoadState('domcontentloaded');
+  }
+}
+
+async function describeField(locator: Locator): Promise<string> {
+  const count = await locator.count();
+  if (count === 0) return '(not found)';
+  const name = await locator.first().getAttribute('name').catch(() => '') ?? '';
+  const id = await locator.first().getAttribute('id').catch(() => '') ?? '';
+  return `name="${name}" id="${id}" count=${count}`;
+}
+
+async function createUser(page: Page, user: UserToCreate) {
+  console.log(`\n=== Creating user: ${user.username} ===`);
+
+  // Navigate fresh each user so we return to the list view.
+  await page.goto(`${ENV.ssSitePath}/system-controls/personel`, { waitUntil: 'domcontentloaded' });
+  await page.waitForLoadState('load').catch(() => {});
+  await page.waitForTimeout(1_500);
+
+  // Open the "Add" dropdown then click "New Membership user" (local tenant user).
+  // ISOQuest Personnel offers 3 creation paths: "Add user from another site",
+  // "New Office 365 user", "New Membership user". Membership = local user.
+  const addDropdown = page.locator('button, a').filter({ hasText: /^\s*(Add|New)\s*$/i }).first();
+  if (await addDropdown.isVisible().catch(() => false)) {
+    await addDropdown.click();
+    await page.waitForTimeout(500);
+  }
+
+  const newMembershipBtn = page.locator('button, a').filter({ hasText: /New Membership/i }).first();
+  await expect(newMembershipBtn, '"New Membership user" option should be visible').toBeVisible({ timeout: 15_000 });
+  await newMembershipBtn.click();
+  await page.waitForLoadState('domcontentloaded');
+  await page.waitForTimeout(1_500);
+
+  // Probe for common user-form fields.
+  const fieldSelectors: Record<string, string> = {
+    username: 'input[name*="username" i], input[name*="userName" i], input[name*="login" i], input[id*="username" i], input[id*="userName" i]',
+    password: 'input[name*="password" i]:not([name*="confirm" i]), input[type="password"]:not([name*="confirm" i])',
+    confirmPassword: 'input[name*="confirm" i], input[name*="passwordConfirm" i], input[name*="ConfirmPassword" i]',
+    email: 'input[type="email"], input[name*="email" i], input[name*="Email" i]',
+    firstName: 'input[name*="first" i], input[name*="First" i], input[ng-model*="first" i]',
+    lastName: 'input[name*="last" i], input[name*="Last" i], input[ng-model*="last" i]',
+    displayName: 'input[name*="display" i], input[name*="fullName" i], input[name*="name" i]:not([name*="user" i]):not([name*="first" i]):not([name*="last" i])',
+  };
+
+  for (const [key, sel] of Object.entries(fieldSelectors)) {
+    const loc = page.locator(sel).first();
+    const desc = await describeField(page.locator(sel));
+    console.log(`  [probe] ${key}: ${desc}`);
+    if (!(await loc.isVisible().catch(() => false))) continue;
+
+    const value =
+      key === 'username' ? user.username :
+      key === 'password' ? user.password :
+      key === 'confirmPassword' ? user.password :
+      key === 'email' ? (user.email ?? `${user.username}@intellaquest.com`) :
+      key === 'firstName' ? (user.displayName?.split(' ')[0] ?? user.username) :
+      key === 'lastName' ? (user.displayName?.split(' ').slice(1).join(' ') || 'User') :
+      key === 'displayName' ? (user.displayName ?? user.username) :
+      '';
+
+    if (value) {
+      await loc.fill(value).catch((err) => console.log(`  [warn] failed to fill ${key}: ${String(err).substring(0, 80)}`));
+      console.log(`  [fill] ${key} = "${value}"`);
+    }
+  }
+
+  // Attempt role selection via ui-select dropdown (best-effort).
+  const roleLabel = page.locator('label').filter({ hasText: /role|profile|permission/i }).first();
+  if (await roleLabel.isVisible().catch(() => false)) {
+    const roleContainer = roleLabel.locator('xpath=following::*[contains(@class,"ui-select-container")][1]');
+    if (await roleContainer.isVisible().catch(() => false)) {
+      await roleContainer.click();
+      await page.waitForTimeout(400);
+      const searchInput = roleContainer.locator('input.ui-select-search').first();
+      if (await searchInput.isVisible().catch(() => false)) {
+        await searchInput.fill(user.role);
+        await page.waitForTimeout(800);
+        const firstChoice = page.locator('.ui-select-choices-row').first();
+        if (await firstChoice.isVisible().catch(() => false)) {
+          await firstChoice.click();
+          console.log(`  [fill] role = "${user.role}"`);
+        } else {
+          console.log(`  [warn] no role choice matched "${user.role}"`);
+        }
+      }
+    }
+  } else {
+    console.log(`  [probe] role field not found (will save without explicit role)`);
+  }
+
+  // Save
+  const saveBtn = page.locator(
+    'button:has-text("Save"), button[type="submit"], button:has-text("Create"), button:has-text("Submit")',
+  ).first();
+  await expect(saveBtn, 'Save button should be visible').toBeVisible({ timeout: 10_000 });
+  await saveBtn.click();
+  await page.waitForLoadState('domcontentloaded').catch(() => {});
+  await page.waitForTimeout(2_500);
+
+  // Check for validation errors or success
+  const errors = await page.locator('.ng-invalid, .has-error, .text-danger, [class*="error"]')
+    .evaluateAll((nodes) => nodes.map((n) => n.textContent?.trim() ?? '').filter((t) => t.length > 0 && t.length < 200));
+  const successToast = page.locator('[class*="toast"], [class*="alert-success"], .notification').first();
+  const successVisible = await successToast.isVisible().catch(() => false);
+
+  if (successVisible) {
+    console.log(`  ✓ user "${user.username}" saved (success toast visible)`);
+  } else if (errors.length > 0) {
+    console.log(`  ⚠ validation errors:\n    - ${errors.slice(0, 5).join('\n    - ')}`);
+  } else {
+    console.log(`  · save clicked — no toast/error detected; check UI manually`);
+  }
+}
+
+test.describe('Automation user creation (one-off)', () => {
+  test.describe.configure({ mode: 'serial' });
+
+  test('log in as isoadmin and create 3 automation users', async ({ page }) => {
+    test.setTimeout(300_000);
+
+    await loginAsIsoadmin(page);
+    console.log(`\n[create-users] Logged in. Base URL: ${ENV.baseUrl}`);
+    console.log(`[create-users] Users page: ${ENV.baseUrl}${ENV.ssSitePath}/system-controls/personel\n`);
+
+    for (const user of USERS) {
+      await createUser(page, user);
+    }
+
+    console.log('\n[create-users] Done — review console output above for per-user status.');
+  });
+});

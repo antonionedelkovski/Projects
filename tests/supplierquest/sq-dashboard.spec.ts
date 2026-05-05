@@ -81,14 +81,17 @@ test.describe('@smoke SupplierQuest — Dashboard Load & Layout', () => {
     await page.keyboard.press('Escape');
     await waitForAngular(page);
 
-    // SupplierQuest has tabs (Performance, Risk, Records), score cards, and bar chart
+    // SupplierQuest has tabs (Performance, Risk, Records) — .nav-tabs / [role=tab] exist
+    // on the page but OUTSIDE .page-content, so we match them globally rather than scoped.
     const sections = page.locator(
-      '.page-content table, .page-content .nav-tabs, .page-content h3, .page-content h4, .page-content .panel, .page-content .card',
+      '.page-content table, .page-content h3, .page-content h4, .page-content .panel, .page-content .card, .nav-tabs, [role="tab"], [role="tablist"]',
     );
+    // Wait for any matching element to appear — async tab rendering can lag waitForAngular.
+    await sections.first().waitFor({ state: 'attached', timeout: 15_000 }).catch(() => {});
     const sectionCount = await sections.count();
 
     if (sectionCount === 0) {
-      const containers = page.locator('.card, .panel, .widget, [class*="dashboard-section"], table');
+      const containers = page.locator('.card, .panel, .widget, [class*="dashboard-section"], table, .nav-tabs, [role="tablist"]');
       const containerCount = await containers.count();
       expect(containerCount, 'Dashboard should have content sections or cards').toBeGreaterThan(0);
       return;
@@ -96,7 +99,7 @@ test.describe('@smoke SupplierQuest — Dashboard Load & Layout', () => {
 
     const sectionNames: string[] = [];
     for (let i = 0; i < Math.min(sectionCount, 15); i++) {
-      const text = await sections.nth(i).textContent();
+      const text = await sections.nth(i).textContent().catch(() => '');
       if (text?.trim()) sectionNames.push(text.trim());
     }
     console.log(`[sq-dashboard] Sections: ${sectionNames.join(', ')}`);

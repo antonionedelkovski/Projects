@@ -1,0 +1,1 @@
+{"page":1,"count":50,"sorting":[{"name":"FullName","dir":"asc"}],"filter":[{"name":"Status","value":{"Id":1,"Name":"Active","Status":false}},{"name":"personnelstatusid","value":1}]}

@@ -1,9 +1,12 @@
 import { test, expect } from '@fixtures/index';
+import type { Page } from '@playwright/test';
 
 import { waitForModal, expectToast, waitForAngular } from '@helpers/waits';
 import { TIMEOUTS } from '@config/timeouts';
 import { ApiClient } from '@helpers/api-client';
 import { ENV } from '@config/env';
+import { generateAllTestFiles } from '@helpers/file-generators';
+import type { DashboardPage } from '@pages/docuquest/dashboard.page';
 import path from 'path';
 import fs from 'fs';
 import os from 'os';
@@ -1378,5 +1381,200 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
         `Profile should be "Test", got "${profileValue}"`,
       ).toContain('test');
     }
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SECTION 7: Common File Type Coverage (@file-types)
+//
+// One test per extension so individual types can be re-run (and triaged) on
+// demand. Use `--grep @file-types` to run all of them; use a more specific
+// grep (e.g. `--grep "Upload — File Types.*XLSX"`) to run just one.
+//
+// The tests accept either a successful upload (200 + draft row) OR a graceful
+// rejection (modal stays open / validation error). This matches QA reality:
+// tenants have different profile rules for which extensions are allowed.
+// ═══════════════════════════════════════════════════════════════════════════════
+
+test.describe('@regression @file-types Upload — File Types', () => {
+  let fileTypeDir: string;
+  let files: Record<string, string>;
+  const createdDocIds: string[] = [];
+
+  test.beforeAll(async () => {
+    fileTypeDir = path.join(os.tmpdir(), `dq-file-types-${Date.now()}`);
+    files = generateAllTestFiles(fileTypeDir);
+  });
+
+  test.afterAll(async ({ playwright }) => {
+    if (createdDocIds.length > 0) {
+      const ctx = await playwright.request.newContext({
+        baseURL: ENV.baseUrl,
+        storageState: '.auth/user.json',
+      });
+      const client = new ApiClient(ctx, ENV.baseUrl);
+      for (const id of createdDocIds) {
+        await client.deleteDocument(id).catch(() => {});
+      }
+      await ctx.dispose();
+    }
+    if (fileTypeDir && fs.existsSync(fileTypeDir)) {
+      fs.rmSync(fileTypeDir, { recursive: true, force: true });
+    }
+  });
+
+  test.beforeEach(async ({ dashboardPage }) => {
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+  });
+
+  /**
+   * Shared flow: open the upload modal, submit the given file, and assert the
+   * server either accepted it (200 + draft row present) or rejected it
+   * gracefully (no 5xx, modal/error surface visible).
+   */
+  async function uploadAndAssert(
+    dashboardPage: DashboardPage,
+    page: Page,
+    filePath: string,
+    ext: string,
+  ): Promise<void> {
+    const docTitle = `E2E-FT-${ext.toUpperCase()}-${Date.now()}`;
+
+    await dashboardPage.clickUploadDocument();
+    await waitForModal(page);
+
+    let status: number;
+    try {
+      status = await dashboardPage.uploadModal.fillAndSubmit(filePath, { title: docTitle });
+    } catch {
+      // Form-fill blocked before submit — treat as graceful rejection.
+      await expect(
+        page.locator('.modal.in, .modal.show'),
+        `Modal should stay open if .${ext} is rejected during form fill`,
+      ).toBeVisible();
+      return;
+    }
+
+    expect(
+      status < 500,
+      `.${ext} upload must not cause a server error — got status ${status}`,
+    ).toBe(true);
+
+    if (status === 200) {
+      console.log(`[DQ] Uploaded .${ext} document: "${docTitle}"`);
+      await expectToast(page, /success/i).catch(() => {});
+      await expect(page.locator('.modal.in')).toBeHidden({ timeout: 10_000 }).catch(() => {});
+
+      // Verify it reached Drafts, then capture the doc ID for afterAll cleanup.
+      // Poll because the server occasionally takes a few seconds to index the
+      // new draft — especially for non-PDF types that go through conversion.
+      const draftTable = dashboardPage.draftDataTable;
+      await expect.poll(async () => {
+        await dashboardPage.goto();
+        await dashboardPage.expectLoaded();
+        await waitForAngular(page);
+        return draftTable.containsText(docTitle);
+      }, {
+        message: `.${ext} upload "${docTitle}" should appear in Draft Documents after success`,
+        timeout: 45_000,
+        intervals: [3_000, 5_000, 10_000],
+      }).toBe(true);
+
+      const rowIndex = await draftTable.findRowIndexByText(docTitle).catch(() => -1);
+      if (rowIndex >= 0) {
+        const rowLink = draftTable.root.locator('tbody tr').nth(rowIndex)
+          .locator('a[href*="document"]').first();
+        const href = await rowLink.getAttribute('href').catch(() => '');
+        const idMatch = href?.match(/document[s]?\/(\d+|[a-f0-9-]+)/i);
+        if (idMatch) createdDocIds.push(idMatch[1]);
+      }
+    } else {
+      // 4xx / 0 — rejected. Expect either the modal to still be open or a
+      // visible validation error so the user knows what happened.
+      const modalVisible = await page.locator('.modal.in').isVisible().catch(() => false);
+      const hasError = await page
+        .locator('.has-error:visible, .alert-danger:visible, .cg-notify-message:visible, .text-danger:visible')
+        .first()
+        .isVisible()
+        .catch(() => false);
+
+      expect(
+        modalVisible || hasError,
+        `.${ext} rejection should surface a visible error or keep the modal open`,
+      ).toBe(true);
+    }
+  }
+
+  test('[30] Upload DOCX (Word document) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.docx, 'docx');
+  });
+
+  test('[31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.doc, 'doc');
+  });
+
+  test('[32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.xlsx, 'xlsx');
+  });
+
+  test('[33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.pptx, 'pptx');
+  });
+
+  test('[34] Upload TXT (plain text) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.txt, 'txt');
+  });
+
+  test('[35] Upload CSV (comma-separated values) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.csv, 'csv');
+  });
+
+  test('[36] Upload RTF (rich text format) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.rtf, 'rtf');
+  });
+
+  test('[37] Upload PNG (image) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.png, 'png');
+  });
+
+  test('[38] Upload JPG (image) is accepted or gracefully rejected', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await uploadAndAssert(dashboardPage, page, files.jpg, 'jpg');
   });
 });

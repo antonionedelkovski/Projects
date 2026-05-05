@@ -25,6 +25,7 @@
     "test:auditquest:smoke": "npx playwright test --project=auditquest-smoke",
     "test:auditquest:e2e": "npx playwright test --project=auditquest-e2e",
     "test:auditquest:regression": "npx playwright test --project=auditquest-regression",
+    "test:frontend": "npx playwright test --project=frontend",
     "test:integration": "npx playwright test --project=integration",
     "test:visual": "npx playwright test --project=visual-regression",
     "test:visual:update": "npx playwright test --project=visual-regression --update-snapshots",
