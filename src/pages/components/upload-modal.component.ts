@@ -864,16 +864,16 @@ export class UploadModalComponent {
                   type Scope = any;
                   const wrappers: Scope[] = [];
                   const seen = new Set<Scope>();
-                  function walk(s: Scope): void {
-                    if (!s || seen.has(s)) return;
+                  function walk(s: Scope, depth: number): void {
+                    if (!s || seen.has(s) || depth > 30) return;
                     seen.add(s);
                     if (typeof s.OnSelectIntl === 'function' && 'model' in s && 'data' in s) {
                       wrappers.push(s);
                     }
                     let c = s.$$childHead;
-                    while (c) { walk(c); c = c.$$nextSibling; }
+                    while (c) { walk(c, depth + 1); c = c.$$nextSibling; }
                   }
-                  walk($rootScope);
+                  walk($rootScope, 0);
                   if (wrappers.length === 0) {
                     return { ok: false, reason: 'no DQ picker wrapper scope found' };
                   }
@@ -974,19 +974,27 @@ export class UploadModalComponent {
                   // to access this.$select but $select lives on a CHILD scope, not
                   // on the wrapper. Find the inner $select by walking descendants
                   // and call its select() method directly.
+                  //
+                  // CRITICAL: AngularJS scope graphs can contain cycles (e.g. via
+                  // $$prevSibling -> $$nextSibling oscillations or $root references
+                  // baked into custom directives). Without a `seen` set + depth
+                  // limit, this recursion can hang the page.evaluate worker
+                  // indefinitely — Playwright's per-test timeout doesn't fire on
+                  // a hung JS task. Cap at depth 30 + cycle-break.
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  function findInnerSelect(s: Scope): any {
-                    if (!s) return null;
+                  function findInnerSelect(s: Scope, depth: number, seen: Set<Scope>): any {
+                    if (!s || seen.has(s) || depth > 30) return null;
+                    seen.add(s);
                     if (s.$select && typeof s.$select.select === 'function') return s.$select;
                     let c = s.$$childHead;
                     while (c) {
-                      const found = findInnerSelect(c);
+                      const found = findInnerSelect(c, depth + 1, seen);
                       if (found) return found;
                       c = c.$$nextSibling;
                     }
                     return null;
                   }
-                  const innerSelect = findInnerSelect(target);
+                  const innerSelect = findInnerSelect(target, 0, new Set());
                   let commitPath: string;
                   if (!innerSelect) {
                     // Fallback: try OnSelectIntl on the wrapper anyway (some
@@ -1044,15 +1052,22 @@ export class UploadModalComponent {
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 type Scope = any;
                 const pickerScopes: Scope[] = [];
-                function walk(s: Scope) {
-                  if (!s) return;
+                // CRITICAL: cycle-break + depth limit. AngularJS scope graphs
+                // can contain cycles via $$prevSibling/$root references; without
+                // a `seen` set this can hang the page.evaluate worker for hours
+                // (Playwright timeouts don't fire on hung JS). See `walk` at
+                // line ~867 for the same defense in the wrapper path.
+                const fallbackSeen = new Set<Scope>();
+                function walk(s: Scope, depth: number) {
+                  if (!s || fallbackSeen.has(s) || depth > 30) return;
+                  fallbackSeen.add(s);
                   if (s.$select && typeof s.$select.select === 'function') {
                     pickerScopes.push(s);
                   }
                   let c = s.$$childHead;
-                  while (c) { walk(c); c = c.$$nextSibling; }
+                  while (c) { walk(c, depth + 1); c = c.$$nextSibling; }
                 }
-                walk($rootScope as Scope);
+                walk($rootScope as Scope, 0);
                 if (pickerScopes.length === 0) {
                   return { ok: false, reason: 'no scope with $select found' };
                 }
