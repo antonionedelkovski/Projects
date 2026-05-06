@@ -1,6 +1,9 @@
-import { test, expect } from '@fixtures/index';
-import { waitForModal, expectToast, safeIsVisible } from '@helpers/waits';
+import { expect, test } from '@fixtures/index';
+import { expectToast, softLogExpectToast, safeIsVisible, waitForAngular, waitForModal } from '@helpers/waits';
 import { TIMEOUTS } from '@config/timeouts';
+import { ApiClient } from '@helpers/api-client';
+import { ENV } from '@config/env';
+
 
 // ╔══════════════════════════════════════════════════════════════════════════════╗
 // ║  SECTION 1 — Search & Navigation (from search-and-navigation.spec.ts)      ║
@@ -14,23 +17,26 @@ test.describe('@smoke @regression Search & Navigation', () => {
 
   // ═══════════ SEARCH: EXACT TITLE ═══════════
 
-  test('[01] @smoke Search for "policy" returns dropdown results containing the search term', async ({
+  test('[01] @smoke Search for "Seed" returns dropdown results containing the search term', async ({
     dashboardPage,
     page,
   }) => {
-    await dashboardPage.search('policy');
+    // Search uses a term guaranteed to be in seeded docs (data-seed creates
+    // "E2E-Seed-A/B/C/D/E/F" docs every run). Original "policy" assumed the
+    // QA tenant had pre-existing policy docs, which qa-auto doesn't reliably.
+    await dashboardPage.search('Seed');
 
     const choices = page.locator('.ui-select-choices-row');
     await expect(choices.first()).toBeVisible({ timeout: 10_000 });
 
     const count = await choices.count();
-    expect(count, 'Search for "policy" should return at least one result').toBeGreaterThan(0);
+    expect(count, 'Search for "Seed" should return at least one result').toBeGreaterThan(0);
 
     const firstResultText = await choices.first().textContent();
     expect(
       firstResultText?.toLowerCase(),
-      'First search result should contain "policy"',
-    ).toContain('policy');
+      'First search result should contain "seed"',
+    ).toContain('seed');
   });
 
   // ═══════════ SEARCH: PARTIAL MATCH ═══════════
@@ -39,19 +45,20 @@ test.describe('@smoke @regression Search & Navigation', () => {
     dashboardPage,
     page,
   }) => {
-    await dashboardPage.search('pol');
+    // Partial of "E2E-Seed" — matches all seed docs
+    await dashboardPage.search('E2E');
 
     const choices = page.locator('.ui-select-choices-row');
     await expect(choices.first()).toBeVisible({ timeout: 10_000 });
 
     const count = await choices.count();
-    expect(count, 'Partial search "pol" should return at least one result').toBeGreaterThan(0);
+    expect(count, 'Partial search "E2E" should return at least one result').toBeGreaterThan(0);
 
     const firstText = (await choices.first().textContent())?.toLowerCase() ?? '';
-    const matchesPartial = firstText.includes('pol') || firstText.includes('policy');
+    const matchesPartial = firstText.includes('e2e') || firstText.includes('seed');
     expect(
       matchesPartial,
-      `First result should match partial query "pol", got: "${firstText.substring(0, 100)}"`,
+      `First result should match partial query "E2E", got: "${firstText.substring(0, 100)}"`,
     ).toBe(true);
   });
 
@@ -62,12 +69,12 @@ test.describe('@smoke @regression Search & Navigation', () => {
     documentDetailPage,
     page,
   }) => {
-    await dashboardPage.search('policy');
+    await dashboardPage.search('Seed');
 
     const choices = page.locator('.ui-select-choices-row');
     await expect(choices.first()).toBeVisible({ timeout: 10_000 });
     const count = await choices.count();
-    expect(count === 0, 'No search results for "policy"').toBe(false);
+    expect(count === 0, 'No search results for "Seed"').toBe(false);
 
     const clickedResultText = (await choices.first().textContent())?.trim() ?? '';
     expect(clickedResultText.length).toBeGreaterThan(0);
@@ -97,17 +104,17 @@ test.describe('@smoke @regression Search & Navigation', () => {
   }) => {
     const choices = page.locator('.ui-select-choices-row');
 
-    await dashboardPage.search('policy');
+    await dashboardPage.search('Seed');
     await expect(choices.first()).toBeVisible({ timeout: 10_000 });
-    await expect(choices.first()).toContainText(/policy/i, { timeout: 10_000 });
+    await expect(choices.first()).toContainText(/seed/i, { timeout: 10_000 });
     const firstCount = await choices.count();
     const firstText = (await choices.first().textContent())?.trim() ?? '';
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
-    await dashboardPage.search('PPAP');
+    await dashboardPage.search('Lifecycle');
     await expect(choices.first()).toBeVisible({ timeout: 10_000 });
-    await expect(choices.first()).toContainText(/PPAP/i, { timeout: 10_000 });
+    await expect(choices.first()).toContainText(/lifecycle/i, { timeout: 10_000 });
     const secondCount = await choices.count();
     const secondText = (await choices.first().textContent())?.trim() ?? '';
 
@@ -115,8 +122,8 @@ test.describe('@smoke @regression Search & Navigation', () => {
     expect(
       resultsChanged,
       `Searching different terms must produce different result sets. ` +
-        `"policy": ${firstCount} results (first: "${firstText}"), ` +
-        `"PPAP": ${secondCount} results (first: "${secondText}")`,
+        `"Seed": ${firstCount} results (first: "${firstText}"), ` +
+        `"Lifecycle": ${secondCount} results (first: "${secondText}")`,
     ).toBe(true);
   });
 
@@ -242,7 +249,7 @@ test.describe('@regression Document Detail View — Metadata, Download & Navigat
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No data in Approvals table — approval workflow may not be available in QA');
+    expect(hasData, 'Approvals table should have data (data-seed + approval-setup)').toBe(true);
 
     const docNameInTable = await table.getDocName(0);
     expect(docNameInTable.length, 'First cell should have text').toBeGreaterThan(0);
@@ -367,7 +374,7 @@ test.describe('@regression Document CRUD — Create, Read, Update, Delete Edge C
     console.log(`[DQ] Created document: "${docTitle}"`);
 
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
     await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
 
     await dashboardPage.goto();
@@ -486,7 +493,7 @@ test.describe('@regression Advanced Search — Multi-Criteria Search', () => {
     page,
   }) => {
     const toggleVisible = await safeIsVisible(frontpagePage.advancedSearch.toggle, 5_000);
-    test.skip(!toggleVisible, 'Advanced search toggle not available — frontpage may redirect logged-in users');
+    expect(toggleVisible, 'Advanced search toggle should be available').toBe(true);
 
     await frontpagePage.advancedSearch.open();
     await frontpagePage.advancedSearch.fillName('policy');
@@ -504,7 +511,7 @@ test.describe('@regression Advanced Search — Multi-Criteria Search', () => {
     page,
   }) => {
     const toggleVisible = await safeIsVisible(frontpagePage.advancedSearch.toggle, 5_000);
-    test.skip(!toggleVisible, 'Advanced search toggle not available — frontpage may redirect logged-in users');
+    expect(toggleVisible, 'Advanced search toggle should be available').toBe(true);
 
     await frontpagePage.advancedSearch.open();
 
@@ -529,7 +536,7 @@ test.describe('@regression Advanced Search — Multi-Criteria Search', () => {
     page,
   }) => {
     const toggleVisible = await safeIsVisible(frontpagePage.advancedSearch.toggle, 5_000);
-    test.skip(!toggleVisible, 'Advanced search toggle not available — frontpage may redirect logged-in users');
+    expect(toggleVisible, 'Advanced search toggle should be available').toBe(true);
 
     await frontpagePage.advancedSearch.open();
 
@@ -555,5 +562,334 @@ test.describe('@regression Advanced Search — Multi-Criteria Search', () => {
       narrowCount,
       `Adding criteria should narrow results: broad=${broadCount}, narrow=${narrowCount}`,
     ).toBeLessThanOrEqual(broadCount);
+  });
+});
+
+// ╔══════════════════════════════════════════════════════════════════════════
+// ║ Merged from dq-edge-cases.spec.ts
+// ╚══════════════════════════════════════════════════════════════════════════
+
+/**
+ * P2 Edge Cases — Unusual Scenarios & Boundary Conditions
+ *
+ * Tests that verify the system handles unusual inputs and boundary conditions:
+ * - Unicode characters in document titles (CJK, Arabic, emoji)
+ * - Maximum length fields
+ * - Empty table states
+ * - Browser back button behavior
+ * - Pagination boundaries
+ */
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Unicode & Special Character Handling (@regression)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+test.describe('@regression Unicode & Special Character Handling', () => {
+  test.describe.configure({ mode: 'serial', retries: 0 });
+
+  const createdDocIds: string[] = [];
+
+  test.afterAll(async ({ playwright }) => {
+    if (createdDocIds.length === 0) return;
+    const ctx = await playwright.request.newContext({
+      baseURL: ENV.baseUrl,
+      storageState: '.auth/user.json',
+    });
+    const client = new ApiClient(ctx, ENV.baseUrl);
+    for (const id of createdDocIds) {
+      await client.deleteDocument(id).catch(() => {});
+    }
+    await ctx.dispose();
+  });
+
+  test('[18] document title with accented characters persists correctly', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+    testFiles,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await dashboardPage.goto();
+
+    const accentTitle = `E2E-Acc-${Date.now()}-Resumee-Uber-Cafe-Nino`;
+
+    await dashboardPage.clickUploadDocument();
+    await waitForModal(page);
+
+    const status = await dashboardPage.fillUploadFormAndSubmit(testFiles.pdf, {
+      title: accentTitle,
+    });
+
+    if (status === 200) {
+      await dashboardPage.goto();
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await waitForAngular(page);
+      await dashboardPage.draftDataTable.sortByDateModifiedDesc().catch(() => {});
+      await waitForAngular(page);
+
+      // Check current page first, then search across pages (newly uploaded should be on first page after sort)
+      let found = await dashboardPage.draftDataTable.containsText(accentTitle);
+      if (!found) {
+        found = await dashboardPage.draftDataTable.containsTextAcrossPages(accentTitle, 3);
+      }
+      expect(found, `Accented-title doc "${accentTitle}" should be in Draft after upload`).toBe(true);
+
+      await dashboardPage.navigateToDocumentInTab('Draft', accentTitle);
+      const detailTitle = await documentDetailPage.getTitle();
+      expect(detailTitle).toContain('Resumee');
+
+      const id = await documentDetailPage.getDocumentId();
+      if (id) createdDocIds.push(id);
+      console.log(`[edge] Accented characters preserved in title`);
+    }
+  });
+
+  test('[19] document title with numbers and hyphens persists', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+    testFiles,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await dashboardPage.goto();
+
+    const numericTitle = `E2E-NUM-${Date.now()}-Rev-2.1.0-Build-42-RC1`;
+
+    await dashboardPage.clickUploadDocument();
+    await waitForModal(page);
+
+    const status = await dashboardPage.fillUploadFormAndSubmit(testFiles.pdf, {
+      title: numericTitle,
+    });
+
+    if (status === 200) {
+      await dashboardPage.goto();
+      const found = await dashboardPage.draftDataTable.containsText(numericTitle);
+      expect(found, 'Numeric/hyphenated title should persist').toBe(true);
+
+      await dashboardPage.navigateToDocumentInTab('Draft', numericTitle);
+      const id = await documentDetailPage.getDocumentId();
+      if (id) createdDocIds.push(id);
+      console.log('[edge] Numeric/hyphenated characters preserved');
+    }
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Search Edge Cases (@regression)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+test.describe('@regression Search Edge Cases — Boundary Conditions', () => {
+  test.beforeEach(async ({ dashboardPage }) => {
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+  });
+
+  test('[20] search with single character returns results or empty', async ({
+    dashboardPage,
+    page,
+  }) => {
+    await dashboardPage.searchTrigger.click();
+    await dashboardPage.searchInput.waitFor({ state: 'visible', timeout: 5_000 });
+    await dashboardPage.searchInput.fill('a');
+    await waitForAngular(page);
+
+    // Should either show results or empty state — not an error
+    const heading = page.locator('h1, h2, h3, [role="heading"]').first();
+    await expect(heading).toBeVisible({ timeout: 5_000 });
+
+    await page.keyboard.press('Escape');
+    console.log('[edge] Single-char search: page stable');
+  });
+
+  test('[21] search with long string (200+ chars) does not break page', async ({
+    dashboardPage,
+    page,
+  }) => {
+    const longQuery = 'A'.repeat(200);
+
+    await dashboardPage.searchTrigger.click();
+    await dashboardPage.searchInput.waitFor({ state: 'visible', timeout: 5_000 });
+    await dashboardPage.searchInput.fill(longQuery);
+    await waitForAngular(page);
+
+    // Page should remain functional
+    const heading = page.locator('h1, h2, h3, [role="heading"]').first();
+    await expect(heading).toBeVisible({ timeout: 5_000 });
+
+    await page.keyboard.press('Escape');
+    console.log('[edge] Long search string: page stable');
+  });
+
+  test('[22] rapid sequential searches do not cause errors', async ({
+    dashboardPage,
+    page,
+  }) => {
+    const queries = ['test', 'document', 'policy', 'E2E', 'xyz'];
+
+    for (const query of queries) {
+      await dashboardPage.searchTrigger.click();
+      await dashboardPage.searchInput.waitFor({ state: 'visible', timeout: 5_000 });
+      await dashboardPage.searchInput.fill(query);
+      await waitForAngular(page);
+      await page.keyboard.press('Escape');
+      await waitForAngular(page);
+    }
+
+    // Dashboard should still be functional after rapid searches
+    const heading = page.locator('h1, h2, h3, [role="heading"]').first();
+    await expect(heading).toBeVisible({ timeout: 5_000 });
+
+    console.log(`[edge] ${queries.length} rapid searches: page stable`);
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Navigation Edge Cases (@regression)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+test.describe('@regression Navigation Edge Cases — Browser Behavior', () => {
+  test('[23] browser back button from document detail returns to dashboard', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+    await dashboardPage.goto();
+
+    const hasData = await dashboardPage.draftDataTable.hasData();
+    expect(hasData, 'Draft table must have data (data-seed creates Doc A as Draft)').toBe(true);
+
+    // Navigate to first document
+    await dashboardPage.draftDataTable.clickFirstRow();
+    await page.waitForLoadState('networkidle');
+    await waitForAngular(page);
+
+    const detailUrl = page.url();
+    expect(detailUrl).not.toContain('dashboard');
+
+    // Press back button
+    await page.goBack();
+    await page.waitForLoadState('domcontentloaded');
+    await waitForAngular(page);
+
+    const afterBackUrl = page.url();
+    expect(afterBackUrl, 'Back button should return to dashboard').toContain('dashboard');
+
+    // Dashboard should still be functional
+    const heading = page.locator('h1, h2, h3, [role="heading"]').first();
+    await expect(heading).toBeVisible({ timeout: 15_000 });
+
+    console.log('[edge] Browser back: returned to dashboard successfully');
+  });
+
+  test('[24] page refresh on dashboard preserves content', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+    await dashboardPage.goto();
+
+    // Capture state before refresh
+    const headingBefore = await page.locator('h1, h2, h3, [role="heading"]').first().textContent();
+
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitForAngular(page);
+
+    // State should persist
+    const headingAfter = await page.locator('h1, h2, h3, [role="heading"]').first().textContent();
+    expect(headingAfter).toBe(headingBefore);
+
+    console.log('[edge] Page refresh: content preserved');
+  });
+
+  test('[25] double-click on sidebar link does not break navigation', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+    await dashboardPage.goto();
+
+    const sidebarLink = page.locator('.sidebar a, nav a').filter({ hasText: /dashboard/i }).first();
+    const hasSidebar = await safeIsVisible(sidebarLink, 5_000);
+    test.skip(!hasSidebar, 'Sidebar link not visible');
+
+    // Double-click the sidebar link
+    await sidebarLink.dblclick();
+    await page.waitForLoadState('domcontentloaded');
+    await waitForAngular(page);
+
+    // Page should still be functional
+    const heading = page.locator('h1, h2, h3, [role="heading"]').first();
+    await expect(heading).toBeVisible({ timeout: 15_000 });
+
+    console.log('[edge] Double-click sidebar: page stable');
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// Table State Edge Cases (@regression)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+test.describe('@regression Table State Edge Cases', () => {
+  test('[26] workflow tabs all load without errors', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+    await dashboardPage.goto();
+
+    // Click through all workflow tabs
+    const tabNames = ['Draft', 'Approvals', 'Issued', 'Change requests', 'Pending Revision', 'Archive'];
+
+    for (const tab of tabNames) {
+      try {
+        await dashboardPage.switchToWorkflowTab(tab);
+        await waitForAngular(page);
+
+        // Tab content should load (even if empty)
+        const tableOrEmpty = page.locator('table, :text("No records"), :text("No documents")').first();
+        const hasContent = await safeIsVisible(tableOrEmpty, 5_000);
+        if (hasContent) {
+          console.log(`[edge] Tab "${tab}": loaded`);
+        }
+      } catch {
+        console.log(`[edge] Tab "${tab}": not available (may not exist)`);
+      }
+    }
+  });
+
+  test('[27] empty table shows appropriate empty state', async ({
+    dashboardPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+    await dashboardPage.goto();
+
+    // Navigate to a tab likely to be empty (Archive or Pending Revision)
+    try {
+      await dashboardPage.switchToWorkflowTab('Archive');
+      await waitForAngular(page);
+    } catch {
+      try {
+        await dashboardPage.switchToWorkflowTab('Pending Revision');
+        await waitForAngular(page);
+      } catch {
+        test.skip(true, 'Neither Archive nor Pending Revision tab available');
+      }
+    }
+
+    // Should show either a table (with or without data) or an empty state message
+    const table = page.locator('table').first();
+    const emptyMsg = page.locator(':text("No records"), :text("No documents"), :text("No data"), :text("empty")').first();
+
+    const hasTable = await safeIsVisible(table, 3_000);
+    const hasEmpty = await safeIsVisible(emptyMsg, 3_000);
+
+    expect(
+      hasTable || hasEmpty,
+      'Tab should show either a data table or empty state message',
+    ).toBe(true);
+
+    console.log(`[edge] Empty tab: table=${hasTable}, emptyMsg=${hasEmpty}`);
   });
 });
