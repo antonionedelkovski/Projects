@@ -179,11 +179,11 @@ test.describe('@smoke @regression Search & Navigation', () => {
     dashboardPage,
     page,
   }) => {
-    await dashboardPage.search('policy');
+    await dashboardPage.search('Seed');
     const choices = page.locator('.ui-select-choices-row');
     await expect(choices.first()).toBeVisible({ timeout: 10_000 });
     const count = await choices.count();
-    expect(count === 0, 'No search results for "policy"').toBe(false);
+    expect(count === 0, 'No search results for "Seed"').toBe(false);
 
     await choices.first().click();
     await page.waitForLoadState('networkidle');
@@ -192,7 +192,7 @@ test.describe('@smoke @regression Search & Navigation', () => {
     await page.goBack();
     await expect(page).toHaveURL(/dashboard/);
 
-    await dashboardPage.search('policy');
+    await dashboardPage.search('Seed');
     const choicesAfterReturn = page.locator('.ui-select-choices-row');
     await expect(choicesAfterReturn.first()).toBeVisible({ timeout: 10_000 });
     const countAfterReturn = await choicesAfterReturn.count();
@@ -200,7 +200,7 @@ test.describe('@smoke @regression Search & Navigation', () => {
     expect(countAfterReturn, 'Search should return results after round-trip navigation').toBeGreaterThan(0);
 
     const resultText = (await choicesAfterReturn.first().textContent())?.toLowerCase() ?? '';
-    expect(resultText).toContain('policy');
+    expect(resultText).toContain('seed');
   });
 
   // ═══════════ SIDEBAR: NAVIGATION TO DASHBOARD ═══════════
@@ -209,7 +209,7 @@ test.describe('@smoke @regression Search & Navigation', () => {
     dashboardPage,
     page,
   }) => {
-    await dashboardPage.search('policy');
+    await dashboardPage.search('Seed');
     const choices = page.locator('.ui-select-choices-row');
     const hasResults = await choices.first().isVisible({ timeout: 10_000 }).catch(() => false);
 
@@ -496,7 +496,8 @@ test.describe('@regression Advanced Search — Multi-Criteria Search', () => {
     expect(toggleVisible, 'Advanced search toggle should be available').toBe(true);
 
     await frontpagePage.advancedSearch.open();
-    await frontpagePage.advancedSearch.fillName('policy');
+    // "Seed" is in every E2E-Seed-* doc the data-seed creates
+    await frontpagePage.advancedSearch.fillName('Seed');
     await frontpagePage.advancedSearch.submit();
 
     const resultsVisible = await safeIsVisible(
@@ -540,7 +541,8 @@ test.describe('@regression Advanced Search — Multi-Criteria Search', () => {
 
     await frontpagePage.advancedSearch.open();
 
-    await frontpagePage.advancedSearch.fillName('document');
+    // "E2E" is in every E2E-Seed-* / E2E-Lifecycle-* / E2E-* test-created doc.
+    await frontpagePage.advancedSearch.fillName('E2E');
     await frontpagePage.advancedSearch.submit();
 
     const broadResults = page.locator('table tbody tr, .search-result, [class*="result"]');
@@ -548,7 +550,7 @@ test.describe('@regression Advanced Search — Multi-Criteria Search', () => {
 
     await frontpagePage.goto();
     await frontpagePage.advancedSearch.open();
-    await frontpagePage.advancedSearch.fillName('document');
+    await frontpagePage.advancedSearch.fillName('E2E');
     const partVisible = await safeIsVisible(frontpagePage.advancedSearch.partNumberField, 3_000);
     if (partVisible) {
       await frontpagePage.advancedSearch.fillPartNumber('999999');
