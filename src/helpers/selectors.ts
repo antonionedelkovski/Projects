@@ -138,12 +138,17 @@ export const SEL = {
   revisionActive: 'tr.active, tr.current',
 
   // ── Document Preview & Download ──
-  // Preview is an <a href="javascript:;"> action link (same pattern as workflow actions)
-  previewButton: 'a[href="javascript:;"]:has-text("Preview"), a[href^="javascript"]:has-text("Preview"), button:has-text("Preview"), a:has(i.fa-eye), button:has(i.fa-eye)',
-  // Download is a Bootstrap dropdown toggle; the actual download links are inside the dropdown menu
-  downloadDropdownToggle: '.theme-page-heading button:has-text("Download"), .page-content button:has-text("Download"), a:has-text("Download"):not([href*="download/"]), .btn-group:has-text("Download") > button, .btn-group:has-text("Download") > a, .dropdown-toggle:has-text("Download")',
-  downloadMenuLink: 'ul.dropdown-menu a[href*="download/document"], [role="menu"] a[href*="download/document"], li a:has-text("Download"):not(:has-text("native"))',
-  downloadNativeMenuLink: 'ul.dropdown-menu a[href*="download/nativedocument"], [role="menu"] a[href*="download/nativedocument"], li a:has-text("Download native")',
+  // Preview button on qa-auto is `<a class="btn btn-primary btn-sm" ng-click="openViewDialog($event)">Preview</a>`
+  // — no href, just ng-click. Older portalqa shapes used `href="javascript:;"`. Match both
+  // and also the eye-icon variant some legacy detail pages use.
+  previewButton: 'a[ng-click*="openViewDialog"]:has-text("Preview"), a.btn:has-text("Preview"), button:has-text("Preview"), a[href^="javascript"]:has-text("Preview"), a:has(i.fa-eye), button:has(i.fa-eye)',
+  // Download dropdown on qa-auto is `<button class="btn btn-primary dropdown-toggle">Download</button>`.
+  // Match the specific class signature first, fall back to looser matches for legacy shapes.
+  downloadDropdownToggle: 'button.btn.dropdown-toggle:has-text("Download"), button.dropdown-toggle:has-text("Download"), .theme-page-heading button:has-text("Download"), .page-content button:has-text("Download")',
+  // Menu items live in `ul.dropdown-menu.download-section` on qa-auto. Match by href pattern
+  // (URL: `/api/sites/<site>/download/document/<guid>` or `/download/nativedocument/<guid>`).
+  downloadMenuLink: 'ul.dropdown-menu a[href*="/download/document/"], [role="menu"] a[href*="/download/document/"], .dropdown-menu li a:has-text("Download"):not(:has-text("native"))',
+  downloadNativeMenuLink: 'ul.dropdown-menu a[href*="/download/nativedocument/"], [role="menu"] a[href*="/download/nativedocument/"], .dropdown-menu li a:has-text("Download native")',
   // Preview viewer elements (loaded after clicking preview)
   previewViewer: 'iframe[src*="preview"], iframe[src*="document"], embed[type="application/pdf"], object[type="application/pdf"], .preview-container, [class*="preview-viewer"], [class*="document-viewer"]',
 
@@ -304,7 +309,12 @@ export const SEL = {
   ppapSearchInput: '[role="combobox"], input[type="search"], input[placeholder*="search" i]',
 
   // ── PPAP Action Buttons ──
-  ppapNewButton: 'button:has-text("New PPAP"), a:has-text("New PPAP")',
+  ppapNewButton:
+    'button:has-text("New PPAP"), a:has-text("New PPAP"), ' +
+    'button:has-text("Add PPAP"), a:has-text("Add PPAP"), ' +
+    'button:has-text("Create PPAP"), a:has-text("Create PPAP"), ' +
+    'button.btn-success, a.btn-success, ' +
+    '[aria-label*="new ppap" i], [aria-label*="add ppap" i], [aria-label*="create ppap" i]',
   ppapExportButton: 'button:has-text("Export"), a:has-text("Export")',
   ppapDeleteButton: 'button:has-text("Delete"), a:has-text("Delete")',
   ppapCancelButton: 'button:has-text("Cancel"), a:has-text("Cancel")',
@@ -327,7 +337,13 @@ export const SEL = {
   pprSearchInput: '[role="combobox"], input[type="search"], input[placeholder*="search" i]',
 
   // ── PPR Action Buttons ──
-  pprNewButton: 'button:has-text("New Problem"), a:has-text("New Problem"), button:has-text("New PPR"), a:has-text("New PPR")',
+  pprNewButton:
+    'button:has-text("New Problem"), a:has-text("New Problem"), ' +
+    'button:has-text("New PPR"), a:has-text("New PPR"), ' +
+    'button:has-text("Add Problem"), a:has-text("Add Problem"), ' +
+    'button:has-text("Create Problem"), a:has-text("Create Problem"), ' +
+    'button:has-text("New"), button.btn-success, a.btn-success, ' +
+    '[aria-label*="new problem" i], [aria-label*="add problem" i], [aria-label*="create problem" i]',
   pprExportButton: 'button:has-text("Export"), a:has-text("Export")',
   pprDeleteButton: 'button:has-text("Delete"), a:has-text("Delete")',
   pprCancelButton: 'button:has-text("Cancel"), a:has-text("Cancel")',
