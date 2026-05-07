@@ -1,14 +1,12 @@
-import { test, expect } from '@fixtures/index';
+import { expect, test } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { WORKFLOW_TABS } from '@src-types/index';
 import { ApiClient } from '@helpers/api-client';
 import { ENV } from '@config/env';
-import {
-  expectToast,
-  waitForAngular,
-  confirmDialog,
-  dismissModalIfPresent,
-} from '@helpers/waits';
+import { confirmDialog, dismissModalIfPresent, expectToast, softLogExpectToast, waitForAngular, waitForModal } from '@helpers/waits';
+import { DataTableComponent } from '@pages/components/data-table.component';
+import { DashboardPage } from '@pages/docuquest/dashboard.page';
+import { DocumentDetailPage } from '@pages/docuquest/document-detail.page';
 
 // ╔══════════════════════════════════════════════════════════════════════════════╗
 // ║  Section 1 — Workflow State Machine (from workflow-state-machine.spec.ts)  ║
@@ -41,14 +39,14 @@ test.describe('@e2e Workflow State Machine', () => {
     expect(status, 'Upload should return HTTP 200').toBe(200);
     console.log(`[DQ] Created document: "${approvalDocTitle}"`);
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
     await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
 
     // Reload and verify document appeared in Draft table
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
     const approvalDocFound = await dashboardPage.draftDataTable.containsText(approvalDocTitle).catch(() => false);
-    test.skip(!approvalDocFound, `Document "${approvalDocTitle}" not found in Draft table — upload may have failed or table pagination issue`);
+    expect(approvalDocFound, `Document "${approvalDocTitle}" should be in Draft table after upload`).toBe(true);
   });
 
   test('[02] Upload document for rejection flow', async ({
@@ -69,7 +67,7 @@ test.describe('@e2e Workflow State Machine', () => {
     expect(status, 'Upload should return HTTP 200').toBe(200);
     console.log(`[DQ] Created document: "${rejectDocTitle}"`);
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
     await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
 
     // Reload and verify document appeared in Draft table
@@ -221,7 +219,7 @@ test.describe('@e2e Workflow State Machine', () => {
     await page.waitForLoadState('networkidle');
 
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
     console.log(`[DQ] Approved document: "${approvalDocTitle}"`);
 
     // Reload and verify document moved from Approvals to Issued
@@ -281,7 +279,7 @@ test.describe('@e2e Workflow State Machine', () => {
     await page.waitForLoadState('networkidle');
 
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
     console.log(`[DQ] Rejected document: "${rejectDocTitle}"`);
 
     // Reload and verify document moved from Approvals to Change Requests
@@ -375,7 +373,7 @@ test.describe('@e2e Batch Review Workflow — Multi-Document Review', () => {
       expect(status, `Upload "${title}" should return HTTP 200`).toBe(200);
       console.log(`[DQ] Created document: "${title}"`);
       // Toast may not appear if wizard redirects to document detail page
-      await expectToast(page, /success/i).catch(() => {});
+      await softLogExpectToast(page, /success/i);
       await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
 
       // Allow handler re-registration to settle between iterations
@@ -719,6 +717,45 @@ test.describe('@regression Workflow Tabs — Tab Navigation & Data', () => {
 // ╚══════════════════════════════════════════════════════════════════════════════╝
 
 test.describe('@regression Batch Operations — Quick Approval & Rejection Controls', () => {
+  // Pre-condition: Approvals tab must have at least 1 doc for [24]-[28] to
+  // exercise checkbox + button states. The seed's Doc B starts in Approvals
+  // but earlier @e2e tests in this file (Sections 1-2) approve/reject docs,
+  // so by the time these batch-ops tests run Approvals is empty.
+  // Defensively upload + submit one fresh doc per describe-run; cleanup is
+  // handled by global `pre-run-cleanup.setup.ts` sweeping `E2E-*` rows on
+  // the next session.
+  test.beforeAll(async ({ browser, testFiles }) => {
+    const ctx = await browser.newContext({ storageState: '.auth/user.json' });
+    const page = await ctx.newPage();
+    try {
+      const dashboardPage = new DashboardPage(page);
+      const documentDetailPage = new DocumentDetailPage(page);
+
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      // Skip if Approvals already has data (cheap exit when seed Doc B survives)
+      if (await dashboardPage.approvalsDataTable.containsText('E2E').catch(() => false)) {
+        return;
+      }
+      const title = `E2E-BatchOps-Approval-${Date.now()}`;
+      await dashboardPage.clickUploadDocument();
+      const status = await dashboardPage.fillUploadFormAndSubmit(testFiles.pdf, {
+        title,
+        profileName: 'Test',
+      });
+      if (status !== 200) return;
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      await dashboardPage.draftDataTable.clickRowByText(title);
+      await page.waitForLoadState('networkidle');
+      await documentDetailPage.expectLoaded();
+      await documentDetailPage.submitOrIssue().catch(() => {});
+      await waitForAngular(page);
+    } finally {
+      await ctx.close();
+    }
+  });
+
   test.beforeEach(async ({ dashboardPage }) => {
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
@@ -744,7 +781,7 @@ test.describe('@regression Batch Operations — Quick Approval & Rejection Contr
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const firstRow = dashboardPage.approvalsTable.locator('tbody tr').first();
     const checkbox = firstRow.locator('input[type="checkbox"]').first();
@@ -763,7 +800,7 @@ test.describe('@regression Batch Operations — Quick Approval & Rejection Contr
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const rows = dashboardPage.approvalsTable.locator('tbody tr');
     const rowCount = await rows.count();
@@ -788,7 +825,7 @@ test.describe('@regression Batch Operations — Quick Approval & Rejection Contr
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const firstRow = dashboardPage.approvalsTable.locator('tbody tr').first();
     const checkbox = firstRow.locator('input[type="checkbox"]').first();
@@ -806,7 +843,7 @@ test.describe('@regression Batch Operations — Quick Approval & Rejection Contr
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const firstRow = dashboardPage.approvalsTable.locator('tbody tr').first();
     const checkbox = firstRow.locator('input[type="checkbox"]').first();
@@ -829,7 +866,7 @@ test.describe('@regression Batch Operations — Quick Approval & Rejection Contr
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const countsBefore = await dashboardPage.getAllWorkflowTabCounts();
     const rowCountBefore = await table.getDataRowCount();
@@ -854,7 +891,7 @@ test.describe('@regression Batch Operations — Quick Approval & Rejection Contr
 
     await page.waitForLoadState('networkidle');
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
 
     // Reload and verify row count decreased
     await dashboardPage.goto();
@@ -887,7 +924,7 @@ test.describe('@regression Quick Approval Flow — Processing & State Verificati
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const docTitle = await table.getDocName(0);
     expect(docTitle.length).toBeGreaterThan(0);
@@ -914,7 +951,7 @@ test.describe('@regression Quick Approval Flow — Processing & State Verificati
 
     await page.waitForLoadState('networkidle');
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
 
     // Reload and verify document moved from Approvals to Issued
     await dashboardPage.goto();
@@ -953,7 +990,7 @@ test.describe('@regression Quick Rejection — Change Request Flow', () => {
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const serverErrors: string[] = [];
     page.on('response', (response) => {
@@ -983,7 +1020,7 @@ test.describe('@regression Quick Rejection — Change Request Flow', () => {
 
     await page.waitForLoadState('networkidle');
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
 
     expect(
       serverErrors,
@@ -997,7 +1034,7 @@ test.describe('@regression Quick Rejection — Change Request Flow', () => {
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const docTitle = await table.getDocName(0);
     expect(docTitle.length).toBeGreaterThan(0);
@@ -1033,7 +1070,7 @@ test.describe('@regression Quick Rejection — Change Request Flow', () => {
 
     await page.waitForLoadState('networkidle');
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
 
     // Reload and verify document moved from Approvals to Change Requests
     await dashboardPage.goto();
@@ -1058,7 +1095,7 @@ test.describe('@regression Quick Rejection — Change Request Flow', () => {
   }) => {
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const checkbox = dashboardPage.approvalsTable
       .locator('tbody tr')
@@ -1136,7 +1173,7 @@ test.describe('@regression Rejection Path: Approve Queue -> Quick Reject -> Chan
 
     const table = dashboardPage.approvalsDataTable;
     const hasData = await table.hasData();
-    test.skip(!hasData, 'No documents in Approvals table — approval workflow not available');
+    expect(hasData, 'Approvals table should have data (data-seed creates Doc B in Approvals via approval-setup)').toBe(true);
 
     const rejectedDocName = await table.getDocName(0);
     expect(rejectedDocName.length).toBeGreaterThan(0);
@@ -1165,7 +1202,7 @@ test.describe('@regression Rejection Path: Approve Queue -> Quick Reject -> Chan
     await page.waitForLoadState('networkidle');
 
     // Toast may not appear if wizard redirects to document detail page
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
 
     // Reload and verify document left Approvals
     await dashboardPage.goto();
@@ -1228,5 +1265,889 @@ test.describe('@regression Document Workflow Actions — No-Selection & Detail N
     }
 
     await expect(dashboardPage.approvalsTable).toBeVisible();
+  });
+});
+
+// ╔══════════════════════════════════════════════════════════════════════════
+// ║ Merged from dq-multi-user.spec.ts
+// ╚══════════════════════════════════════════════════════════════════════════
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Section 1: Multi-User Approval -- Standard User Upload, Admin Approval
+// Source: tests/docuquest/e2e/multi-user-approval.spec.ts
+// ──────────────────────────────────────────────────────────────────────────────
+test.describe('@e2e Multi-User Approval -- Standard User Upload, Admin Approval', () => {
+  test.describe.configure({ mode: 'serial', retries: 0 });
+
+  let uploadedDocTitle: string;
+  let workflowPath: 'approval' | 'direct' | undefined;
+
+  test('[36] Standard user uploads a document and it appears in Drafts', async ({
+    dashboardPage,
+    page,
+    testFiles,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    uploadedDocTitle = `E2E-MultiUser-Approval-${Date.now()}`;
+
+    await dashboardPage.clickUploadDocument();
+    await waitForModal(page);
+
+    const status = await dashboardPage.uploadModal.fillAndSubmit(testFiles.pdf, {
+      title: uploadedDocTitle,
+    });
+
+    expect(status, 'Upload should succeed with HTTP 200').toBe(200);
+    console.log(`[DQ] Created document: "${uploadedDocTitle}"`);
+    // Toast may not appear if wizard redirects to document detail page
+    await softLogExpectToast(page, /success/i);
+
+    // Verify document is in Drafts
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    const draftTable = dashboardPage.draftDataTable;
+    await draftTable.expectRowWithText(
+      uploadedDocTitle,
+      `Document "${uploadedDocTitle}" should appear in Draft Documents`,
+    );
+  });
+
+  test('[37] Standard user submits document for approval', async ({
+    dashboardPage,
+    documentDetailPage,
+    page: _page,
+  }) => {
+    expect(uploadedDocTitle, 'No document from previous test').toBeTruthy();
+    test.setTimeout(TIMEOUTS.workflow);
+
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    // Navigate to the document
+    const draftTable = dashboardPage.draftDataTable;
+    const idx = await draftTable.findRowIndexByText(uploadedDocTitle);
+
+    if (idx >= 0) {
+      await draftTable.clickRowByText(uploadedDocTitle);
+    } else {
+      await dashboardPage.navigateToFirstDocumentInTable(dashboardPage.draftDocumentsTable);
+    }
+
+    await documentDetailPage.expectLoaded();
+
+    const path = await documentDetailPage.submitOrIssue();
+    workflowPath = path === 'submitted' ? 'approval' : 'direct';
+    if (workflowPath === 'approval') {
+      console.log(`[DQ] Submitted document for approval: "${uploadedDocTitle}"`);
+    } else {
+      console.log(`[DQ] Issued document: "${uploadedDocTitle}"`);
+    }
+
+    // Verify it moved out of Drafts
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    const draftTableAfter = dashboardPage.draftDataTable;
+    await draftTableAfter.expectNoRowWithText(
+      uploadedDocTitle,
+      `Document "${uploadedDocTitle}" should no longer be in Drafts after submission`,
+    );
+  });
+
+  test('[38] Admin user sees the document in Approvals and approves it (or verify already Issued)', async ({
+    adminPage,
+    adminDashboard,
+    adminDetailPage,
+    dashboardPage,
+  }) => {
+    expect(uploadedDocTitle, 'No document from previous test').toBeTruthy();
+
+    if (workflowPath === 'direct') {
+      // Document was issued directly -- verify it appears in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        uploadedDocTitle,
+        `Document "${uploadedDocTitle}" should be in Issued (direct issue path)`,
+      );
+      console.log(`[DQ] Verified document in Issued (direct path): "${uploadedDocTitle}"`);
+      return;
+    }
+
+    test.setTimeout(TIMEOUTS.workflow);
+
+    await adminPage.goto(ENV.dashboardPath);
+    await adminPage.waitForLoadState('networkidle');
+
+    await adminDashboard.expectLoaded();
+
+    // Check the document is in Approvals
+    const approvalsTable = new DataTableComponent(adminPage, adminDashboard.approvalsTable);
+    const hasData = await approvalsTable.hasData();
+    expect(hasData, 'No documents in Approvals — prior serial step may have failed').toBeTruthy();
+
+    // Navigate to the document detail
+    const idx = await approvalsTable.findRowIndexByText(uploadedDocTitle);
+    if (idx >= 0) {
+      await approvalsTable.clickRowByText(uploadedDocTitle);
+    } else {
+      await adminDashboard.navigateToFirstDocumentInTable(adminDashboard.approvalsTable);
+    }
+
+    await adminDetailPage.expectLoaded();
+
+    // Admin should see Approve button
+    const canApprove = await adminDetailPage.isActionAvailable('approve');
+    expect(canApprove, 'Approve button not available — approval workflow may not be configured').toBeTruthy();
+
+    await adminDetailPage.clickApprove();
+    console.log(`[DQ] Approved document: "${uploadedDocTitle}"`);
+
+    // Verify success
+    await expectToast(adminPage, /success/i);
+  });
+
+  test('[39] Approved document appears in Issued Documents for standard user', async ({
+    dashboardPage,
+    page: _page,
+  }) => {
+    expect(uploadedDocTitle, 'No document from previous test').toBeTruthy();
+
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    // Verify document is in Issued
+    const issuedTable = dashboardPage.issuedDataTable;
+    await issuedTable.expectRowWithText(
+      uploadedDocTitle,
+      `Document "${uploadedDocTitle}" should appear in Issued Documents`,
+    );
+
+    // Only verify it's NOT in Approvals if approval workflow was used
+    if (workflowPath === 'approval') {
+      const approvalsTable = dashboardPage.approvalsDataTable;
+      await approvalsTable.expectNoRowWithText(
+        uploadedDocTitle,
+        `Document "${uploadedDocTitle}" should no longer be in Approvals`,
+      );
+    }
+  });
+
+  test('[40] Admin user rejects a document and it moves to Change Requests (or verify direct issue)', async ({
+    dashboardPage,
+    documentDetailPage,
+    adminPage,
+    adminDashboard,
+    adminDetailPage,
+    page,
+    testFiles,
+  }) => {
+    if (workflowPath === 'direct') {
+      // No approval workflow available. Verify the previously issued document is in Issued.
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        uploadedDocTitle,
+        `Document "${uploadedDocTitle}" should remain in Issued (direct path)`,
+      );
+      return;
+    }
+    test.setTimeout(TIMEOUTS.lifecycle);
+
+    // Step 1: Standard user uploads and submits
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    const rejectDocTitle = `E2E-MultiUser-Reject-${Date.now()}`;
+
+    await dashboardPage.clickUploadDocument();
+    await waitForModal(page);
+
+    const uploadStatus = await dashboardPage.uploadModal.fillAndSubmit(testFiles.pdf, {
+      title: rejectDocTitle,
+    });
+    expect(uploadStatus).toBe(200);
+    console.log(`[DQ] Created document: "${rejectDocTitle}"`);
+
+    // Navigate to document and submit for approval
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    const draftTable = dashboardPage.draftDataTable;
+    const draftIdx = await draftTable.findRowIndexByText(rejectDocTitle);
+    if (draftIdx >= 0) {
+      await draftTable.clickRowByText(rejectDocTitle);
+    } else {
+      await dashboardPage.navigateToFirstDocumentInTable(dashboardPage.draftDocumentsTable);
+    }
+    await documentDetailPage.expectLoaded();
+
+    await documentDetailPage.submitOrIssue();
+    console.log(`[DQ] Submitted document for approval: "${rejectDocTitle}"`);
+
+    // Step 2: Admin rejects
+    await adminPage.goto(ENV.dashboardPath);
+    await adminPage.waitForLoadState('networkidle');
+    await adminDashboard.expectLoaded();
+
+    const adminApprovalsTable = new DataTableComponent(adminPage, adminDashboard.approvalsTable);
+    const adminIdx = await adminApprovalsTable.findRowIndexByText(rejectDocTitle);
+    if (adminIdx >= 0) {
+      await adminApprovalsTable.clickRowByText(rejectDocTitle);
+    } else {
+      await adminDashboard.navigateToFirstDocumentInTable(adminDashboard.approvalsTable);
+    }
+
+    await adminDetailPage.expectLoaded();
+    await adminDetailPage.clickReject('E2E multi-user rejection test');
+    console.log(`[DQ] Rejected document: "${rejectDocTitle}"`);
+
+    await expectToast(adminPage, /success/i);
+
+    // Step 3: Verify document moved to Change Requests for standard user
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    const found = await dashboardPage.isDocumentInWorkflowTab('Change requests', rejectDocTitle);
+    expect(
+      found,
+      `Rejected document "${rejectDocTitle}" should appear in Change Requests`,
+    ).toBe(true);
+  });
+});
+
+// ──────────────────────────────────────────────────────────────────────────────
+// Section 2: Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle
+// Source: tests/docuquest/e2e/multi-user-rejection.spec.ts
+// ──────────────────────────────────────────────────────────────────────────────
+test.describe('@e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle', () => {
+  test.describe.configure({ mode: 'serial', retries: 0 });
+
+  let docTitle: string;
+  let workflowPath: 'approval' | 'direct' | undefined;
+
+  test('[41] Standard user uploads and submits a document for approval', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+    testFiles,
+  }) => {
+    test.setTimeout(TIMEOUTS.lifecycle);
+
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    docTitle = `E2E-RejectCycle-${Date.now()}`;
+
+    // Upload
+    await dashboardPage.clickUploadDocument();
+    await waitForModal(page);
+    const status = await dashboardPage.uploadModal.fillAndSubmit(testFiles.pdf, {
+      title: docTitle,
+    });
+    expect(status).toBe(200);
+    console.log(`[DQ] Created document: "${docTitle}"`);
+    // Toast may not appear if wizard redirects to document detail page
+    await softLogExpectToast(page, /success/i);
+
+    // Navigate to the document and submit for approval
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    const draftTable = dashboardPage.draftDataTable;
+    const idx = await draftTable.findRowIndexByText(docTitle);
+    if (idx >= 0) {
+      await draftTable.clickRowByText(docTitle);
+    } else {
+      await dashboardPage.navigateToFirstDocumentInTable(dashboardPage.draftDocumentsTable);
+    }
+    await documentDetailPage.expectLoaded();
+
+    const path = await documentDetailPage.submitOrIssue();
+    workflowPath = path === 'submitted' ? 'approval' : 'direct';
+    if (workflowPath === 'approval') {
+      console.log(`[DQ] Submitted document for approval: "${docTitle}"`);
+    } else {
+      console.log(`[DQ] Issued document: "${docTitle}"`);
+    }
+
+    // Verify it left Drafts
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+    const draftTableAfter = dashboardPage.draftDataTable;
+    await draftTableAfter.expectNoRowWithText(docTitle);
+  });
+
+  test('[42] Admin user rejects the submitted document with a reason (or verify already Issued)', async ({
+    adminPage,
+    adminDashboard,
+    adminDetailPage,
+    dashboardPage,
+  }) => {
+    expect(docTitle, 'No document from previous test').toBeTruthy();
+
+    if (workflowPath === 'direct') {
+      // Document was issued directly -- verify it is in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        docTitle,
+        `Document "${docTitle}" should be in Issued (direct issue path)`,
+      );
+      return;
+    }
+
+    test.setTimeout(TIMEOUTS.workflow);
+
+    await adminPage.goto(ENV.dashboardPath);
+    await adminPage.waitForLoadState('networkidle');
+    await adminDashboard.expectLoaded();
+
+    const approvalsTable = new DataTableComponent(adminPage, adminDashboard.approvalsTable);
+    const hasData = await approvalsTable.hasData();
+    expect(hasData, 'No documents in Approvals — prior serial step may have failed').toBeTruthy();
+
+    const idx = await approvalsTable.findRowIndexByText(docTitle);
+    if (idx >= 0) {
+      await approvalsTable.clickRowByText(docTitle);
+    } else {
+      await adminDashboard.navigateToFirstDocumentInTable(adminDashboard.approvalsTable);
+    }
+
+    await adminDetailPage.expectLoaded();
+
+    // Verify Reject action is available
+    const canReject = await adminDetailPage.isActionAvailable('reject');
+    expect(canReject, 'Reject button not available — workflow may not support rejection').toBeTruthy();
+
+    await adminDetailPage.clickReject('E2E rejection cycle test: needs revision');
+    console.log(`[DQ] Rejected document: "${docTitle}"`);
+    await expectToast(adminPage, /success/i);
+  });
+
+  test('[43] Standard user sees the rejected document in Change Requests (or verify Issued)', async ({
+    dashboardPage,
+    page: _page,
+  }) => {
+    expect(docTitle, 'No document from previous test').toBeTruthy();
+
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    if (workflowPath === 'direct') {
+      // Document was issued directly -- verify it is in Issued
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        docTitle,
+        `Document "${docTitle}" should be in Issued (direct issue path)`,
+      );
+      return;
+    }
+
+    const inChangeRequests = await dashboardPage.isDocumentInWorkflowTab(
+      'Change requests',
+      docTitle,
+    );
+
+    expect(
+      inChangeRequests,
+      `Rejected document "${docTitle}" should appear in Change Requests`,
+    ).toBe(true);
+  });
+
+  test('[44] Standard user revises the rejected document (or verify Issued)', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+  }) => {
+    expect(docTitle, 'No document from previous test').toBeTruthy();
+
+    if (workflowPath === 'direct') {
+      // Document was issued directly -- verify it is in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        docTitle,
+        `Document "${docTitle}" should be in Issued (direct issue path)`,
+      );
+      return;
+    }
+
+    test.setTimeout(TIMEOUTS.workflow);
+
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    // Navigate to the document in Change Requests
+    await dashboardPage.navigateToDocumentInTab('Change requests', docTitle);
+    await documentDetailPage.expectLoaded();
+
+    // Check if Revise action is available
+    const canRevise = await documentDetailPage.isActionAvailable('revise');
+
+    if (canRevise) {
+      await documentDetailPage.clickRevise();
+      console.log(`[DQ] Updated document: "${docTitle}" (revised)`);
+    } else {
+      // Some workflows may use "Resubmit" or "Submit for Approval" after rejection
+      const canSubmit = await documentDetailPage.isActionAvailable('submit');
+      if (canSubmit) {
+        await documentDetailPage.clickSubmitForApproval();
+        console.log(`[DQ] Submitted document for approval: "${docTitle}" (resubmitted)`);
+      } else {
+        expect(true, 'Neither Revise nor Submit action is available on rejected document').toBe(false);
+      }
+    }
+
+    await page.waitForLoadState('networkidle');
+  });
+
+  test('[45] Admin user approves the revised document (or verify already Issued)', async ({
+    adminPage,
+    adminDashboard,
+    adminDetailPage,
+    dashboardPage,
+  }) => {
+    expect(docTitle, 'No document from previous test').toBeTruthy();
+
+    if (workflowPath === 'direct') {
+      // Document was issued directly -- verify it is in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      const issuedTable = dashboardPage.issuedDataTable;
+      await issuedTable.expectRowWithText(
+        docTitle,
+        `Document "${docTitle}" should be in Issued (direct issue path)`,
+      );
+      return;
+    }
+
+    test.setTimeout(TIMEOUTS.workflow);
+
+    await adminPage.goto(ENV.dashboardPath);
+    await adminPage.waitForLoadState('networkidle');
+    await adminDashboard.expectLoaded();
+
+    // The revised document should be back in Approvals (or similar pending state)
+    const approvalsTable = new DataTableComponent(adminPage, adminDashboard.approvalsTable);
+
+    // Wait for the document to appear (may take a moment after revision)
+    await adminPage.reload({ waitUntil: 'networkidle' });
+    await adminDashboard.expectLoaded();
+
+    const hasData = await approvalsTable.hasData();
+    expect(hasData, 'No documents in Approvals after revision — prior serial step may have failed').toBeTruthy();
+
+    const idx = await approvalsTable.findRowIndexByText(docTitle);
+    if (idx >= 0) {
+      await approvalsTable.clickRowByText(docTitle);
+    } else {
+      await adminDashboard.navigateToFirstDocumentInTable(adminDashboard.approvalsTable);
+    }
+
+    await adminDetailPage.expectLoaded();
+
+    const canApprove = await adminDetailPage.isActionAvailable('approve');
+    expect(canApprove, 'Approve button not available on revised document').toBeTruthy();
+
+    await adminDetailPage.clickApprove();
+    console.log(`[DQ] Approved document: "${docTitle}"`);
+    await expectToast(adminPage, /success/i);
+  });
+
+  test('[46] Approved revised document appears in Issued Documents', async ({
+    dashboardPage,
+    page: _page,
+  }) => {
+    expect(docTitle, 'No document from previous test').toBeTruthy();
+
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    const issuedTable = dashboardPage.issuedDataTable;
+    await issuedTable.expectRowWithText(
+      docTitle,
+      `Document "${docTitle}" should appear in Issued Documents`,
+    );
+  });
+});
+
+// ╔══════════════════════════════════════════════════════════════════════════
+// ║ Merged from dq-double-rejection.spec.ts
+// ╚══════════════════════════════════════════════════════════════════════════
+
+/**
+ * P1 Business Logic — Double Rejection Cycle
+ *
+ * Verifies the system handles repeated reject-revise cycles correctly:
+ *   Upload → Submit → Reject #1 → Revise → Reject #2 → Revise → Approve
+ *
+ * Business rules verified:
+ * - Document can be rejected multiple times without data loss
+ * - Each rejection reason is independent
+ * - Revision counter/history reflects all cycles
+ * - Final approval succeeds after multiple rejections
+ * - Document moves through correct tabs at each stage
+ */
+
+test.describe('@e2e Double Rejection Cycle — Reject, Revise, Reject Again, Approve', () => {
+  test.describe.configure({ mode: 'serial', retries: 0 });
+
+  let docTitle = '';
+  let docId = '';
+  let workflowPath: 'submitted' | 'issued' | '' = '';
+  const createdDocIds: string[] = [];
+
+  test.afterAll(async ({ playwright }) => {
+    if (createdDocIds.length === 0) return;
+    const ctx = await playwright.request.newContext({
+      baseURL: ENV.baseUrl,
+      storageState: '.auth/user.json',
+    });
+    const client = new ApiClient(ctx, ENV.baseUrl);
+    for (const id of createdDocIds) {
+      await client.deleteDocument(id).catch(() => {});
+    }
+    await ctx.dispose();
+  });
+
+  test('[47] upload and submit document for approval', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+    testFiles,
+  }) => {
+    test.setTimeout(TIMEOUTS.lifecycle);
+    await dashboardPage.goto();
+
+    docTitle = `E2E-DoubleReject-${Date.now()}`;
+
+    await dashboardPage.clickUploadDocument();
+    await page.waitForLoadState('domcontentloaded');
+
+    const status = await dashboardPage.fillUploadFormAndSubmit(testFiles.pdf, {
+      title: docTitle,
+    });
+    expect(status, 'Upload should succeed').toBe(200);
+
+    // Navigate to the draft document via search
+    await dashboardPage.goto();
+    await waitForAngular(page);
+
+    // Find the document in Draft table
+    const draftTable = dashboardPage.draftDataTable;
+    const found = await draftTable.containsText(docTitle);
+    expect(found, `Document "${docTitle}" should appear in Draft`).toBe(true);
+
+    await draftTable.clickRowByText(docTitle);
+    await page.waitForLoadState('networkidle');
+    await documentDetailPage.expectLoaded();
+
+    docId = await documentDetailPage.getDocumentId();
+    if (docId) createdDocIds.push(docId);
+
+    // Submit for approval
+    workflowPath = await documentDetailPage.submitOrIssue();
+    console.log(`[double-reject] Document "${docTitle}" — workflow path: ${workflowPath}`);
+  });
+
+  test('[48] REJECTION #1 — reject the submitted document (or verify Issued)', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.workflow);
+
+    if (!workflowPath || workflowPath === 'issued') {
+      // Document was issued directly -- verify it is in Issued
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      await dashboardPage.issuedDataTable.expectRowWithText(docTitle);
+      return;
+    }
+
+    await dashboardPage.goto();
+    await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
+    await documentDetailPage.expectLoaded();
+
+    const canReject = await documentDetailPage.isActionAvailable('reject', 10_000);
+    expect(canReject, 'Reject action should be available on doc in Approvals').toBe(true);
+
+    await documentDetailPage.clickReject('E2E: First rejection — testing double rejection cycle');
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForAngular(page);
+
+    console.log('[double-reject] First rejection complete');
+  });
+
+  test('[49] REVISE #1 — revise from Change Requests (or verify Issued)', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.workflow);
+
+    if (!workflowPath || workflowPath === 'issued') {
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      await dashboardPage.issuedDataTable.expectRowWithText(docTitle);
+      return;
+    }
+
+    await dashboardPage.goto();
+
+    // Document should be in Change Requests after rejection
+    const inCR = await dashboardPage.isDocumentInWorkflowTab('Change requests', docTitle);
+    test.skip(!inCR, 'Document not found in Change Requests after first rejection');
+
+    await dashboardPage.navigateToDocumentInTab('Change requests', docTitle);
+    await documentDetailPage.expectLoaded();
+
+    const canRevise = await documentDetailPage.isActionAvailable('revise', 10_000);
+    expect(canRevise, 'Revise action should be available on doc in Change Requests').toBe(true);
+
+    await documentDetailPage.clickRevise();
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForAngular(page);
+
+    console.log('[double-reject] First revision complete — back in Approvals');
+  });
+
+  test('[50] REJECTION #2 — reject the revised document again (or verify Issued)', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.workflow);
+
+    if (!workflowPath || workflowPath === 'issued') {
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      await dashboardPage.issuedDataTable.expectRowWithText(docTitle);
+      return;
+    }
+
+    await dashboardPage.goto();
+
+    // Document should be back in Approvals after revision
+    const inApprovals = await dashboardPage.isDocumentInWorkflowTab('Approvals', docTitle);
+    expect(inApprovals, 'Document should be in Approvals after first revision').toBe(true);
+
+    await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
+    await documentDetailPage.expectLoaded();
+
+    const canReject = await documentDetailPage.isActionAvailable('reject', 10_000);
+    expect(canReject, 'Reject action should be available on revised document').toBe(true);
+
+    await documentDetailPage.clickReject('E2E: Second rejection — verifying repeated rejection works');
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForAngular(page);
+
+    console.log('[double-reject] Second rejection complete');
+  });
+
+  test('[51] REVISE #2 — revise from Change Requests again (or verify Issued)', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.workflow);
+
+    if (!workflowPath || workflowPath === 'issued') {
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      await dashboardPage.issuedDataTable.expectRowWithText(docTitle);
+      return;
+    }
+
+    await dashboardPage.goto();
+
+    const inCR = await dashboardPage.isDocumentInWorkflowTab('Change requests', docTitle);
+    expect(inCR, 'Document should be in Change Requests after second rejection').toBe(true);
+
+    await dashboardPage.navigateToDocumentInTab('Change requests', docTitle);
+    await documentDetailPage.expectLoaded();
+
+    await documentDetailPage.clickRevise();
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForAngular(page);
+
+    console.log('[double-reject] Second revision complete — back in Approvals');
+  });
+
+  test('[52] APPROVE — approve after two rejection cycles (or verify Issued)', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+  }) => {
+    test.setTimeout(TIMEOUTS.workflow);
+
+    if (!workflowPath || workflowPath === 'issued') {
+      await dashboardPage.goto();
+      await dashboardPage.expectLoaded();
+      await dashboardPage.issuedDataTable.expectRowWithText(docTitle);
+      return;
+    }
+
+    await dashboardPage.goto();
+
+    const inApprovals = await dashboardPage.isDocumentInWorkflowTab('Approvals', docTitle);
+    expect(inApprovals, 'Document should be in Approvals after second revision').toBe(true);
+
+    await dashboardPage.navigateToDocumentInTab('Approvals', docTitle);
+    await documentDetailPage.expectLoaded();
+
+    const canApprove = await documentDetailPage.isActionAvailable('approve', 10_000);
+    expect(canApprove, 'Approve action should be available').toBe(true);
+
+    await documentDetailPage.clickApprove();
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForAngular(page);
+
+    console.log('[double-reject] Final approval complete after 2 rejection cycles');
+  });
+
+  test('[53] verify document is now Issued after double rejection cycle', async ({
+    dashboardPage,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+
+    await dashboardPage.goto();
+    await dashboardPage.expectLoaded();
+
+    // Verify document is in the Issued Documents table (standalone table, not a workflow tab)
+    const issuedTable = dashboardPage.issuedDataTable;
+    await issuedTable.expectRowWithText(
+      docTitle,
+      `Document "${docTitle}" should be in Issued Documents`,
+    );
+
+    // Should NOT be in Approvals or Change Requests
+    const inApprovals = await dashboardPage.isDocumentInWorkflowTab('Approvals', docTitle);
+    const inCR = await dashboardPage.isDocumentInWorkflowTab('Change requests', docTitle);
+    expect(inApprovals, 'Should not be in Approvals').toBe(false);
+    expect(inCR, 'Should not be in Change Requests').toBe(false);
+
+    console.log(`[double-reject] Document verified in Issued — ${workflowPath === 'issued' ? 'direct issue' : 'full double-rejection cycle'}`);
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// P1 — Duplicate Filename Upload (@regression)
+// ═══════════════════════════════════════════════════════════════════════════════
+
+test.describe('@regression Duplicate Filename Upload — System Handles Gracefully', () => {
+  test.describe.configure({ mode: 'serial', retries: 0 });
+
+  const createdDocIds: string[] = [];
+  let firstTitle = '';
+  let secondTitle = '';
+
+  test.afterAll(async ({ playwright }) => {
+    if (createdDocIds.length === 0) return;
+    const ctx = await playwright.request.newContext({
+      baseURL: ENV.baseUrl,
+      storageState: '.auth/user.json',
+    });
+    const client = new ApiClient(ctx, ENV.baseUrl);
+    for (const id of createdDocIds) {
+      await client.deleteDocument(id).catch(() => {});
+    }
+    await ctx.dispose();
+  });
+
+  test('[54] upload first document with a specific title', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+    testFiles,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await dashboardPage.goto();
+
+    firstTitle = `E2E-Dupe-${Date.now()}`;
+
+    await dashboardPage.clickUploadDocument();
+    await page.waitForLoadState('domcontentloaded');
+
+    const status = await dashboardPage.fillUploadFormAndSubmit(testFiles.pdf, {
+      title: firstTitle,
+    });
+    expect(status).toBe(200);
+
+    await dashboardPage.goto();
+    await waitForAngular(page);
+
+    const found = await dashboardPage.draftDataTable.containsText(firstTitle);
+    expect(found, `Document "${firstTitle}" should appear in Draft`).toBe(true);
+
+    await dashboardPage.draftDataTable.clickRowByText(firstTitle);
+    await page.waitForLoadState('networkidle');
+    const id = await documentDetailPage.getDocumentId();
+    if (id) createdDocIds.push(id);
+
+    console.log(`[dupe-upload] First document "${firstTitle}" created`);
+  });
+
+  test('[55] upload second document with SAME file but different title', async ({
+    dashboardPage,
+    documentDetailPage,
+    page,
+    testFiles,
+  }) => {
+    test.setTimeout(TIMEOUTS.upload);
+    await dashboardPage.goto();
+
+    secondTitle = `E2E-Dupe2-${Date.now()}`;
+
+    await dashboardPage.clickUploadDocument();
+    await page.waitForLoadState('domcontentloaded');
+
+    const status = await dashboardPage.fillUploadFormAndSubmit(testFiles.pdf, {
+      title: secondTitle,
+    });
+
+    // System should either accept (different title = different doc) or reject
+    expect(status < 500, `Duplicate file upload should not cause server error (${status})`).toBe(true);
+
+    if (status === 200) {
+      await dashboardPage.goto();
+      await waitForAngular(page);
+
+      const found = await dashboardPage.draftDataTable.containsText(secondTitle);
+      if (found) {
+        await dashboardPage.draftDataTable.clickRowByText(secondTitle);
+        await page.waitForLoadState('networkidle');
+        const id = await documentDetailPage.getDocumentId();
+        if (id) createdDocIds.push(id);
+      }
+      console.log(`[dupe-upload] Second document "${secondTitle}" created — system allows same file with different title`);
+    }
+  });
+
+  test('[56] both documents exist independently in Draft table', async ({
+    dashboardPage,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+    expect(firstTitle && secondTitle, 'Both documents should have been created').toBeTruthy();
+
+    await dashboardPage.goto();
+
+    const hasFirst = await dashboardPage.draftDataTable.containsText(firstTitle);
+    const hasSecond = await dashboardPage.draftDataTable.containsText(secondTitle);
+
+    expect(hasFirst, `First document "${firstTitle}" should be in Draft`).toBe(true);
+    expect(hasSecond, `Second document "${secondTitle}" should be in Draft`).toBe(true);
+
+    console.log('[dupe-upload] Both documents coexist in Draft — no data corruption');
   });
 });
