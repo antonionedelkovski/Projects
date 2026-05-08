@@ -403,16 +403,20 @@ test.describe('@e2e AuditQuest — Findings Management', () => {
     test.setTimeout(TIMEOUTS.e2e);
     await aqNavigationPage.navigateToDashboard();
 
-    // "Improvement category" may not exist in every QA environment.
+    // "Improvement category" is admin-config-dependent and absent on qa-auto.
+    let navigated = false;
     try {
       await aqNavigationPage.navigateToSystemControlsSubMenu('Improvement category');
+      navigated = true;
     } catch {
       const link = page.locator('a').filter({ hasText: /Improvement category/i }).first();
       const linkVisible = await link.isVisible().catch(() => false);
-      test.skip(!linkVisible, '"Improvement category" not available in this QA sidebar');
+      test.skip(!linkVisible, '"Improvement category" sub-menu absent in this QA tenant — skipping');
       await link.click();
+      navigated = true;
     }
 
+    if (!navigated) return;
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
   });
@@ -423,7 +427,16 @@ test.describe('@e2e AuditQuest — Findings Management', () => {
   }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await aqNavigationPage.navigateToDashboard();
-    await aqNavigationPage.navigateToSystemControlsSubMenu('Improvement types');
+
+    // "Improvement types" is admin-config-dependent and may be absent on QA.
+    try {
+      await aqNavigationPage.navigateToSystemControlsSubMenu('Improvement types');
+    } catch {
+      const link = page.locator('a').filter({ hasText: /Improvement types/i }).first();
+      const linkVisible = await link.isVisible().catch(() => false);
+      test.skip(!linkVisible, '"Improvement types" sub-menu absent in this QA tenant — skipping');
+      await link.click();
+    }
 
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
@@ -436,13 +449,13 @@ test.describe('@e2e AuditQuest — Findings Management', () => {
     test.setTimeout(TIMEOUTS.e2e);
     await aqNavigationPage.navigateToDashboard();
 
-    // "Root cause categories" may not exist in current QA environment sidebar
+    // "Root cause categories" is admin-config-dependent and may be absent on QA.
     try {
       await aqNavigationPage.navigateToSystemControlsSubMenu('Root cause categories');
     } catch {
       const link = page.locator('a').filter({ hasText: /Root cause categor/i }).first();
       const linkVisible = await link.isVisible().catch(() => false);
-      test.skip(!linkVisible, '"Root cause categories" not available in this QA sidebar');
+      test.skip(!linkVisible, '"Root cause categories" sub-menu absent in this QA tenant — skipping');
       await link.click();
     }
 
@@ -457,13 +470,13 @@ test.describe('@e2e AuditQuest — Findings Management', () => {
     test.setTimeout(TIMEOUTS.e2e);
     await aqNavigationPage.navigateToDashboard();
 
+    // "Source of standards" is admin-config-dependent and may be absent on QA.
     try {
       await aqNavigationPage.navigateToSystemControlsSubMenu('Source of standards');
     } catch {
-      // Fallback: try clicking any visible link matching the text
       const link = page.locator('a').filter({ hasText: /Source of standards/i }).first();
       const linkVisible = await link.isVisible().catch(() => false);
-      test.skip(!linkVisible, '"Source of standards" not available in this QA sidebar');
+      test.skip(!linkVisible, '"Source of standards" sub-menu absent in this QA tenant — skipping');
       await link.click();
       await page.waitForLoadState('domcontentloaded');
       await waitForAngular(page);

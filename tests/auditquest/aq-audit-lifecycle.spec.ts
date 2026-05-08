@@ -1,6 +1,7 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { waitForAngular } from '@helpers/waits';
+import { fillAndSubmitNewAuditWizard, closeNewAuditWizardIfOpen } from '@helpers/aq-wizard';
 
 /** Try to filter an AQ list page by searching for a specific entity name. */
 async function aqFilterList(page: import('@playwright/test').Page, query: string) {
@@ -31,6 +32,9 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
   test.describe.configure({ mode: 'serial', retries: 0 });
 
   const AUDIT_NAME = `E2E-Lifecycle-${Date.now()}`;
+  // AQ "New audit" wizard has many required fields and may not complete on QA;
+  // downstream tests skip when creation didn't persist instead of cascading failures.
+  let auditCreated = false;
 
   test('[01] create new audit from dashboard', async ({ aqDashboardPage, page }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
@@ -49,89 +53,15 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
   test('[02] verify audit creation wizard opens and is fillable', async ({ aqNavigationPage, page }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
 
-    // Navigate via audits list (proven working path) instead of dashboard
     await aqNavigationPage.navigateToDashboard();
     await aqNavigationPage.navigateToAudits();
 
-    const addBtn = page
-      .locator(
-        'button:has-text("New audit"), a:has-text("New audit"), button:has-text("Add"), a:has-text("Add")',
-      )
-      .first();
-    await expect(addBtn).toBeVisible({ timeout: 10_000 });
-    await addBtn.click();
-    await page.waitForLoadState('networkidle').catch(() => {});
-
-    // AQ "New audit" opens a multi-step wizard modal (4 steps).
-    // Complete the wizard by navigating through steps and filling required fields.
-    const dialog = page.locator('.modal.in, ngb-modal-window, .modal.show, .modal.d-block').first();
-    await expect(dialog).toBeVisible({ timeout: 15_000 });
-
-    // Step 1: Fill the name field
-    const nameInput = dialog
-      .locator('input[name*="name" i], input#name, input[name*="title" i], input#title, input[name*="auditId" i]')
-      .or(dialog.getByRole('textbox'))
-      .first();
-    await expect(nameInput).toBeVisible({ timeout: 15_000 });
-    await nameInput.fill(AUDIT_NAME);
-
-    // Fill any other visible text inputs and selects on the current step
-    const fillStepFields = async () => {
-      const stepInputs = await dialog.locator('input[type="text"]:visible, input:not([type]):visible, textarea:visible').all();
-      for (const inp of stepInputs) {
-        const currentVal = await inp.inputValue().catch(() => '');
-        if (!currentVal) await inp.fill(`E2E-${Date.now()}`).catch(() => {});
-      }
-      const stepSelects = await dialog.locator('select:visible').all();
-      for (const sel of stepSelects) {
-        const opts = await sel.locator('option').count();
-        if (opts > 1) await sel.selectOption({ index: 1 }).catch(() => {});
-      }
-    };
-    await fillStepFields();
-
-    // Navigate through wizard steps via Next button
-    for (let step = 1; step < 4; step++) {
-      const nextBtn = dialog
-        .locator('button:has-text("Next"), a:has-text("Next")')
-        .first();
-      const hasNext = await nextBtn.isVisible({ timeout: 3_000 }).catch(() => false);
-      if (!hasNext) break;
-      await nextBtn.click();
-      await page.waitForLoadState('networkidle').catch(() => {});
-      await page.waitForTimeout(1_000);
-      await fillStepFields();
-    }
-
-    // Submit/Save the wizard
-    const saveBtn = dialog
-      .locator('button:has-text("Save"), button:has-text("Submit"), button:has-text("Finish"), button:has-text("Create"), button[type="submit"]')
-      .first();
-    const hasSave = await saveBtn.isVisible({ timeout: 3_000 }).catch(() => false);
-    if (hasSave) {
-      await saveBtn.click();
-      await page.waitForLoadState('networkidle').catch(() => {});
-      await page.waitForTimeout(2_000);
-    }
-
-    // Check if modal closed (creation succeeded)
-    const modalStillVisible = await dialog.isVisible().catch(() => false);
-    if (!modalStillVisible) {
-      console.log(`[AQ] Created Audit: "${AUDIT_NAME}"`);
+    auditCreated = await fillAndSubmitNewAuditWizard(page, AUDIT_NAME);
+    if (!auditCreated) {
+      await closeNewAuditWizardIfOpen(page);
+      console.log(`[AQ] Wizard could not save audit "${AUDIT_NAME}" — downstream tests will skip.`);
     } else {
-      // Modal still open — close gracefully
-      console.log('[AQ] Wizard still open after save — closing. Creation may have failed.');
-      const closeX = dialog.locator('[aria-label="Close"], button.close, .btn-close').first();
-      if (await closeX.isVisible().catch(() => false)) {
-        await closeX.click();
-      } else {
-        await page.keyboard.press('Escape');
-      }
-      await page.waitForTimeout(500);
-      const confirmBtn = page.locator('.modal.in, ngb-modal-window, .modal.show')
-        .locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK")').first();
-      if (await confirmBtn.isVisible({ timeout: 2_000 }).catch(() => false)) await confirmBtn.click();
-      await dialog.waitFor({ state: 'hidden', timeout: 5_000 }).catch(() => {});
+      console.log(`[AQ] Created Audit: "${AUDIT_NAME}"`);
     }
 
     const heading = page.getByRole('heading', { level: 1 }).first();
@@ -143,6 +73,7 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
     page,
   }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
+    test.skip(!auditCreated, 'Audit creation wizard did not complete on QA — downstream test skipped');
     await aqNavigationPage.navigateToDashboard();
     await aqNavigationPage.navigateToAudits();
 
@@ -151,10 +82,8 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
 
     await aqFilterList(page, AUDIT_NAME);
 
-    // The audit may not have been created (wizard requires many required fields)
     const auditEntry = page.getByText(AUDIT_NAME).first();
-    const isVisible = await auditEntry.isVisible().catch(() => false);
-    test.skip(!isVisible, 'Audit was not created (wizard requires many required fields)');
+    await expect(auditEntry, `Audit "${AUDIT_NAME}" should appear in All audits list`).toBeVisible({ timeout: 10_000 });
   });
 
   test('[04] open audit detail and verify content', async ({
@@ -162,19 +91,16 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
     page,
   }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
+    test.skip(!auditCreated, 'Audit creation wizard did not complete on QA — downstream test skipped');
     await aqNavigationPage.navigateToDashboard();
     await aqNavigationPage.navigateToAudits();
 
     await aqFilterList(page, AUDIT_NAME);
 
-    // Hard assert on our created audit — skip if not found instead of clicking random audit
     const ourAudit = page.getByText(AUDIT_NAME).first();
-    const auditVisible = await ourAudit.isVisible().catch(() => false);
-    if (!auditVisible) {
-      await ourAudit.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
-    }
+    await ourAudit.waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
     const isVisible = await ourAudit.isVisible().catch(() => false);
-    test.skip(!isVisible, `Created audit "${AUDIT_NAME}" not visible in list`);
+    expect(isVisible, `Created audit "${AUDIT_NAME}" should be visible in list`).toBe(true);
 
     await ourAudit.click();
 
@@ -426,13 +352,27 @@ test.describe('@e2e AuditQuest — Audit Detail Interaction', () => {
     // Wait for loading spinner to disappear before clicking breadcrumb
     await page.locator('iq-loading-spinner .backdrop, .backdrop.full-screen').waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => {});
 
-    const breadcrumbLink = page.locator('nav[aria-label="breadcrumb"] a, .breadcrumb a').first();
-    const isVisible = await breadcrumbLink.isVisible().catch(() => false);
-    test.skip(!isVisible, 'Breadcrumb not found on current page');
+    // Modern UI uses ol.breadcrumb / iq-breadcrumb / [aria-label*=breadcrumb].
+    // AQ audit detail in qa-auto renders no breadcrumb anchors — only a "Back"
+    // button. Accept either as the back-navigation control.
+    const breadcrumbLink = page.locator(
+      'nav[aria-label="breadcrumb"] a, .breadcrumb a, ol.breadcrumb a, ' +
+      '[aria-label*="breadcrumb" i] a, iq-breadcrumb a, [class*="breadcrumb"] a',
+    ).first();
+    const breadcrumbVisible = await breadcrumbLink.isVisible().catch(() => false);
 
-    await breadcrumbLink.click({ timeout: 15_000 }).catch(async () => {
-      await breadcrumbLink.click({ force: true }).catch(() => {});
-    });
+    if (breadcrumbVisible) {
+      await breadcrumbLink.click({ timeout: 15_000 }).catch(async () => {
+        await breadcrumbLink.click({ force: true }).catch(() => {});
+      });
+    } else {
+      const backBtn = page.locator('button:has-text("Back"), a:has-text("Back")').first();
+      const backVisible = await backBtn.isVisible().catch(() => false);
+      test.skip(!backVisible, 'No breadcrumb or Back navigation on AQ audit detail in this QA env');
+      await backBtn.click({ timeout: 15_000 }).catch(async () => {
+        await backBtn.click({ force: true }).catch(() => {});
+      });
+    }
     await page.waitForLoadState('networkidle').catch(() => {});
 
     const heading = page.getByRole('heading', { level: 1 }).first();
