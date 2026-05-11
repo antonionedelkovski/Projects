@@ -213,6 +213,14 @@ export async function ensurePerson(
   }
 
   await pqPeoplePage.goto();
+  // Env regression on qa-auto: Add Personnel button may not be present for current user.
+  // Throw a recognisable error so callers can wrap in test.skip rather than time out.
+  const addVisible = await safeIsVisible(pqPeoplePage.addButton, 5_000);
+  if (!addVisible) {
+    throw new Error(
+      'ensurePerson: Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto',
+    );
+  }
   await pqPeoplePage.clickAdd();
   await pqPeoplePage.fillForm({ name });
 

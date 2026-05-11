@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * ProjectQuest Dashboard — smoke, navigation, and data verification.
@@ -37,7 +38,7 @@ test.describe('@smoke ProjectQuest — Dashboard Load & Layout', () => {
       const pageContent = page.locator('.page-content, [class*="dashboard"]').first();
       headingVisible = await pageContent.isVisible({ timeout: 5_000 }).catch(() => false);
     }
-    test.skip(!headingVisible, 'ProjectQuest dashboard heading not rendered — module may not be available in QA');
+    expect(headingVisible, 'ProjectQuest dashboard heading should render (module enabled)').toBe(true);
     const text = await heading.textContent().catch(() => '');
     expect(text?.toLowerCase()).toContain('dashboard');
     console.log(`[project-dashboard] Heading: "${text?.trim()}"`);
@@ -165,13 +166,8 @@ test.describe('@e2e ProjectQuest — Dashboard Actions & Navigation', () => {
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    const settingsLink = page.locator('a').filter({ hasText: /settings/i }).first();
-    const hasSettings = await safeIsVisible(settingsLink, 10_000);
-    test.skip(!hasSettings, 'Settings link not found in sidebar');
-
-    await settingsLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigatedSettings, 'Settings link should be reachable in sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
@@ -184,13 +180,8 @@ test.describe('@e2e ProjectQuest — Dashboard Actions & Navigation', () => {
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    const scLink = page.locator('a').filter({ hasText: /system controls/i }).first();
-    const hasSC = await safeIsVisible(scLink, 10_000);
-    test.skip(!hasSC, 'System Controls link not found in sidebar');
-
-    await scLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigatedSC, 'System Controls link should be reachable in sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });

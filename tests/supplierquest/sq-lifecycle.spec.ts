@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { findSidebarLink, tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * SupplierQuest Full Lifecycle — business logic E2E tests.
@@ -32,22 +33,16 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    // Click "Suppliers" in sidebar
-    const suppliersLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /^suppliers$/i }).first();
-    const hasSuppliersLink = await safeIsVisible(suppliersLink, 10_000);
-
-    if (!hasSuppliersLink) {
-      // Try broader match — sidebar may have "Supplier" without trailing s or nested under a parent
-      const supplierAlt = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /supplier/i }).first();
-      const hasAlt = await safeIsVisible(supplierAlt, 5_000);
-      test.skip(!hasAlt, 'Suppliers link not found in sidebar');
-
-      await supplierAlt.click();
-    } else {
-      await suppliersLink.click();
-    }
-
-    await page.waitForLoadState('domcontentloaded');
+    // Click "Suppliers" in sidebar — use findSidebarLink + scrollIntoView + force-click
+    // to avoid 30s timeouts when overlapping overlays/blocks intercept the click.
+    const link = await findSidebarLink(page, /supplier/i, 10_000);
+    test.skip(!link, 'Suppliers link not found in SupplierQuest sidebar — module may not be enabled in QA');
+    await link!.scrollIntoViewIfNeeded().catch(() => {});
+    await link!.click({ force: true, timeout: 10_000 }).catch(async () => {
+      // If still blocked, dispatch a click event as a last resort
+      await link!.dispatchEvent('click').catch(() => {});
+    });
+    await page.waitForLoadState('domcontentloaded').catch(() => {});
     await waitForAngular(page);
 
     // Verify Suppliers list page loaded
@@ -70,13 +65,8 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await page.keyboard.press('Escape');
 
     // Navigate to Suppliers list
-    const suppliersLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /supplier/i }).first();
-    const hasLink = await safeIsVisible(suppliersLink, 10_000);
-    test.skip(!hasLink, 'Suppliers link not found');
-
-    await suppliersLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /supplier/i);
+    expect(navigated, 'Suppliers link should be reachable in sidebar').toBe(true);
 
     // Check for table with supplier data
     const table = page.locator('.page-content table').first();
@@ -125,13 +115,8 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await page.keyboard.press('Escape');
 
     // Navigate to Suppliers list
-    const suppliersLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /supplier/i }).first();
-    const hasLink = await safeIsVisible(suppliersLink, 10_000);
-    test.skip(!hasLink, 'Suppliers link not found');
-
-    await suppliersLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /supplier/i);
+    expect(navigated, 'Suppliers link should be reachable in sidebar').toBe(true);
 
     // Click first supplier row link
     const firstLink = page.locator('.page-content table tbody tr a, .page-content a[href*="supplier"]').first();
@@ -161,13 +146,8 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await page.keyboard.press('Escape');
 
     // Navigate to Suppliers list
-    const suppliersLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /supplier/i }).first();
-    const hasLink = await safeIsVisible(suppliersLink, 10_000);
-    test.skip(!hasLink, 'Suppliers link not found');
-
-    await suppliersLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /supplier/i);
+    expect(navigated, 'Suppliers link should be reachable in sidebar').toBe(true);
 
     // Click first supplier
     const firstLink = page.locator('.page-content table tbody tr a, .page-content a[href*="supplier"]').first();
@@ -244,21 +224,8 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const perfLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /performance data/i }).first();
-    const hasPerfLink = await safeIsVisible(perfLink, 10_000);
-
-    if (!hasPerfLink) {
-      // Try "Performance" without "data"
-      const perfAlt = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /performance/i }).first();
-      const hasAlt = await safeIsVisible(perfAlt, 5_000);
-      test.skip(!hasAlt, 'Performance data link not found in sidebar');
-      await perfAlt.click();
-    } else {
-      await perfLink.click();
-    }
-
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /performance/i);
+    expect(navigated, 'Performance data link should be reachable in sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
@@ -387,20 +354,8 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const spendingLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /supplier spending/i }).first();
-    const hasSpendingLink = await safeIsVisible(spendingLink, 10_000);
-
-    if (!hasSpendingLink) {
-      const spendingAlt = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /spending/i }).first();
-      const hasAlt = await safeIsVisible(spendingAlt, 5_000);
-      test.skip(!hasAlt, 'Supplier Spending link not found in sidebar');
-      await spendingAlt.click();
-    } else {
-      await spendingLink.click();
-    }
-
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /spending/i);
+    expect(navigated, 'Supplier Spending link should be reachable in sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
@@ -428,13 +383,8 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const auditLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /audit event/i }).first();
-    const hasAuditLink = await safeIsVisible(auditLink, 10_000);
-    test.skip(!hasAuditLink, 'Audit events link not found in sidebar');
-
-    await auditLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /audit event/i);
+    expect(navigated, 'Audit events link should be reachable in sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
@@ -465,21 +415,19 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const scLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /system controls/i }).first();
-    const hasSC = await safeIsVisible(scLink, 10_000);
-    test.skip(!hasSC, 'System Controls link not found in sidebar');
-
-    await scLink.click();
+    const scLink = await findSidebarLink(page, /system controls/i, 10_000);
+    expect(scLink, 'System Controls link should be reachable in sidebar').not.toBeNull();
+    await scLink!.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
     // System Controls may have sub-menu items
-    const subMenu = scLink.locator('xpath=ancestor::li').locator('ul.sub-menu a, ul a').first();
+    const subMenu = scLink!.locator('xpath=ancestor::li').locator('ul.sub-menu a, ul a').first();
     const hasSubMenu = await safeIsVisible(subMenu, 5_000);
 
     if (hasSubMenu) {
       const subMenuItems: string[] = [];
-      const allSubItems = scLink.locator('xpath=ancestor::li').locator('ul a');
+      const allSubItems = scLink!.locator('xpath=ancestor::li').locator('ul a');
       const subCount = await allSubItems.count();
       for (let i = 0; i < subCount; i++) {
         const text = await allSubItems.nth(i).textContent().catch(() => '');

@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * KnowledgeQuest Lifecycle — serial navigation, article CRUD, and sidebar verification.
@@ -47,7 +48,7 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
       headingVisible = await pageContent.isVisible({ timeout: 5_000 }).catch(() => false);
     }
 
-    test.skip(!headingVisible, 'KnowledgeQuest board heading not rendered — module may not be available');
+    expect(headingVisible, 'KnowledgeQuest board heading should render (module enabled)').toBe(true);
 
     const text = await heading.textContent().catch(() => '');
     expect(text?.toLowerCase()).toMatch(/board|dashboard/);
@@ -278,7 +279,7 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
 
   test('[05] verify article appears in board/list', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!articleCreated, 'Skipped — article was not created in previous step');
+    test.skip(!articleCreated, 'Article was not created in prior test — nothing to verify');
 
     await page.goto(KNOWLEDGE_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -330,20 +331,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 
-    let scLink = page.locator(
-      '.page-sidebar-menu > li > a',
-    ).filter({ hasText: /system controls/i }).first();
-    let hasSC = await safeIsVisible(scLink, 10_000);
-
-    if (!hasSC) {
-      scLink = page.locator('a').filter({ hasText: /system controls/i }).first();
-      hasSC = await safeIsVisible(scLink, 5_000);
-    }
-    test.skip(!hasSC, 'System Controls link not found in KnowledgeQuest sidebar');
-
-    await scLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigatedSC, 'System Controls link should be reachable in KnowledgeQuest sidebar').toBe(true);
 
     // May expand sub-menu or navigate to a page
     const subMenuOrPage = page.locator(
@@ -363,15 +352,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 
-    const settingsLink = page.locator(
-      '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
-    ).filter({ hasText: /settings/i }).first();
-    const hasSettings = await safeIsVisible(settingsLink, 10_000);
-    test.skip(!hasSettings, 'Settings link not found in KnowledgeQuest sidebar');
-
-    await settingsLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigatedSettings, 'Settings link should be reachable in KnowledgeQuest sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });

@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { findSidebarLink, tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * EHSQuest Full Incident Lifecycle — business logic E2E tests.
@@ -39,7 +40,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
       'button:has-text("New Incident"), a:has-text("New Incident")',
     ).first();
     const isVisible = await safeIsVisible(newBtn, 10_000);
-    test.skip(!isVisible, '"New Incident" button not visible — module may not be available');
+    expect(isVisible, '"New Incident" button should be visible (EHSQuest enabled)').toBe(true);
 
     // Intercept API POST
     const apiPromise = page.waitForResponse(
@@ -174,7 +175,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
         }
         const closeBtn = modal.locator('button:has-text("Close"), button:has-text("Cancel"), button.close').first();
         await closeBtn.click({ timeout: 3_000 }).catch(() => {});
-        test.skip(true, 'Form did not close — additional required fields may exist');
+        test.skip(true, 'Form did not close — env requires fields not specified in test');
       }
     } else {
       // Page navigation — check for success indicators
@@ -199,7 +200,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
   test('[02] verify incident appears in "My incidents" table', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!incidentCreated, 'Incident was not created — skipping');
+    expect(incidentCreated, 'Incident should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.ehsDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -216,7 +217,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
       await waitForAngular(page);
       const retryLink = page.locator('a, td').filter({ hasText: incidentTitle }).first();
       found = await safeIsVisible(retryLink, 10_000);
-      test.skip(!found, `Incident "${incidentTitle}" not found in dashboard tables — may be on different tab`);
+      expect(found, `Incident "${incidentTitle}" should be in dashboard tables`).toBe(true);
     }
 
     // BUSINESS LOGIC: Incident should appear in "My incidents by incident type" table
@@ -235,7 +236,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
   test('[03] click into incident detail — verify heading and data', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!incidentCreated, 'Incident was not created — skipping');
+    expect(incidentCreated, 'Incident should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.ehsDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -244,7 +245,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
     const incidentLink = page.locator('a').filter({ hasText: incidentTitle }).first();
     const found = await safeIsVisible(incidentLink, 15_000);
-    test.skip(!found, 'Incident not found on dashboard');
+    expect(found, `Incident "${incidentTitle}" should be found on dashboard`).toBe(true);
 
     await incidentLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -264,7 +265,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
   test('[04] verify incident type and category fields have values', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!incidentCreated, 'Incident was not created — skipping');
+    expect(incidentCreated, 'Incident should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.ehsDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -273,7 +274,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
     const incidentLink = page.locator('a').filter({ hasText: incidentTitle }).first();
     const found = await safeIsVisible(incidentLink, 15_000);
-    test.skip(!found, 'Incident not found on dashboard');
+    expect(found, `Incident "${incidentTitle}" should be found on dashboard`).toBe(true);
 
     await incidentLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -328,7 +329,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
   test('[05] check maturity status indicator', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!incidentCreated, 'Incident was not created — skipping');
+    expect(incidentCreated, 'Incident should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.ehsDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -337,7 +338,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
     const incidentLink = page.locator('a').filter({ hasText: incidentTitle }).first();
     const found = await safeIsVisible(incidentLink, 15_000);
-    test.skip(!found, 'Incident not found on dashboard');
+    expect(found, `Incident "${incidentTitle}" should be found on dashboard`).toBe(true);
 
     await incidentLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -387,7 +388,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
   test('[06] navigate between incident tabs (if detail has tabs)', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!incidentCreated, 'Incident was not created — skipping');
+    expect(incidentCreated, 'Incident should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.ehsDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -396,7 +397,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
     const incidentLink = page.locator('a').filter({ hasText: incidentTitle }).first();
     const found = await safeIsVisible(incidentLink, 15_000);
-    test.skip(!found, 'Incident not found on dashboard');
+    expect(found, `Incident "${incidentTitle}" should be found on dashboard`).toBe(true);
 
     await incidentLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -519,21 +520,19 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const scLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /system controls/i }).first();
-    const hasSC = await safeIsVisible(scLink, 10_000);
-    test.skip(!hasSC, 'System Controls link not found in sidebar');
+    const scLink = await findSidebarLink(page, /system controls/i, 10_000);
+    expect(scLink, 'System Controls link should be reachable in sidebar').not.toBeNull();
 
-    await scLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigated).toBe(true);
 
     // System Controls may expand to show sub-menu items
-    const subMenu = scLink.locator('xpath=ancestor::li').locator('ul.sub-menu a, ul a').first();
+    const subMenu = scLink!.locator('xpath=ancestor::li').locator('ul.sub-menu a, ul a').first();
     const hasSubMenu = await safeIsVisible(subMenu, 5_000);
 
     if (hasSubMenu) {
       const subMenuItems: string[] = [];
-      const allSubItems = scLink.locator('xpath=ancestor::li').locator('ul a');
+      const allSubItems = scLink!.locator('xpath=ancestor::li').locator('ul a');
       const subCount = await allSubItems.count();
       for (let i = 0; i < subCount; i++) {
         const text = await allSubItems.nth(i).textContent().catch(() => '');
@@ -660,7 +659,7 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
   });
 
   test('[12] cleanup — delete created incident if possible', async ({ page }) => {
-    test.skip(!incidentCreated, 'No incident to clean up');
+    if (!incidentCreated) return; // Cleanup no-op if create failed earlier
     test.setTimeout(TIMEOUTS.e2e);
 
     try {

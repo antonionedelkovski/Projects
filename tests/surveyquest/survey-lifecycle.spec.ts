@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * SurveyQuest Lifecycle — serial navigation, survey CRUD, and sidebar verification.
@@ -257,7 +258,7 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
   test('[05] verify survey appears in list', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!surveyCreated, 'Skipped — survey was not created in previous step');
+    test.skip(!surveyCreated, 'Survey was not created in prior test — nothing to verify');
 
     await page.goto(SURVEY_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -311,20 +312,8 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 
-    let scLink = page.locator(
-      '.page-sidebar-menu > li > a',
-    ).filter({ hasText: /system controls/i }).first();
-    let hasSC = await safeIsVisible(scLink, 10_000);
-
-    if (!hasSC) {
-      scLink = page.locator('a').filter({ hasText: /system controls/i }).first();
-      hasSC = await safeIsVisible(scLink, 5_000);
-    }
-    test.skip(!hasSC, 'System Controls link not found in SurveyQuest sidebar');
-
-    await scLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigatedSC, 'System Controls link should be reachable in SurveyQuest sidebar').toBe(true);
     await page.waitForLoadState('networkidle').catch(() => {});
 
     // May expand sub-menu or navigate. Modern SurveyQuest uses plain `<ul>`
@@ -354,15 +343,8 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 
-    const settingsLink = page.locator(
-      '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
-    ).filter({ hasText: /settings/i }).first();
-    const hasSettings = await safeIsVisible(settingsLink, 10_000);
-    test.skip(!hasSettings, 'Settings link not found in SurveyQuest sidebar');
-
-    await settingsLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigatedSettings, 'Settings link should be reachable in SurveyQuest sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });

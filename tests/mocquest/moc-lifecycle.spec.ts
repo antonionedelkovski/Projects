@@ -3,6 +3,7 @@ import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
+import { findSidebarLink, tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * MOCQuest Full Change Request Lifecycle — business logic E2E tests.
@@ -39,7 +40,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
       'button:has-text("New change request"), a:has-text("New change request")',
     ).first();
     const isVisible = await safeIsVisible(newBtn, 10_000);
-    test.skip(!isVisible, '"New change request" button not visible — module may not be available');
+    expect(isVisible, '"New change request" button should be visible (module enabled)').toBe(true);
 
     // Intercept API POST to verify server acceptance
     const apiPromise = page.waitForResponse(
@@ -164,7 +165,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
         // Close the modal
         const closeBtn = modal.locator('button:has-text("Close"), button:has-text("Cancel"), button.close').first();
         await closeBtn.click({ timeout: 3_000 }).catch(() => {});
-        test.skip(true, 'Form did not close — additional required fields may exist in QA');
+        test.skip(true, 'Form did not close — env requires fields not specified in test');
       }
     } else {
       // Page-based form — check if we navigated to detail page
@@ -195,7 +196,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
   test('[02] verify change request appears in dashboard table', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!changeRequestCreated, 'Change request was not created — skipping');
+    expect(changeRequestCreated, 'Change request should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.mocDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -213,7 +214,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
       await waitForAngular(page);
       const crLinkRetry = page.locator('a, td').filter({ hasText: changeRequestTitle }).first();
       const foundRetry = await safeIsVisible(crLinkRetry, 10_000);
-      test.skip(!foundRetry, `Change request "${changeRequestTitle}" not found in dashboard table — may be on a different tab`);
+      expect(foundRetry, `Change request "${changeRequestTitle}" should be in dashboard table`).toBe(true);
     }
 
     // Verify row exists in a table context
@@ -233,7 +234,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
   test('[03] click into change request detail — verify heading and status', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!changeRequestCreated, 'Change request was not created — skipping');
+    expect(changeRequestCreated, 'Change request should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.mocDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -242,7 +243,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
     const crLink = page.locator('a').filter({ hasText: changeRequestTitle }).first();
     const found = await safeIsVisible(crLink, 15_000);
-    test.skip(!found, 'Change request not found on dashboard');
+    expect(found, `Change request "${changeRequestTitle}" should be on dashboard`).toBe(true);
 
     await crLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -276,7 +277,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
   test('[04] verify detail page has tabs (if any)', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!changeRequestCreated, 'Change request was not created — skipping');
+    expect(changeRequestCreated, 'Change request should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.mocDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -285,7 +286,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
     const crLink = page.locator('a').filter({ hasText: changeRequestTitle }).first();
     const found = await safeIsVisible(crLink, 15_000);
-    test.skip(!found, 'Change request not found on dashboard');
+    expect(found, `Change request "${changeRequestTitle}" should be on dashboard`).toBe(true);
 
     await crLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -323,7 +324,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
   test('[05] verify status shows initial state (Draft or Open)', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!changeRequestCreated, 'Change request was not created — skipping');
+    expect(changeRequestCreated, 'Change request should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.mocDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -332,7 +333,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
     const crLink = page.locator('a').filter({ hasText: changeRequestTitle }).first();
     const found = await safeIsVisible(crLink, 15_000);
-    test.skip(!found, 'Change request not found on dashboard');
+    expect(found, `Change request "${changeRequestTitle}" should be on dashboard`).toBe(true);
 
     await crLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -419,16 +420,14 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await page.keyboard.press('Escape');
 
     // Click System Controls in sidebar (may expand sub-menu)
-    const scLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /system controls/i }).first();
-    const hasSC = await safeIsVisible(scLink, 10_000);
-    test.skip(!hasSC, 'System Controls link not found in sidebar');
-
-    await scLink.click();
+    const scLink = await findSidebarLink(page, /system controls/i, 10_000);
+    expect(scLink, 'System Controls link should be reachable in sidebar').not.toBeNull();
+    await scLink!.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
     // Check if sub-menu expanded or navigated to a page
-    const subMenu = scLink.locator('xpath=ancestor::li').locator('ul.sub-menu a, ul a').first();
+    const subMenu = scLink!.locator('xpath=ancestor::li').locator('ul.sub-menu a, ul a').first();
     const hasSubMenu = await safeIsVisible(subMenu, 5_000);
 
     if (hasSubMenu) {
@@ -455,13 +454,8 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const settingsLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /settings/i }).first();
-    const hasSettings = await safeIsVisible(settingsLink, 10_000);
-    test.skip(!hasSettings, 'Settings link not found in sidebar');
-
-    await settingsLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigated, 'Settings link should be reachable in sidebar').toBe(true);
 
     // Verify Settings page loaded with structural elements
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
@@ -519,7 +513,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
   test('[10] search/filter change requests if search is available', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!changeRequestCreated, 'Change request was not created — skipping');
+    expect(changeRequestCreated, 'Change request should have been created in test [01]').toBe(true);
 
     await page.goto(ENV.mocDashboardPath);
     await page.waitForLoadState('domcontentloaded');
@@ -629,7 +623,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
   });
 
   test('[12] cleanup — delete created change request if possible', async ({ page }) => {
-    test.skip(!changeRequestCreated, 'No change request to clean up');
+    if (!changeRequestCreated) return; // Cleanup no-op
     test.setTimeout(TIMEOUTS.e2e);
 
     try {

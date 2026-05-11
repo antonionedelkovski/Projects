@@ -1,7 +1,7 @@
 import { type Page, expect } from '@playwright/test';
 import type { DashboardPage } from '@pages/docuquest/dashboard.page';
 import type { ApiClient } from '@helpers/api-client';
-import { expectToast } from '@helpers/waits';
+import { expectToast, softLogExpectToast } from '@helpers/waits';
 
 export interface CreatedDoc {
   /** Document ID parsed from the dashboard row href; empty if upload failed mid-flow. */
@@ -63,7 +63,7 @@ export class DocumentFactory {
       profileName: options.profileName,
     });
     expect(status, `Upload POST should succeed for "${title}"`).toBe(200);
-    await expectToast(this.page, /success/i).catch(() => {});
+    await softLogExpectToast(this.page, /success/i);
 
     const id = await this.captureDraftIdByTitle(title);
     const doc: CreatedDoc = { id, title };

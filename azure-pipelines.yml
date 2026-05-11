@@ -1,0 +1,216 @@
+# DocuQuest E2E — Azure DevOps Pipeline
+#
+# Runs the full Playwright suite against the QA environment.
+# Setup → seed → all module projects are auto-resolved by Playwright's
+# project `dependencies`, so a single `npx playwright test` invocation
+# walks the full chain. Expect ~4–5h on the QA backend.
+#
+# Required pipeline variables (or variable group "DocuQuest-E2E"):
+#   BASE_URL, DQ_USERNAME, DQ_PASSWORD, DQ_ADMIN_USERNAME, DQ_ADMIN_PASSWORD
+# Optional: PQ_USERNAME, PQ_PASSWORD, SS_ADMIN_USERNAME, SS_ADMIN_PASSWORD
+# Mark password vars as secret in the pipeline UI.
+
+trigger:
+  branches:
+    include:
+      - main
+      - master
+      - develop
+
+pr:
+  branches:
+    include:
+      - main
+      - master
+
+schedules:
+  - cron: '0 2 * * *'
+    displayName: Nightly full regression (02:00 UTC)
+    branches:
+      include:
+        - main
+        - master
+    always: true
+
+parameters:
+  - name: testEnv
+    displayName: Target environment
+    type: string
+    default: qa
+    values:
+      - qa
+      - qa-auto
+  - name: projectFilter
+    displayName: Project filter (space-separated, blank = all)
+    type: string
+    default: ''
+  - name: grepTag
+    displayName: Grep tag (e.g. @critical, @smoke; blank = all)
+    type: string
+    default: ''
+  - name: skipCleanup
+    displayName: Skip pre-run cleanup (faster startup)
+    type: boolean
+    default: false
+
+variables:
+  - name: NODE_VERSION
+    value: '20.x'
+  - name: PLAYWRIGHT_BROWSERS_PATH
+    value: $(Pipeline.Workspace)/.cache/ms-playwright
+  - name: npm_config_cache
+    value: $(Pipeline.Workspace)/.npm
+  # Wire your secrets here. Easiest: create a variable group named
+  # "DocuQuest-E2E" in Library and uncomment the next two lines.
+  # - group: DocuQuest-E2E
+
+stages:
+  - stage: Validate
+    displayName: Lint & Type Check
+    jobs:
+      - job: lint_typecheck
+        displayName: Lint & Type Check
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+            displayName: Use Node $(NODE_VERSION)
+
+          - task: Cache@2
+            inputs:
+              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              restoreKeys: |
+                npm | "$(Agent.OS)"
+              path: $(npm_config_cache)
+            displayName: Cache npm
+
+          - script: npm ci
+            displayName: npm ci
+
+          - script: npm run lint
+            displayName: ESLint
+
+          - script: npm run typecheck
+            displayName: tsc --noEmit
+
+  - stage: E2E
+    displayName: Playwright E2E
+    dependsOn: Validate
+    condition: succeeded()
+    jobs:
+      - job: playwright
+        displayName: Run full Playwright suite
+        timeoutInMinutes: 360
+        pool:
+          vmImage: ubuntu-latest
+        variables:
+          CI: 'true'
+          FULL_REPORT: '1'
+          TEST_ENV: ${{ parameters.testEnv }}
+          ${{ if eq(parameters.skipCleanup, true) }}:
+            SKIP_CLEANUP: '1'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+            displayName: Use Node $(NODE_VERSION)
+
+          - task: Cache@2
+            inputs:
+              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              restoreKeys: |
+                npm | "$(Agent.OS)"
+              path: $(npm_config_cache)
+            displayName: Cache npm
+
+          - script: npm ci
+            displayName: npm ci
+
+          - task: Cache@2
+            inputs:
+              key: 'playwright | "$(Agent.OS)" | package-lock.json'
+              path: $(PLAYWRIGHT_BROWSERS_PATH)
+              cacheHitVar: PW_CACHE_HIT
+            displayName: Cache Playwright browsers
+
+          - script: npx playwright install --with-deps chromium
+            displayName: Install Playwright (Chromium + deps)
+            condition: ne(variables.PW_CACHE_HIT, 'true')
+
+          - script: npx playwright install-deps chromium
+            displayName: Install Playwright system deps (cache hit)
+            condition: eq(variables.PW_CACHE_HIT, 'true')
+
+          - script: |
+              set -e
+              FLAGS=""
+              if [ -n "${PROJECT_FILTER}" ]; then
+                for proj in ${PROJECT_FILTER}; do
+                  FLAGS="$FLAGS --project=$proj"
+                done
+              fi
+              if [ -n "${GREP_TAG}" ]; then
+                FLAGS="$FLAGS --grep=${GREP_TAG}"
+              fi
+              echo "Running: npx playwright test $FLAGS"
+              npx playwright test $FLAGS
+            displayName: Run Playwright suite
+            env:
+              BASE_URL: $(BASE_URL)
+              DQ_USERNAME: $(DQ_USERNAME)
+              DQ_PASSWORD: $(DQ_PASSWORD)
+              DQ_ADMIN_USERNAME: $(DQ_ADMIN_USERNAME)
+              DQ_ADMIN_PASSWORD: $(DQ_ADMIN_PASSWORD)
+              PQ_USERNAME: $(PQ_USERNAME)
+              PQ_PASSWORD: $(PQ_PASSWORD)
+              SS_ADMIN_USERNAME: $(SS_ADMIN_USERNAME)
+              SS_ADMIN_PASSWORD: $(SS_ADMIN_PASSWORD)
+              PROJECT_FILTER: ${{ parameters.projectFilter }}
+              GREP_TAG: ${{ parameters.grepTag }}
+
+          - task: PublishTestResults@2
+            condition: always()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: results/junit.xml
+              testRunTitle: 'Playwright — ${{ parameters.testEnv }} ($(Build.SourceBranchName))'
+              mergeTestResults: true
+              failTaskOnFailedTests: false
+            displayName: Publish JUnit results
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: playwright-report
+              artifact: playwright-report
+              publishLocation: pipeline
+            displayName: Publish HTML report
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: results
+              artifact: results-json-junit
+              publishLocation: pipeline
+            displayName: Publish JSON + JUnit
+            continueOnError: true
+
+          - task: PublishPipelineArtifact@1
+            condition: failed()
+            inputs:
+              targetPath: test-results
+              artifact: traces-and-screenshots
+              publishLocation: pipeline
+            displayName: Publish traces (on failure)
+            continueOnError: true
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: allure-results
+              artifact: allure-results
+              publishLocation: pipeline
+            displayName: Publish Allure raw results
+            continueOnError: true

@@ -25,6 +25,7 @@ export default defineConfig({
 
   reporter: [
     ['list'],
+    ['./src/reporters/test-log-reporter.ts'],
     ['html', { open: 'never' }],
     ...(process.env.FULL_REPORT ? [
       ['json', { outputFile: 'results/results.json' }] as ['json', { outputFile: string }],
@@ -54,13 +55,53 @@ export default defineConfig({
 
   projects: [
     // ─────────────────────────────────────────────
-    // 🔐 AUTH SETUP
+    // 🔐 AUTH SETUP — split per role so a normal run only auths the standard user.
+    //
+    // Default: `auth-setup` runs ONLY the standard-user OIDC login (saves ~30s/run
+    // by not auth'ing reader+contributor every time). Projects that need a
+    // role-specific session (admin, reader, contributor) opt in by depending on
+    // the matching auth-setup-<role> project.
+    //
+    // Why 4 projects (not 4 files): `auth.setup.ts` already has 4 named setup()
+    // blocks — using `grep` here selects which one each project runs without
+    // duplicating the OIDC login logic.
     // ─────────────────────────────────────────────
     {
       name: 'auth-setup',
       testDir: './tests/setup',
       testMatch: /auth\.setup\.ts/,
+      grep: /authenticate via OIDC login/,
       workers: 1,
+    },
+    {
+      name: 'auth-setup-admin',
+      testDir: './tests/setup',
+      testMatch: /auth\.setup\.ts/,
+      grep: /authenticate admin via OIDC login/,
+      workers: 1,
+      // When DQ_ADMIN_USERNAME == DQ_USERNAME (single-user setup), this block
+      // copies user.json → admin.json instead of doing a fresh OIDC login.
+      // user.json must exist for the copy to land — so depend on auth-setup.
+      dependencies: ['auth-setup'],
+    },
+    {
+      name: 'auth-setup-reader',
+      testDir: './tests/setup',
+      testMatch: /auth\.setup\.ts/,
+      grep: /authenticate reader via OIDC login/,
+      workers: 1,
+      // Reader auth currently never falls back to user.json (it skips silently
+      // if env vars are missing), but keeping standard auth as a dep is cheap
+      // and makes the chain consistent with admin/contributor.
+      dependencies: ['auth-setup'],
+    },
+    {
+      name: 'auth-setup-contributor',
+      testDir: './tests/setup',
+      testMatch: /auth\.setup\.ts/,
+      grep: /authenticate contributor via OIDC login/,
+      workers: 1,
+      dependencies: ['auth-setup'],
     },
 
     // One-off: create the 3 automation users (run on-demand only)
@@ -95,6 +136,34 @@ export default defineConfig({
       workers: 1,
     },
 
+    // One-off: probe Personnel Add User form (headless, dumps fields → .probe/personnel-form.json)
+    {
+      name: 'probe-personnel-form',
+      testDir: './tests/setup',
+      testMatch: /probe-personnel-form\.setup\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // One-off: probe Supplier Add form (headless, dumps fields → .probe/supplier-form.json)
+    {
+      name: 'probe-supplier-form',
+      testDir: './tests/setup',
+      testMatch: /probe-supplier-form\.setup\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['auth-setup'],
+    },
+
+    // One-off: verify the 3 automation users can authenticate
+    {
+      name: 'probe-automation-users',
+      testDir: './tests/setup',
+      testMatch: /probe-automation-users\.setup\.ts/,
+      workers: 1,
+    },
+
     // ─────────────────────────────────────────────
     // 📦 ENSURE TEST DATA (idempotent — creates entities only if tables are empty)
     // ─────────────────────────────────────────────
@@ -121,6 +190,24 @@ export default defineConfig({
     }] : []),
 
     // ─────────────────────────────────────────────
+    // 📋 ENSURE "Test" DOCUMENT PROFILE EXISTS
+    //    Looks up the profile by name; creates it via UI if missing.
+    //    Writes GUID to .test-data/test-profile.json for approval-setup.
+    //    Needs admin auth (System Controls → Document Profiles).
+    // ─────────────────────────────────────────────
+    {
+      name: 'ensure-test-profile',
+      testDir: './tests/setup',
+      testMatch: /ensure-test-profile\.setup\.ts/,
+      workers: 1,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/admin.json',
+      },
+      dependencies: ['auth-setup-admin'],
+    },
+
+    // ─────────────────────────────────────────────
     // ✅ APPROVAL WORKFLOW SETUP (needs admin permissions)
     // ─────────────────────────────────────────────
     {
@@ -132,7 +219,10 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         storageState: '.auth/admin.json',
       },
-      dependencies: ['auth-setup'],
+      // Needs admin auth (storageState=admin.json). ensure-test-profile must
+      // run first — approval-setup reads the profile GUID from the state file
+      // it writes.
+      dependencies: ['auth-setup-admin', 'ensure-test-profile'],
     },
 
     // ─────────────────────────────────────────────
@@ -144,7 +234,15 @@ export default defineConfig({
       testMatch: /data-seed\.setup\.ts/,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: SKIP_CLEANUP ? ['ensure-data'] : ['pre-cleanup', 'ensure-data'],
+      // approval-setup MUST run before data-seed: data-seed uploads documents
+      // with the "Test" profile, and the upload wizard's Step 3 ("Permissions
+      // and Approval") requires an approver to be picked from a profile-level
+      // workflow config. Without approval-setup, the Approver picker is empty,
+      // every upload stalls on Step 3, and the wizard "Save and close"-fallback
+      // leaves docs in a broken "Continue wizard form" state.
+      dependencies: SKIP_CLEANUP
+        ? ['ensure-data', 'approval-setup']
+        : ['pre-cleanup', 'ensure-data', 'approval-setup'],
     },
 
     // ─────────────────────────────────────────────
@@ -157,6 +255,54 @@ export default defineConfig({
       workers: 1,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],
+    },
+
+    // ─────────────────────────────────────────────
+    // 🔑 ROLE PERMISSIONS (3 projects — one per role)
+    //    Grep-based routing: each project loads its role's storage state
+    //    and runs ALL tests across all permission spec files tagged with
+    //    its role. This way per-module spec files cover all 3 roles in
+    //    @reader/@contributor/@admin describe blocks.
+    //    Run individually:
+    //      npx playwright test --project=permissions-reader
+    //      npx playwright test --project=permissions-contributor
+    //      npx playwright test --project=permissions-admin
+    // ─────────────────────────────────────────────
+    {
+      name: 'permissions-reader',
+      testMatch: /permissions\/.*\.spec\.ts/,
+      grep: /@reader/,
+      workers: 1,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/reader.json',
+      },
+      // Needs reader auth (storageState=reader.json). data-seed pulls in standard + admin transitively.
+      dependencies: ['auth-setup-reader', 'data-seed'],
+    },
+    {
+      name: 'permissions-contributor',
+      testMatch: /permissions\/.*\.spec\.ts/,
+      grep: /@contributor/,
+      workers: 1,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/contributor.json',
+      },
+      // Needs contributor auth (storageState=contributor.json). data-seed pulls in standard + admin transitively.
+      dependencies: ['auth-setup-contributor', 'data-seed'],
+    },
+    {
+      name: 'permissions-admin',
+      testMatch: /permissions\/.*\.spec\.ts/,
+      grep: /@admin/,
+      workers: 1,
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: '.auth/admin.json',
+      },
+      // Needs admin auth. data-seed pulls in standard transitively.
+      dependencies: ['auth-setup-admin', 'data-seed'],
     },
 
     // ─────────────────────────────────────────────
@@ -180,7 +326,10 @@ export default defineConfig({
       testMatch: /ss-seed\.setup\.ts/,
       workers: 1,
       use: CHROME_WITH_AUTH,
-      dependencies: SKIP_CLEANUP ? ['ensure-data'] : ['pre-cleanup', 'ensure-data'],
+      // SS creates its own Department/Profile/Process. It does not consume any
+      // DQ/PQ/AQ/PPAP/PPR data, so `ensure-data` (which navigates 5 modules)
+      // is dropped from this chain.
+      dependencies: SKIP_CLEANUP ? ['auth-setup'] : ['pre-cleanup'],
     },
 
     // ─────────────────────────────────────────────

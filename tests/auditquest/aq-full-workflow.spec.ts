@@ -53,13 +53,18 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
     await aqNavigationPage.navigateToDashboard();
     await aqNavigationPage.navigateToAudits();
 
+    // Broader pattern: include modern variants (Create, +, plus icon, primary action)
     const addBtn = page
       .locator(
-        'button:has-text("New audit"), a:has-text("New audit"), button:has-text("Add"), a:has-text("Add")',
+        'button:has-text("New audit"), a:has-text("New audit"), ' +
+        'button:has-text("Add"), a:has-text("Add"), ' +
+        'button:has-text("Create"), a:has-text("Create"), ' +
+        'button:has-text("New"), button.btn-success, a.btn-success, ' +
+        'button[aria-label*="add" i], button[aria-label*="new" i]',
       )
       .first();
     const addBtnVisible = await safeIsVisible(addBtn, 10_000);
-    test.skip(!addBtnVisible, 'Add/New audit button not visible on audits list');
+    expect(addBtnVisible, 'Add/New audit button should be visible on audits list').toBe(true);
 
     await addBtn.click();
     await page.waitForLoadState('networkidle').catch(() => {});

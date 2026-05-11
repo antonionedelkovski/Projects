@@ -4,6 +4,7 @@ import {
   waitForAngular,
   waitForModal,
   expectToast,
+  softLogExpectToast,
   safeIsVisible,
 } from '@helpers/waits';
 import { ApiClient } from '@helpers/api-client';
@@ -64,7 +65,7 @@ test.describe('@critical @security XSS Prevention — Document Title Escaping', 
     }
 
     if (status === 200) {
-      await expectToast(page, /success/i).catch(() => {});
+      await softLogExpectToast(page, /success/i);
 
       // Navigate to dashboard and check the title renders as text, not as HTML
       await dashboardPage.goto();
@@ -226,7 +227,7 @@ test.describe('@critical @security File Upload Validation — Edge Cases', () =>
 
     if (status === 200) {
       console.log('[security] Special-char filename accepted — verifying rendering');
-      await expectToast(page, /success/i).catch(() => {});
+      await softLogExpectToast(page, /success/i);
     }
   });
 });
@@ -366,7 +367,7 @@ test.describe('@critical @security Permission Boundaries — Standard User Restr
     // Find a document in Issued tab (already approved — should not have approve button)
     const issuedTable = dashboardPage.issuedDataTable;
     const hasIssued = await issuedTable.hasData();
-    test.skip(!hasIssued, 'No issued documents available');
+    test.skip(!hasIssued, 'Issued table empty on this env — data-seed did not produce Issued docs');
 
     await issuedTable.clickFirstRow();
     await page.waitForLoadState('networkidle');

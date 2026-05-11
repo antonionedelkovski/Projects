@@ -51,6 +51,8 @@ import { PPRWizardComponent } from '@pages/pprquest/ppr-wizard.component';
 import { ApiClient } from '@helpers/api-client';
 import { ApiMonitor } from '@helpers/api-monitor';
 import { DocumentFactory } from '@helpers/dq-test-data-factory';
+import { PeopleFactory } from '@helpers/pq-test-data-factory';
+import { SSFactory } from '@helpers/ss-test-data-factory';
 import { installSessionGuard } from '@helpers/session-guard';
 import { ENV } from '@config/env';
 import path from 'path';
@@ -124,6 +126,22 @@ type DocuQuestFixtures = {
    * `createdDocIds[]` + `test.afterAll` cleanup boilerplate.
    */
   documentFactory: DocumentFactory;
+  /**
+   * Per-test PeopleQuest entity factory. Creates Jobs/Courses/People via
+   * the UI and deletes them via the UI on test teardown -- replaces
+   * per-file `xCreated` flags + reverse-deletion `test.afterAll` blocks.
+   * PQ has no working REST API so cleanup walks the same UI flow tests use.
+   */
+  peopleFactory: PeopleFactory;
+  /**
+   * Per-test System Setup entity factory. Creates Departments / Permission
+   * Profiles / Processes via the UI and deletes them via the UI on test
+   * teardown -- replaces per-file `xCreated` flags + reverse-deletion
+   * `test.afterAll` blocks. SS has no working REST API for these entities,
+   * so cleanup walks the same UI flow tests use; departments are deactivated
+   * before delete (KNOWN-BUG-ACTIVE-DEPT-DELETE).
+   */
+  ssFactory: SSFactory;
   testFiles: {
     pdf: string;
     largeFile: string;
@@ -263,6 +281,18 @@ export const test = base.extend<DocuQuestFixtures>({
 
   documentFactory: async ({ page, dashboardPage, apiClient }, use) => {
     const factory = new DocumentFactory(page, dashboardPage, apiClient);
+    await use(factory);
+    await factory.cleanup();
+  },
+
+  peopleFactory: async ({ page, pqJobsPage, pqCoursesPage, pqPeoplePage }, use) => {
+    const factory = new PeopleFactory(page, pqJobsPage, pqCoursesPage, pqPeoplePage);
+    await use(factory);
+    await factory.cleanup();
+  },
+
+  ssFactory: async ({ page, ssDepartmentsPage, ssRolesPage, ssWorkflowsPage }, use) => {
+    const factory = new SSFactory(page, ssDepartmentsPage, ssRolesPage, ssWorkflowsPage);
     await use(factory);
     await factory.cleanup();
   },

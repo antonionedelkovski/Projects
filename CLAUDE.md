@@ -1,7 +1,7 @@
 # DocuQuest E2E Test Suite
 
 Playwright E2E tests for the IntellaQuest portal (DocuQuest, PeopleQuest, System Setup, AuditQuest, PPAPQuest).
-AngularJS frontend with .NET backend. QA environment at `https://portalqa.isoquestonline.com`.
+AngularJS frontend with .NET backend. QA environment at `https://qa-auto.intellaquest.com` (active as of 2026-04-30; `portalqa.isoquestonline.com` is decommissioned for testing).
 
 ## Commands
 
@@ -33,7 +33,7 @@ npx playwright test --grep @smoke
 npx playwright test --grep @regression
 
 # Run a single file
-npx playwright test tests/docuquest/dq-full-lifecycle.spec.ts --project=docuquest
+npx playwright test tests/docuquest/dq-lifecycle.spec.ts --project=docuquest
 
 # Run with dependencies (auto-resolved — setup projects run automatically)
 npx playwright test --project=docuquest
@@ -89,24 +89,21 @@ Flat by feature — no smoke/e2e/regression subdirectories. Test level is indica
 tests/
 ├── setup/                              # Auth + data seed (3 files)
 ├── fixtures/files/                     # test-document.pdf, etc.
-├── docuquest/                          # 9 flat files (~280 tests)
-│   ├── dq-auth.spec.ts                 # Login, session, user profile
-│   ├── dq-upload.spec.ts               # Upload, drag-drop, file types, validation
-│   ├── dq-search.spec.ts               # Search, discover, advanced search
-│   ├── dq-document-detail.spec.ts      # Control center, metadata, licensing, versioning
-│   ├── dq-full-lifecycle.spec.ts       # Gold standard: upload → draft → approval → issued
-│   ├── dq-workflow.spec.ts             # State machine, batch ops, tabs, quick approval/reject
-│   ├── dq-multi-user.spec.ts           # Multi-user approval + rejection
-│   ├── dq-revision.spec.ts             # Revision UI, comments, archive, change requests
-│   └── dq-lifecycle-features.spec.ts   # Periodic review, follow, feedback, roles
-├── peoplequest/                        # 7 flat files (~303 tests)
-│   ├── pq-dashboard.spec.ts
-│   ├── pq-training.spec.ts
-│   ├── pq-competence.spec.ts
-│   ├── pq-entity-crud.spec.ts
-│   ├── pq-requirements.spec.ts
-│   ├── pq-reports.spec.ts
-│   └── pq-detail-integration.spec.ts
+├── docuquest/                          # 7 flat files (~295 tests)
+│   ├── dq-auth.spec.ts                 # Login, session, user profile (10)
+│   ├── dq-security.spec.ts             # XSS, SQL injection, perms, double-submit (9)
+│   ├── dq-upload.spec.ts               # Upload, drag-drop, file types, validation (38)
+│   ├── dq-search.spec.ts               # Search, advanced search, edge cases (27)
+│   ├── dq-detail.spec.ts               # Detail page: control center, metadata, licensing, QR, share, preview, download (69)
+│   ├── dq-workflow.spec.ts             # State machine, batch ops, tabs, multi-user, double-rejection (56)
+│   └── dq-lifecycle.spec.ts            # Full lifecycle, revision, periodic review, feedback, archive, follow, roles (86)
+├── peoplequest/                        # 6 flat files (~238 tests)
+│   ├── pq-dashboard.spec.ts            # Dashboard, navigation, views, accessibility (46)
+│   ├── pq-training.spec.ts             # Training lifecycle, competence, effectiveness (70)
+│   ├── pq-requirements.spec.ts         # Job-Course linkage, person-job training, compliance (55)
+│   ├── pq-reports.spec.ts              # Reports page structure, drill-down, export, validation (35)
+│   ├── pq-entity-crud.spec.ts          # Generated CRUD for Jobs/Courses/People/Tests + persistent + round-trip (25)
+│   └── pq-document-tab.spec.ts         # DQ↔PQ document linkage (cross-module integration) (7)
 ├── system-setup/                       # 4 flat files (~185 tests)
 │   ├── ss-admin-lifecycle.spec.ts      # Gold standard: Dept → Profile → Site → Process
 │   ├── ss-entity-crud.spec.ts

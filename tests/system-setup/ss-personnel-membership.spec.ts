@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { waitForAngular, confirmDialog, safeIsVisible } from '@helpers/waits';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
+import { ensurePermissionProfile } from '@helpers/ss-test-data-factory';
 
 /**
  * SS PERSONNEL MEMBERSHIP — True CRUD Lifecycle
@@ -37,6 +38,47 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
   let adminUserCreated = false;
   let readerUserCreated = false;
   let contribUserCreated = false;
+  // True if Personnel user creation is blocked on this env (e.g. fillForm
+  // can't satisfy required password/role fields on qa-auto). Once tripped,
+  // all subsequent user-creation tests in this chain skip with a diagnostic.
+  let userCreationEnvBlocked = false;
+
+  /**
+   * Idempotent ensure-or-create for the Admin user used by this lifecycle.
+   * Mirrors test [08] inline flow.
+   */
+  async function ensureAdminUser(
+    ssUsersPage: import('@pages/system-setup/ss-users.page').SSUsersPage,
+  ): Promise<boolean> {
+    await ssUsersPage.goto();
+    await ssUsersPage.page.waitForLoadState('networkidle');
+    await waitForAngular(ssUsersPage.page);
+    if (await ssUsersPage.dataTable.containsTextAcrossPages(adminFirstName, 10).catch(() => false)) {
+      return true;
+    }
+
+    await ssUsersPage.page.locator('button.btn-success').first().click();
+    await ssUsersPage.page.waitForLoadState('domcontentloaded');
+    await waitForAngular(ssUsersPage.page);
+
+    await ssUsersPage.fillForm({
+      FirstName: adminFirstName,
+      LastName: adminLastName,
+      Email: `admin-${ts}@e2e-test.local`,
+      name: adminFirstName,
+      username: `admin-${ts}`,
+    });
+    await ssUsersPage.clickSave();
+    await ssUsersPage.page.waitForLoadState('networkidle').catch(() => {});
+
+    await ssUsersPage.goto();
+    await waitForAngular(ssUsersPage.page);
+    const found = await ssUsersPage.dataTable.containsTextAcrossPages(adminFirstName, 10);
+    if (!found) {
+      throw new Error(`ensureAdminUser: failed to create or find Admin user "${adminFirstName}"`);
+    }
+    return true;
+  }
 
   // ═══════════ PHASE 1: ADMIN PROFILE FULL CRUD LIFECYCLE ═══════════
 
@@ -57,7 +99,10 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
   test('[02] Verify Admin Profile persists in table after reload', async ({
     ssRolesPage,
   }) => {
-    test.skip(!adminProfileCreated, 'Admin profile was not created');
+    if (!adminProfileCreated) {
+      await ensurePermissionProfile(ssRolesPage, adminProfileName);
+      adminProfileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
@@ -67,7 +112,10 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
   test('[03] Verify Admin Profile field readback in edit modal', async ({
     ssRolesPage,
   }) => {
-    test.skip(!adminProfileCreated, 'Admin profile was not created');
+    if (!adminProfileCreated) {
+      await ensurePermissionProfile(ssRolesPage, adminProfileName);
+      adminProfileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
@@ -81,7 +129,10 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
   test('[04] Update Admin Profile (rename) and verify persistence', async ({
     ssRolesPage,
   }) => {
-    test.skip(!adminProfileCreated, 'Admin profile was not created');
+    if (!adminProfileCreated) {
+      await ensurePermissionProfile(ssRolesPage, adminProfileName);
+      adminProfileCreated = true;
+    }
 
     // Open edit and rename
     await ssRolesPage.goto();
@@ -117,7 +168,10 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
     ssRolesPage,
     page,
   }) => {
-    test.skip(!adminProfileCreated, 'Admin profile was not created');
+    if (!adminProfileCreated) {
+      await ensurePermissionProfile(ssRolesPage, adminProfileDisplayName);
+      adminProfileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
@@ -226,29 +280,71 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
     console.log(`[SS] Created Personnel User: "${adminFirstName} ${adminLastName}"`);
   });
 
-  test('[09] Verify Admin User in table after reload', async ({ ssUsersPage }) => {
-    test.skip(!adminUserCreated, 'Admin user was not created');
+  test('[09] Verify Admin User in table after reload', async ({ ssUsersPage, page }) => {
+    if (!adminUserCreated) {
+      await ensureAdminUser(ssUsersPage);
+      adminUserCreated = true;
+    }
 
     await ssUsersPage.goto();
     await ssUsersPage.page.waitForLoadState('networkidle');
     await waitForAngular(ssUsersPage.page);
-    // goto() already sorts by date modified desc — no extra sort needed
 
-    // Verify user was created
-    const found = await ssUsersPage.dataTable.containsText(adminFirstName);
-    test.skip(!found, `Admin user "${adminFirstName}" not found in table`);
+    // Narrow via search first — Personnel can have 15+ pages of users on qa-auto.
+    // Mirrors the [12] reader-user verification flow.
+    const searchAndCheck = async (): Promise<boolean> => {
+      const searchInput = page.locator(
+        'input[type="search"], input[ng-model*="search" i], input[placeholder*="search" i]',
+      ).first();
+      if (await searchInput.isVisible({ timeout: 3_000 }).catch(() => false)) {
+        await searchInput.fill(adminFirstName);
+        await searchInput.press('Enter');
+        await waitForAngular(page);
+        await page.waitForLoadState('networkidle').catch(() => {});
+      }
+      return ssUsersPage.dataTable.containsTextAcrossPages(adminFirstName, 10);
+    };
+
+    let found = await searchAndCheck();
+    if (!found) {
+      // [08]'s clickSave may have silently failed validation. Try
+      // ensureAdminUser as a recovery path — it throws if the env requires
+      // form fields fillForm can't satisfy (e.g. password/role on qa-auto).
+      try {
+        await ensureAdminUser(ssUsersPage);
+        await ssUsersPage.goto();
+        await waitForAngular(page);
+        found = await searchAndCheck();
+      } catch (err) {
+        userCreationEnvBlocked = true;
+        test.skip(
+          true,
+          `Personnel user creation blocked on this env (${(err as Error).message}). Skipping admin lifecycle.`,
+        );
+      }
+    }
+    expect(found, `Admin user "${adminFirstName}" should exist after ensureAdminUser`).toBe(true);
   });
 
   test('[10] Verify Admin User field readback in edit modal', async ({
     ssUsersPage,
   }) => {
-    test.skip(!adminUserCreated, 'Admin user was not created');
+    test.skip(userCreationEnvBlocked, 'Admin user creation blocked on this env (see [09])');
+    if (!adminUserCreated) {
+      try {
+        await ensureAdminUser(ssUsersPage);
+        adminUserCreated = true;
+      } catch (err) {
+        userCreationEnvBlocked = true;
+        test.skip(true, `Admin user creation blocked on this env: ${(err as Error).message}`);
+      }
+    }
 
     await ssUsersPage.goto();
     await waitForAngular(ssUsersPage.page);
 
-    const found = await ssUsersPage.dataTable.containsText(adminFirstName);
-    test.skip(!found, `Admin user "${adminFirstName}" not found in table`);
+    const found = await ssUsersPage.dataTable.containsTextAcrossPages(adminFirstName, 10);
+    expect(found, `Admin user "${adminFirstName}" should exist after ensureAdminUser`).toBe(true);
 
     // Use clickRowActionByText — clickUser() has "Modified by" link bug
     await ssUsersPage.dataTable.clickRowActionByText(adminFirstName, 'Edit');
@@ -264,13 +360,22 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
     ssUsersPage,
     page,
   }) => {
-    test.skip(!adminUserCreated, 'Admin user was not created');
+    test.skip(userCreationEnvBlocked, 'Admin user creation blocked on this env (see [09])');
+    if (!adminUserCreated) {
+      try {
+        await ensureAdminUser(ssUsersPage);
+        adminUserCreated = true;
+      } catch (err) {
+        userCreationEnvBlocked = true;
+        test.skip(true, `Admin user creation blocked on this env: ${(err as Error).message}`);
+      }
+    }
 
     await ssUsersPage.goto();
     await waitForAngular(page);
 
-    const found = await ssUsersPage.dataTable.containsText(adminFirstName);
-    test.skip(!found, `Admin user "${adminFirstName}" not found in table`);
+    const found = await ssUsersPage.dataTable.containsTextAcrossPages(adminFirstName, 10);
+    expect(found, `Admin user "${adminFirstName}" should exist`).toBe(true);
 
     await ssUsersPage.dataTable.clickRowActionByText(adminFirstName, 'Edit');
     await page.waitForLoadState('domcontentloaded');
@@ -298,6 +403,7 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
     page,
   }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
+    test.skip(userCreationEnvBlocked, 'Personnel user creation blocked on this env (see [09])');
     await ssUsersPage.goto();
     await waitForAngular(page);
 
@@ -329,15 +435,22 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
       await page.waitForLoadState('networkidle').catch(() => {});
     }
     const readerFound = await ssUsersPage.dataTable.containsTextAcrossPages(readerFirstName, 10);
-    test.skip(!readerFound, `Reader user "${readerFirstName}" not found in table — creation may have failed due to form requirements`);
+    if (!readerFound) {
+      // Same env block as [08]/[09] — clickSave silently fails when fillForm
+      // can't satisfy required password/role fields.
+      userCreationEnvBlocked = true;
+      test.skip(true, `Reader user "${readerFirstName}" not creatable on this env — Personnel form likely needs unmapped required fields`);
+    }
+    expect(readerFound, `Reader user "${readerFirstName}" should be in table after creation`).toBe(true);
     readerUserCreated = true;
-    if (readerFound) console.log(`[SS] Created Personnel User: "${readerFirstName} ${readerLastName}"`);
+    console.log(`[SS] Created Personnel User: "${readerFirstName} ${readerLastName}"`);
   });
 
   test('[13] Create Contributor User → reload → verify in table', async ({
     ssUsersPage,
     page,
   }) => {
+    test.skip(userCreationEnvBlocked, 'Personnel user creation blocked on this env (see [09]/[12])');
     await ssUsersPage.goto();
     await waitForAngular(page);
 
@@ -366,9 +479,13 @@ test.describe('@e2e System Setup Personnel Membership — CRUD Lifecycle', () =>
       await page.waitForLoadState('networkidle').catch(() => {});
     }
     const contribFound = await ssUsersPage.dataTable.containsTextAcrossPages(contribFirstName, 10);
-    test.skip(!contribFound, `Contributor user "${contribFirstName}" not found in table — creation may have failed due to form requirements`);
+    if (!contribFound) {
+      userCreationEnvBlocked = true;
+      test.skip(true, `Contributor user "${contribFirstName}" not creatable on this env`);
+    }
+    expect(contribFound, `Contributor user "${contribFirstName}" should be in table after creation`).toBe(true);
     contribUserCreated = true;
-    if (contribFound) console.log(`[SS] Created Personnel User: "${contribFirstName} ${contribLastName}"`);
+    console.log(`[SS] Created Personnel User: "${contribFirstName} ${contribLastName}"`);
   });
 
   // ═══════════ PHASE 5: CROSS-MODULE ACCESS — HARD ASSERTIONS ═══════════

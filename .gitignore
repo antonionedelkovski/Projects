@@ -12,6 +12,19 @@ blob-report/
 *.zip
 .test-data/
 .ss-entities/
+.probe/
+
+# Run artifacts (never commit)
+test-run*.log
+test-run*.json
+parallel-*.log
+*-rerun.log
+rerun-*.log
+probe-*.log
+report-data.json
+test-results.json
+debug-*.png
+temp/
 
 # Playwright
 /playwright-report/

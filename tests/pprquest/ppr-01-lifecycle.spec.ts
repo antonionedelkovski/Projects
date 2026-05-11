@@ -49,6 +49,51 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
   let problemTitle = '';
   let problemCreated = false;
 
+  /**
+   * Idempotent ensure-or-create: search dashboard for `problemTitle`. If
+   * found, mark created. Otherwise, run the New Problem wizard flow.
+   * Used to replace `test.skip(!problemCreated, ...)` cascade-skip patterns.
+   */
+  async function ensureProblem(
+    pprDashboardPage: { goto: () => Promise<void>; newProblemButton: import('@playwright/test').Locator; clickNewProblem: () => Promise<void> },
+    pprWizard: { isVisible: () => Promise<boolean>; fillRequiredFields: (fields: { title: string }) => Promise<void>; clickSave: () => Promise<void>; dismiss: () => Promise<void> },
+    page: Page,
+  ): Promise<boolean> {
+    if (problemCreated && problemTitle) return true;
+    await pprDashboardPage.goto();
+    if (problemTitle) {
+      const existing = page.locator('a').filter({ hasText: problemTitle }).first();
+      if (await safeIsVisible(existing, 5_000)) {
+        problemCreated = true;
+        return true;
+      }
+    }
+    if (!problemTitle) problemTitle = `E2E-PPR-${Date.now()}`;
+    const newBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
+    if (!newBtnVisible) return false;
+    await pprDashboardPage.clickNewProblem();
+    await page.waitForLoadState('domcontentloaded');
+    await waitForAngular(page);
+    if (!(await pprWizard.isVisible())) return false;
+    await page.waitForTimeout(3_000);
+    try {
+      await pprWizard.fillRequiredFields({ title: problemTitle });
+      await pprWizard.clickSave();
+    } catch {
+      await pprWizard.clickSave().catch(() => {});
+    }
+    await page.waitForLoadState('domcontentloaded');
+    await waitForAngular(page);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    const closed = !(await pprWizard.isVisible());
+    if (closed) {
+      problemCreated = true;
+      return true;
+    }
+    await pprWizard.dismiss().catch(() => {});
+    return false;
+  }
+
   test('[01] create new problem — wizard POST succeeds and modal closes', async ({
     pprDashboardPage, pprWizard, page,
   }) => {
@@ -59,7 +104,7 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     console.log(`[ppr-lifecycle] Creating problem: ${problemTitle}`);
 
     const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    test.skip(!isNewBtnVisible, '"New Problem" button not visible — cannot create problem');
+    expect(isNewBtnVisible, '"New Problem" button should be visible to create problem').toBe(true);
 
     // Intercept the API POST to verify server accepts the problem
     const apiPromise = page.waitForResponse(
@@ -112,9 +157,10 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     }
   });
 
-  test('[02] new problem has correct initial state — status, ID format, timeline', async ({ pprDashboardPage, pprDetailPage, page }) => {
+  test('[02] new problem has correct initial state — status, ID format, timeline', async ({ pprDashboardPage, pprDetailPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — skipping');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    test.skip(!problemCreated, 'Problem could not be created — wizard requires additional fields not auto-filled on this env');
 
     const found = await navigateToDetail(pprDashboardPage, page, problemTitle);
     expect(found, `Problem "${problemTitle}" should appear on dashboard`).toBe(true);
@@ -176,12 +222,13 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     }
   });
 
-  test('[03] wizard-entered data persists on detail page — title, description, corrective actions', async ({ pprDashboardPage, pprDetailPage, page }) => {
+  test('[03] wizard-entered data persists on detail page — title, description, corrective actions', async ({ pprDashboardPage, pprDetailPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — skipping');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    expect(problemCreated, 'Problem should exist after ensureProblem').toBe(true);
 
     const found = await navigateToDetail(pprDashboardPage, page, problemTitle);
-    test.skip(!found, 'Problem not found on dashboard');
+    expect(found, `Problem "${problemTitle}" should be on dashboard after ensureProblem`).toBe(true);
 
     const bodyText = await page.locator('body').textContent().catch(() => '') ?? '';
     const bodyLower = bodyText.toLowerCase();
@@ -248,12 +295,13 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     }
   });
 
-  test('[04] all 7 detail tabs present with correct names', async ({ pprDashboardPage, pprDetailPage, page }) => {
+  test('[04] all 7 detail tabs present with correct names', async ({ pprDashboardPage, pprDetailPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — skipping');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    expect(problemCreated, 'Problem should exist after ensureProblem').toBe(true);
 
     const found = await navigateToDetail(pprDashboardPage, page, problemTitle);
-    test.skip(!found, 'Problem not found on dashboard');
+    expect(found, `Problem "${problemTitle}" should be on dashboard after ensureProblem`).toBe(true);
 
     const tabNames = await pprDetailPage.getTabNames();
     console.log(`[ppr-lifecycle] Tabs: ${tabNames.join(', ')}`);
@@ -297,12 +345,13 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     expect(detailTabs.length, 'Detail page should have at least 6 core tabs').toBeGreaterThanOrEqual(6);
   });
 
-  test('[05] business rules — no CP integration, no EHS on newly created problem', async ({ pprDashboardPage, pprDetailPage, page }) => {
+  test('[05] business rules — no CP integration, no EHS on newly created problem', async ({ pprDashboardPage, pprDetailPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — skipping');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    expect(problemCreated, 'Problem should exist after ensureProblem').toBe(true);
 
     const found = await navigateToDetail(pprDashboardPage, page, problemTitle);
-    test.skip(!found, 'Problem not found on dashboard');
+    expect(found, `Problem "${problemTitle}" should be on dashboard after ensureProblem`).toBe(true);
 
     // BUSINESS RULE: No Collaboration Portal integration
     const hasCollab = await pprDetailPage.hasCollaborationPortalLink();
@@ -316,12 +365,13 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     expect(hasEhs, 'Problem should NOT be visible in EHS').toBe(false);
   });
 
-  test('[06] accept problem responsibility — status transitions from pending to accepted', async ({ pprDashboardPage, pprDetailPage, page }) => {
+  test('[06] accept problem responsibility — status transitions from pending to accepted', async ({ pprDashboardPage, pprDetailPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — skipping');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    expect(problemCreated, 'Problem should exist after ensureProblem').toBe(true);
 
     const found = await navigateToDetail(pprDashboardPage, page, problemTitle);
-    test.skip(!found, 'Problem not found on dashboard');
+    expect(found, `Problem "${problemTitle}" should be on dashboard after ensureProblem`).toBe(true);
 
     // BUSINESS LOGIC: Workflow action should be available for the problem
     // Draft problems have "Move to Waiting" or "Promote"; later stages have "Accept Problem Responsibility"
@@ -369,16 +419,17 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     }
   });
 
-  test('[07] edit problem details — changes persist across navigation', async ({ pprDashboardPage, pprDetailPage, page }) => {
+  test('[07] edit problem details — changes persist across navigation', async ({ pprDashboardPage, pprDetailPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — skipping');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    expect(problemCreated, 'Problem should exist after ensureProblem').toBe(true);
 
     const found = await navigateToDetail(pprDashboardPage, page, problemTitle);
-    test.skip(!found, 'Problem not found on dashboard');
+    expect(found, `Problem "${problemTitle}" should be on dashboard after ensureProblem`).toBe(true);
 
     const editBtn = pprDetailPage.detailsEditButton;
-    const isEditable = await safeIsVisible(editBtn, 5_000);
-    test.skip(!isEditable, 'Edit button not visible');
+    const isEditable = await safeIsVisible(editBtn, 10_000);
+    expect(isEditable, 'Edit button should be visible on Problem detail').toBe(true);
 
     // BUSINESS LOGIC: Edit a specific description and VERIFY it persists
     const editMarker = `EDITED-${Date.now()}`;
@@ -414,12 +465,13 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     }
   });
 
-  test('[08] history tab tracks creation and modifications with timestamps (audit trail)', async ({ pprDashboardPage, pprDetailPage, page }) => {
+  test('[08] history tab tracks creation and modifications with timestamps (audit trail)', async ({ pprDashboardPage, pprDetailPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — skipping');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    expect(problemCreated, 'Problem should exist after ensureProblem').toBe(true);
 
     const found = await navigateToDetail(pprDashboardPage, page, problemTitle);
-    test.skip(!found, 'Problem not found on dashboard');
+    expect(found, `Problem "${problemTitle}" should be on dashboard after ensureProblem`).toBe(true);
 
     // Navigate to History tab
     await pprDetailPage.clickTab('History');
@@ -446,9 +498,10 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     }
   });
 
-  test('[09] problem appears in All Problems with consistent title and status', async ({ pprNavigationPage, pprAllPage, page }) => {
+  test('[09] problem appears in All Problems with consistent title and status', async ({ pprNavigationPage, pprAllPage, pprDashboardPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — skipping');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    expect(problemCreated, 'Problem should exist after ensureProblem').toBe(true);
 
     await pprNavigationPage.navigateToDashboard();
     await pprNavigationPage.navigateToAllProblems();
@@ -481,9 +534,10 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     }
   });
 
-  test('[10] delete the created problem', async ({ pprNavigationPage, pprAllPage, pprDetailPage, page }) => {
+  test('[10] delete the created problem', async ({ pprNavigationPage, pprAllPage, pprDetailPage, pprDashboardPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!problemCreated, 'Problem was not created — nothing to delete');
+    if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    expect(problemCreated, 'Problem should exist for deletion').toBe(true);
 
     await pprNavigationPage.navigateToDashboard();
     await pprNavigationPage.navigateToAllProblems();
@@ -491,15 +545,15 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
 
     const problemLink = page.locator('a').filter({ hasText: problemTitle }).first();
     const found = await safeIsVisible(problemLink, 10_000);
-    test.skip(!found, `Cannot find problem "${problemTitle}" to delete`);
+    expect(found, `Problem "${problemTitle}" should be findable for deletion`).toBe(true);
 
     await problemLink.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
     const deleteBtn = pprDetailPage.deleteButton;
-    const canDelete = await safeIsVisible(deleteBtn, 5_000);
-    test.skip(!canDelete, 'Delete button not visible — may not have permissions');
+    const canDelete = await safeIsVisible(deleteBtn, 10_000);
+    expect(canDelete, 'Delete button should be visible on Problem detail').toBe(true);
 
     const urlBefore = page.url();
 
@@ -554,11 +608,11 @@ test.describe('@regression PPRQuest — Wizard Validation & Business Rules', () 
     await pprDashboardPage.goto();
 
     const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    test.skip(!isNewBtnVisible, '"New Problem" button not visible');
+    expect(isNewBtnVisible, '"New Problem" button should be visible').toBe(true);
 
     await pprDashboardPage.clickNewProblem();
     const isOpen = await pprWizard.isVisible();
-    test.skip(!isOpen, 'Wizard did not open');
+    expect(isOpen, 'Wizard should open after clicking New Problem').toBe(true);
 
     // BUSINESS LOGIC: Problem ID should be auto-generated (read-only, not user-editable)
     const idField = pprWizard.modal.locator('input[name*="id" i], input[name*="pprId" i], input[readonly]').first();
@@ -623,11 +677,11 @@ test.describe('@regression PPRQuest — Wizard Validation & Business Rules', () 
     await pprDashboardPage.goto();
 
     const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    test.skip(!isNewBtnVisible, '"New Problem" button not visible');
+    expect(isNewBtnVisible, '"New Problem" button should be visible').toBe(true);
 
     await pprDashboardPage.clickNewProblem();
     const isOpen = await pprWizard.isVisible();
-    test.skip(!isOpen, 'Wizard did not open');
+    expect(isOpen, 'Wizard should open after clicking New Problem').toBe(true);
 
     // Enter data to make the form dirty
     const discardTitle = `E2E-DISCARD-${Date.now()}`;

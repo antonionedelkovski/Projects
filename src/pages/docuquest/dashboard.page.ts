@@ -275,12 +275,45 @@ export class DashboardPage extends BasePage {
   /**
    * @deprecated Use `uploadModal.fillAndSubmit()` instead.
    * Kept temporarily for backward compatibility during migration.
+   *
+   * Retries up to 3 times on status 0 (modal-stuck) — common with the
+   * Approvers-picker commit issue where wizard stalls on Part 3. Mirrors
+   * data-seed's retry loop so legacy tests don't have to repeat the dance.
+   * Negative-validation tests (skipRequiredField) intentionally produce 0
+   * and must NOT retry.
    */
   async fillUploadFormAndSubmit(
     filePath: string,
     overrides?: { title?: string; skipRequiredField?: string; profileIndex?: number; profileName?: string; submitTimeout?: number },
   ): Promise<number> {
-    return this.uploadModal.fillAndSubmit(filePath, overrides);
+    const maxAttempts = overrides?.skipRequiredField ? 1 : 3;
+    let status = 0;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        status = await this.uploadModal.fillAndSubmit(filePath, overrides);
+      } catch {
+        status = 0;
+      }
+      if (status === 200) return status;
+      if (attempt === maxAttempts) break;
+      // Modal still open or failed — dismiss and prepare for next attempt
+      await this.page.keyboard.press('Escape').catch(() => {});
+      await this.page.waitForTimeout(500);
+      const stillOpen = await this.page.locator('.modal.in, .modal.show').first()
+        .isVisible().catch(() => false);
+      if (stillOpen) {
+        await this.page.evaluate(() => {
+          document.querySelectorAll('.modal.in, .modal.show, .modal-backdrop').forEach((el) =>
+            (el as HTMLElement).remove(),
+          );
+          document.body.classList.remove('modal-open');
+        }).catch(() => {});
+      }
+      await this.goto();
+      await this.expectLoaded();
+      await this.clickUploadDocument();
+    }
+    return status;
   }
 
   getActiveWorkflowTable(): DataTableComponent {

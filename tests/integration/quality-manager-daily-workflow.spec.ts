@@ -1,7 +1,7 @@
 import { test, expect } from '@fixtures/index';
 import { ENV } from '@config/env';
 import { TIMEOUTS } from '@config/timeouts';
-import { waitForAngular, waitForModal, expectToast, dismissWhatsNewModal } from '@helpers/waits';
+import { waitForAngular, waitForModal, expectToast, softLogExpectToast, dismissWhatsNewModal } from '@helpers/waits';
 import { ApiClient } from '@helpers/api-client';
 
 /**
@@ -99,7 +99,7 @@ test.describe('@critical @regression Quality Manager Daily Workflow — Four-App
 
     expect(status, 'Upload should return HTTP 200').toBe(200);
     // Toast may not appear if the wizard redirects to document detail page.
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
     await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
 
     // Verify document in Draft table

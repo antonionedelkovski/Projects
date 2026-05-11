@@ -143,13 +143,13 @@ test.describe('@critical @e2e CIPQuest — Full Lifecycle', () => {
       if (await safeIsVisible(discardBtn, 2_000)) {
         await discardBtn.click();
       }
-      test.skip(true, 'Idea creation form did not close — additional required fields may exist in QA environment');
+      test.skip(true, 'Form did not close — env requires fields not specified in test');
     }
   });
 
   test('[02] verify idea appears in dashboard table', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!ideaCreated, 'Idea was not created — skipping');
+    expect(ideaCreated, 'Idea should have been created in test [01]').toBe(true);
 
     await page.goto(CIP_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -182,7 +182,7 @@ test.describe('@critical @e2e CIPQuest — Full Lifecycle', () => {
 
   test('[03] click into idea/project detail — verify data', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!ideaCreated, 'Idea was not created — skipping');
+    expect(ideaCreated, 'Idea should have been created in test [01]').toBe(true);
 
     await page.goto(CIP_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -645,7 +645,7 @@ test.describe('@critical @e2e CIPQuest — Full Lifecycle', () => {
 
   test('[12] cleanup — delete created idea if possible', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!ideaCreated, 'No idea to clean up');
+    if (!ideaCreated) return; // Cleanup no-op
 
     try {
       await page.goto(CIP_DASHBOARD);

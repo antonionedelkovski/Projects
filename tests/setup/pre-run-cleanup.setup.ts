@@ -25,79 +25,10 @@ setup('clean leftover E2E entities from previous runs', async ({ page }) => {
 
   console.log('[pre-cleanup] Starting pre-run cleanup for leftover E2E-* entities...');
 
-  // ═══════════════════════════════════════════════════════════════════════════
-  // 1. DQ Dashboard — delete leftover E2E-* draft documents
-  // ═══════════════════════════════════════════════════════════════════════════
-  if (hasTimeBudget()) {
-    try {
-      console.log('[pre-cleanup] === DQ Dashboard: checking for leftover E2E-* drafts ===');
-      await page.goto(ENV.dashboardPath, { waitUntil: 'domcontentloaded' });
-      await waitForAngular(page);
-
-      // Scan the "My Draft Documents" table for E2E-* rows
-      const draftSection = page.locator('div.page-content').getByText('My Draft Documents', { exact: false }).first()
-        .locator('xpath=ancestor::div[.//table[contains(@class, "ng-table")]][1]')
-        .locator(SEL.documentTable)
-        .first();
-
-      const draftTable = new DataTableComponent(page, draftSection);
-      const hasDraftData = await draftTable.hasData().catch(() => false);
-
-      if (hasDraftData) {
-        const rows = draftSection.locator('tbody tr');
-        const rowCount = await rows.count();
-        let e2eCount = 0;
-
-        for (let i = 0; i < rowCount; i++) {
-          const text = await rows.nth(i).textContent().catch(() => '');
-          if (text && /E2E-/i.test(text)) e2eCount++;
-        }
-
-        console.log(`[pre-cleanup] Found ${e2eCount} E2E-* draft documents`);
-
-        if (e2eCount > 0) {
-          // Delete E2E drafts by clicking row -> navigating to detail -> archive/delete
-          // This is complex and may not always work. For now, just log the count.
-          // The ss-cleanup teardown and global-teardown handle full cleanup after tests.
-          // Here we do a lightweight sweep: click Delete action links if available.
-          let deleted = 0;
-          for (let attempt = 0; attempt < Math.min(e2eCount, 10) && hasTimeBudget(); attempt++) {
-            const e2eRows = draftSection.locator('tbody tr').filter({ hasText: /E2E-/ });
-            const count = await e2eRows.count();
-            if (count === 0) break;
-
-            const firstRow = e2eRows.first();
-            const rowText = await firstRow.textContent().catch(() => '');
-            const entityName = rowText?.match(/E2E-\S+/)?.[0] ?? 'unknown';
-
-            // Try to find delete/archive action in the row
-            const deleteAction = firstRow.locator('a:has-text("Delete"), a:has-text("Archive"), button:has-text("Delete")').first();
-            if (await safeIsVisible(deleteAction, 2_000)) {
-              console.log(`[pre-cleanup] Deleting DQ draft "${entityName}"...`);
-              await deleteAction.click();
-              const confirmBtn = page.getByRole('button', { name: /confirm|yes|ok/i });
-              if (await safeIsVisible(confirmBtn, 3_000)) {
-                await confirmBtn.click();
-              }
-              await waitForAngular(page);
-              deleted++;
-            } else {
-              // DQ dashboard rows typically don't have inline delete — break
-              console.log('[pre-cleanup] No inline delete action on DQ draft rows — skipping DQ cleanup');
-              break;
-            }
-          }
-          if (deleted > 0) {
-            console.log(`[pre-cleanup] Deleted ${deleted} DQ draft documents`);
-          }
-        }
-      } else {
-        console.log('[pre-cleanup] No draft documents found — DQ dashboard clean');
-      }
-    } catch (err) {
-      console.warn(`[pre-cleanup] DQ Dashboard cleanup failed (non-fatal): ${(err as Error).message}`);
-    }
-  }
+  // DQ cleanup intentionally NOT done here — DQ dashboard rows have no inline
+  // delete action, so the browser-based scan would log a count and skip every
+  // run (~30s of overhead with zero deletions). DQ leftover E2E-* drafts are
+  // handled by `dq-cleanup.teardown.ts` which uses the API after the test run.
 
   // ═══════════════════════════════════════════════════════════════════════════
   // 2. PQ — delete leftover E2E-* Jobs, Courses, People

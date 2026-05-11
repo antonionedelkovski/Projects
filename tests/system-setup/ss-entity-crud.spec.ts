@@ -5,6 +5,7 @@ import { cleanupEntities, type CleanupTask } from '@helpers/serial-cleanup';
 import { readSharedEntities } from '@helpers/ss-entity-registry';
 import { TIMEOUTS } from '@config/timeouts';
 import { generateCrudTests, type CrudEntityConfig } from '@test-generators/generate-crud-tests';
+import { ensureDepartment } from '@helpers/ss-test-data-factory';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Section: Entity CRUD Lifecycle (from ss-entity-crud-lifecycle.spec.ts)
@@ -45,7 +46,10 @@ test.describe('System Setup Entity CRUD Lifecycle @e2e', () => {
   test('[02] Verify Department detail fields persisted correctly', async ({
     ssDepartmentsPage,
   }) => {
-    test.skip(!deptCreated, 'Department was not created in previous step');
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
 
     await ssDepartmentsPage.goto();
     await waitForAngular(ssDepartmentsPage.page);
@@ -65,7 +69,10 @@ test.describe('System Setup Entity CRUD Lifecycle @e2e', () => {
   test('[03] Update Department fields', async ({
     ssDepartmentsPage,
   }) => {
-    test.skip(!deptCreated, 'Department was not created');
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
 
     await ssDepartmentsPage.goto();
     await waitForAngular(ssDepartmentsPage.page);
@@ -89,7 +96,10 @@ test.describe('System Setup Entity CRUD Lifecycle @e2e', () => {
   test('[04] Verify Department update persisted', async ({
     ssDepartmentsPage,
   }) => {
-    test.skip(!deptCreated, 'Department was not created');
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
 
     await ssDepartmentsPage.goto();
     await waitForAngular(ssDepartmentsPage.page);
@@ -120,7 +130,7 @@ test.describe('System Setup Entity CRUD Lifecycle @e2e', () => {
     await waitForAngular(ssSitesPage.page);
 
     const hasData = await ssSitesPage.dataTable.hasData();
-    test.skip(!hasData, 'Sites table has no data');
+    expect(hasData, 'Sites table should have at least one site (factory seeds tenant default)').toBe(true);
 
     // Use the first existing site instead of creating one
     siteName = await ssSitesPage.dataTable.getDocName(0);
@@ -130,7 +140,14 @@ test.describe('System Setup Entity CRUD Lifecycle @e2e', () => {
   test('[06] Verify existing Site detail fields', async ({
     ssSitesPage,
   }) => {
-    test.skip(!siteCreated, 'No existing site found');
+    if (!siteCreated) {
+      await ssSitesPage.goto();
+      await waitForAngular(ssSitesPage.page);
+      const hasData = await ssSitesPage.dataTable.hasData();
+      expect(hasData, 'Sites table should have at least one site').toBe(true);
+      siteName = await ssSitesPage.dataTable.getDocName(0);
+      siteCreated = true;
+    }
 
     await ssSitesPage.goto();
     await waitForAngular(ssSitesPage.page);
@@ -242,7 +259,7 @@ test.describe('System Setup Entity CRUD Lifecycle @e2e', () => {
     await waitForAngular(page);
 
     const found = await ssDepartmentsPage.dataTable.containsText(activeDeptName);
-    test.skip(!found, 'Active department was not created');
+    expect(found, `Active department "${activeDeptName}" should be created`).toBe(true);
 
     // Verify the department has Active checked (default state)
     await ssDepartmentsPage.clickDepartment(activeDeptName);
@@ -361,7 +378,10 @@ test.describe('System Setup Table CRUD Interactions @e2e', () => {
     ssDepartmentsPage,
     page,
   }) => {
-    test.skip(!deptCreated, 'Department was not created');
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
 
     await ssDepartmentsPage.goto();
     await waitForAngular(page);
@@ -392,7 +412,10 @@ test.describe('System Setup Table CRUD Interactions @e2e', () => {
     ssDepartmentsPage,
     page,
   }) => {
-    test.skip(!deptCreated, 'Department was not created');
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
 
     await ssDepartmentsPage.goto();
     await waitForAngular(page);
@@ -417,7 +440,7 @@ test.describe('System Setup Table CRUD Interactions @e2e', () => {
     await waitForAngular(page);
 
     const hasData = await ssSitesPage.dataTable.hasData();
-    test.skip(!hasData, 'Sites table has no data');
+    expect(hasData, 'Sites table should have at least one site').toBe(true);
 
     // Use the first existing site instead of creating one
     siteName = await ssSitesPage.dataTable.getDocName(0);
@@ -432,7 +455,14 @@ test.describe('System Setup Table CRUD Interactions @e2e', () => {
     ssSitesPage,
     page,
   }) => {
-    test.skip(!siteCreated, 'No existing site found');
+    if (!siteCreated) {
+      await ssSitesPage.goto();
+      await waitForAngular(page);
+      const hasData = await ssSitesPage.dataTable.hasData();
+      expect(hasData, 'Sites table should have at least one site').toBe(true);
+      siteName = await ssSitesPage.dataTable.getDocName(0);
+      siteCreated = true;
+    }
 
     await ssSitesPage.goto();
     await waitForAngular(page);
@@ -596,8 +626,23 @@ test.describe('System Setup Search & Filter Flow @e2e', () => {
 
     // Base search() now handles expanding collapsed search panels
     await ssDepartmentsPage.search(searchDeptName);
+    // Some Search panels need an explicit Submit click; the base search() already
+    // does this when it took the filterInput path, but the searchInput path only
+    // fills and relies on AngularJS auto-filter. Click any visible Search button
+    // to be safe.
+    const searchSubmit = ssDepartmentsPage.page.locator(
+      '.page-content button:has-text("Search"), button[type="submit"]:has-text("Search")',
+    ).first();
+    if (await safeIsVisible(searchSubmit, 2_000)) {
+      await searchSubmit.click().catch(() => {});
+      await waitForAngular(ssDepartmentsPage.page);
+    }
 
-    await ssDepartmentsPage.dataTable.expectRowWithText(searchDeptName);
+    // expectRowWithText paginates 3 pages by default — if search didn't narrow
+    // the table the shared dept (hours old) may be past that. Use the broader
+    // containsTextAcrossPages with a higher page budget for resiliency.
+    const found = await ssDepartmentsPage.dataTable.containsTextAcrossPages(searchDeptName, 10);
+    expect(found, `Expected table to contain row with "${searchDeptName}"`).toBe(true);
   });
 
   test('[16] Search for non-existent entity returns no results', async ({
@@ -757,7 +802,13 @@ test.describe('System Setup Dashboard Data Verification @e2e', () => {
     await ssDepartmentsPage.goto();
     await waitForAngular(ssDepartmentsPage.page);
 
-    await ssDepartmentsPage.dataTable.expectRowWithText(deptName);
+    // Shared dept is hours old — newer test entities may have pushed it past
+    // expectRowWithText's 3-page pagination. Filter via search first so the
+    // assertion finds it regardless of how many entities exist.
+    await ssDepartmentsPage.search(deptName);
+    await waitForAngular(ssDepartmentsPage.page);
+    const found = await ssDepartmentsPage.dataTable.containsTextAcrossPages(deptName, 10);
+    expect(found, `Expected table to contain row with "${deptName}"`).toBe(true);
   });
 
   // Cleanup handled by ss-cleanup teardown project

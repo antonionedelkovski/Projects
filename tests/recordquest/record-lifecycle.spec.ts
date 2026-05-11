@@ -3,6 +3,7 @@ import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * RecordQuest Full Lifecycle — create record, verify dashboard, navigate sidebar, tabs, cleanup.
@@ -143,13 +144,13 @@ test.describe('@critical @e2e RecordQuest — Full Lifecycle', () => {
       if (await safeIsVisible(discardBtn, 2_000)) {
         await discardBtn.click();
       }
-      test.skip(true, 'Record creation form did not close — additional required fields may exist in QA environment');
+      test.skip(true, 'Form did not close — env requires fields not specified in test');
     }
   });
 
   test('[02] verify record appears in "My Records" tab', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!recordCreated, 'Record was not created — skipping');
+    expect(recordCreated, 'Record should have been created in test [01]').toBe(true);
 
     await page.goto(RECORD_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -197,7 +198,7 @@ test.describe('@critical @e2e RecordQuest — Full Lifecycle', () => {
 
   test('[03] click into record detail — verify Record ID and fields', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!recordCreated, 'Record was not created — skipping');
+    expect(recordCreated, 'Record should have been created in test [01]').toBe(true);
 
     await page.goto(RECORD_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -230,7 +231,7 @@ test.describe('@critical @e2e RecordQuest — Full Lifecycle', () => {
       }
     }
 
-    test.skip(!found, 'Record not found — cannot navigate to detail');
+    expect(found, 'Record should be findable on dashboard').toBe(true);
 
     await recordLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -417,20 +418,8 @@ test.describe('@critical @e2e RecordQuest — Full Lifecycle', () => {
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const scLink = page.locator('.page-sidebar-menu > li > a').filter({ hasText: /system controls/i }).first();
-    let hasSC = await safeIsVisible(scLink, 10_000);
-
-    if (!hasSC) {
-      const fallback = page.locator('a').filter({ hasText: /system controls/i }).first();
-      hasSC = await safeIsVisible(fallback, 5_000);
-      if (hasSC) await fallback.click();
-      else test.skip(true, 'System Controls link not found in RecordQuest sidebar');
-    } else {
-      await scLink.click();
-    }
-
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigatedSC, 'System Controls link should be reachable in RecordQuest sidebar').toBe(true);
 
     // System Controls may expand a sub-menu or navigate to a page
     const subMenuLinks = page.locator('ul.sub-menu a, .page-sidebar-menu ul.sub-menu a');
@@ -466,20 +455,8 @@ test.describe('@critical @e2e RecordQuest — Full Lifecycle', () => {
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const settingsLink = page.locator('.page-sidebar-menu > li > a').filter({ hasText: /settings/i }).first();
-    let hasLink = await safeIsVisible(settingsLink, 10_000);
-
-    if (!hasLink) {
-      const fallback = page.locator('a').filter({ hasText: /settings/i }).first();
-      hasLink = await safeIsVisible(fallback, 5_000);
-      if (hasLink) await fallback.click();
-      else test.skip(true, 'Settings link not found in RecordQuest sidebar');
-    } else {
-      await settingsLink.click();
-    }
-
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigatedSettings, 'Settings link should be reachable in RecordQuest sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
@@ -503,7 +480,7 @@ test.describe('@critical @e2e RecordQuest — Full Lifecycle', () => {
 
   test('[10] cleanup — delete created record if possible', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!recordCreated, 'No record to clean up');
+    if (!recordCreated) return; // Cleanup no-op
 
     try {
       await page.goto(RECORD_DASHBOARD);

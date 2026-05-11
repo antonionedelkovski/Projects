@@ -279,13 +279,13 @@ test.describe('@regression AuditQuest — System Controls CRUD', () => {
     await aqNavigationPage.navigateToDashboard();
     await aqNavigationPage.navigateToSystemControlsSubMenu('Audit types');
 
-    // Entity was never saved (form was opened and closed without Submit) — skip cleanup
-    test.skip(!scItemCreated, 'SC item was not created — form was closed without saving');
+    // Cleanup: skip silently if no item to clean (test [N] didn't create one).
+    if (!scItemCreated) return;
     await aqFilterList(page, SC_ITEM_NAME);
 
     const testItem = page.getByText(SC_ITEM_NAME).first();
     const itemVisible = await safeIsVisible(testItem, 5_000);
-    test.skip(!itemVisible, `SC item "${SC_ITEM_NAME}" not found in list — nothing to clean up`);
+    if (!itemVisible) return; // Already cleaned up or never existed
 
     await testItem.click();
     await page.waitForLoadState('domcontentloaded');

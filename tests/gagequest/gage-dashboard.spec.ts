@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * GageQuest Dashboard — Gage calibration management.
@@ -166,13 +167,8 @@ test.describe('@e2e GageQuest — Dashboard Actions & Navigation', () => {
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    const settingsLink = page.locator('a').filter({ hasText: /settings/i }).first();
-    const hasSettings = await safeIsVisible(settingsLink, 10_000);
-    test.skip(!hasSettings, 'Settings link not found in GageQuest sidebar');
-
-    await settingsLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigatedSettings, 'Settings link should be reachable in GageQuest sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
@@ -186,18 +182,8 @@ test.describe('@e2e GageQuest — Dashboard Actions & Navigation', () => {
     await page.keyboard.press('Escape');
     await waitForAngular(page);
 
-    // Try multiple sidebar patterns
-    let scLink = page.locator('.page-sidebar-menu > li > a').filter({ hasText: /system controls/i }).first();
-    let hasSC = await safeIsVisible(scLink, 10_000);
-    if (!hasSC) {
-      scLink = page.locator('a').filter({ hasText: /system controls/i }).first();
-      hasSC = await safeIsVisible(scLink, 5_000);
-    }
-    test.skip(!hasSC, 'System Controls link not found in GageQuest sidebar');
-
-    await scLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigatedSC, 'System Controls link should be reachable in GageQuest sidebar').toBe(true);
     await page.waitForLoadState('networkidle').catch(() => {});
 
     // Modern GQ uses plain `<li><ul>` (not `ul.sub-menu`); soften to

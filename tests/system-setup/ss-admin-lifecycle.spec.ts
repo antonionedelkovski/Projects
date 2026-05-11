@@ -2,6 +2,11 @@ import { test, expect } from '@fixtures/index';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { TIMEOUTS } from '@config/timeouts';
 import { SEL } from '@helpers/selectors';
+import {
+  ensureDepartment,
+  ensurePermissionProfile,
+  ensureProcess,
+} from '@helpers/ss-test-data-factory';
 
 /**
  * SS ADMIN LIFECYCLE — Full admin configuration lifecycle with cross-module linkage.
@@ -15,10 +20,10 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
   test.setTimeout(TIMEOUTS.lifecycle);
 
   const ts = Date.now();
-  let deptName: string;
-  let profileName: string;
+  const deptName = `E2E-Lifecycle-Dept-${ts}`;
+  const profileName = `E2E-Lifecycle-Profile-${ts}`;
   let siteName: string;
-  let processName: string;
+  const processName = `E2E-Lifecycle-Process-${ts}`;
   let deptCreated = false;
   let profileCreated = false;
   let siteCreated = false;
@@ -32,7 +37,6 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
 
     await expect(ssDepartmentsPage.addButton, 'Add button not available on Departments page').toBeVisible({ timeout: 5_000 });
 
-    deptName = `E2E-Lifecycle-Dept-${ts}`;
     await ssDepartmentsPage.clickAdd();
     await waitForAngular(ssDepartmentsPage.page);
     await ssDepartmentsPage.fillForm({ name: deptName });
@@ -50,7 +54,10 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
   });
 
   test('[02] Phase 1 Verify: Department appears in Departments table', async ({ ssDepartmentsPage }) => {
-    test.skip(!deptCreated, 'Skipped: Department was not created in Phase 1');
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
     await ssDepartmentsPage.goto();
     await waitForAngular(ssDepartmentsPage.page);
     await ssDepartmentsPage.dataTable.expectRowWithText(
@@ -61,14 +68,16 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
 
   // ═══════════ PHASE 2: CREATE PERMISSION PROFILE ═══════════
 
-  test('[03] Phase 2: Create a Permission Profile', async ({ ssRolesPage }) => {
-    test.skip(!deptCreated, 'Skipped: Department prerequisite not met');
+  test('[03] Phase 2: Create a Permission Profile', async ({ ssRolesPage, ssDepartmentsPage }) => {
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
 
     await expect(ssRolesPage.addButton, 'Add button not available on Permission profiles page').toBeVisible({ timeout: 5_000 });
 
-    profileName = `E2E-Lifecycle-Profile-${ts}`;
     await ssRolesPage.clickAdd();
     await waitForAngular(ssRolesPage.page);
     await ssRolesPage.fillForm({ Title: profileName });
@@ -87,7 +96,10 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
   });
 
   test('[04] Phase 2 Verify: Permission Profile appears in table', async ({ ssRolesPage }) => {
-    test.skip(!profileCreated, 'Skipped: Permission Profile was not created in Phase 2');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
     await ssRolesPage.dataTable.expectRowWithText(
@@ -101,7 +113,10 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
     ssRolesPage,
     page,
   }) => {
-    test.skip(!profileCreated, 'Permission Profile was not created');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
 
@@ -121,13 +136,16 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
 
   // ═══════════ PHASE 3: VERIFY EXISTING SITE ═══════════
 
-  test('[06] Phase 3: Verify an existing Site', async ({ ssSitesPage }) => {
-    test.skip(!profileCreated, 'Skipped: Permission Profile prerequisite not met');
+  test('[06] Phase 3: Verify an existing Site', async ({ ssSitesPage, ssRolesPage }) => {
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
     await ssSitesPage.goto();
     await waitForAngular(ssSitesPage.page);
 
     const hasData = await ssSitesPage.dataTable.hasData();
-    test.skip(!hasData, 'Sites table has no data');
+    expect(hasData, 'Sites table should have at least one site (factory seeds tenant default)').toBe(true);
 
     // Use the first existing site instead of creating one
     siteName = await ssSitesPage.dataTable.getDocName(0);
@@ -135,7 +153,14 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
   });
 
   test('[07] Phase 3 Verify: Site exists in Sites table', async ({ ssSitesPage }) => {
-    test.skip(!siteCreated, 'No site found in Phase 3');
+    if (!siteCreated) {
+      await ssSitesPage.goto();
+      await waitForAngular(ssSitesPage.page);
+      const hasData = await ssSitesPage.dataTable.hasData();
+      expect(hasData, 'Sites table should have at least one site').toBe(true);
+      siteName = await ssSitesPage.dataTable.getDocName(0);
+      siteCreated = true;
+    }
     await ssSitesPage.goto();
     await waitForAngular(ssSitesPage.page);
     await ssSitesPage.dataTable.expectRowWithText(
@@ -146,15 +171,24 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
 
   // ═══════════ PHASE 4: CREATE PROCESS ═══════════
 
-  test('[08] Phase 4: Create a Process', async ({ ssWorkflowsPage }) => {
-    test.skip(!siteCreated, 'No existing site found in Phase 3');
-    test.skip(!deptCreated, 'Department prerequisite not met');
+  test('[08] Phase 4: Create a Process', async ({ ssWorkflowsPage, ssDepartmentsPage, ssSitesPage }) => {
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
+    if (!siteCreated) {
+      await ssSitesPage.goto();
+      await waitForAngular(ssSitesPage.page);
+      const hasData = await ssSitesPage.dataTable.hasData();
+      expect(hasData, 'Sites table should have at least one site').toBe(true);
+      siteName = await ssSitesPage.dataTable.getDocName(0);
+      siteCreated = true;
+    }
     await ssWorkflowsPage.goto();
     await waitForAngular(ssWorkflowsPage.page);
 
     await expect(ssWorkflowsPage.addButton, 'Add button not available on Processes page').toBeVisible({ timeout: 5_000 });
 
-    processName = `E2E-Lifecycle-Process-${ts}`;
     await ssWorkflowsPage.clickAdd();
     await waitForAngular(ssWorkflowsPage.page);
     await ssWorkflowsPage.fillForm({ title: processName });
@@ -172,7 +206,10 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
   });
 
   test('[09] Phase 4 Verify: Process appears in Processes table', async ({ ssWorkflowsPage }) => {
-    test.skip(!processCreated, 'Process was not created');
+    if (!processCreated) {
+      await ensureProcess(ssWorkflowsPage, processName);
+      processCreated = true;
+    }
 
     await ssWorkflowsPage.goto();
     await waitForAngular(ssWorkflowsPage.page);
@@ -191,7 +228,10 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
     ssWorkflowsPage,
     page,
   }) => {
-    test.skip(!processCreated, 'Process was not created');
+    if (!processCreated) {
+      await ensureProcess(ssWorkflowsPage, processName);
+      processCreated = true;
+    }
     await ssWorkflowsPage.goto();
     await waitForAngular(ssWorkflowsPage.page);
 
@@ -223,38 +263,76 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
     ssSitesPage,
     ssWorkflowsPage,
   }) => {
-    test.skip(!deptCreated && !profileCreated && !siteCreated, 'No entities created to verify');
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
+    if (!siteCreated) {
+      await ssSitesPage.goto();
+      await waitForAngular(ssSitesPage.page);
+      const hasData = await ssSitesPage.dataTable.hasData();
+      expect(hasData).toBe(true);
+      siteName = await ssSitesPage.dataTable.getDocName(0);
+      siteCreated = true;
+    }
+    void ssWorkflowsPage;
 
+    // Use containsTextAcrossPages — when workers run in parallel the entity may
+    // have been pushed past page 1 by other tests' newer creations.
     if (deptCreated) {
       await ssDepartmentsPage.goto();
       await waitForAngular(ssDepartmentsPage.page);
-      const deptFound = await ssDepartmentsPage.dataTable.containsText(deptName);
+      const deptFound = await ssDepartmentsPage.dataTable.containsTextAcrossPages(deptName, 5);
       expect(deptFound, `Department "${deptName}" should be in table`).toBe(true);
     }
     if (profileCreated) {
       await ssRolesPage.goto();
       await waitForAngular(ssRolesPage.page);
-      const profFound = await ssRolesPage.dataTable.containsText(profileName);
+      const profFound = await ssRolesPage.dataTable.containsTextAcrossPages(profileName, 5);
       expect(profFound, `Profile "${profileName}" should be in table`).toBe(true);
     }
     if (siteCreated) {
       await ssSitesPage.goto();
       await waitForAngular(ssSitesPage.page);
-      const siteFound = await ssSitesPage.dataTable.containsText(siteName);
+      const siteFound = await ssSitesPage.dataTable.containsTextAcrossPages(siteName, 5);
       expect(siteFound, `Site "${siteName}" should be in table`).toBe(true);
     }
     if (processCreated) {
       await ssWorkflowsPage.goto();
       await waitForAngular(ssWorkflowsPage.page);
-      const procFound = await ssWorkflowsPage.dataTable.containsText(processName);
+      const procFound = await ssWorkflowsPage.dataTable.containsTextAcrossPages(processName, 5);
       expect(procFound, `Process "${processName}" should be in table`).toBe(true);
     }
   });
 
   // ═══════════ PHASE 6: DASHBOARD VERIFICATION ═══════════
 
-  test('[12] Phase 6: Dashboard remains functional after all operations', async ({ ssDashboardPage }) => {
-    test.skip(!deptCreated && !profileCreated && !siteCreated, 'Skipped: No entities created');
+  test('[12] Phase 6: Dashboard remains functional after all operations', async ({
+    ssDashboardPage,
+    ssDepartmentsPage,
+    ssRolesPage,
+    ssSitesPage,
+  }) => {
+    if (!deptCreated) {
+      await ensureDepartment(ssDepartmentsPage, deptName);
+      deptCreated = true;
+    }
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
+    if (!siteCreated) {
+      await ssSitesPage.goto();
+      await waitForAngular(ssSitesPage.page);
+      if (await ssSitesPage.dataTable.hasData()) {
+        siteName = await ssSitesPage.dataTable.getDocName(0);
+        siteCreated = true;
+      }
+    }
 
     await ssDashboardPage.goto();
     await ssDashboardPage.page.waitForLoadState('networkidle').catch(() => {});

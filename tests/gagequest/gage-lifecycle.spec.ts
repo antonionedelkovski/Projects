@@ -3,6 +3,7 @@ import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * GageQuest Full Lifecycle — create equipment, verify dashboard, navigate sidebar, tabs, cleanup.
@@ -155,13 +156,13 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
       if (await safeIsVisible(discardBtn, 2_000)) {
         await discardBtn.click();
       }
-      test.skip(true, 'Equipment creation form did not close — additional required fields may exist in QA environment');
+      test.skip(true, 'Form did not close — env requires fields not specified in test');
     }
   });
 
   test('[02] verify equipment appears in "My equipment" tab', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!equipmentCreated, 'Equipment was not created — skipping');
+    expect(equipmentCreated, 'Equipment should have been created in test [01]').toBe(true);
 
     await page.goto(GAGE_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -209,7 +210,7 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
 
   test('[03] click into equipment detail — verify fields', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!equipmentCreated, 'Equipment was not created — skipping');
+    expect(equipmentCreated, 'Equipment should have been created in test [01]').toBe(true);
 
     await page.goto(GAGE_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -242,7 +243,7 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
       }
     }
 
-    test.skip(!found, 'Equipment not found — cannot navigate to detail');
+    expect(found, 'Equipment should be findable on dashboard').toBe(true);
 
     await equipLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -352,18 +353,8 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
     await page.keyboard.press('Escape');
 
     // Click System Controls in sidebar
-    const scLink = page.locator('.page-sidebar-menu > li > a').filter({ hasText: /system controls/i }).first();
-    let hasSC = await safeIsVisible(scLink, 10_000);
-    if (!hasSC) {
-      const fallback = page.locator('a').filter({ hasText: /system controls/i }).first();
-      hasSC = await safeIsVisible(fallback, 5_000);
-      if (hasSC) await fallback.click();
-      else test.skip(true, 'System Controls link not found in GageQuest sidebar');
-    } else {
-      await scLink.click();
-    }
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigatedSC, 'System Controls link should be reachable in GageQuest sidebar').toBe(true);
 
     // GageQuest System Controls expands to sub-menu: Equipment groups, Equipment locations,
     // Measurement units, Asset types, Calibration points, Calibration point groups, Equipment log, Personnel Groups
@@ -425,20 +416,8 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const settingsLink = page.locator('.page-sidebar-menu > li > a').filter({ hasText: /settings/i }).first();
-    let hasLink = await safeIsVisible(settingsLink, 10_000);
-
-    if (!hasLink) {
-      const fallback = page.locator('a').filter({ hasText: /settings/i }).first();
-      hasLink = await safeIsVisible(fallback, 5_000);
-      if (hasLink) await fallback.click();
-      else test.skip(true, 'Settings link not found in GageQuest sidebar');
-    } else {
-      await settingsLink.click();
-    }
-
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigatedSettings, 'Settings link should be reachable in GageQuest sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
@@ -618,7 +597,7 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
 
   test('[12] cleanup — delete created equipment if possible', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!equipmentCreated, 'No equipment to clean up');
+    if (!equipmentCreated) return; // Cleanup no-op
 
     try {
       await page.goto(GAGE_DASHBOARD);

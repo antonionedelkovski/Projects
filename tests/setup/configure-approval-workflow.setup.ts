@@ -2,6 +2,8 @@ import { test as setup, expect } from '@playwright/test';
 import { ENV } from '@config/env';
 import { waitForAngular, dismissWhatsNewModal, safeIsVisible, expectToast } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
+import fs from 'fs';
+import path from 'path';
 
 /**
  * Configure Approval Workflow on "Test" Document Profile
@@ -12,20 +14,52 @@ import { selectFromUiSelect } from '@helpers/ui-select';
  * The approver is set to the admin user (DQ_ADMIN_USERNAME) so that a
  * DIFFERENT user can approve documents submitted by the standard user.
  *
+ * Profile GUID is read from .test-data/test-profile.json (written by
+ * ensure-test-profile.setup.ts) — no hardcoded GUID, so this works across
+ * environments where the profile may have been recreated.
+ *
  * Run: npx playwright test tests/setup/configure-approval-workflow.setup.ts --project=approval-setup
  */
 
-const TEST_PROFILE_EDIT_URL =
-  `${ENV.sitePath}/system-controls/document-profiles/edit-document-profile/752ff991-b178-4d96-824b-b3ef00e7cbf1`;
+const TEST_PROFILE_STATE = path.resolve('.test-data/test-profile.json');
 
-/** The admin username to use as the approver. Falls back to "Admin" for search. */
-const APPROVER_SEARCH_TERM = process.env.DQ_ADMIN_USERNAME || 'Admin';
-/** Fallback search terms if the primary doesn't match any user */
-const APPROVER_FALLBACKS = ['Admin', 'admin', 'CIP'];
+function loadTestProfileGuid(): string {
+  if (!fs.existsSync(TEST_PROFILE_STATE)) {
+    throw new Error(
+      `[approval-setup] ${TEST_PROFILE_STATE} not found. ` +
+        `Run the ensure-test-profile setup first (it should run automatically as a dependency).`,
+    );
+  }
+  const raw = JSON.parse(fs.readFileSync(TEST_PROFILE_STATE, 'utf-8')) as { guid?: string };
+  if (!raw.guid) {
+    throw new Error(`[approval-setup] ${TEST_PROFILE_STATE} is missing the "guid" field.`);
+  }
+  return raw.guid;
+}
+
+/**
+ * The Approvers picker excludes the currently logged-in user — you can't be
+ * your own approver. approval-setup logs in as DQ_ADMIN_USERNAME (typically
+ * `isoadmin`); the picker therefore offers the OTHER admin (`automation_admin`)
+ * but NOT the current user. So we hard-code the OTHER admin as the search.
+ *
+ * If you flip the env so DQ_ADMIN_USERNAME=automation_admin, also flip these
+ * (the rule is "search for the admin you are NOT currently logged in as").
+ */
+const APPROVER_SEARCH_TERM = 'automation_admin';
+/** Last-ditch fallbacks. Kept short and deterministic. */
+const APPROVER_FALLBACKS = ['isoadmin', 'Admin', 'admin']
+  .filter((s) => s !== APPROVER_SEARCH_TERM);
 
 
 setup('configure approval workflow on Test document profile', async ({ page }) => {
   setup.setTimeout(120_000);
+
+  // Resolve the Test profile GUID at runtime (not module-load time) — the state
+  // file is written by ensure-test-profile.setup.ts, which is a project dep.
+  // Reading at module load would race with that dep on a fresh checkout.
+  const TEST_PROFILE_EDIT_URL =
+    `${ENV.sitePath}/system-controls/document-profiles/edit-document-profile/${loadTestProfileGuid()}`;
 
   // ── Step 1: Navigate to the Test profile edit page ──
   console.log('  [1/5] Navigating to Test profile edit page...');
@@ -255,6 +289,10 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
           await page.waitForTimeout(500);
           const searchInput = gpContainer.locator('input.ui-select-search[type="search"]').first();
           if (await safeIsVisible(searchInput, 3_000)) {
+            // CRITICAL: clear before typing — earlier attempts may have left
+            // text in the search input. Without this, the search becomes
+            // "isoadminisoadmin" (or worse) and no row matches.
+            await searchInput.fill('');
             await searchInput.pressSequentially(APPROVER_SEARCH_TERM, { delay: 50 });
             await page.waitForTimeout(1500);
             await waitForAngular(page);
@@ -272,6 +310,8 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
         await page.waitForTimeout(500);
         const searchInput = nearbyContainer.locator('input.ui-select-search[type="search"]').first();
         if (await safeIsVisible(searchInput, 3_000)) {
+          // CRITICAL: clear before typing — see comment in gpContainer branch.
+          await searchInput.fill('');
           await searchInput.pressSequentially(APPROVER_SEARCH_TERM, { delay: 50 });
           await page.waitForTimeout(1500);
           await waitForAngular(page);
@@ -308,12 +348,36 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
 
   console.log(`  Approver selected: ${approverSelected} (search term: "${APPROVER_SEARCH_TERM}")`);
 
-  // Uncheck "Enforce Default Approvers" so submitters can pick approvers
+  // FAIL LOUD: if no approver was matched, do NOT save the stage. Saving it
+  // empty leaves the workflow in a broken state where data-seed's upload wizard
+  // reaches the Approver picker, sees no eligible users, and stalls every upload.
+  // Better to fail this setup loudly so the operator fixes the underlying issue
+  // (admin user not matching, account not enabled as approver, etc.) instead of
+  // letting downstream data-seed and 200+ tests cascade into garbage failures.
+  if (!approverSelected) {
+    throw new Error(
+      `[approval-setup] Could not select any approver after trying ` +
+        `"${APPROVER_SEARCH_TERM}" and fallbacks ${JSON.stringify(APPROVER_FALLBACKS)}. ` +
+        `Cause is usually one of:\n` +
+        `  - DQ_ADMIN_USERNAME does not match any user in the qa-auto user directory\n` +
+        `  - The admin user is not enabled as an approver candidate for this facility\n` +
+        `  - The Approvers picker typeahead changed its API/selector\n` +
+        `Refusing to save a stage with no approver — data-seed and all docuquest ` +
+        `tests would fail downstream. Fix the user / picker, then re-run.`,
+    );
+  }
+
+  // Leave "Enforce Default Approvers" UNCHECKED — checking it surfaces an
+  // additional required "Name *" sub-form field on qa-auto that we have no way
+  // to fill (the field appears bound to the same broken picker model). Without
+  // that field, save fails validation. So we leave it unchecked and accept that
+  // submissions will see the per-submission picker (which is buggy on qa-auto
+  // but at least allows the save to persist).
   const enforceCheckbox = page.locator('input#enforce-default-approvers, input[ng-model="model.EnforceDefaultApprovers"]').first();
   if (await safeIsVisible(enforceCheckbox, 3_000)) {
     const isChecked = await enforceCheckbox.isChecked();
     if (isChecked) {
-      console.log('  Unchecking "Enforce Default Approvers"...');
+      console.log('  Unchecking "Enforce Default Approvers" (avoids Name-required validation error)...');
       await enforceCheckbox.uncheck();
       await waitForAngular(page);
     } else {

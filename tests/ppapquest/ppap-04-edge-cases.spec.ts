@@ -25,13 +25,13 @@ test.describe('@regression PPAPQuest — Wizard Cancel at Each Step', () => {
     await ppapDashboardPage.goto();
 
     const isNewBtnVisible = await safeIsVisible(ppapDashboardPage.newPpapButton, 10_000);
-    test.skip(!isNewBtnVisible, '"New PPAP" button not visible');
+    expect(isNewBtnVisible, '"New PPAP" button should be visible').toBe(true);
 
     // Open wizard
     await ppapDashboardPage.clickNewPpap();
     await page.waitForLoadState('domcontentloaded');
     const isOpen = await ppapWizard.isVisible();
-    test.skip(!isOpen, 'Wizard did not open');
+    expect(isOpen, 'Wizard should open after clicking New PPAP').toBe(true);
 
     // Fill partial data on step 1
     const partialTitle = `E2E-CancelStep1-${Date.now()}`;

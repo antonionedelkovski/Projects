@@ -87,7 +87,7 @@ test.describe('@e2e PPAPQuest — Dashboard Search & Navigation', () => {
 
     const searchBox = ppapDashboardPage.searchBox;
     const isSearchVisible = await safeIsVisible(searchBox, 10_000);
-    test.skip(!isSearchVisible, 'Search combobox not visible on dashboard');
+    expect(isSearchVisible, 'Search combobox should be visible on PPAP dashboard').toBe(true);
 
     await searchBox.click();
     await searchBox.fill('test');
@@ -125,7 +125,7 @@ test.describe('@e2e PPAPQuest — Dashboard Search & Navigation', () => {
     await ppapDashboardPage.goto();
 
     const isNewBtnVisible = await safeIsVisible(ppapDashboardPage.newPpapButton, 10_000);
-    test.skip(!isNewBtnVisible, '"New PPAP" button not visible on dashboard');
+    expect(isNewBtnVisible, '"New PPAP" button should be visible on dashboard').toBe(true);
 
     await ppapDashboardPage.clickNewPpap();
     await page.waitForLoadState('domcontentloaded');

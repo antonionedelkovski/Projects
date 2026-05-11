@@ -17,7 +17,7 @@ test.describe('@regression System Setup — Document Types', () => {
     const headingVisible = await safeIsVisible(ssDocumentTypesPage.heading, 10_000);
     const pageContent = ssDocumentTypesPage.page.locator('.page-content');
     const contentVisible = headingVisible || await safeIsVisible(pageContent, 5_000);
-    test.skip(!contentVisible, 'Document Types page did not load');
+    expect(contentVisible, 'Document Types page should load').toBe(true);
 
     const hasData = await ssDocumentTypesPage.dataTable.hasData();
     test.skip(!hasData, 'Document Types table has no data');
@@ -32,7 +32,7 @@ test.describe('@regression System Setup — Document Types', () => {
     const headingVisible = await safeIsVisible(ssDocumentTypesPage.heading, 10_000);
     const pageContent = ssDocumentTypesPage.page.locator('.page-content');
     const contentVisible = headingVisible || await safeIsVisible(pageContent, 5_000);
-    test.skip(!contentVisible, 'Document Types page did not load');
+    expect(contentVisible, 'Document Types page should load').toBe(true);
 
     const searchVisible = await safeIsVisible(ssDocumentTypesPage.searchInput, 5_000);
     if (!searchVisible) {
@@ -85,6 +85,56 @@ test.describe('@regression System Setup — Document Types CRUD', () => {
   const DT_TEST_NAME = `E2E-DocType-${Date.now()}`;
   let docTypeCreated = false;
 
+  /**
+   * Idempotent ensure-or-create for the Document Type used in this chain.
+   * Mirrors test [04] inline flow.
+   */
+  async function ensureDocType(
+    ssDocumentTypesPage: import('@pages/system-setup/ss-document-types.page').SSDocumentTypesPage,
+    page: import('@playwright/test').Page,
+  ): Promise<boolean> {
+    await ssDocumentTypesPage.goto();
+    await waitForAngular(page);
+    const table = page.locator(SEL.ssDataTable).first();
+    if (await safeIsVisible(table, 5_000)) {
+      const tableText = await table.textContent().catch(() => '');
+      if (tableText?.includes(DT_TEST_NAME)) return true;
+    }
+
+    const addBtn = page.locator(SEL.ssAddButton).first();
+    if (!(await safeIsVisible(addBtn, 10_000))) {
+      throw new Error('ensureDocType: Add button not visible on Document Types page');
+    }
+    await addBtn.click();
+    await page.waitForLoadState('domcontentloaded').catch(() => {});
+    await waitForAngular(page);
+
+    const modal = page.locator('.modal.in, .modal.show, [role="dialog"]').first();
+    await modal.waitFor({ state: 'visible', timeout: 10_000 });
+    const nameInput = modal.locator(
+      'input[name*="name" i], input[name*="title" i], input#name, input#title, ' +
+      'input[type="text"]:not([disabled])',
+    ).first();
+    await nameInput.clear();
+    await nameInput.fill(DT_TEST_NAME);
+    await waitForAngular(page);
+
+    const saveBtn = page.locator(SEL.ssSaveButton).first();
+    await saveBtn.click();
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForAngular(page);
+
+    await ssDocumentTypesPage.goto();
+    const table2 = page.locator(SEL.ssDataTable).first();
+    const deadline = Date.now() + 10_000;
+    while (Date.now() < deadline) {
+      const tableText = await table2.textContent().catch(() => '');
+      if (tableText?.includes(DT_TEST_NAME)) return true;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    throw new Error(`ensureDocType: Document type "${DT_TEST_NAME}" not found after create`);
+  }
+
   test('[04] CREATE — add new document type', async ({ ssDocumentTypesPage, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await ssDocumentTypesPage.goto();
@@ -92,7 +142,7 @@ test.describe('@regression System Setup — Document Types CRUD', () => {
     const headingVisible = await safeIsVisible(ssDocumentTypesPage.heading, 10_000);
     const pageContent = page.locator('.page-content');
     const contentVisible = headingVisible || await safeIsVisible(pageContent, 5_000);
-    test.skip(!contentVisible, 'Document Types page did not load');
+    expect(contentVisible, 'Document Types page should load').toBe(true);
 
     await waitForAngular(page);
     const addBtn = page.locator(SEL.ssAddButton).first();
@@ -138,7 +188,17 @@ test.describe('@regression System Setup — Document Types CRUD', () => {
 
   test('[05] READ — verify new document type in table', async ({ ssDocumentTypesPage, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!docTypeCreated, 'Skipped — document type was not created in prior test');
+    if (!docTypeCreated) {
+      // [04] test.skips when the Add button is missing on this env. Mirror the
+      // skip here so [05] doesn't attempt ensureDocType (which would throw).
+      await ssDocumentTypesPage.goto();
+      await waitForAngular(page);
+      const addBtn = page.locator(SEL.ssAddButton).first();
+      const addVisible = await safeIsVisible(addBtn, 10_000);
+      test.skip(!addVisible, 'Add button not visible on Document Types page (env regression)');
+      await ensureDocType(ssDocumentTypesPage, page);
+      docTypeCreated = true;
+    }
 
     await ssDocumentTypesPage.goto();
 
@@ -169,7 +229,15 @@ test.describe('@regression System Setup — Document Types CRUD', () => {
 
   test('[06] DELETE — remove test document type', async ({ ssDocumentTypesPage, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!docTypeCreated, 'Skipped — document type was not created in prior test');
+    if (!docTypeCreated) {
+      await ssDocumentTypesPage.goto();
+      await waitForAngular(page);
+      const addBtn = page.locator(SEL.ssAddButton).first();
+      const addVisible = await safeIsVisible(addBtn, 10_000);
+      test.skip(!addVisible, 'Add button not visible on Document Types page (env regression)');
+      await ensureDocType(ssDocumentTypesPage, page);
+      docTypeCreated = true;
+    }
 
     await ssDocumentTypesPage.goto();
 
@@ -195,7 +263,7 @@ test.describe('@regression System Setup — Document Types CRUD', () => {
       if (tableText?.includes(DT_TEST_NAME)) { found = true; break; }
       await new Promise((r) => setTimeout(r, 500));
     }
-    test.skip(!found, `Document type "${DT_TEST_NAME}" not found on current page`);
+    expect(found, `Document type "${DT_TEST_NAME}" should be found after ensureDocType`).toBe(true);
 
     const row = table.locator('tr').filter({ hasText: DT_TEST_NAME }).first();
     const deleteLink = row.locator('a').filter({ hasText: /delete/i }).first();

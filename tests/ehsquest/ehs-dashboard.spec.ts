@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * EHSQuest Dashboard — initial exploration tests.
@@ -37,7 +38,7 @@ test.describe('@smoke EHSQuest — Dashboard Load & Layout', () => {
       const pageContent = page.locator('.page-content, [class*="dashboard"]').first();
       headingVisible = await pageContent.isVisible({ timeout: 5_000 }).catch(() => false);
     }
-    test.skip(!headingVisible, 'EHSQuest dashboard heading not rendered — module may not be available in QA');
+    test.skip(!headingVisible, 'EHSQuest not enabled in QA env — admin config required');
     const text = await heading.textContent().catch(() => '');
     expect(text?.toLowerCase()).toContain('dashboard');
   });
@@ -179,13 +180,8 @@ test.describe('@e2e EHSQuest — Dashboard Navigation & Actions', () => {
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    const settingsLink = page.locator('a').filter({ hasText: /settings/i }).first();
-    const hasSettings = await safeIsVisible(settingsLink, 10_000);
-    test.skip(!hasSettings, 'Settings link not found in sidebar');
-
-    await settingsLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigated, 'Settings link should be reachable in sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
@@ -197,13 +193,8 @@ test.describe('@e2e EHSQuest — Dashboard Navigation & Actions', () => {
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    const scLink = page.locator('a').filter({ hasText: /system controls/i }).first();
-    const hasSC = await safeIsVisible(scLink, 10_000);
-    test.skip(!hasSC, 'System Controls link not found in sidebar');
-
-    await scLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigated, 'System Controls link should be reachable in sidebar').toBe(true);
 
     // May expand a sub-menu or navigate to a page
     const subMenuOrPage = page.locator(

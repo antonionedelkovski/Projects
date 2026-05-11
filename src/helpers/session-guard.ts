@@ -1,12 +1,31 @@
 import type { Page } from '@playwright/test';
 import { ENV } from '@config/env';
+import { getRoleCredentials, getRoleCredentialsWithFallback, type UserRole } from '@config/test-users';
 
 const OIDC_LOGIN_HOST = new URL(ENV.authProvider).hostname;
 const BASE_URL_HOST = new URL(ENV.baseUrl).hostname;
 
+/** Roles that have their own browser-context fixtures and storage-state files. */
+type SessionRole = 'user' | 'admin' | 'reader' | 'contributor';
+
 type SessionGuardOptions = {
-  role?: 'user' | 'admin';
+  role?: SessionRole;
   storageStatePath?: string;
+};
+
+const DEFAULT_STORAGE_BY_ROLE: Record<SessionRole, string> = {
+  user: '.auth/user.json',
+  admin: '.auth/admin.json',
+  reader: '.auth/reader.json',
+  contributor: '.auth/contributor.json',
+};
+
+/** Map session-guard's local role names to the canonical UserRole names in test-users.ts. */
+const SESSION_TO_USER_ROLE: Record<SessionRole, UserRole> = {
+  user: 'standard',
+  admin: 'admin',
+  reader: 'reader',
+  contributor: 'contributor',
 };
 
 /**
@@ -31,20 +50,27 @@ export async function reauthenticate(
   opts: SessionGuardOptions = {},
 ): Promise<void> {
   const role = opts.role ?? 'user';
-  const storageStatePath = opts.storageStatePath ?? (role === 'admin' ? '.auth/admin.json' : '.auth/user.json');
+  const storageStatePath = opts.storageStatePath ?? DEFAULT_STORAGE_BY_ROLE[role];
+  const userRole = SESSION_TO_USER_ROLE[role];
 
-  const username =
-    role === 'admin'
-      ? process.env.DQ_ADMIN_USERNAME || process.env.DQ_USERNAME
-      : process.env.DQ_USERNAME;
-  const password =
-    role === 'admin'
-      ? process.env.DQ_ADMIN_PASSWORD || process.env.DQ_PASSWORD
-      : process.env.DQ_PASSWORD;
+  // Admin re-auth tolerates falling back to standard-user creds (matches the
+  // existing storage-state fallback in fixtures: when DQ_ADMIN_USERNAME isn't set,
+  // admin.json is copied from user.json by auth-setup, so admin == standard).
+  // Reader/contributor re-auth must NOT fall back — that would silently mask
+  // permission-test failures by re-authing as the standard user.
+  let username: string | undefined;
+  let password: string | undefined;
+  if (role === 'admin') {
+    ({ username, password } = getRoleCredentialsWithFallback(userRole));
+  } else {
+    ({ username, password } = getRoleCredentials(userRole));
+  }
 
   if (!username || !password) {
     throw new Error(
-      `[session-guard] Cannot re-authenticate (${role}): credentials not set in env vars.`,
+      `[session-guard] Cannot re-authenticate (${role}): credentials not set in env vars. ` +
+        `Re-auth as ${role} requires its role-specific env vars — falling back to standard-user ` +
+        `creds would mask permission-test failures.`,
     );
   }
 
@@ -102,13 +128,40 @@ export async function installSessionGuard(
 
   const originalGoto = page.goto.bind(page);
 
+  // qa-auto sporadically returns HTTP 5xx / aborts the frame during navigation.
+  // One blip on a serial-describe's first test cascades into 10+ skipped
+  // siblings (mode: 'serial', retries: 0). Retry once on these transient
+  // network classes — backed off enough for the WAF/server to recover.
+  const isTransientNavError = (msg: string): boolean =>
+    msg.includes('ERR_HTTP_RESPONSE_CODE_FAILURE') ||
+    msg.includes('ERR_ABORTED') ||
+    msg.includes('ERR_TIMED_OUT') ||
+    msg.includes('ERR_NETWORK_CHANGED') ||
+    msg.includes('ERR_CONNECTION_RESET') ||
+    msg.includes('frame was detached');
+
+  const gotoWithTransientRetry = async (
+    url: string,
+    options?: Parameters<Page['goto']>[1],
+  ) => {
+    try {
+      return await originalGoto(url, options);
+    } catch (err) {
+      const msg = String(err);
+      if (!isTransientNavError(msg)) throw err;
+      console.warn(`[session-guard] Transient nav error for ${url} — retrying once. (${msg.split('\n')[0]})`);
+      await page.waitForTimeout(1_500);
+      return await originalGoto(url, options);
+    }
+  };
+
   page.goto = async function guardedGoto(
     url: string,
     options?: Parameters<Page['goto']>[1],
   ) {
     let response;
     try {
-      response = await originalGoto(url, options);
+      response = await gotoWithTransientRetry(url, options);
     } catch (err) {
       const msg = String(err);
       if (msg.includes('Target page') || msg.includes('Target closed') ||

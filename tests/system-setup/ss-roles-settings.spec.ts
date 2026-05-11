@@ -3,6 +3,7 @@ import { test, expect } from '@fixtures/index';
 import { waitForAngular } from '@helpers/waits';
 import { TIMEOUTS } from '@config/timeouts';
 import { generateSettingsTests, type SettingsEntityConfig } from '@test-generators/generate-settings-tests';
+import { ensurePermissionProfile } from '@helpers/ss-test-data-factory';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // Section 1 — Permission Profiles Flow (from ss-role-permissions-flow.spec.ts)
@@ -48,7 +49,10 @@ test.describe('@e2e System Setup Permission Profiles Flow', () => {
   test('[02] Permission profile appears in table', async ({
     ssRolesPage,
   }) => {
-    test.skip(!profileCreated, 'Skipped: Permission profile was not created');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
@@ -62,7 +66,10 @@ test.describe('@e2e System Setup Permission Profiles Flow', () => {
   test('[03] Permission profile detail has permission checkboxes', async ({
     ssRolesPage,
   }) => {
-    test.skip(!profileCreated, 'Permission profile was not created');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
@@ -82,7 +89,10 @@ test.describe('@e2e System Setup Permission Profiles Flow', () => {
   test('[04] Get and verify permission labels exist', async ({
     ssRolesPage,
   }) => {
-    test.skip(!profileCreated, 'Permission profile was not created');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
@@ -119,7 +129,10 @@ test.describe('@e2e System Setup Permission Profiles Flow', () => {
   test('[05] Toggle a permission and save', async ({
     ssRolesPage,
   }) => {
-    test.skip(!profileCreated, 'Permission profile was not created');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
@@ -179,7 +192,10 @@ test.describe('@e2e System Setup Permission Profiles Flow', () => {
     ssRolesPage,
     page,
   }) => {
-    test.skip(!profileCreated, 'Permission profile was not created');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
 
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForLoadState('networkidle');
@@ -199,7 +215,10 @@ test.describe('@e2e System Setup Permission Profiles Flow', () => {
   test('[07] Update permission profile name and verify in table', async ({
     ssRolesPage,
   }) => {
-    test.skip(!profileCreated, 'Permission profile was not created');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
@@ -222,13 +241,16 @@ test.describe('@e2e System Setup Permission Profiles Flow', () => {
   test('[08] Delete Permission profile and verify removed', async ({
     ssRolesPage,
   }) => {
-    test.skip(!profileCreated, 'Permission profile was not created');
+    if (!profileCreated) {
+      await ensurePermissionProfile(ssRolesPage, profileName);
+      profileCreated = true;
+    }
 
     await ssRolesPage.goto();
     await waitForAngular(ssRolesPage.page);
 
     const found = await ssRolesPage.dataTable.containsText(profileName);
-    test.skip(!found, `Profile "${profileName}" not found — may have been renamed or not created`);
+    expect(found, `Profile "${profileName}" should be in table for deletion`).toBe(true);
 
     await ssRolesPage.dataTable.clickRowActionByText(profileName, 'Delete');
 

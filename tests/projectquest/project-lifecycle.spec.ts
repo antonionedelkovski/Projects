@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * ProjectQuest Lifecycle — serial navigation, CRUD, and sidebar verification.
@@ -46,7 +47,7 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
       // Fallback: try any link with "project" text
       const fallback = page.locator('a').filter({ hasText: /projects/i }).first();
       const hasFallback = await safeIsVisible(fallback, 5_000);
-      test.skip(!hasFallback, 'Projects sidebar link not found — module may not be available');
+      expect(hasFallback, 'Projects sidebar link should be found (module enabled)').toBe(true);
       await fallback.click();
     } else {
       await projectsLink.click();
@@ -266,7 +267,7 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
 
   test('[04] verify project appears in list', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!projectCreated, 'Skipped — project was not created in previous step');
+    test.skip(!projectCreated, 'Project was not created in prior test — nothing to verify');
 
     await page.goto(PROJECT_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -314,7 +315,7 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
 
   test('[05] click into project detail — verify heading and fields', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    test.skip(!projectCreated, 'Skipped — project was not created');
+    expect(projectCreated, 'Project should have been created').toBe(true);
 
     await page.goto(PROJECT_DASHBOARD);
     await page.waitForLoadState('domcontentloaded');
@@ -375,15 +376,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 
-    const actionItemsLink = page.locator(
-      '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
-    ).filter({ hasText: /action items/i }).first();
-    const hasLink = await safeIsVisible(actionItemsLink, 10_000);
-    test.skip(!hasLink, 'Action Items sidebar link not found');
-
-    await actionItemsLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /action items/i);
+    expect(navigated, 'Action Items sidebar link should be reachable').toBe(true);
 
     // Verify page loaded with content
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
@@ -408,15 +402,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 
-    const initiativesLink = page.locator(
-      '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
-    ).filter({ hasText: /initiatives/i }).first();
-    const hasLink = await safeIsVisible(initiativesLink, 10_000);
-    test.skip(!hasLink, 'Initiatives sidebar link not found');
-
-    await initiativesLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /initiatives/i);
+    expect(navigated, 'Initiatives sidebar link should be reachable').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     const headingVisible = await safeIsVisible(heading, TIMEOUTS.expect);
@@ -439,15 +426,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 
-    const templatesLink = page.locator(
-      '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
-    ).filter({ hasText: /templates/i }).first();
-    const hasLink = await safeIsVisible(templatesLink, 10_000);
-    test.skip(!hasLink, 'Templates sidebar link not found');
-
-    await templatesLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigated = await tryNavigateToSidebar(page, /templates/i);
+    expect(navigated, 'Templates sidebar link should be reachable').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     const headingVisible = await safeIsVisible(heading, TIMEOUTS.expect);

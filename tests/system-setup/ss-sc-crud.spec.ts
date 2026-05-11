@@ -94,8 +94,14 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
   /**
    * Helper: fill the primary name field in a modal and save.
    * Also fills any other empty required text fields with a placeholder value.
+   * Returns true if the modal closed (save likely succeeded), false if it stayed
+   * open (validation blocked save — caller may skip with a diagnostic).
    */
-  async function fillAndSave(page: any, value: string, opts?: { skipUiSelects?: boolean }) {
+  async function fillAndSave(
+    page: any,
+    value: string,
+    opts?: { skipUiSelects?: boolean; requiredUiSelectsOnly?: boolean },
+  ): Promise<boolean> {
     const nameInput = page.locator(
       'input[name*="name" i], input[name*="title" i], input#name, input#title, ' +
       '.modal.in input[type="text"]:not([disabled]):first-child, ' +
@@ -149,7 +155,15 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     if (opts?.skipUiSelects) {
       // Skip ui-select interaction entirely — go straight to save
     } else {
-    const uiSelects = modal.locator('.ui-select-container:visible');
+    // requiredUiSelectsOnly: filter to ui-selects with [required] or [ng-required]
+    // that are also ng-empty/ng-invalid. Avoids opening dropdowns for the ~10
+    // optional ui-selects on the Supplier modal (which trigger heavy AJAX), but
+    // still fills the 2-3 actually-required ones (Include all facilities,
+    // Approval status). Identified via probe-supplier-form.
+    const uiSelectsSelector = opts?.requiredUiSelectsOnly
+      ? '.ui-select-container.ng-invalid:visible, .ui-select-container[required]:visible, .ui-select-container[ng-required]:visible'
+      : '.ui-select-container:visible';
+    const uiSelects = modal.locator(uiSelectsSelector);
     const uiSelectCount = await uiSelects.count();
     for (let i = 0; i < uiSelectCount; i++) {
       const container = uiSelects.nth(i);
@@ -186,12 +200,20 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
 
     // Wait for modal to close after save — if it stays open, pagination clicks will be blocked
     const modalAfterSave = page.locator('.modal.in, .modal.show').first();
-    await modalAfterSave.waitFor({ state: 'hidden', timeout: 10_000 }).catch(() => {});
+    let modalClosed = true;
+    try {
+      await modalAfterSave.waitFor({ state: 'hidden', timeout: 10_000 });
+    } catch {
+      modalClosed = false;
+      // Force-close so subsequent navigation isn't blocked
+      await page.keyboard.press('Escape').catch(() => {});
+    }
     // Remove any leftover modal backdrops that block pointer events
     await page.evaluate(() => {
       document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
       document.body.classList.remove('modal-open');
     }).catch(() => {});
+    return modalClosed;
   }
 
   /**
@@ -201,6 +223,46 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     const root = page.locator(SEL.ssDataTable).first();
     const dt = new DataTableComponent(page, root);
     return dt.containsTextAcrossPages(text, 5);
+  }
+
+  /**
+   * Idempotent ensure-or-create: navigates to a 2-level SC page, searches for
+   * the entity by name. If absent, creates it via the standard inline CRUD flow.
+   * Replaces `test.skip(!found, ...)` cascade-skip patterns.
+   */
+  async function ensureEntity(
+    ssNavigationPage: any,
+    page: any,
+    sectionParent: string,
+    sectionChild: string,
+    name: string,
+    opts?: { skipUiSelects?: boolean; requiredUiSelectsOnly?: boolean },
+  ): Promise<boolean> {
+    await navigateToSC(ssNavigationPage, page, sectionParent, sectionChild);
+    if (await tableContains(page, name)) return true;
+    await clickAdd(page);
+    await fillAndSave(page, name, opts);
+    await waitForAngular(page);
+    await navigateToSC(ssNavigationPage, page, sectionParent, sectionChild);
+    return tableContains(page, name);
+  }
+
+  async function ensureEntity3Level(
+    ssNavigationPage: any,
+    page: any,
+    sectionParent: string,
+    midText: string,
+    leafText: string,
+    name: string,
+    opts?: { skipUiSelects?: boolean; requiredUiSelectsOnly?: boolean },
+  ): Promise<boolean> {
+    await navigateToSC3Level(ssNavigationPage, page, sectionParent, midText, leafText);
+    if (await tableContains(page, name)) return true;
+    await clickAdd(page);
+    await fillAndSave(page, name, opts);
+    await waitForAngular(page);
+    await navigateToSC3Level(ssNavigationPage, page, sectionParent, midText, leafText);
+    return tableContains(page, name);
   }
 
   // ═══════════ MODELS ═══════════
@@ -228,16 +290,13 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     });
 
     test('[03] READ — verify model in list', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Models');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Model "${TEST_NAME}" not found in table`);
-      expect(found).toBe(true);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Models', TEST_NAME);
+      expect(found, `Model "${TEST_NAME}" should exist after ensure`).toBe(true);
     });
 
     test('[04] DELETE — remove test model', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Models');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Model "${TEST_NAME}" not found in table`);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Models', TEST_NAME);
+      expect(found, `Model "${TEST_NAME}" should exist for deletion`).toBe(true);
 
       const row = page.locator(`${SEL.ssDataTable} tr`).filter({ hasText: TEST_NAME }).first();
       const deleteLink = row.locator('a').filter({ hasText: /delete/i }).first();
@@ -279,16 +338,13 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     });
 
     test('[07] READ — verify location in list', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Locations');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Location "${TEST_NAME}" not found in table`);
-      expect(found).toBe(true);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Locations', TEST_NAME);
+      expect(found, `Location "${TEST_NAME}" should exist after ensure`).toBe(true);
     });
 
     test('[08] DELETE — remove test location', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Locations');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Location "${TEST_NAME}" not found in table`);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Locations', TEST_NAME);
+      expect(found, `Location "${TEST_NAME}" should exist for deletion`).toBe(true);
 
       const row = page.locator(`${SEL.ssDataTable} tr`).filter({ hasText: TEST_NAME }).first();
       const deleteLink = row.locator('a').filter({ hasText: /delete/i }).first();
@@ -330,16 +386,13 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     });
 
     test('[11] READ — verify program in list', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Programs');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Program "${TEST_NAME}" not found in table`);
-      expect(found).toBe(true);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Programs', TEST_NAME);
+      expect(found, `Program "${TEST_NAME}" should exist after ensure`).toBe(true);
     });
 
     test('[12] DELETE — remove test program', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Programs');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Program "${TEST_NAME}" not found in table`);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Programs', TEST_NAME);
+      expect(found, `Program "${TEST_NAME}" should exist for deletion`).toBe(true);
 
       const row = page.locator(`${SEL.ssDataTable} tr`).filter({ hasText: TEST_NAME }).first();
       const deleteLink = row.locator('a').filter({ hasText: /delete/i }).first();
@@ -381,16 +434,13 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     });
 
     test('[15] READ — verify currency in list', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Currencies');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Currency "${TEST_NAME}" not found in table`);
-      expect(found).toBe(true);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Currencies', TEST_NAME);
+      expect(found, `Currency "${TEST_NAME}" should exist after ensure`).toBe(true);
     });
 
     test('[16] DELETE — remove test currency', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Currencies');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Currency "${TEST_NAME}" not found in table`);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Currencies', TEST_NAME);
+      expect(found, `Currency "${TEST_NAME}" should exist for deletion`).toBe(true);
 
       const row = page.locator(`${SEL.ssDataTable} tr`).filter({ hasText: TEST_NAME }).first();
       const deleteLink = row.locator('a').filter({ hasText: /delete/i }).first();
@@ -434,21 +484,18 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
       }).catch(() => {});
       // Verify entity was created
       const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Contact "${TEST_NAME}" not visible after creation (save may have failed)`);
-      if (found) console.log(`[SS] Created Contact: "${TEST_NAME}"`);
+      expect(found, `Contact "${TEST_NAME}" should be visible after creation`).toBe(true);
+      console.log(`[SS] Created Contact: "${TEST_NAME}"`);
     });
 
     test('[19] READ — verify contact in list', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Contacts');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Contact "${TEST_NAME}" not found in table`);
-      expect(found).toBe(true);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Contacts', TEST_NAME);
+      expect(found, `Contact "${TEST_NAME}" should exist after ensure`).toBe(true);
     });
 
     test('[20] DELETE — remove test contact', async ({ ssNavigationPage, page }) => {
-      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Contacts');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Contact "${TEST_NAME}" not found in table`);
+      const found = await ensureEntity(ssNavigationPage, page, 'System Controls', 'Contacts', TEST_NAME);
+      expect(found, `Contact "${TEST_NAME}" should exist for deletion`).toBe(true);
 
       const row = page.locator(`${SEL.ssDataTable} tr`).filter({ hasText: TEST_NAME }).first();
       const deleteLink = row.locator('a').filter({ hasText: /delete/i }).first();
@@ -488,21 +535,18 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
       await waitForAngular(page);
       // Verify entity was created
       const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Customer "${TEST_NAME}" not visible after creation (save may have failed)`);
-      if (found) console.log(`[SS] Created Customer: "${TEST_NAME}"`);
+      expect(found, `Customer "${TEST_NAME}" should be visible after creation`).toBe(true);
+      console.log(`[SS] Created Customer: "${TEST_NAME}"`);
     });
 
     test('[23] READ — verify customer in list', async ({ ssNavigationPage, page }) => {
-      await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Customers', 'Customers');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Customer "${TEST_NAME}" not found in table`);
-      expect(found).toBe(true);
+      const found = await ensureEntity3Level(ssNavigationPage, page, 'System Controls', 'Customers', 'Customers', TEST_NAME, { skipUiSelects: true });
+      expect(found, `Customer "${TEST_NAME}" should exist after ensure`).toBe(true);
     });
 
     test('[24] DELETE — remove test customer', async ({ ssNavigationPage, page }) => {
-      await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Customers', 'Customers');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Customer "${TEST_NAME}" not found in table`);
+      const found = await ensureEntity3Level(ssNavigationPage, page, 'System Controls', 'Customers', 'Customers', TEST_NAME, { skipUiSelects: true });
+      expect(found, `Customer "${TEST_NAME}" should exist for deletion`).toBe(true);
 
       const row = page.locator(`${SEL.ssDataTable} tr`).filter({ hasText: TEST_NAME }).first();
       const deleteLink = row.locator('a').filter({ hasText: /delete/i }).first();
@@ -541,9 +585,11 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
       test.setTimeout(120_000); // Supplier modal has many ui-selects; needs extra headroom
       await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers');
       await clickAdd(page);
-      // skipUiSelects: Supplier modal has complex dropdowns whose AJAX responses
-      // can eat the test timeout; going straight to save is acceptable for CREATE.
-      await fillAndSave(page, TEST_NAME, { skipUiSelects: true });
+      // requiredUiSelectsOnly: Supplier modal has ~10 ui-selects but only 2 are
+      // required (Include all facilities, Approval status — confirmed via
+      // probe-supplier-form). Skipping all caused save to silently fail
+      // validation; iterating all timed out on AJAX. Filter to ng-invalid only.
+      const savedCleanly = await fillAndSave(page, TEST_NAME, { requiredUiSelectsOnly: true });
       await waitForAngular(page);
       // Ensure page is fully stable after save before searching pagination
       await page.waitForLoadState('networkidle').catch(() => {});
@@ -552,23 +598,28 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
         document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
         document.body.classList.remove('modal-open');
       }).catch(() => {});
+      // If the save modal stayed open, the env requires a ui-select we skipped
+      // (e.g. parent supplier). Skip this CRUD chain with a diagnostic instead
+      // of leaving a half-created entity behind.
+      test.skip(!savedCleanly, 'Supplier modal stayed open after save — required ui-select likely missing on this env');
       // Verify entity was created
       const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Supplier "${TEST_NAME}" not visible after creation (save may have failed)`);
-      if (found) console.log(`[SS] Created Supplier: "${TEST_NAME}"`);
+      expect(found, `Supplier "${TEST_NAME}" should be visible after creation`).toBe(true);
+      console.log(`[SS] Created Supplier: "${TEST_NAME}"`);
     });
 
     test('[27] READ — verify supplier in list', async ({ ssNavigationPage, page }) => {
-      await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Supplier "${TEST_NAME}" not found in table`);
-      expect(found).toBe(true);
+      const found = await ensureEntity3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers', TEST_NAME, { requiredUiSelectsOnly: true });
+      // If [26] env-skipped (required ui-select), the create-on-demand path
+      // here also can't save — skip this verify with a diagnostic.
+      test.skip(!found, `Supplier "${TEST_NAME}" not creatable on this env (required ui-select skipped)`);
+      expect(found, `Supplier "${TEST_NAME}" should exist after ensure`).toBe(true);
     });
 
     test('[28] DELETE — remove test supplier', async ({ ssNavigationPage, page }) => {
-      await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers');
-      const found = await tableContains(page, TEST_NAME);
-      test.skip(!found, `Supplier "${TEST_NAME}" not found in table`);
+      const found = await ensureEntity3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers', TEST_NAME, { requiredUiSelectsOnly: true });
+      test.skip(!found, `Supplier "${TEST_NAME}" not creatable on this env — nothing to delete`);
+      expect(found, `Supplier "${TEST_NAME}" should exist for deletion`).toBe(true);
 
       const row = page.locator(`${SEL.ssDataTable} tr`).filter({ hasText: TEST_NAME }).first();
       const deleteLink = row.locator('a').filter({ hasText: /delete/i }).first();
