@@ -21,7 +21,9 @@ export default defineConfig({
   fullyParallel: false, // default off — projects opt-in below
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 1,
-  workers: process.env.CI ? '50%' : 2, // 2 workers — QA server can't handle more
+  // Aggressive parallelism (2026-05-11). Up from 2 workers. qa-auto may rate-limit
+  // at this level — back down to 2 if you see widespread 502/503 or session loss.
+  workers: process.env.CI ? '50%' : Number(process.env.PLAYWRIGHT_WORKERS ?? 4),
 
   reporter: [
     ['list'],
@@ -345,12 +347,12 @@ export default defineConfig({
 
     // ─────────────────────────────────────────────
     // ⚙ SYSTEM SETUP (7 files, 107 tests)
-    //    workers=2: sc-tables, sc-crud, business-logic can overlap
+    //    workers=3: sc-tables, sc-crud, business-logic can overlap
     // ─────────────────────────────────────────────
     {
       name: 'system-setup',
       testMatch: /system-setup\//,
-      workers: 2,
+      workers: 3,
       use: CHROME_WITH_AUTH,
       dependencies: ['ss-seed'],
       teardown: 'ss-cleanup',
@@ -358,12 +360,12 @@ export default defineConfig({
 
     // ─────────────────────────────────────────────
     // 🔍 AUDITQUEST (6 files, 112 tests)
-    //    workers=3: files are mostly independent (read + navigate)
+    //    workers=2: files are mostly independent (read + navigate)
     // ─────────────────────────────────────────────
     {
       name: 'auditquest',
       testMatch: /auditquest\//,
-      workers: 1,
+      workers: 2,
       use: CHROME_WITH_AUTH,
       dependencies: SKIP_CLEANUP ? ['ensure-data'] : ['pre-cleanup', 'ensure-data'],
     },
@@ -417,13 +419,13 @@ export default defineConfig({
     },
 
     // ─────────────────────────────────────────────
-    // 🔎 INSPECTIONQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 🔎 INSPECTIONQUEST (1 file, 8 tests) — dashboard-only, fully parallel
     // ─────────────────────────────────────────────
     {
       name: 'inspectionquest',
       testMatch: /inspectionquest\//,
-      workers: 2,
+      workers: 4,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['ensure-data'],
     },
@@ -441,85 +443,85 @@ export default defineConfig({
     },
 
     // ─────────────────────────────────────────────
-    // 📊 PROJECTQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 📊 PROJECTQUEST (1 file, 8 tests) — dashboard-only, fully parallel
     // ─────────────────────────────────────────────
     {
       name: 'projectquest',
       testMatch: /projectquest\//,
-      workers: 2,
+      workers: 4,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
-    // 🛠 PMQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 🛠 PMQUEST (1 file, 8 tests) — dashboard-only, fully parallel
     // ─────────────────────────────────────────────
     {
       name: 'pmquest',
       testMatch: /pmquest\//,
-      workers: 2,
+      workers: 4,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
-    // 📝 SURVEYQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 📝 SURVEYQUEST (1 file, 8 tests) — dashboard-only, fully parallel
     // ─────────────────────────────────────────────
     {
       name: 'surveyquest',
       testMatch: /surveyquest\//,
-      workers: 2,
+      workers: 4,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
-    // 📚 KNOWLEDGEQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 📚 KNOWLEDGEQUEST (1 file, 8 tests) — dashboard-only, fully parallel
     // ─────────────────────────────────────────────
     {
       name: 'knowledgequest',
       testMatch: /knowledgequest\//,
-      workers: 2,
+      workers: 4,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
-    // 🔄 MOCQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 🔄 MOCQUEST (1 file, 8 tests) — dashboard-only, fully parallel
     // ─────────────────────────────────────────────
     {
       name: 'mocquest',
       testMatch: /mocquest\//,
-      workers: 2,
+      workers: 4,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
-    // 🛡 EHSQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 🛡 EHSQUEST (1 file, 8 tests) — dashboard-only, fully parallel
     // ─────────────────────────────────────────────
     {
       name: 'ehsquest',
       testMatch: /ehsquest\//,
-      workers: 2,
+      workers: 4,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['ensure-data'],
     },
 
     // ─────────────────────────────────────────────
-    // 🤝 SUPPLIERQUEST (1 file, 8 tests)
-    //    workers=1: dashboard-only tests
+    // 🤝 SUPPLIERQUEST (1 file, 8 tests) — dashboard-only, fully parallel
     // ─────────────────────────────────────────────
     {
       name: 'supplierquest',
       testMatch: /supplierquest\//,
-      workers: 2,
+      workers: 4,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['ensure-data'],
     },
