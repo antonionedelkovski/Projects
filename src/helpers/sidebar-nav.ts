@@ -64,7 +64,13 @@ export async function tryNavigateToSidebar(
 ): Promise<boolean> {
   const link = await findSidebarLink(page, linkText, timeoutMs);
   if (!link) return false;
-  await link.click();
+  // Some Modern-UI pages overlay a header div that intercepts clicks even
+  // though the link is visible. Normal click first, then force-click fallback.
+  try {
+    await link.click({ timeout: 5_000 });
+  } catch {
+    await link.click({ force: true });
+  }
   await page.waitForLoadState('domcontentloaded').catch(() => {});
   await waitForAngular(page);
   return true;
