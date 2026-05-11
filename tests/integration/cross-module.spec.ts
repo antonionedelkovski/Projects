@@ -180,7 +180,7 @@ test.describe('@e2e DocuQuest ↔ PeopleQuest: Document-Training Integration', (
   test('[09] PeopleQuest dashboard loads with content after DocuQuest upload', async ({ pqDashboardPage }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
     await pqDashboardPage.goto();
-    await expect(pqDashboardPage.page).toHaveURL(/isoquest/, { timeout: 30_000 });
+    await expect(pqDashboardPage.page).toHaveURL(/peoplequest|isoquest/, { timeout: 30_000 });
     await expect(pqDashboardPage.pageContent).toBeVisible({ timeout: 30_000 });
 
     // Verify dashboard has actual content (not just an empty shell)

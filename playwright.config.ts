@@ -8,6 +8,9 @@ const BASE_URL = process.env.BASE_URL || 'https://portalqa.isoquestonline.com';
 /** Skip pre-run cleanup for faster iteration: SKIP_CLEANUP=1 npx playwright test */
 const SKIP_CLEANUP = !!process.env.SKIP_CLEANUP;
 
+/** Run one-off probe projects (form-field/tenant probes, user creation). Opt-in. */
+const RUN_PROBES = !!process.env.RUN_PROBES;
+
 /** Shared browser + auth config for all test projects */
 const CHROME_WITH_AUTH = {
   ...devices['Desktop Chrome'],
@@ -106,65 +109,68 @@ export default defineConfig({
       dependencies: ['auth-setup'],
     },
 
-    // One-off: create the 3 automation users (run on-demand only)
-    {
-      name: 'create-automation-users',
-      testDir: './tests/setup',
-      testMatch: /create-automation-users\.setup\.ts/,
-      workers: 1,
-    },
-
-    // One-off: probe qa-auto tenant structure
-    {
-      name: 'probe-qa-auto',
-      testDir: './tests/setup',
-      testMatch: /probe-qa-auto\.setup\.ts/,
-      workers: 1,
-    },
-
-    // One-off: probe user form fields
-    {
-      name: 'probe-user-form',
-      testDir: './tests/setup',
-      testMatch: /probe-user-form\.setup\.ts/,
-      workers: 1,
-    },
-
-    // One-off: probe upload modal structure
-    {
-      name: 'probe-upload-form',
-      testDir: './tests/setup',
-      testMatch: /probe-upload-form\.setup\.ts/,
-      workers: 1,
-    },
-
-    // One-off: probe Personnel Add User form (headless, dumps fields → .probe/personnel-form.json)
-    {
-      name: 'probe-personnel-form',
-      testDir: './tests/setup',
-      testMatch: /probe-personnel-form\.setup\.ts/,
-      workers: 1,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
-    },
-
-    // One-off: probe Supplier Add form (headless, dumps fields → .probe/supplier-form.json)
-    {
-      name: 'probe-supplier-form',
-      testDir: './tests/setup',
-      testMatch: /probe-supplier-form\.setup\.ts/,
-      workers: 1,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['auth-setup'],
-    },
-
-    // One-off: verify the 3 automation users can authenticate
-    {
-      name: 'probe-automation-users',
-      testDir: './tests/setup',
-      testMatch: /probe-automation-users\.setup\.ts/,
-      workers: 1,
-    },
+    // ─────────────────────────────────────────────
+    // 🔬 ONE-OFF PROBES — opt-in via RUN_PROBES=1
+    //    These projects exist for ad-hoc tenant/form-field probing and user
+    //    creation. They are excluded from default runs so the full suite
+    //    doesn't pick them up. Run explicitly with --project=<probe-name>:
+    //      RUN_PROBES=1 npx playwright test --project=probe-qa-auto
+    // ─────────────────────────────────────────────
+    ...(RUN_PROBES ? [
+      // One-off: create the 3 automation users
+      {
+        name: 'create-automation-users',
+        testDir: './tests/setup',
+        testMatch: /create-automation-users\.setup\.ts/,
+        workers: 1,
+      },
+      // Probe qa-auto tenant structure
+      {
+        name: 'probe-qa-auto',
+        testDir: './tests/setup',
+        testMatch: /probe-qa-auto\.setup\.ts/,
+        workers: 1,
+      },
+      // Probe user form fields (headed)
+      {
+        name: 'probe-user-form',
+        testDir: './tests/setup',
+        testMatch: /probe-user-form\.setup\.ts/,
+        workers: 1,
+      },
+      // Probe upload modal structure
+      {
+        name: 'probe-upload-form',
+        testDir: './tests/setup',
+        testMatch: /probe-upload-form\.setup\.ts/,
+        workers: 1,
+      },
+      // Probe Personnel Add User form
+      {
+        name: 'probe-personnel-form',
+        testDir: './tests/setup',
+        testMatch: /probe-personnel-form\.setup\.ts/,
+        workers: 1,
+        use: CHROME_WITH_AUTH,
+        dependencies: ['auth-setup'],
+      },
+      // Probe Supplier Add form
+      {
+        name: 'probe-supplier-form',
+        testDir: './tests/setup',
+        testMatch: /probe-supplier-form\.setup\.ts/,
+        workers: 1,
+        use: CHROME_WITH_AUTH,
+        dependencies: ['auth-setup'],
+      },
+      // Verify the 3 automation users can authenticate
+      {
+        name: 'probe-automation-users',
+        testDir: './tests/setup',
+        testMatch: /probe-automation-users\.setup\.ts/,
+        workers: 1,
+      },
+    ] : []),
 
     // ─────────────────────────────────────────────
     // 📦 ENSURE TEST DATA (idempotent — creates entities only if tables are empty)
@@ -250,10 +256,12 @@ export default defineConfig({
     // ─────────────────────────────────────────────
     // 🧪 DOCUQUEST (15 files, 275 tests)
     //    workers=1: serial — files share Draft/Issued tables
+    //    testIgnore excludes probe-toolbar.spec.ts which is an ad-hoc probe.
     // ─────────────────────────────────────────────
     {
       name: 'docuquest',
       testMatch: /docuquest\//,
+      testIgnore: /probe-/,
       workers: 1,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],
