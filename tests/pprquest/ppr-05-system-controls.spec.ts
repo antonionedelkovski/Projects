@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 
 /**
@@ -254,7 +255,7 @@ test.describe('@e2e PPRQuest — System Controls CRUD', () => {
     test.skip(!activeSCPage, 'No active SC page from prior test');
 
     // Navigate fresh to the SC page — use page.goto directly to avoid session issues
-    await page.goto(`/prrquest/sites/lawrence-qa/system-controls`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${ENV.pprSitePath}/system-controls`, { waitUntil: 'domcontentloaded' });
     await page.waitForLoadState('networkidle').catch(() => {});
 
     // Verify we reached PRRQuest (not portal home)
@@ -430,9 +431,11 @@ test.describe('@regression PPRQuest — Settings Page', () => {
     await pprNavigationPage.navigateToDashboard();
     await pprNavigationPage.navigateToSettings();
 
-    const tab = page.locator('[role="tab"], .nav-tabs a, .nav-tabs li').filter({ hasText: /notification/i }).first();
-    const hasTab = await safeIsVisible(tab, 5_000);
-    test.skip(!hasTab, 'Notifications tab not found on Settings page');
+    const tab = page.locator(
+      '[role="tab"], .nav-tabs a, .nav-tabs li, .mat-tab-label, .mdc-tab, [class*="tab"]',
+    ).filter({ hasText: /notification/i }).first();
+    const hasTab = await safeIsVisible(tab, 10_000);
+    expect(hasTab, 'Notifications tab should be present on Settings page').toBe(true);
 
     await tab.click();
     await waitForAngular(page);
@@ -447,9 +450,11 @@ test.describe('@regression PPRQuest — Settings Page', () => {
     await pprNavigationPage.navigateToSettings();
 
     // PRRQuest settings uses "PRR Fields" tab (not "Configure fields")
-    const tab = page.locator('[role="tab"], .nav-tabs a, .nav-tabs li').filter({ hasText: /PRR Fields|configure field/i }).first();
-    const hasTab = await safeIsVisible(tab, 5_000);
-    test.skip(!hasTab, 'PRR Fields tab not found');
+    const tab = page.locator(
+      '[role="tab"], .nav-tabs a, .nav-tabs li, .mat-tab-label, .mdc-tab, [class*="tab"]',
+    ).filter({ hasText: /PRR Fields|configure field/i }).first();
+    const hasTab = await safeIsVisible(tab, 10_000);
+    expect(hasTab, 'PRR Fields tab should be present on Settings page').toBe(true);
 
     await tab.click();
     await waitForAngular(page);

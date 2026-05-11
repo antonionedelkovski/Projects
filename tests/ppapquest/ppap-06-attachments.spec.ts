@@ -23,7 +23,7 @@ async function navigateToFirstPpap(
   await page.waitForLoadState('networkidle').catch(() => {});
 
   // Prefer clicking a link with a real PPAP detail URL (avoids javascript:void links)
-  let clickTarget = page.locator('table tbody tr a[href*="/ppap/details/"]').first();
+  let clickTarget = page.locator('table tbody tr a[href*="/ppap/"]:not([href$="/ppap/"])').first();
   let hasRow = await safeIsVisible(clickTarget, 15_000);
 
   if (!hasRow) {
@@ -41,7 +41,7 @@ async function navigateToFirstPpap(
     await page.reload({ waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
     await page.waitForLoadState('networkidle').catch(() => {});
-    clickTarget = page.locator('table tbody tr a[href*="/ppap/details/"], table tbody tr a, table tbody tr td').first();
+    clickTarget = page.locator('table tbody tr a[href*="/ppap/"]:not([href$="/ppap/"]), table tbody tr a, table tbody tr td').first();
     hasRow = await safeIsVisible(clickTarget, 15_000);
   }
 
@@ -53,9 +53,9 @@ async function navigateToFirstPpap(
   await page.waitForLoadState('networkidle').catch(() => {});
 
   // Verify we actually navigated to a detail page (not stuck on dashboard)
-  const isOnDetailPage = page.url().includes('/ppap/details/');
+  const isOnDetailPage = /\/ppap\/[a-f0-9-]{8,}/i.test(page.url());
   if (!isOnDetailPage) {
-    const detailUrl = await page.locator('table tbody tr a[href*="/ppap/details/"]').first()
+    const detailUrl = await page.locator('table tbody tr a[href*="/ppap/"]:not([href$="/ppap/"])').first()
       .getAttribute('href').catch(() => null);
     if (detailUrl) {
       await page.goto(detailUrl, { waitUntil: 'domcontentloaded' });
@@ -83,7 +83,7 @@ test.describe('@regression PPAPQuest — Attachment & Evidence', () => {
   }) => {
     test.setTimeout(TIMEOUTS.e2e);
     const found = await navigateToFirstPpap(ppapDashboardPage, page);
-    test.skip(!found, 'No PPAP data available — lifecycle test may not have run first or data was cleaned up');
+    expect(found, 'PPAP entries should be available').toBe(true);
 
     // Verify we're on a PPAP detail page
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
@@ -101,19 +101,22 @@ test.describe('@regression PPAPQuest — Attachment & Evidence', () => {
   }) => {
     test.setTimeout(TIMEOUTS.e2e);
     const found = await navigateToFirstPpap(ppapDashboardPage, page);
-    test.skip(!found, 'No PPAP entries available');
+    expect(found, 'PPAP dashboard should have at least one entry').toBe(true);
 
     // Click the Attachments tab
     try {
       await ppapDetailPage.clickTab('Attachments');
     } catch {
-      // Fallback: try clicking via broader locator
+      // Fallback: broader locator covering modern UI tab patterns
       const attachTab = page
-        .locator('[role="tab"], .nav-tabs a, .nav-tabs li')
+        .locator(
+          '[role="tab"], .nav-tabs a, .nav-tabs li, .mat-tab-label, ' +
+          '.mdc-tab, [aria-controls*="attach" i], [class*="tab"][class*="attach" i]',
+        )
         .filter({ hasText: /Attach/i })
         .first();
-      const attachVisible = await safeIsVisible(attachTab, 5_000);
-      test.skip(!attachVisible, 'Attachments tab not found on PPAP detail page');
+      const attachVisible = await safeIsVisible(attachTab, 10_000);
+      expect(attachVisible, 'Attachments tab should be visible on PPAP detail page').toBe(true);
       await attachTab.click();
       await waitForAngular(page);
     }
@@ -132,7 +135,7 @@ test.describe('@regression PPAPQuest — Attachment & Evidence', () => {
   }) => {
     test.setTimeout(TIMEOUTS.e2e);
     const found = await navigateToFirstPpap(ppapDashboardPage, page);
-    test.skip(!found, 'No PPAP entries available');
+    expect(found, 'PPAP dashboard should have at least one entry').toBe(true);
 
     await ppapDetailPage.clickTab('Attachments');
     await waitForAngular(page);
@@ -187,18 +190,21 @@ test.describe('@regression PPAPQuest — Attachment & Evidence', () => {
   }) => {
     test.setTimeout(TIMEOUTS.e2e);
     const found = await navigateToFirstPpap(ppapDashboardPage, page);
-    test.skip(!found, 'No PPAP entries available');
+    expect(found, 'PPAP dashboard should have at least one entry').toBe(true);
 
     // Navigate to Requirements tab
     try {
       await ppapDetailPage.clickTab('Requirements');
     } catch {
       const reqTab = page
-        .locator('[role="tab"], .nav-tabs a, .nav-tabs li')
+        .locator(
+          '[role="tab"], .nav-tabs a, .nav-tabs li, .mat-tab-label, ' +
+          '.mdc-tab, [aria-controls*="requirement" i], [class*="tab"][class*="requirement" i]',
+        )
         .filter({ hasText: /Requirement/i })
         .first();
-      const reqVisible = await safeIsVisible(reqTab, 5_000);
-      test.skip(!reqVisible, 'Requirements tab not found on PPAP detail page');
+      const reqVisible = await safeIsVisible(reqTab, 10_000);
+      expect(reqVisible, 'Requirements tab should be visible on PPAP detail page').toBe(true);
       await reqTab.click();
       await waitForAngular(page);
     }

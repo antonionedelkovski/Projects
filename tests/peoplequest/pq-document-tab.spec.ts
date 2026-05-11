@@ -43,7 +43,7 @@ test.describe('@e2e PeopleQuest Document Tab Integration', () => {
     await waitForAngular(page);
 
     const tableWithData = await dashboardPage.getFirstTableWithData();
-    test.skip(!tableWithData, 'No documents found in dashboard tables');
+    expect(tableWithData, 'Dashboard should have at least one table with documents (data-seed)').toBeTruthy();
 
     await tableWithData!.clickFirstRow();
     await page.waitForLoadState('networkidle').catch(() => {});
@@ -59,7 +59,7 @@ test.describe('@e2e PeopleQuest Document Tab Integration', () => {
   });
 
   test('[03] JOBS section has table with column headers', async ({ page }) => {
-    test.skip(!documentFound, 'Document was not found in previous step — PQ tab not available');
+    expect(documentFound, 'Document should have been found in previous step').toBe(true);
 
     const jobsHeading = page.getByText(/^JOBS$/i).first();
     const jobsSectionVisible = await jobsHeading.isVisible().catch(() => false);
@@ -157,14 +157,14 @@ test.describe('@e2e PeopleQuest Document Tab Integration', () => {
   test('[05] Bidirectional — Job detail shows document in training requirements', async ({
     pqJobsPage,
   }) => {
-    test.skip(!linkageCreated, 'Linkage was not created');
+    test.skip(!linkageCreated, 'Prior test did not create linkage — env may not have the required pages enabled');
 
     await pqJobsPage.goto();
     await pqJobsPage.search(jobName);
     await pqJobsPage.dataTable.sortByDateModifiedDesc().catch(() => {});
     await waitForAngular(pqJobsPage.page);
     const jobFound = await pqJobsPage.dataTable.containsText(jobName);
-    test.skip(!jobFound, `Job "${jobName}" not found in table`);
+    expect(jobFound, `Job "${jobName}" should be in table`).toBe(true);
     await pqJobsPage.clickJob(jobName);
 
     const trainingTable = pqJobsPage.getTrainingRequirementsTable();
@@ -186,13 +186,13 @@ test.describe('@e2e PeopleQuest Document Tab Integration', () => {
   });
 
   test('[06] Remove job linkage from document', async ({ page, dashboardPage }) => {
-    test.skip(!linkageCreated, 'Linkage was not created');
+    expect(linkageCreated, 'Linkage should have been created in prior test').toBe(true);
 
     await dashboardPage.goto();
     await page.waitForLoadState('networkidle').catch(() => {});
     await waitForAngular(page);
     const tableWithData = await dashboardPage.getFirstTableWithData();
-    test.skip(!tableWithData, 'No documents found in dashboard');
+    expect(tableWithData, 'Dashboard should have documents (data-seed)').toBeTruthy();
 
     await tableWithData!.clickFirstRow();
     await page.waitForLoadState('networkidle').catch(() => {});

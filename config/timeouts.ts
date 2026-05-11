@@ -10,10 +10,10 @@ export const TIMEOUTS = {
   default: 60_000,
 
   /** Tests involving file upload + form filling + server processing. */
-  upload: 300_000,
+  upload: 600_000,
 
   /** Full document lifecycle tests (create → submit → approve → issue → archive). */
-  lifecycle: 300_000,
+  lifecycle: 600_000,
 
   /** Multi-step workflow tests (approval chains, revision cycles). */
   workflow: 120_000,

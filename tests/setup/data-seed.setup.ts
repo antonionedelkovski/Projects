@@ -1,7 +1,7 @@
 import { test as setup, expect } from '@fixtures/index';
 import { DashboardPage } from '@pages/docuquest/dashboard.page';
 import { DocumentDetailPage } from '@pages/docuquest/document-detail.page';
-import { expectToast, waitForAngular } from '@helpers/waits';
+import { expectToast, softLogExpectToast, waitForAngular } from '@helpers/waits';
 import path from 'path';
 import fs from 'fs';
 
@@ -69,7 +69,8 @@ async function loadDashboardWithRetry(
  * the seed uses `submitOrIssue()` which will issue directly as a fallback.
  */
 setup('seed workflow data via browser', async ({ page, browser }) => {
-  setup.setTimeout(600_000);
+  // Bumped from 600s to 1200s: 6 uploads + archive + 2 comments takes ~15 min on qa-auto.
+  setup.setTimeout(1_200_000);
 
   const dashboard = new DashboardPage(page);
 
@@ -92,6 +93,8 @@ setup('seed workflow data via browser', async ({ page, browser }) => {
 
         let allFound = true;
         for (const doc of Object.values(docs)) {
+          // Archived docs are off-dashboard — assume still archived if cache is fresh.
+          if (doc.status === 'Archived') continue;
           let found = false;
           if (doc.status === 'Draft') {
             found = await dashboard.draftDataTable.containsText(doc.title).catch(() => false);
@@ -118,12 +121,17 @@ setup('seed workflow data via browser', async ({ page, browser }) => {
     }
   }
 
-  // ── Seed: upload 3 documents with "Test" profile ──
+  // ── Seed: upload 6 documents with "Test" profile ──
+  // A → Draft (kept) | B → Approval | C → Issued (plain)
+  // D → 2nd Draft (volume) | E → Issued+Archived | F → Issued+Comments
   const timestamp = Date.now();
   const docTitles = [
     `E2E-Seed-A-${timestamp}`,
     `E2E-Seed-B-${timestamp}`,
     `E2E-Seed-C-${timestamp}`,
+    `E2E-Seed-D-${timestamp}`,
+    `E2E-Seed-E-${timestamp}`,
+    `E2E-Seed-F-${timestamp}`,
   ];
 
   const uploaded: string[] = [];
@@ -140,19 +148,47 @@ setup('seed workflow data via browser', async ({ page, browser }) => {
       break;
     }
 
-    await dashboard.clickUploadDocument();
-
-    const uploadStatus = await dashboard.fillUploadFormAndSubmit(PDF_PATH, {
-      title: docTitle,
-      profileName: 'Test',
-    });
+    // Retry upload up to 3 attempts — first upload of a fresh modal
+    // is the flakiest (viewport scroll race on the Document profile picker,
+    // navigation race on the Approvers picker rescue). Either thrown exceptions
+    // or non-200 statuses count as failures. Close any leftover modal before retrying.
+    let uploadStatus = 0;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        await dashboard.clickUploadDocument();
+        uploadStatus = await dashboard.fillUploadFormAndSubmit(PDF_PATH, {
+          title: docTitle,
+          profileName: 'Test',
+        });
+      } catch (err) {
+        console.error(`  Upload attempt ${attempt}/3 threw for "${docTitle}": ${err instanceof Error ? err.message.split('\n')[0] : String(err)}`);
+        uploadStatus = 0;
+      }
+      if (uploadStatus === 200) break;
+      if (uploadStatus !== 0) console.error(`  Upload attempt ${attempt}/3 returned status ${uploadStatus} for "${docTitle}"`);
+      // Modal still open after non-200 — dismiss it and reload dashboard before next try
+      await page.keyboard.press('Escape').catch(() => {});
+      await page.waitForTimeout(500);
+      const stillOpen = await page.locator('.modal.in, .modal.show').first().isVisible().catch(() => false);
+      if (stillOpen) {
+        await page.evaluate(() => {
+          document.querySelectorAll('.modal.in, .modal.show, .modal-backdrop').forEach((el) =>
+            (el as HTMLElement).remove(),
+          );
+          document.body.classList.remove('modal-open');
+        }).catch(() => {});
+      }
+      if (attempt < 3) {
+        await loadDashboardWithRetry(dashboard, page);
+      }
+    }
     if (uploadStatus !== 200) {
-      console.error(`  Upload failed with status ${uploadStatus} for "${docTitle}"`);
+      console.error(`  Upload abandoned after 3 attempts for "${docTitle}"`);
       continue;
     }
     // Toast may not appear if the wizard redirects to document detail page.
     // uploadStatus === 200 (modal closed) is the real success indicator.
-    await expectToast(page, /success/i).catch(() => {});
+    await softLogExpectToast(page, /success/i);
     await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
     console.log(`  Upload succeeded for "${docTitle}"`);
     uploaded.push(docTitle);
@@ -366,6 +402,98 @@ setup('seed workflow data via browser', async ({ page, browser }) => {
     }
   }
 
+  // ── Advance Doc E (index 4) -- Issue then Archive ──
+  // Some tests need an archived document; without one they skip.
+  if (uploaded.length >= 5) {
+    const docE = uploaded[4];
+    console.log(`  Advancing "${docE}" to Issued, then Archiving...`);
+    try {
+      await dashboard.goto();
+      await dashboard.expectLoaded();
+      await waitForAngular(page);
+      await dashboard.draftDataTable.clickRowByText(docE);
+      await page.waitForLoadState('domcontentloaded');
+
+      const detailE = new DocumentDetailPage(page);
+      await detailE.expectLoaded();
+
+      // Issue the doc (use submitOrIssue which handles both workflow paths)
+      const issueResult = await detailE.submitOrIssue();
+      await waitForAngular(page);
+      if (issueResult === 'submitted') {
+        // 1-stage workflow: try to approve+issue inline as standard user
+        const canApprove = await detailE.isActionAvailable('approve', 5_000);
+        if (canApprove) {
+          await detailE.clickApprove();
+          await waitForAngular(page);
+          const canIssue = await detailE.isActionAvailable('issue', 5_000);
+          if (canIssue) {
+            await detailE.clickIssue();
+            await waitForAngular(page);
+          }
+        }
+      }
+      // At this point Doc E should be Issued. Now archive it.
+      const canArchive = await detailE.isActionAvailable('archive', 10_000);
+      if (canArchive) {
+        await detailE.clickArchive();
+        await waitForAngular(page);
+        console.log(`  "${docE}" archived`);
+        statuses[docE] = 'Archived';
+      } else {
+        console.log(`  WARNING: Archive action not available for "${docE}" -- staying Issued`);
+        statuses[docE] = 'Issued';
+      }
+    } catch (err) {
+      console.log(`  WARNING: Failed to archive "${docE}": ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
+  // ── Advance Doc F (index 5) -- Issue then add comments ──
+  // Comment-related tests need an issued doc with comments to operate on.
+  if (uploaded.length >= 6) {
+    const docF = uploaded[5];
+    console.log(`  Advancing "${docF}" to Issued, then adding comments...`);
+    try {
+      await dashboard.goto();
+      await dashboard.expectLoaded();
+      await waitForAngular(page);
+      await dashboard.draftDataTable.clickRowByText(docF);
+      await page.waitForLoadState('domcontentloaded');
+
+      const detailF = new DocumentDetailPage(page);
+      await detailF.expectLoaded();
+
+      const issueResult = await detailF.submitOrIssue();
+      await waitForAngular(page);
+      if (issueResult === 'submitted') {
+        const canApprove = await detailF.isActionAvailable('approve', 5_000);
+        if (canApprove) {
+          await detailF.clickApprove();
+          await waitForAngular(page);
+          const canIssue = await detailF.isActionAvailable('issue', 5_000);
+          if (canIssue) {
+            await detailF.clickIssue();
+            await waitForAngular(page);
+          }
+        }
+      }
+      // Try to add 2 comments — comment input may not be visible on every profile.
+      try {
+        await detailF.createComment(`Seed comment 1 - ${timestamp}`);
+        await waitForAngular(page);
+        await detailF.createComment(`Seed comment 2 - ${timestamp}`);
+        await waitForAngular(page);
+        console.log(`  "${docF}" has 2 seeded comments`);
+      } catch (commentErr) {
+        console.log(`  WARNING: Could not add comments to "${docF}": ${commentErr instanceof Error ? commentErr.message : String(commentErr)}`);
+      }
+      statuses[docF] = 'Issued';
+    } catch (err) {
+      console.log(`  WARNING: Failed to comment on "${docF}": ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
   // ── Final verification: confirm documents are in expected tables ──
   // Non-fatal: uploads already succeeded (we have their IDs in `uploaded`).
   // If the dashboard is temporarily unreachable (QA 403), skip verification
@@ -376,6 +504,11 @@ setup('seed workflow data via browser', async ({ page, browser }) => {
     await waitForAngular(page);
 
     for (const [title, expectedStatus] of Object.entries(statuses)) {
+      // Archived docs are off-dashboard — trust the action succeeded.
+      if (expectedStatus === 'Archived') {
+        console.log(`  Verified: "${title}" archived (off-dashboard)`);
+        continue;
+      }
       let table;
       let tableName;
       if (expectedStatus === 'Draft') {
@@ -424,6 +557,15 @@ setup('seed workflow data via browser', async ({ page, browser }) => {
   }
   if (uploaded.length >= 3) {
     seededData['Seed-Issued'] = { title: uploaded[2], status: statuses[uploaded[2]] };
+  }
+  if (uploaded.length >= 4) {
+    seededData['Seed-Draft-2'] = { title: uploaded[3], status: statuses[uploaded[3]] };
+  }
+  if (uploaded.length >= 5) {
+    seededData['Seed-Archived'] = { title: uploaded[4], status: statuses[uploaded[4]] };
+  }
+  if (uploaded.length >= 6) {
+    seededData['Seed-Commented'] = { title: uploaded[5], status: statuses[uploaded[5]] };
   }
 
   fs.mkdirSync(path.dirname(SEEDED_PATH), { recursive: true });

@@ -81,10 +81,40 @@ export class UploadModalComponent {
   ): Promise<boolean> {
     const page = this.page;
 
-    // Scroll target into view & open the picker
-    await container.scrollIntoViewIfNeeded();
+    // Scroll target into view & open the picker.
+    // scrollIntoViewIfNeeded uses the closest scrollable ancestor; on the upload
+    // modal that's the modal-body. Run a JS scroll as a backup — Playwright's
+    // helper can fail to find a scroll-parent for absolutely-positioned pickers,
+    // and the subsequent click then fails with "Element is outside of the viewport".
+    await container.scrollIntoViewIfNeeded().catch(() => {});
+    await container.evaluate((el) => {
+      const scrollable = el.closest('.modal-body, .modal-content, .modal') as HTMLElement | null;
+      if (scrollable) {
+        const r = el.getBoundingClientRect();
+        const sr = scrollable.getBoundingClientRect();
+        if (r.top < sr.top || r.bottom > sr.bottom) {
+          el.scrollIntoView({ block: 'center', inline: 'nearest' });
+        }
+      } else {
+        el.scrollIntoView({ block: 'center', inline: 'nearest' });
+      }
+    }).catch(() => {});
     const toggle = container.locator('span.btn.form-control.ui-select-toggle').first();
-    await toggle.click({ force: true }).catch(() => container.click({ force: true }));
+    // Try Playwright click first (handles event dispatch correctly). If the
+    // element is positioned outside the viewport in a way Playwright refuses
+    // to click even with force:true, fall back to a DOM-level .click() via
+    // evaluate — that bypasses viewport checks entirely.
+    let opened = await toggle.click({ force: true }).then(() => true).catch(() => false);
+    if (!opened) opened = await container.click({ force: true }).then(() => true).catch(() => false);
+    if (!opened) {
+      opened = await container.evaluate((el) => {
+        const t = el.querySelector('span.btn.form-control.ui-select-toggle, .ui-select-toggle')
+          ?? el.querySelector('.ui-select-match, span.btn.form-control')
+          ?? el;
+        (t as HTMLElement).click();
+        return true;
+      }).catch(() => false);
+    }
 
     // Wait for dropdown to appear (short timeout — modal already loaded)
     await page.locator('.ui-select-choices:visible').first()
@@ -842,6 +872,23 @@ export class UploadModalComponent {
                   .catch(() => {});
               }
 
+              // Primary strategy: click the visible matching row. The ng-click on
+              // the row invokes the wrapper directive's full onSelect chain, which
+              // propagates to the outer form's ng-model. If this commits (ng-empty
+              // class clears), we skip the more invasive scope-walk fallback.
+              let rowClickCommitted = false;
+              const matchRow = page.locator('.ui-select-choices-row:visible')
+                .filter({ hasText: new RegExp(adminUser, 'i') }).first();
+              if (await matchRow.isVisible({ timeout: 2_000 }).catch(() => false)) {
+                await matchRow.click({ force: true }).catch(() => {});
+                await page.waitForTimeout(800);
+                rowClickCommitted = !(await emptyApproverPicker.evaluate(
+                  (el) => el.classList.contains('ng-empty'),
+                ).catch(() => true));
+                fs2.appendFileSync('.test-data/wizard-debug.log',
+                  `${new Date().toISOString()} step=${step} approver row-click: committed=${rowClickCommitted}\n`);
+              }
+
               // Commit path: walk $rootScope to find the empty
               // <DQ-RECORD-ADMINISTRATOR-PICKER-MULTIPLE> wrapper, recursively
               // scan its descendants for the user item, then call the inner
@@ -852,7 +899,9 @@ export class UploadModalComponent {
               // the event handler but the synthetic-click context doesn't pass
               // the right item reference. Discovered via WRAPPER-DIAG dump
               // 2026-05-05; full investigation in project memory.
-              const wrapperResult = await page.evaluate((searchTerm: string) => {
+              const wrapperResult = rowClickCommitted
+                ? { ok: true, reason: 'row-click committed (skipped scope walk)' }
+                : await page.evaluate((searchTerm: string) => {
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   const ng = (window as any).angular;
                   if (!ng) return { ok: false, reason: 'no angular' };
@@ -1389,24 +1438,31 @@ export class UploadModalComponent {
               // If our click didn't commit, fall back to writing directly into $select.selected
               // via AngularJS scope + $apply. This bypasses the picker UI entirely and binds the
               // approver into the form model the same way a real user click eventually would.
+              //
+              // If the page navigates mid-evaluate (modal closed = upload accepted), the
+              // execution context is destroyed; that's success — skip rescue and let the
+              // outer flow detect modal closure.
               const preCheck = await page.evaluate(() => {
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 const ng = (window as any).angular;
                 const modal = document.querySelector('.modal.in, .modal.show');
-                if (!ng || !modal) return { selectedCount: 0 };
+                if (!ng || !modal) return { selectedCount: 0, modalGone: !modal };
                 const containers = Array.from(modal.querySelectorAll('.ui-select-container'))
                   .filter((el) => (el as HTMLElement).offsetParent !== null);
                 for (const c of containers) {
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   const scope = ng.element(c).scope() as any;
                   const sel = scope?.$select?.selected;
-                  if (Array.isArray(sel) && sel.length > 0) return { selectedCount: sel.length };
-                  if (sel && !Array.isArray(sel)) return { selectedCount: 1 };
+                  if (Array.isArray(sel) && sel.length > 0) return { selectedCount: sel.length, modalGone: false };
+                  if (sel && !Array.isArray(sel)) return { selectedCount: 1, modalGone: false };
                 }
-                return { selectedCount: 0 };
-              });
+                return { selectedCount: 0, modalGone: false };
+              }).catch(() => ({ selectedCount: 1, modalGone: true }));
 
-              if (preCheck.selectedCount === 0) {
+              if (preCheck.modalGone) {
+                fs2.appendFileSync('.test-data/wizard-debug.log',
+                  `${new Date().toISOString()} step=${step} approver-rescue: modal already closed/navigated — skipping\n`);
+              } else if (preCheck.selectedCount === 0) {
                 fs2.appendFileSync('.test-data/wizard-debug.log',
                   `${new Date().toISOString()} step=${step} approver-rescue: click did not commit, attempting scope-write\n`);
 

@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible, dismissWhatsNewModal } from '@helpers/waits';
 
 /**
@@ -24,10 +25,22 @@ test.describe('@critical Six-Module Session Persistence — All Applications', (
     test.setTimeout(TIMEOUTS.e2e);
     await dashboardPage.goto();
 
-    // Capture username from header
-    const userMenu = page.locator('.dropdown-toggle:has-text("Admin"), .dropdown-toggle:has-text("User"), [class*="user-menu"]').first();
-    if (await safeIsVisible(userMenu, 5_000)) {
-      username = (await userMenu.textContent() ?? '').trim();
+    // Capture username from header (selectors vary by tenant skin)
+    const candidates = [
+      '.dropdown-user .username',
+      '.dropdown-user .selected-title',
+      'li.dropdown-user',
+      '[class*="user-menu"]',
+      '.dropdown-toggle.dropdown-user',
+      '.dropdown-toggle:has-text("Admin")',
+      '.dropdown-toggle:has-text("User")',
+    ];
+    for (const sel of candidates) {
+      const loc = page.locator(sel).first();
+      if (await safeIsVisible(loc, 2_000)) {
+        username = (await loc.textContent() ?? '').trim();
+        if (username.length > 0) break;
+      }
     }
     expect(username.length, 'Username should be visible in header').toBeGreaterThan(0);
     console.log(`[integration] Username: "${username}"`);
@@ -35,7 +48,7 @@ test.describe('@critical Six-Module Session Persistence — All Applications', (
 
   test('[02] DocuQuest → PeopleQuest — session persists', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/peoplequest/sites/lawrence-qa/dashboard', { waitUntil: 'domcontentloaded' });
+    await page.goto(ENV.pqDashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
     await dismissWhatsNewModal(page);
 
@@ -50,7 +63,7 @@ test.describe('@critical Six-Module Session Persistence — All Applications', (
 
   test('[03] PeopleQuest → AuditQuest — session persists', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/auditquest/sites/lawrence-qa/dashboard', { waitUntil: 'domcontentloaded' });
+    await page.goto(ENV.aqDashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
 
     const url = page.url();
@@ -63,7 +76,7 @@ test.describe('@critical Six-Module Session Persistence — All Applications', (
 
   test('[04] AuditQuest → PPAPQuest — session persists', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/ppapquest/sites/lawrence-qa/dashboard', { waitUntil: 'domcontentloaded' });
+    await page.goto(ENV.ppapDashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
 
     const url = page.url();
@@ -76,7 +89,7 @@ test.describe('@critical Six-Module Session Persistence — All Applications', (
 
   test('[05] PPAPQuest → PPRQuest — session persists', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/prrquest/sites/lawrence-qa/dashboard', { waitUntil: 'domcontentloaded' });
+    await page.goto(ENV.pprDashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
 
     const url = page.url();
@@ -89,7 +102,7 @@ test.describe('@critical Six-Module Session Persistence — All Applications', (
 
   test('[06] PPRQuest → System Setup — session persists', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/isoquest/sites/lawrence-qa/dashboard', { waitUntil: 'domcontentloaded' });
+    await page.goto(ENV.ssDashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
 
     const url = page.url();
@@ -138,7 +151,7 @@ test.describe('@critical Six-Module Session Persistence — All Applications', (
 test.describe('@regression Deep Link / Bookmark — Direct URL Navigation', () => {
   test('[08] direct URL to DocuQuest dashboard loads correctly', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/docuquest/sites/lawrence-qa/dashboard', { waitUntil: 'domcontentloaded' });
+    await page.goto(ENV.dashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
 
     const heading = page.locator('h1, h2, h3, [role="heading"]').first();
@@ -147,7 +160,7 @@ test.describe('@regression Deep Link / Bookmark — Direct URL Navigation', () =
 
   test('[09] direct URL to PeopleQuest jobs page loads correctly', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/peoplequest/sites/lawrence-qa/jobs', { waitUntil: 'domcontentloaded' });
+    await page.goto(`${ENV.pqSitePath}/jobs`, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
     await dismissWhatsNewModal(page);
 
@@ -157,7 +170,7 @@ test.describe('@regression Deep Link / Bookmark — Direct URL Navigation', () =
 
   test('[10] direct URL to AuditQuest dashboard loads correctly', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/auditquest/sites/lawrence-qa/dashboard', { waitUntil: 'domcontentloaded' });
+    await page.goto(ENV.aqDashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
 
     const heading = page.locator('h1, h2, h3, [role="heading"]').first();
@@ -166,7 +179,7 @@ test.describe('@regression Deep Link / Bookmark — Direct URL Navigation', () =
 
   test('[11] direct URL to PPRQuest all problems loads correctly', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/prrquest/sites/lawrence-qa/all-problems', { waitUntil: 'domcontentloaded' });
+    await page.goto(`${ENV.pprSitePath}/all-problems`, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
@@ -186,7 +199,7 @@ test.describe('@regression Deep Link / Bookmark — Direct URL Navigation', () =
     }
 
     // Page should still be navigable — go to a valid page after
-    await page.goto('/docuquest/sites/lawrence-qa/dashboard', { waitUntil: 'domcontentloaded' });
+    await page.goto(ENV.dashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
 
     const heading = page.locator('h1, h2, h3, [role="heading"]').first();

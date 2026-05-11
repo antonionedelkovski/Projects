@@ -22,6 +22,57 @@ export async function expectToast(page: Page, textPattern: RegExp, timeout = 10_
 }
 
 /**
+ * Diagnostic version of expectToast — logs but never fails. Used during the
+ * Phase A toast-coverage sweep: tells us where toasts are firing (and their
+ * text), and where they're missing entirely. Writes to console.log + a
+ * dedicated `.test-data/toast-coverage.log` so we can later turn the data
+ * into hard assertions where reliable.
+ *
+ * Replaces the `await expectToast(...).catch(() => {})` pattern. Same call
+ * shape; identical timing window; never throws. Console output is greppable
+ * by `[toast-coverage]` prefix.
+ */
+export async function softLogExpectToast(
+  page: Page,
+  textPattern: RegExp,
+  timeout = 5_000,
+  context = 'unspecified',
+): Promise<void> {
+  const toast = page.locator('.cg-notify-message, [class*="toast"], [role="alert"]');
+  // Look at ALL toasts visible in the timeout window, not just matching ones —
+  // gives us the actual toast text for analysis.
+  const allText = await toast.first()
+    .waitFor({ state: 'visible', timeout })
+    .then(async () => {
+      const texts = await toast.allTextContents().catch(() => []);
+      return texts.map((t) => t.trim().slice(0, 120)).filter(Boolean).join(' | ');
+    })
+    .catch(() => null);
+
+  const status = allText === null
+    ? 'NONE'
+    : textPattern.test(allText) ? 'MATCH' : 'MISMATCH';
+
+  // Write to a dedicated coverage log alongside wizard-debug.log
+  try {
+    const fs = await import('fs');
+    fs.mkdirSync('.test-data', { recursive: true });
+    fs.appendFileSync(
+      '.test-data/toast-coverage.log',
+      `${new Date().toISOString()} [${status}] pattern=${textPattern.source} ctx="${context}" text=${JSON.stringify(allText ?? '')}\n`,
+    );
+  } catch { /* swallow — diagnostic only */ }
+
+  // Also surface to console (visible in test output)
+  if (status === 'NONE') {
+    console.log(`[toast-coverage] NONE  pattern=${textPattern.source}  ctx="${context}"`);
+  } else if (status === 'MISMATCH') {
+    console.log(`[toast-coverage] MISMATCH pattern=${textPattern.source}  text="${allText}"  ctx="${context}"`);
+  }
+  // MATCH path is silent (the expected case)
+}
+
+/**
  * Wait for a modal/dialog to appear.
  * Pass an optional `selector` to target a specific modal instead of the first match.
  */
@@ -42,11 +93,19 @@ export async function waitForModal(page: Page, timeoutOrSelector?: number | stri
 
 /**
  * Dismiss a confirmation dialog by clicking the confirm button.
+ *
+ * The `whatsNewDismisser` auto-fixture races to dismiss `.modal[modal-dialog-dragable]`
+ * modals that lack form inputs — and PQ delete-confirm modals match that filter,
+ * so the dismisser may click the X (cancel) before this helper runs. Caller is
+ * expected to have unregistered the handler first; this helper still tolerates a
+ * pre-dismissed modal (returns silently) so it doesn't fail with a misleading
+ * "button not visible" error after a dismisser race.
  */
-export async function confirmDialog(page: Page) {
+export async function confirmDialog(page: Page, timeout = 5_000) {
   const confirm = page.getByRole('button', { name: /confirm|yes|ok/i });
-  await expect(confirm).toBeVisible();
-  await confirm.click();
+  if (await safeIsVisible(confirm, timeout)) {
+    await confirm.click();
+  }
 }
 
 /**

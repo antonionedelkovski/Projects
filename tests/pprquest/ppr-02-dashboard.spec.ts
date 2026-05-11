@@ -104,7 +104,7 @@ test.describe('@e2e PPRQuest — Dashboard Search & Navigation', () => {
     // Open it via the AngularJS $select.activate() or by focusing the hidden input
     const container = page.locator('.ui-select-container:has([placeholder*="Search"])').first();
     const hasSearch = await container.count() > 0;
-    test.skip(!hasSearch, 'Search ui-select container not found on dashboard');
+    expect(hasSearch, 'Search ui-select container should be present on PPR dashboard').toBe(true);
 
     // Activate the ui-select via JS — this opens the dropdown and shows the search input
     await page.evaluate(() => {
@@ -145,8 +145,9 @@ test.describe('@e2e PPRQuest — Dashboard Search & Navigation', () => {
     await pprDashboardPage.goto();
     await page.waitForLoadState('networkidle').catch(() => {});
 
-    // Prefer links with real URLs (avoid javascript:void(0) links)
-    let firstLink = page.locator('table tbody tr a[href*="/problem/"], table tbody tr a[href*="/detail"]').first();
+    // Prefer links with real URLs (avoid javascript:void(0) links).
+    // PPR detail URLs are /prrquest/sites/{tenant}/problems/{guid}.
+    let firstLink = page.locator('table tbody tr a[href*="/problems/"]:not([href$="/all-problems"]):not([href$="/problems/"]), table tbody tr a[href*="/problem/"], table tbody tr a[href*="/detail"]').first();
     let hasRow = await safeIsVisible(firstLink, 10_000);
 
     if (!hasRow) {
@@ -169,7 +170,7 @@ test.describe('@e2e PPRQuest — Dashboard Search & Navigation', () => {
     await pprDashboardPage.goto();
 
     const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    test.skip(!isNewBtnVisible, '"New Problem" button not visible on dashboard');
+    expect(isNewBtnVisible, '"New Problem" button should be visible on PPR dashboard').toBe(true);
 
     await pprDashboardPage.clickNewProblem();
     await page.waitForLoadState('domcontentloaded');

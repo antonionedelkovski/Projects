@@ -2,6 +2,7 @@ import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
 
 /**
  * InspectionQuest Dashboard — Inspection management.
@@ -37,7 +38,7 @@ test.describe('@smoke InspectionQuest — Dashboard Load & Layout', () => {
     await waitForAngular(page);
 
     const isError = await skipIfServerError(page);
-    test.skip(isError, 'InspectionQuest server error in QA environment');
+    test.skip(isError, 'InspectionQuest module shows server error in QA env — needs admin config');
 
     // Heading is h3 "Dashboard", accept h4 as fallback
     const heading = page.locator('h3, h4').filter({ hasText: /dashboard/i }).first();
@@ -52,7 +53,7 @@ test.describe('@smoke InspectionQuest — Dashboard Load & Layout', () => {
     await waitForAngular(page);
 
     const isError = await skipIfServerError(page);
-    test.skip(isError, 'InspectionQuest server error in QA environment');
+    test.skip(isError, 'InspectionQuest module shows server error in QA env — needs admin config');
 
     const sidebarLinks = page.locator(
       '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
@@ -77,7 +78,7 @@ test.describe('@smoke InspectionQuest — Dashboard Load & Layout', () => {
     await waitForAngular(page);
 
     const isError = await skipIfServerError(page);
-    test.skip(isError, 'InspectionQuest server error in QA environment');
+    test.skip(isError, 'InspectionQuest module shows server error in QA env — needs admin config');
 
     const sections = page.locator(
       '.page-content table, .page-content .nav-tabs, .page-content h3, .page-content h4, .page-content .panel, .page-content .card',
@@ -111,7 +112,7 @@ test.describe('@smoke InspectionQuest — Dashboard Load & Layout', () => {
     await waitForAngular(page);
 
     const isError = await skipIfServerError(page);
-    test.skip(isError, 'InspectionQuest server error in QA environment');
+    test.skip(isError, 'InspectionQuest module shows server error in QA env — needs admin config');
 
     const firstLink = page.locator('table tbody tr a, [role="grid"] a, .data-grid a').first();
     const hasRow = await safeIsVisible(firstLink, 10_000);
@@ -139,7 +140,7 @@ test.describe('@e2e InspectionQuest — Dashboard Actions & Navigation', () => {
     await waitForAngular(page);
 
     const isError = await skipIfServerError(page);
-    test.skip(isError, 'InspectionQuest server error in QA environment');
+    test.skip(isError, 'InspectionQuest module shows server error in QA env — needs admin config');
 
     const newBtn = page.locator(
       'button:has-text("New"), a:has-text("New"), [class*="btn-primary"]:has-text("New")',
@@ -179,15 +180,10 @@ test.describe('@e2e InspectionQuest — Dashboard Actions & Navigation', () => {
     await waitForAngular(page);
 
     const isError = await skipIfServerError(page);
-    test.skip(isError, 'InspectionQuest server error in QA environment');
+    test.skip(isError, 'InspectionQuest module shows server error in QA env — needs admin config');
 
-    const settingsLink = page.locator('a').filter({ hasText: /settings/i }).first();
-    const hasSettings = await safeIsVisible(settingsLink, 10_000);
-    test.skip(!hasSettings, 'Settings link not found in InspectionQuest sidebar');
-
-    await settingsLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
+    expect(navigatedSettings, 'Settings link should be reachable in InspectionQuest sidebar').toBe(true);
 
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
@@ -200,15 +196,10 @@ test.describe('@e2e InspectionQuest — Dashboard Actions & Navigation', () => {
     await waitForAngular(page);
 
     const isError = await skipIfServerError(page);
-    test.skip(isError, 'InspectionQuest server error in QA environment');
+    test.skip(isError, 'InspectionQuest module shows server error in QA env — needs admin config');
 
-    const scLink = page.locator('a').filter({ hasText: /system controls/i }).first();
-    const hasSC = await safeIsVisible(scLink, 10_000);
-    test.skip(!hasSC, 'System Controls link not found in InspectionQuest sidebar');
-
-    await scLink.click();
-    await page.waitForLoadState('domcontentloaded');
-    await waitForAngular(page);
+    const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
+    expect(navigatedSC, 'System Controls link should be reachable in InspectionQuest sidebar').toBe(true);
 
     // May expand a sub-menu or navigate to a page
     const subMenuOrPage = page.locator(
@@ -231,7 +222,7 @@ test.describe('@regression InspectionQuest — Dashboard Data', () => {
     await waitForAngular(page);
 
     const isError = await skipIfServerError(page);
-    test.skip(isError, 'InspectionQuest server error in QA environment');
+    test.skip(isError, 'InspectionQuest module shows server error in QA env — needs admin config');
 
     const headerCells = page.locator('table th, [role="columnheader"]');
     const headerCount = await headerCells.count();
