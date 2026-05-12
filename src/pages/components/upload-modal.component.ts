@@ -120,48 +120,63 @@ export class UploadModalComponent {
     await page.locator('.ui-select-choices:visible').first()
       .waitFor({ state: 'visible', timeout: 3_000 }).catch(() => {});
 
-    // Type search term if provided (fast: 10ms delay per key)
+    // Type search term if provided (fast: 10ms delay per key).
+    // Prefer the search input scoped to THIS container (in some layouts
+    // a different picker's search is also visible on the page-level).
     if (searchTerm) {
-      const search = page.locator('input.ui-select-search:visible').first();
+      const scopedSearch = container.locator('input.ui-select-search').first();
+      const pageSearch = page.locator('input.ui-select-search:visible').first();
+      const search = (await scopedSearch.isVisible().catch(() => false))
+        ? scopedSearch
+        : pageSearch;
       if (await search.isVisible().catch(() => false)) {
         await search.clear();
-        await search.pressSequentially(searchTerm, { delay: 10 });
+        await search.pressSequentially(searchTerm, { delay: 20 });
+        // Wait a bit longer for typeahead to filter
+        await page.waitForTimeout(500);
         await page.locator('.ui-select-choices-row:visible').first()
-          .waitFor({ state: 'visible', timeout: 3_000 }).catch(() => {});
+          .waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
       }
     }
 
-    // Find and click the matching choice in a SINGLE evaluate call.
-    // When searchTerm is provided, prefer EXACT text match (case-insensitive)
-    // — otherwise the picker may default to the Nth alphabetical entry
-    // (e.g. "Chicago Work Instructions" instead of "Test") if qa-auto's
-    // typeahead hasn't filtered the list yet.
+    // Find and click the matching choice. When searchTerm is provided,
+    // search ALL .ui-select-choices-row in the document (across all dropdowns)
+    // for an exact/prefix/contains match before falling back to Nth row.
+    // Critical for qa-auto: typeahead is unreliable for Profile picker — the
+    // dropdown sometimes shows the full unfiltered list, where the first
+    // alphabetical entry is "Chicago Work Instructions" not "Test".
+    // Also scroll matched row into view in case it's below the fold of a
+    // scroll-constrained choices list.
     const clicked = await page.evaluate(
       ({ targetIndex, term }: { targetIndex: number; term: string }) => {
         const rows = document.querySelectorAll('.ui-select-choices-row');
         const valid: HTMLElement[] = [];
         for (const row of rows) {
-          if (!(row as HTMLElement).offsetParent) continue;
-          const t = (row.textContent ?? '').trim();
+          // Don't gate on offsetParent — choices inside a scrolled list may
+          // be off-screen but still selectable.
+          const el = row as HTMLElement;
+          const t = (el.textContent ?? '').trim();
           const skip = /^\d+$/.test(t) || /^\d+\s*\/\s*\d+$/.test(t)
             || t.toLowerCase().includes('more') || t.length <= 1;
-          if (!skip) valid.push(row as HTMLElement);
+          if (!skip) valid.push(el);
         }
         if (valid.length === 0) return false;
-        // Prefer exact match → starts-with → contains, then fall back to index.
+        const clickRow = (el: HTMLElement) => {
+          el.scrollIntoView({ block: 'center' });
+          el.click();
+        };
         if (term) {
           const lower = term.toLowerCase();
           const exact = valid.find((r) => (r.textContent ?? '').trim().toLowerCase() === lower);
-          if (exact) { exact.click(); return true; }
+          if (exact) { clickRow(exact); return true; }
           const startsWith = valid.find((r) => (r.textContent ?? '').trim().toLowerCase().startsWith(lower));
-          if (startsWith) { startsWith.click(); return true; }
+          if (startsWith) { clickRow(startsWith); return true; }
           const contains = valid.find((r) => (r.textContent ?? '').toLowerCase().includes(lower));
-          if (contains) { contains.click(); return true; }
+          if (contains) { clickRow(contains); return true; }
         }
-        // No term or no match — click the Nth valid row.
-        const target = valid[targetIndex];
+        const target = valid.filter((r) => (r as HTMLElement).offsetParent).at(targetIndex);
         if (!target) return false;
-        target.click();
+        clickRow(target);
         return true;
       },
       { targetIndex: choiceIndex, term: searchTerm ?? '' },
