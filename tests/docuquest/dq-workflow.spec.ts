@@ -95,12 +95,17 @@ test.describe('@e2e Workflow State Machine', () => {
   }) => {
     await dismissModalIfPresent(page);
 
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-
     const draftTable = dashboardPage.draftDataTable;
-    const found = await draftTable.containsText(approvalDocTitle).catch(() => false);
-    expect(found, `Document "${approvalDocTitle}" not found in Draft table`).toBeTruthy();
+    // Poll across pages with reload — handles qa-auto indexing lag.
+    const found = await draftTable.waitForRowWithText(approvalDocTitle, {
+      timeoutMs: 30_000,
+      maxPages: 5,
+      reloadFn: async () => {
+        await dashboardPage.goto();
+        await dashboardPage.expectLoaded();
+      },
+    });
+    expect(found, `Document "${approvalDocTitle}" not found in Draft table (polled across pages)`).toBeTruthy();
 
     await draftTable.clickRowByText(approvalDocTitle);
     await page.waitForLoadState('networkidle');
@@ -1811,14 +1816,18 @@ test.describe('@e2e Double Rejection Cycle — Reject, Revise, Reject Again, App
     });
     expect(status, 'Upload should succeed').toBe(200);
 
-    // Navigate to the draft document via search
-    await dashboardPage.goto();
-    await waitForAngular(page);
-
-    // Find the document in Draft table
+    // Find the document in Draft table — poll across pages with reload to
+    // handle qa-auto indexing lag after upload returns 200.
     const draftTable = dashboardPage.draftDataTable;
-    const found = await draftTable.containsText(docTitle);
-    expect(found, `Document "${docTitle}" should appear in Draft`).toBe(true);
+    const found = await draftTable.waitForRowWithText(docTitle, {
+      timeoutMs: 30_000,
+      maxPages: 5,
+      reloadFn: async () => {
+        await dashboardPage.goto();
+        await waitForAngular(page);
+      },
+    });
+    expect(found, `Document "${docTitle}" should appear in Draft (polled across pages)`).toBe(true);
 
     await draftTable.clickRowByText(docTitle);
     await page.waitForLoadState('networkidle');

@@ -1181,12 +1181,19 @@ test.describe('@e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue R
     await expect(page.locator('.modal.in')).toBeHidden({ timeout: 60_000 }).catch(() => {});
     await page.waitForLoadState('networkidle').catch(() => {});
 
-    // Reload verification: verify document appears in Draft
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
+    // Reload verification: verify document appears in Draft.
+    // Poll across paginated pages with reload to handle qa-auto's indexing
+    // lag (upload returns 200 before the table refresh propagates).
     const draftTable = dashboardPage.draftDataTable;
-    const found = await draftTable.containsText(docTitle).catch(() => false);
-    expect(found, `Document "${docTitle}" not found in Draft table — may be on different page`).toBeTruthy();
+    const found = await draftTable.waitForRowWithText(docTitle, {
+      timeoutMs: 30_000,
+      maxPages: 5,
+      reloadFn: async () => {
+        await dashboardPage.goto();
+        await dashboardPage.expectLoaded();
+      },
+    });
+    expect(found, `Document "${docTitle}" not found in Draft table (polled across pages)`).toBeTruthy();
   });
 
   test('[16] Issue rev #0 -- it becomes the active Issued version', async ({
@@ -1489,13 +1496,18 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
     test.setTimeout(TIMEOUTS.workflow);
     expect(docTitle, 'docTitle should be set from prior upload').toBeTruthy();
 
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-    await waitForAngular(page);
-
     const draftTable = dashboardPage.draftDataTable;
-    const found = await draftTable.containsText(docTitle).catch(() => false);
-    expect(found, `Document "${docTitle}" not found in Draft table — may be on different page`).toBeTruthy();
+    // Poll across pages with reload — handles qa-auto indexing lag.
+    const found = await draftTable.waitForRowWithText(docTitle, {
+      timeoutMs: 30_000,
+      maxPages: 5,
+      reloadFn: async () => {
+        await dashboardPage.goto();
+        await dashboardPage.expectLoaded();
+        await waitForAngular(page);
+      },
+    });
+    expect(found, `Document "${docTitle}" not found in Draft table (polled across pages)`).toBeTruthy();
     await draftTable.clickRowByText(docTitle);
     await page.waitForLoadState('networkidle');
     await documentDetailPage.expectLoaded();

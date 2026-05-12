@@ -1362,13 +1362,17 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     expect(status, 'Upload with Test profile should succeed').toBe(200);
     await softLogExpectToast(page, /success/i);
 
-    // Navigate to the created document
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-
+    // Navigate to the created document — poll across pages with reload.
     const draftTable = dashboardPage.draftDataTable;
-    const found = await draftTable.containsText(testProfileTitle);
-    expect(found, 'Document with Test profile not found in Drafts — profile may not exist').toBeTruthy();
+    const found = await draftTable.waitForRowWithText(testProfileTitle, {
+      timeoutMs: 30_000,
+      maxPages: 5,
+      reloadFn: async () => {
+        await dashboardPage.goto();
+        await dashboardPage.expectLoaded();
+      },
+    });
+    expect(found, 'Document with Test profile not found in Drafts (polled across pages)').toBeTruthy();
 
     await draftTable.clickRowByText(testProfileTitle);
     await page.waitForLoadState('networkidle');

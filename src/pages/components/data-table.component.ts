@@ -141,6 +141,41 @@ export class DataTableComponent {
     return (await this.findRowAcrossPages(searchText, maxPages)) >= 0;
   }
 
+  /**
+   * Wait for a row matching `searchText` to appear in the table, retrying
+   * across paginated pages and tolerating server-side indexing lag.
+   *
+   * Use this for post-upload "doc should be in Draft/Issued" assertions where
+   * the upload returned 200 but the table view hasn't refreshed yet, or where
+   * data-seed entities push the new row off page 1.
+   *
+   * Returns true when found within `timeoutMs`. Returns false otherwise (no
+   * throw — callers can branch).
+   */
+  async waitForRowWithText(
+    searchText: string,
+    opts: { timeoutMs?: number; maxPages?: number; reloadFn?: () => Promise<void> } = {},
+  ): Promise<boolean> {
+    const timeoutMs = opts.timeoutMs ?? 30_000;
+    const maxPages = opts.maxPages ?? 5;
+    const start = Date.now();
+    let attempt = 0;
+    while (Date.now() - start < timeoutMs) {
+      attempt++;
+      const found = await this.containsTextAcrossPages(searchText, maxPages).catch(() => false);
+      if (found) return true;
+      // If caller provided a reload function (e.g. dashboardPage.goto), use it
+      // to refresh the table view between attempts. Otherwise just wait.
+      if (opts.reloadFn) {
+        await opts.reloadFn().catch(() => {});
+      } else {
+        // ng-table sometimes needs an interaction to re-fetch; wait then retry.
+        await this.page.waitForTimeout(2_000);
+      }
+    }
+    return false;
+  }
+
   /** Click the row containing the given text, preferring an <a> link.
    *  Automatically tries pagination (up to 3 pages) if not found on current page.
    *  Throws if not found on any page. */
