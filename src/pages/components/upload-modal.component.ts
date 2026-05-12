@@ -131,26 +131,41 @@ export class UploadModalComponent {
       }
     }
 
-    // Find and click the Nth valid choice in a SINGLE evaluate call
-    // (avoids serial CDP round-trips per row)
-    const clicked = await page.evaluate((targetIndex: number) => {
-      const rows = document.querySelectorAll('.ui-select-choices-row');
-      let validIndex = 0;
-      for (const row of rows) {
-        if (!(row as HTMLElement).offsetParent) continue; // skip hidden
-        const t = (row.textContent ?? '').trim();
-        const skip = /^\d+$/.test(t) || /^\d+\s*\/\s*\d+$/.test(t)
-          || t.toLowerCase().includes('more') || t.length <= 1;
-        if (!skip) {
-          if (validIndex === targetIndex) {
-            (row as HTMLElement).click();
-            return true;
-          }
-          validIndex++;
+    // Find and click the matching choice in a SINGLE evaluate call.
+    // When searchTerm is provided, prefer EXACT text match (case-insensitive)
+    // — otherwise the picker may default to the Nth alphabetical entry
+    // (e.g. "Chicago Work Instructions" instead of "Test") if qa-auto's
+    // typeahead hasn't filtered the list yet.
+    const clicked = await page.evaluate(
+      ({ targetIndex, term }: { targetIndex: number; term: string }) => {
+        const rows = document.querySelectorAll('.ui-select-choices-row');
+        const valid: HTMLElement[] = [];
+        for (const row of rows) {
+          if (!(row as HTMLElement).offsetParent) continue;
+          const t = (row.textContent ?? '').trim();
+          const skip = /^\d+$/.test(t) || /^\d+\s*\/\s*\d+$/.test(t)
+            || t.toLowerCase().includes('more') || t.length <= 1;
+          if (!skip) valid.push(row as HTMLElement);
         }
-      }
-      return false;
-    }, choiceIndex);
+        if (valid.length === 0) return false;
+        // Prefer exact match → starts-with → contains, then fall back to index.
+        if (term) {
+          const lower = term.toLowerCase();
+          const exact = valid.find((r) => (r.textContent ?? '').trim().toLowerCase() === lower);
+          if (exact) { exact.click(); return true; }
+          const startsWith = valid.find((r) => (r.textContent ?? '').trim().toLowerCase().startsWith(lower));
+          if (startsWith) { startsWith.click(); return true; }
+          const contains = valid.find((r) => (r.textContent ?? '').toLowerCase().includes(lower));
+          if (contains) { contains.click(); return true; }
+        }
+        // No term or no match — click the Nth valid row.
+        const target = valid[targetIndex];
+        if (!target) return false;
+        target.click();
+        return true;
+      },
+      { targetIndex: choiceIndex, term: searchTerm ?? '' },
+    );
 
     if (clicked) {
       await page.locator('.ui-select-choices:visible').first()

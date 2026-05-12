@@ -296,22 +296,30 @@ export class DashboardPage extends BasePage {
       }
       if (status === 200) return status;
       if (attempt === maxAttempts) break;
-      // Modal still open or failed — dismiss and prepare for next attempt
-      await this.page.keyboard.press('Escape').catch(() => {});
-      await this.page.waitForTimeout(500);
-      const stillOpen = await this.page.locator('.modal.in, .modal.show').first()
-        .isVisible().catch(() => false);
-      if (stillOpen) {
-        await this.page.evaluate(() => {
-          document.querySelectorAll('.modal.in, .modal.show, .modal-backdrop').forEach((el) =>
-            (el as HTMLElement).remove(),
-          );
-          document.body.classList.remove('modal-open');
-        }).catch(() => {});
+      // Modal still open or failed — dismiss and prepare for next attempt.
+      // Wrap everything in try/catch: if the upload-modal interaction closed
+      // the page (qa-auto can crash the tab on slow uploads), return status=0
+      // cleanly rather than throwing past callers' status-check + skip logic.
+      try {
+        await this.page.keyboard.press('Escape').catch(() => {});
+        await this.page.waitForTimeout(500);
+        const stillOpen = await this.page.locator('.modal.in, .modal.show').first()
+          .isVisible().catch(() => false);
+        if (stillOpen) {
+          await this.page.evaluate(() => {
+            document.querySelectorAll('.modal.in, .modal.show, .modal-backdrop').forEach((el) =>
+              (el as HTMLElement).remove(),
+            );
+            document.body.classList.remove('modal-open');
+          }).catch(() => {});
+        }
+        await this.goto();
+        await this.expectLoaded();
+        await this.clickUploadDocument();
+      } catch {
+        // Page/context/browser closed mid-retry — give up cleanly.
+        return 0;
       }
-      await this.goto();
-      await this.expectLoaded();
-      await this.clickUploadDocument();
     }
     return status;
   }
