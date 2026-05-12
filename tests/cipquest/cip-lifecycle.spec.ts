@@ -579,10 +579,20 @@ test.describe('@critical @e2e CIPQuest — Full Lifecycle', () => {
     const projectsLink = page.locator('.page-sidebar-menu > li > a').filter({ hasText: /project/i }).first();
     let hasLink = await safeIsVisible(projectsLink, 10_000);
     if (!hasLink) {
-      const fallback = page.locator('a').filter({ hasText: /project/i }).first();
+      // Header overlays may intercept clicks on the broad fallback link; exclude
+      // the app-launcher's projectquest/dashboard href and force-click if needed.
+      const fallback = page.locator('a:not([href*="projectquest/sites"]):not([href*="prrquest"])')
+        .filter({ hasText: /project/i })
+        .first();
       hasLink = await safeIsVisible(fallback, 5_000);
-      if (hasLink) await fallback.click();
-      else test.skip(true, 'Projects link not found in sidebar');
+      if (!hasLink) {
+        test.skip(true, 'Projects link not found in sidebar — env config');
+      }
+      try {
+        await fallback.click({ timeout: 5_000 });
+      } catch {
+        await fallback.click({ force: true });
+      }
     } else {
       await projectsLink.click();
     }
