@@ -3699,13 +3699,18 @@ test.describe('@e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Ar
       console.log(`[DQ] Archived document: "${docTitle}"`);
     }
 
-    // Reload verification: verify document moved from Issued to Archive approvals (soft)
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-
+    // Reload verification: verify document moved from Issued to Archive approvals.
+    // Poll with reload — qa-auto's archive may need a few seconds to propagate.
     const issuedTableAfter = dashboardPage.issuedDataTable;
-    const stillInIssued = await issuedTableAfter.containsText(docTitle).catch(() => false);
-    expect(stillInIssued, `Document "${docTitle}" should no longer be in Issued table after archiving`).toBeFalsy();
+    const removed = await issuedTableAfter.waitForRowRemoved(docTitle, {
+      timeoutMs: 30_000,
+      maxPages: 5,
+      reloadFn: async () => {
+        await dashboardPage.goto();
+        await dashboardPage.expectLoaded();
+      },
+    });
+    expect(removed, `Document "${docTitle}" should no longer be in Issued table after archiving`).toBeTruthy();
   });
 
   test('[64] Document appears in Archive Approvals tab', async ({

@@ -142,6 +142,30 @@ export class DataTableComponent {
   }
 
   /**
+   * Wait for a row matching `searchText` to NO LONGER be in the table —
+   * the counterpart of waitForRowWithText. Use after archive/delete actions
+   * where qa-auto's UI may lag behind the server-side state change.
+   */
+  async waitForRowRemoved(
+    searchText: string,
+    opts: { timeoutMs?: number; maxPages?: number; reloadFn?: () => Promise<void> } = {},
+  ): Promise<boolean> {
+    const timeoutMs = opts.timeoutMs ?? 30_000;
+    const maxPages = opts.maxPages ?? 5;
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      const stillThere = await this.containsTextAcrossPages(searchText, maxPages).catch(() => false);
+      if (!stillThere) return true;
+      if (opts.reloadFn) {
+        await opts.reloadFn().catch(() => {});
+      } else {
+        await this.page.waitForTimeout(2_000);
+      }
+    }
+    return false;
+  }
+
+  /**
    * Wait for a row matching `searchText` to appear in the table, retrying
    * across paginated pages and tolerating server-side indexing lag.
    *
