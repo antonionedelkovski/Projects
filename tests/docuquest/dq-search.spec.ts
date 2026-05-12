@@ -162,16 +162,29 @@ test.describe('@smoke @regression Search & Navigation', () => {
       '%00%0d%0a',
     ];
 
-    for (const query of specialQueries) {
-      // qa-auto WAF redirects suspect inputs to /Errors/Forbidden. If that
-      // happens, the test premise (search bar remains functional) doesn't
-      // apply — skip cleanly rather than fail on the next click.
+    // Track WAF-redirected: if qa-auto blocks ANY query mid-loop, the
+    // search bar is gone — bail out cleanly via test.skip.
+    const bailIfWAFed = () => {
       if (page.url().includes('/Errors/Forbidden')) {
-        test.skip(true, 'qa-auto WAF redirected an earlier query to /Errors/Forbidden — XSS/SQLi inputs blocked at edge');
+        test.skip(true, 'qa-auto WAF redirected to /Errors/Forbidden — XSS/SQLi inputs blocked at edge');
       }
-      await dashboardPage.searchTrigger.click();
+    };
+    for (const query of specialQueries) {
+      bailIfWAFed();
+      try {
+        await dashboardPage.searchTrigger.click({ timeout: 5_000 });
+      } catch {
+        // Click may have failed because page redirected mid-action.
+        bailIfWAFed();
+        throw new Error(`searchTrigger click failed for query "${query}" but URL is ${page.url()}`);
+      }
+      bailIfWAFed();
       await expect(dashboardPage.searchInput).toBeVisible();
       await dashboardPage.searchInput.pressSequentially(query, { delay: 20 });
+
+      // Brief wait so async WAF-trigger has a chance to fire before we check.
+      await page.waitForTimeout(500);
+      bailIfWAFed();
 
       await expect(dashboardPage.heading).toHaveText(/Dashboard/i);
 
