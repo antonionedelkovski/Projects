@@ -154,8 +154,21 @@ export const SEL = {
 
   // ── QR Codes ──
   qrCodeButton: 'button:has-text("QR"), a:has-text("QR"), button:has(i.fa-qrcode), [class*="qr-code"] button',
-  qrCodeModal: '.qr-code-modal, [class*="qr-modal"], .modal:has([class*="qr"])',
-  qrCodeImage: '.qr-code-modal img, [class*="qr-modal"] img, .modal img[src*="qr"], .modal img[alt*="QR"]',
+  // qa-auto renders the QR popup as a generic Bootstrap/AngularJS modal — not
+  // tagged with .qr-code-modal. Match by content: any open modal that contains
+  // either a QR <img> or "Current version"/"Permalink" option labels.
+  qrCodeModal:
+    '.qr-code-modal, [class*="qr-modal"], ' +
+    '.modal.in:has(img[src*="qr" i]), .modal.in:has(img[alt*="QR" i]), ' +
+    '.modal.in:has(:text-matches("current version", "i")), ' +
+    '.modal.in:has(:text-matches("permalink", "i")), ' +
+    '.modal[modal-dialog-dragable]:has(img), ' +
+    '[uib-modal-window]:has(img)',
+  qrCodeImage:
+    '.qr-code-modal img, [class*="qr-modal"] img, ' +
+    '.modal.in img[src*="qr" i], .modal.in img[alt*="QR" i], ' +
+    '.modal.in img[src^="data:image"], ' +
+    '.modal[modal-dialog-dragable] img[src^="data:image"]',
   qrCodeCurrentVersion: 'input[value*="current"], label:has-text("Current"), [class*="qr-option"]:has-text("Current")',
   qrCodePermalink: 'input[value*="permalink"], label:has-text("Permalink"), [class*="qr-option"]:has-text("Permalink")',
   qrCodeDownload: 'button:has-text("Download"), a:has-text("Download"), a[download]',
