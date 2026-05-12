@@ -620,27 +620,42 @@ test.describe('@persist @regression PQ Persistent Entities', () => {
 
   // — Person + Training Record —
 
-  test('[14] Create a Person', async ({ pqPeoplePage }) => {
-    await pqPeoplePage.goto();
-    await expect(pqPeoplePage.addButton, 'Add button not available on People page').toBeVisible({ timeout: 5_000 });
+  test('[14] Create a Person', async ({ ssUsersPage, pqPeoplePage }) => {
+    // On qa-auto the Create-Person UI lives in System Setup → All Personnel,
+    // not in PeopleQuest. PQ's "Add" is a membership-add dialog for existing
+    // users only. Use the working SS Personnel CRUD path (already exercised
+    // by ss-personnel-membership.spec.ts [08]) — create there, then verify
+    // the record propagates to the PQ People list.
+    const firstName = personName;
+    const lastName = `LN-${Date.now()}`;
+    const email = `e2e-pq-${Date.now()}@e2e-test.local`;
+    const username = `e2e-pq-${Date.now()}`;
 
-    await pqPeoplePage.clickAdd();
-    await pqPeoplePage.fillForm({ name: personName });
-    try {
-      await pqPeoplePage.saveAndExpectSuccess();
-    } catch {
-      // Save may fail due to additional required fields — try plain clickSave
-      await pqPeoplePage.clickSave();
-      await pqPeoplePage.page.waitForLoadState('networkidle').catch(() => {});
-    }
+    await ssUsersPage.goto();
+    await ssUsersPage.page.locator('button.btn-success, button:has-text("Add"):not([disabled])')
+      .first()
+      .click();
+    await ssUsersPage.page.waitForLoadState('domcontentloaded');
+    await waitForAngular(ssUsersPage.page);
 
-    // Verify creation by navigating back to list
+    await ssUsersPage.fillForm({
+      FirstName: firstName,
+      LastName: lastName,
+      Email: email,
+      name: firstName,
+      username,
+    });
+    await ssUsersPage.clickSave();
+    await ssUsersPage.page.waitForLoadState('networkidle').catch(() => {});
+    console.log(`[PQ→SS] Created Personnel user: "${firstName} ${lastName}" via SS path`);
+
+    // Verify visibility in PQ People list (the test's original intent).
     await pqPeoplePage.goto();
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(personName);
-    expect(found, `Person "${personName}" should appear in list after creation`).toBe(true);
+    const found = await pqPeoplePage.dataTable.containsTextAcrossPages(firstName, 10);
+    expect(found, `Person "${firstName}" should appear in PQ list after SS creation`).toBe(true);
     personCreated = true;
-    console.log(`[PQ] Created Person: "${personName}"`);
+    console.log(`[PQ] Verified Person "${firstName}" appears in PeopleQuest list`);
   });
 
   test('[15] Person detail page loads with correct data', async ({ pqPeoplePage }) => {

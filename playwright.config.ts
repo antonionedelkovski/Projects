@@ -170,6 +170,15 @@ export default defineConfig({
         testMatch: /probe-automation-users\.setup\.ts/,
         workers: 1,
       },
+      // Probe SS All Personnel → Create Person form (human-driven)
+      {
+        name: 'probe-ss-create-person',
+        testDir: './tests/setup',
+        testMatch: /probe-ss-create-person\.setup\.ts/,
+        workers: 1,
+        use: { ...devices['Desktop Chrome'], storageState: '.auth/admin.json' },
+        dependencies: ['auth-setup-admin'],
+      },
     ] : []),
 
     // ─────────────────────────────────────────────

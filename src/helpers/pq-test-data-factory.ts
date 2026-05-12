@@ -4,8 +4,40 @@ import type { PQJobsPage } from '@pages/peoplequest/pq-jobs.page';
 import type { PQPeoplePage } from '@pages/peoplequest/pq-people.page';
 import type { PQTrainingRecordsPage } from '@pages/peoplequest/pq-training-records.page';
 import type { PQTestsPage } from '@pages/peoplequest/pq-tests.page';
+import { SSUsersPage } from '@pages/system-setup/ss-users.page';
 import { waitForAngular, dismissWhatsNewModal, safeIsVisible } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
+
+/**
+ * Fallback: create a Personnel record via System Setup → All Personnel.
+ * Used when PeopleQuest's "Add" button is missing on qa-auto (PQ's Add
+ * is membership-only; the actual Create-Person UI lives in SS).
+ */
+async function createPersonViaSS(page: Page, name: string): Promise<boolean> {
+  const ssUsersPage = new SSUsersPage(page);
+  await ssUsersPage.goto();
+  const addBtn = page.locator('button.btn-success, button:has-text("Add"):not([disabled])').first();
+  if (!await safeIsVisible(addBtn, 5_000)) return false;
+  await addBtn.click();
+  await page.waitForLoadState('domcontentloaded');
+  await waitForAngular(page);
+
+  const ts = Date.now();
+  try {
+    await ssUsersPage.fillForm({
+      FirstName: name,
+      LastName: `LN-${ts}`,
+      Email: `${name.toLowerCase()}-${ts}@e2e-test.local`,
+      name,
+      username: `${name.toLowerCase()}-${ts}`,
+    });
+    await ssUsersPage.clickSave();
+    await page.waitForLoadState('networkidle').catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export type PeopleEntityType = 'job' | 'course' | 'person';
 
@@ -213,13 +245,30 @@ export async function ensurePerson(
   }
 
   await pqPeoplePage.goto();
-  // Env regression on qa-auto: Add Personnel button may not be present for current user.
-  // Throw a recognisable error so callers can wrap in test.skip rather than time out.
+  // qa-auto regression: PQ's "Add" is a membership-add dialog (search existing
+  // user + assign). The actual Create-Person UI lives in System Setup → All
+  // Personnel. Fall back to SS when PQ Add is not visible.
   const addVisible = await safeIsVisible(pqPeoplePage.addButton, 5_000);
   if (!addVisible) {
-    throw new Error(
-      'ensurePerson: Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto',
-    );
+    const ssCreated = await createPersonViaSS(page, name);
+    if (!ssCreated) {
+      throw new Error(
+        'ensurePerson: PQ Add Personnel button missing AND SS Personnel create path failed — both Create-Person UIs unreachable',
+      );
+    }
+    // Verify the new Person now shows up in PQ list.
+    await pqPeoplePage.goto();
+    await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
+    const ssFound = await pqPeoplePage.dataTable.containsTextAcrossPages(name, 10);
+    if (!ssFound) {
+      throw new Error(`ensurePerson: SS-created Person "${name}" did not appear in PQ list within 10 pages`);
+    }
+    // Best-effort Job assignment via PQ detail page if jobName was given.
+    let assignedViaSS = false;
+    if (jobName) {
+      assignedViaSS = await ensurePersonJobAssignment(pqPeoplePage, page, name, jobName);
+    }
+    return { created: true, assignedToJob: assignedViaSS };
   }
   await pqPeoplePage.clickAdd();
   await pqPeoplePage.fillForm({ name });
@@ -507,16 +556,31 @@ export class PeopleFactory {
     const name = options.name ?? `E2E-Person-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
     await this.pqPeoplePage.goto();
-    await this.pqPeoplePage.clickAdd();
-    await this.pqPeoplePage.fillForm({ name });
-
-    if (options.jobName) {
-      for (const label of JOB_FIELD_CANDIDATES) {
-        if (await selectFromUiSelect(this.page, label, options.jobName)) break;
+    // qa-auto: PQ "Add" is membership-only; fall back to SS Personnel create.
+    const addVisible = await safeIsVisible(this.pqPeoplePage.addButton, 5_000);
+    if (!addVisible) {
+      const ssOk = await createPersonViaSS(this.page, name);
+      if (!ssOk) {
+        throw new Error(
+          `factory.person(): PQ Add missing and SS Personnel create failed for "${name}"`,
+        );
       }
-    }
+      // Best-effort Job assignment via PQ detail page if requested.
+      if (options.jobName) {
+        await ensurePersonJobAssignment(this.pqPeoplePage, this.page, name, options.jobName);
+      }
+    } else {
+      await this.pqPeoplePage.clickAdd();
+      await this.pqPeoplePage.fillForm({ name });
 
-    await this.pqPeoplePage.saveAndExpectSuccess();
+      if (options.jobName) {
+        for (const label of JOB_FIELD_CANDIDATES) {
+          if (await selectFromUiSelect(this.page, label, options.jobName)) break;
+        }
+      }
+
+      await this.pqPeoplePage.saveAndExpectSuccess();
+    }
 
     await this.pqPeoplePage.goto();
     await this.pqPeoplePage.search(name);
