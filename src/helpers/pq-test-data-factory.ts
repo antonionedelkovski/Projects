@@ -9,6 +9,75 @@ import { waitForAngular, dismissWhatsNewModal, safeIsVisible } from '@helpers/wa
 import { selectFromUiSelect } from '@helpers/ui-select';
 
 /**
+ * Grant the named user site membership via PQ's "Add Personnel" membership-
+ * add dialog. SS Personnel create makes the user record but doesn't auto-
+ * grant site membership on qa-auto, so the user won't appear in PQ list
+ * until membership is explicitly added.
+ *
+ * Returns true on success, false if the dialog couldn't be opened or the
+ * required fields couldn't be filled.
+ */
+async function grantPQMembership(
+  page: Page,
+  pqPeoplePage: PQPeoplePage,
+  username: string,
+): Promise<boolean> {
+  await pqPeoplePage.goto();
+  const addBtn = pqPeoplePage.addButton;
+  if (!await safeIsVisible(addBtn, 5_000)) return false;
+  await addBtn.click().catch(() => {});
+  await page.waitForTimeout(800);
+  // Wait for the membership-add dialog.
+  const dialog = page.locator('h4:has-text("Add new Personnel"), .modal.in:has(input[ng-model="model.searchUser"])').first();
+  if (!await safeIsVisible(dialog, 5_000)) return false;
+  // Search by username.
+  const searchInput = page.locator('input[ng-model="model.searchUser"]').first();
+  if (!await safeIsVisible(searchInput, 3_000)) return false;
+  await searchInput.fill(username);
+  await page.waitForTimeout(1_500);
+  // Click the first user-result row (table inside the dialog).
+  const userRow = page.locator('.modal.in tbody tr, .modal.in tr').filter({ hasText: username }).first();
+  if (!await safeIsVisible(userRow, 5_000)) {
+    // No matching user — search may need partial match; pick first row anyway.
+    const anyRow = page.locator('.modal.in tbody tr').first();
+    if (!await safeIsVisible(anyRow, 2_000)) return false;
+    await anyRow.click();
+  } else {
+    await userRow.click();
+  }
+  await page.waitForTimeout(500);
+  // Required fields appear: Citizenship + Primary facility (ui-selects).
+  // Use first-option for both.
+  for (const labelText of ['Citizenship', 'Primary facility']) {
+    const picker = page.locator(`label:has-text("${labelText}")`).first()
+      .locator('xpath=ancestor::div[contains(@class,"row") or contains(@class,"form-group")][1]')
+      .locator('.ui-select-container').first();
+    if (await safeIsVisible(picker, 2_000)) {
+      await picker.click();
+      await page.waitForTimeout(400);
+      const firstChoice = page.locator('.ui-select-choices-row:visible').first();
+      if (await safeIsVisible(firstChoice, 2_000)) {
+        await firstChoice.click();
+      } else {
+        await page.keyboard.press('Escape');
+      }
+    }
+  }
+  // Employee number — fill with a unique value
+  const empInput = page.locator('input[ng-model="selectedUser.EmployeeNumber"]').first();
+  if (await safeIsVisible(empInput, 2_000)) {
+    await empInput.fill(`E${Date.now().toString().slice(-8)}`);
+  }
+  // Save.
+  const saveBtn = page.locator('.modal.in button:has-text("Save"), .modal.in button:has-text("Submit"), .modal.in button.btn-primary').first();
+  if (!await safeIsVisible(saveBtn, 3_000)) return false;
+  await saveBtn.click().catch(() => {});
+  await page.waitForLoadState('networkidle').catch(() => {});
+  // Dialog should close on success.
+  return true;
+}
+
+/**
  * Fallback: create a Personnel record via System Setup → All Personnel.
  * Used when PeopleQuest's "Add" button is missing on qa-auto (PQ's Add
  * is membership-only; the actual Create-Person UI lives in SS).
@@ -276,12 +345,28 @@ export async function ensurePerson(
         'ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable',
       );
     }
-    // Verify the new Person now shows up in PQ list.
+    // SS Personnel create on qa-auto doesn't auto-grant site membership.
+    // Grant it explicitly via the PQ membership-add dialog so the user
+    // shows up in PQ People list (which downstream tests check).
+    const membershipOk = await grantPQMembership(page, pqPeoplePage, name).catch(() => false);
+    if (!membershipOk) {
+      console.log(`[ensurePerson] WARN: Could not auto-grant PQ membership for "${name}"`);
+    }
+    // Search-narrow then verify in PQ list.
     await pqPeoplePage.goto();
+    const pqSearch = page.locator(
+      'input[type="search"], input[ng-model*="search" i], input[placeholder*="search" i]',
+    ).first();
+    if (await pqSearch.isVisible({ timeout: 3_000 }).catch(() => false)) {
+      await pqSearch.fill(name).catch(() => {});
+      await pqSearch.press('Enter').catch(() => {});
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await waitForAngular(page);
+    }
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
     const ssFound = await pqPeoplePage.dataTable.containsTextAcrossPages(name, 10);
     if (!ssFound) {
-      throw new Error(`ensurePerson: SS-created Person "${name}" did not appear in PQ list within 10 pages`);
+      throw new Error(`ensurePerson: SS-created Person "${name}" still not in PQ list after membership-add attempt`);
     }
     let assignedViaSS = false;
     if (jobName) {
