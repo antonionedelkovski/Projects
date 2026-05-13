@@ -245,15 +245,35 @@ export async function ensurePerson(
   }
 
   await pqPeoplePage.goto();
-  // qa-auto regression: PQ's "Add" is a membership-add dialog (search existing
-  // user + assign). The actual Create-Person UI lives in System Setup → All
-  // Personnel. Fall back to SS when PQ Add is not visible.
+  // qa-auto: PQ's "Add" opens a membership-add dialog (Search by Username,
+  // no name field). The actual Create-Person UI lives in System Setup →
+  // All Personnel. Two signals tell us we hit the membership form:
+  //  (a) Add button missing on PQ page (older qa-auto config), OR
+  //  (b) Dialog opens but contains "Search by Username" / "Add new Personnel" heading.
+  // In either case, close any dialog and route through SS.
   const addVisible = await safeIsVisible(pqPeoplePage.addButton, 5_000);
-  if (!addVisible) {
+  let routeToSS = !addVisible;
+  if (addVisible) {
+    await pqPeoplePage.clickAdd().catch(() => {});
+    await page.waitForTimeout(800);
+    // Heuristic: membership-add form on qa-auto has either of these markers.
+    const isMembershipForm = await page.locator(
+      'h4:has-text("Add new Personnel"), label:has-text("Search by Username"), input[ng-model="model.searchUser"]',
+    ).first().isVisible({ timeout: 2_000 }).catch(() => false);
+    if (isMembershipForm) {
+      routeToSS = true;
+      // Close the membership dialog cleanly before navigating to SS.
+      await page.keyboard.press('Escape').catch(() => {});
+      await page.locator('button.close, [data-dismiss="modal"]').first()
+        .click({ timeout: 2_000 }).catch(() => {});
+      await page.waitForTimeout(500);
+    }
+  }
+  if (routeToSS) {
     const ssCreated = await createPersonViaSS(page, name);
     if (!ssCreated) {
       throw new Error(
-        'ensurePerson: PQ Add Personnel button missing AND SS Personnel create path failed — both Create-Person UIs unreachable',
+        'ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable',
       );
     }
     // Verify the new Person now shows up in PQ list.
@@ -263,14 +283,13 @@ export async function ensurePerson(
     if (!ssFound) {
       throw new Error(`ensurePerson: SS-created Person "${name}" did not appear in PQ list within 10 pages`);
     }
-    // Best-effort Job assignment via PQ detail page if jobName was given.
     let assignedViaSS = false;
     if (jobName) {
       assignedViaSS = await ensurePersonJobAssignment(pqPeoplePage, page, name, jobName);
     }
     return { created: true, assignedToJob: assignedViaSS };
   }
-  await pqPeoplePage.clickAdd();
+  // PQ Add opened a regular Create form — proceed with original flow.
   await pqPeoplePage.fillForm({ name });
 
   let assignedToJob = false;
@@ -556,21 +575,34 @@ export class PeopleFactory {
     const name = options.name ?? `E2E-Person-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 
     await this.pqPeoplePage.goto();
-    // qa-auto: PQ "Add" is membership-only; fall back to SS Personnel create.
+    // qa-auto: PQ Add may open a membership-only dialog. Detect & route to SS.
     const addVisible = await safeIsVisible(this.pqPeoplePage.addButton, 5_000);
-    if (!addVisible) {
+    let routeToSS = !addVisible;
+    if (addVisible) {
+      await this.pqPeoplePage.clickAdd().catch(() => {});
+      await this.page.waitForTimeout(800);
+      const isMembershipForm = await this.page.locator(
+        'h4:has-text("Add new Personnel"), label:has-text("Search by Username"), input[ng-model="model.searchUser"]',
+      ).first().isVisible({ timeout: 2_000 }).catch(() => false);
+      if (isMembershipForm) {
+        routeToSS = true;
+        await this.page.keyboard.press('Escape').catch(() => {});
+        await this.page.locator('button.close, [data-dismiss="modal"]').first()
+          .click({ timeout: 2_000 }).catch(() => {});
+        await this.page.waitForTimeout(500);
+      }
+    }
+    if (routeToSS) {
       const ssOk = await createPersonViaSS(this.page, name);
       if (!ssOk) {
         throw new Error(
-          `factory.person(): PQ Add missing and SS Personnel create failed for "${name}"`,
+          `factory.person(): PQ Add is membership-only AND SS Personnel create failed for "${name}"`,
         );
       }
-      // Best-effort Job assignment via PQ detail page if requested.
       if (options.jobName) {
         await ensurePersonJobAssignment(this.pqPeoplePage, this.page, name, options.jobName);
       }
     } else {
-      await this.pqPeoplePage.clickAdd();
       await this.pqPeoplePage.fillForm({ name });
 
       if (options.jobName) {
