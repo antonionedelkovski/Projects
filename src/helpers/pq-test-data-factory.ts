@@ -17,7 +17,7 @@ import { selectFromUiSelect } from '@helpers/ui-select';
  * Returns true on success, false if the dialog couldn't be opened or the
  * required fields couldn't be filled.
  */
-async function grantPQMembership(
+export async function grantPQMembership(
   page: Page,
   pqPeoplePage: PQPeoplePage,
   username: string,
@@ -82,7 +82,7 @@ async function grantPQMembership(
  * Used when PeopleQuest's "Add" button is missing on qa-auto (PQ's Add
  * is membership-only; the actual Create-Person UI lives in SS).
  */
-async function createPersonViaSS(page: Page, name: string): Promise<boolean> {
+export async function createPersonViaSS(page: Page, name: string): Promise<boolean> {
   const ssUsersPage = new SSUsersPage(page);
   await ssUsersPage.goto();
   const addBtn = page.locator('button.btn-success, button:has-text("Add"):not([disabled])').first();

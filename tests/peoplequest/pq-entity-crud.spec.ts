@@ -4,6 +4,7 @@ import { dismissWhatsNewModal, safeIsVisible, waitForAngular } from '@helpers/wa
 import { SEL } from '@helpers/selectors';
 import { cleanupEntities, type CleanupTask } from '@helpers/serial-cleanup';
 import { generateCrudTests, type CrudEntityConfig } from '@test-generators/generate-crud-tests';
+import { createPersonViaSS, grantPQMembership } from '@helpers/pq-test-data-factory';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -620,88 +621,52 @@ test.describe('@persist @regression PQ Persistent Entities', () => {
 
   // — Person + Training Record —
 
-  test('[14] Create a Person', async ({ ssUsersPage, pqPeoplePage }) => {
-    // On qa-auto the Create-Person UI lives in System Setup → All Personnel,
-    // not in PeopleQuest. PQ's "Add" is a membership-add dialog for existing
-    // users only. Use the working SS Personnel CRUD path. Retry once on
-    // qa-auto's transient page-closed flake mid-clickSave.
-    const firstName = personName;
-    const tryCreate = async (suffix: string): Promise<boolean> => {
-      const lastName = `LN-${Date.now()}${suffix}`;
-      const email = `e2e-pq-${Date.now()}${suffix}@e2e-test.local`;
-      const username = `e2e-pq-${Date.now()}${suffix}`;
-      try {
-        await ssUsersPage.goto();
-        await ssUsersPage.page.locator('button.btn-success, button:has-text("Add"):not([disabled])')
-          .first()
-          .click();
-        await ssUsersPage.page.waitForLoadState('domcontentloaded');
-        await waitForAngular(ssUsersPage.page);
-
-        await ssUsersPage.fillForm({
-          FirstName: firstName,
-          LastName: lastName,
-          Email: email,
-          name: firstName,
-          username,
-        });
-        await ssUsersPage.clickSave();
-        await ssUsersPage.page.waitForLoadState('networkidle').catch(() => {});
-        console.log(`[PQ→SS] Created Personnel user: "${firstName} ${lastName}" via SS path`);
-        return true;
-      } catch (err) {
-        const msg = String(err);
-        console.log(`[PQ→SS] Attempt failed: ${msg.slice(0, 120)}`);
-        return false;
-      }
-    };
-    let ok = await tryCreate('');
-    if (!ok) {
-      // Retry once with fresh page state (qa-auto page-closed transient).
+  test('[14] Create a Person', async ({ ssUsersPage, pqPeoplePage, page }) => {
+    // qa-auto Create-Person flow: (1) SS Personnel create makes the user
+    // record; (2) PQ "Add Personnel" membership-add dialog grants site
+    // membership so the user shows up in PQ list. Both steps required.
+    let ssOk = await createPersonViaSS(page, personName);
+    if (!ssOk) {
+      // Retry once on transient flakes.
       await ssUsersPage.page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
-      ok = await tryCreate('-r');
+      ssOk = await createPersonViaSS(page, personName);
     }
-    expect(ok, 'SS Personnel create should succeed after up to 2 attempts').toBe(true);
+    expect(ssOk, 'SS Personnel create should succeed').toBe(true);
 
-    // 1) Sanity-check the record landed in SS list (proven path via
-    //    ss-personnel-membership [09]). Search-narrow first since the SS
-    //    Personnel table can have 15+ pages on qa-auto.
+    // Verify in SS list (proven path).
     await ssUsersPage.goto();
-    await ssUsersPage.page.waitForLoadState('networkidle');
-    const ssSearch = ssUsersPage.page.locator(
+    const ssSearch = page.locator(
       'input[type="search"], input[ng-model*="search" i], input[placeholder*="search" i]',
     ).first();
     if (await ssSearch.isVisible({ timeout: 3_000 }).catch(() => false)) {
-      await ssSearch.fill(firstName);
+      await ssSearch.fill(personName);
       await ssSearch.press('Enter');
-      await ssUsersPage.page.waitForLoadState('networkidle').catch(() => {});
-      await waitForAngular(ssUsersPage.page);
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await waitForAngular(page);
     }
-    const inSS = await ssUsersPage.dataTable.containsTextAcrossPages(firstName, 5);
-    expect(inSS, `Person "${firstName}" should appear in SS Personnel list after SS create`).toBe(true);
-    personCreated = true;
-    console.log(`[SS] Verified Personnel user "${firstName}" persists in SS list`);
+    const inSS = await ssUsersPage.dataTable.containsTextAcrossPages(personName, 5);
+    expect(inSS, `Person "${personName}" should appear in SS Personnel list`).toBe(true);
+    console.log(`[SS] Verified Personnel user "${personName}" in SS list`);
 
-    // 2) Soft check PQ propagation — SS-created Personnel records SHOULD
-    //    appear in PQ People list, but qa-auto may need a longer page scan.
-    //    Search-narrow first.
+    // Grant PQ membership so user shows up in PQ list.
+    await grantPQMembership(page, pqPeoplePage, personName).catch(() => {});
+
+    // Verify in PQ list.
     await pqPeoplePage.goto();
-    const pqSearch = pqPeoplePage.page.locator(
+    const pqSearch = page.locator(
       'input[type="search"], input[ng-model*="search" i], input[placeholder*="search" i]',
     ).first();
     if (await pqSearch.isVisible({ timeout: 3_000 }).catch(() => false)) {
-      await pqSearch.fill(firstName);
+      await pqSearch.fill(personName);
       await pqSearch.press('Enter');
-      await pqPeoplePage.page.waitForLoadState('networkidle').catch(() => {});
-      await waitForAngular(pqPeoplePage.page);
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await waitForAngular(page);
     }
     await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
-    const foundInPQ = await pqPeoplePage.dataTable.containsTextAcrossPages(firstName, 10);
-    if (foundInPQ) {
-      console.log(`[PQ] Verified Person "${firstName}" appears in PeopleQuest list`);
-    } else {
-      console.log(`[PQ] WARNING: SS-created Person "${firstName}" not yet propagated to PQ list — may need site membership for visibility`);
-    }
+    const foundInPQ = await pqPeoplePage.dataTable.containsTextAcrossPages(personName, 10);
+    expect(foundInPQ, `Person "${personName}" should appear in PQ list after membership-add`).toBe(true);
+    personCreated = true;
+    console.log(`[PQ] Verified Person "${personName}" appears in PeopleQuest list`);
   });
 
   test('[15] Person detail page loads with correct data', async ({ pqPeoplePage }) => {
