@@ -21,6 +21,7 @@ parallel-*.log
 *-rerun.log
 rerun-*.log
 probe-*.log
+codegen-*.log
 report-data.json
 test-results.json
 debug-*.png
