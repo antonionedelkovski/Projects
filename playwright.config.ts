@@ -179,6 +179,15 @@ export default defineConfig({
         use: { ...devices['Desktop Chrome'], storageState: '.auth/admin.json' },
         dependencies: ['auth-setup-admin'],
       },
+      // Probe SS "New Membership user" form (auto-clicks button, captures fields)
+      {
+        name: 'probe-ss-new-membership-user',
+        testDir: './tests/setup',
+        testMatch: /probe-ss-new-membership-user\.setup\.ts/,
+        workers: 1,
+        use: { ...devices['Desktop Chrome'], storageState: '.auth/admin.json' },
+        dependencies: ['auth-setup-admin'],
+      },
     ] : []),
 
     // ─────────────────────────────────────────────
