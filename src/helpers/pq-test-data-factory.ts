@@ -684,6 +684,8 @@ export class PeopleFactory {
           `factory.person(): PQ Add is membership-only AND SS Personnel create failed for "${name}"`,
         );
       }
+      // Grant site membership so the user shows up in PQ list.
+      await grantPQMembership(this.page, this.pqPeoplePage, name).catch(() => {});
       if (options.jobName) {
         await ensurePersonJobAssignment(this.pqPeoplePage, this.page, name, options.jobName);
       }
