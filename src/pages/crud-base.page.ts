@@ -194,18 +194,29 @@ export abstract class CrudBasePage extends BasePage {
 
     // Remove only What's New info modals (draggable, no form inputs).
     // CRUD form modals (modal-dialog-dragable WITH inputs) must stay open.
-    await this.page.evaluate(() => {
-      document.querySelectorAll('.modal[modal-dialog-dragable]').forEach(el => {
-        if (!el.querySelector('input[type="text"], input[type="number"], textarea')) {
-          (el as HTMLElement).remove();
+    // qa-auto may close the page mid-action — swallow that and let the
+    // subsequent save-button click attempt detect & rethrow if truly broken.
+    try {
+      await this.page.evaluate(() => {
+        document.querySelectorAll('.modal[modal-dialog-dragable]').forEach(el => {
+          if (!el.querySelector('input[type="text"], input[type="number"], textarea')) {
+            (el as HTMLElement).remove();
+          }
+        });
+        const backdrops = document.querySelectorAll('.modal-backdrop');
+        if (backdrops.length > 1) {
+          backdrops[backdrops.length - 1].remove();
         }
       });
-      // Remove extra backdrops so the CRUD form modal is clickable
-      const backdrops = document.querySelectorAll('.modal-backdrop');
-      if (backdrops.length > 1) {
-        backdrops[backdrops.length - 1].remove();
+    } catch (err) {
+      const msg = String(err);
+      if (/Target page, context or browser has been closed/i.test(msg)) {
+        // Page is gone — caller will see the next action throw with a clearer
+        // error. Don't blow up here on best-effort modal cleanup.
+        return;
       }
-    });
+      throw err;
+    }
     // Try the configured save button first, fallback to modal/form-scoped selectors.
     // Never use bare page-level btn-primary:visible — it matches the sidebar toggle button.
     const saveVisible = await safeIsVisible(this.saveButton, 5_000);

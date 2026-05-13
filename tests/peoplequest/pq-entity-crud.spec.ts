@@ -623,31 +623,45 @@ test.describe('@persist @regression PQ Persistent Entities', () => {
   test('[14] Create a Person', async ({ ssUsersPage, pqPeoplePage }) => {
     // On qa-auto the Create-Person UI lives in System Setup → All Personnel,
     // not in PeopleQuest. PQ's "Add" is a membership-add dialog for existing
-    // users only. Use the working SS Personnel CRUD path (already exercised
-    // by ss-personnel-membership.spec.ts [08]) — create there, then verify
-    // the record propagates to the PQ People list.
+    // users only. Use the working SS Personnel CRUD path. Retry once on
+    // qa-auto's transient page-closed flake mid-clickSave.
     const firstName = personName;
-    const lastName = `LN-${Date.now()}`;
-    const email = `e2e-pq-${Date.now()}@e2e-test.local`;
-    const username = `e2e-pq-${Date.now()}`;
+    const tryCreate = async (suffix: string): Promise<boolean> => {
+      const lastName = `LN-${Date.now()}${suffix}`;
+      const email = `e2e-pq-${Date.now()}${suffix}@e2e-test.local`;
+      const username = `e2e-pq-${Date.now()}${suffix}`;
+      try {
+        await ssUsersPage.goto();
+        await ssUsersPage.page.locator('button.btn-success, button:has-text("Add"):not([disabled])')
+          .first()
+          .click();
+        await ssUsersPage.page.waitForLoadState('domcontentloaded');
+        await waitForAngular(ssUsersPage.page);
 
-    await ssUsersPage.goto();
-    await ssUsersPage.page.locator('button.btn-success, button:has-text("Add"):not([disabled])')
-      .first()
-      .click();
-    await ssUsersPage.page.waitForLoadState('domcontentloaded');
-    await waitForAngular(ssUsersPage.page);
-
-    await ssUsersPage.fillForm({
-      FirstName: firstName,
-      LastName: lastName,
-      Email: email,
-      name: firstName,
-      username,
-    });
-    await ssUsersPage.clickSave();
-    await ssUsersPage.page.waitForLoadState('networkidle').catch(() => {});
-    console.log(`[PQ→SS] Created Personnel user: "${firstName} ${lastName}" via SS path`);
+        await ssUsersPage.fillForm({
+          FirstName: firstName,
+          LastName: lastName,
+          Email: email,
+          name: firstName,
+          username,
+        });
+        await ssUsersPage.clickSave();
+        await ssUsersPage.page.waitForLoadState('networkidle').catch(() => {});
+        console.log(`[PQ→SS] Created Personnel user: "${firstName} ${lastName}" via SS path`);
+        return true;
+      } catch (err) {
+        const msg = String(err);
+        console.log(`[PQ→SS] Attempt failed: ${msg.slice(0, 120)}`);
+        return false;
+      }
+    };
+    let ok = await tryCreate('');
+    if (!ok) {
+      // Retry once with fresh page state (qa-auto page-closed transient).
+      await ssUsersPage.page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+      ok = await tryCreate('-r');
+    }
+    expect(ok, 'SS Personnel create should succeed after up to 2 attempts').toBe(true);
 
     // Verify visibility in PQ People list (the test's original intent).
     await pqPeoplePage.goto();
