@@ -83,11 +83,29 @@ export async function grantPQMembership(
  * is membership-only; the actual Create-Person UI lives in SS).
  */
 export async function createPersonViaSS(page: Page, name: string): Promise<boolean> {
+  // qa-auto SS All Personnel page has THREE Create-style buttons:
+  //   - "Add user from another site" (membership-add from another tenant)
+  //   - "New Office 365 user" (create new SSO user)
+  //   - "New Membership user" (create new password-based user — what we want)
+  // Pick "New Membership user" specifically, falling back to "New Office 365"
+  // and finally the generic btn-success first-match.
   const ssUsersPage = new SSUsersPage(page);
   await ssUsersPage.goto();
-  const addBtn = page.locator('button.btn-success, button:has-text("Add"):not([disabled])').first();
-  if (!await safeIsVisible(addBtn, 5_000)) return false;
-  await addBtn.click();
+
+  const candidates = [
+    page.locator('button:has-text("New Membership user")').first(),
+    page.locator('button:has-text("New Office 365 user")').first(),
+    page.locator('button.btn-success').first(),
+  ];
+  let clicked = false;
+  for (const btn of candidates) {
+    if (await safeIsVisible(btn, 3_000)) {
+      await btn.click().catch(() => {});
+      clicked = true;
+      break;
+    }
+  }
+  if (!clicked) return false;
   await page.waitForLoadState('domcontentloaded');
   await waitForAngular(page);
 
