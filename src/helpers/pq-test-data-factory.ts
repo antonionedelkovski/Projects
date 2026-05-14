@@ -83,43 +83,65 @@ export async function grantPQMembership(
  * is membership-only; the actual Create-Person UI lives in SS).
  */
 export async function createPersonViaSS(page: Page, name: string): Promise<boolean> {
-  // qa-auto SS All Personnel page has THREE Create-style buttons:
-  //   - "Add user from another site" (membership-add from another tenant)
-  //   - "New Office 365 user" (create new SSO user)
-  //   - "New Membership user" (create new password-based user — what we want)
-  // Pick "New Membership user" specifically, falling back to "New Office 365"
-  // and finally the generic btn-success first-match.
+  // qa-auto SS All Personnel page has THREE Create-style buttons. The
+  // "New Membership user" button opens a modal with these required
+  // fields (discovered via probe-ss-new-membership-user.setup.ts):
+  //   model.UserName  (User ID — text, required)
+  //   model.Password  (Password — required)
+  //   model.FirstName (First Name — required)
+  //   model.LastName  (Last Name — required)
+  //   model.FullName  (Full Name — required)
+  //   selStatus       (Status — select, required)
+  // Submit button is "Submit" (btn-primary).
   const ssUsersPage = new SSUsersPage(page);
   await ssUsersPage.goto();
 
-  const candidates = [
-    page.locator('button:has-text("New Membership user")').first(),
-    page.locator('button:has-text("New Office 365 user")').first(),
-    page.locator('button.btn-success').first(),
-  ];
-  let clicked = false;
-  for (const btn of candidates) {
-    if (await safeIsVisible(btn, 3_000)) {
-      await btn.click().catch(() => {});
-      clicked = true;
-      break;
-    }
+  const newMembershipBtn = page.locator('button:has-text("New Membership user")').first();
+  if (!await safeIsVisible(newMembershipBtn, 8_000)) {
+    // Last-resort fallback to the next New-* button if "New Membership" gone.
+    const fb = page.locator('button:has-text("New Office 365 user")').first();
+    if (!await safeIsVisible(fb, 3_000)) return false;
+    await fb.click().catch(() => {});
+  } else {
+    await newMembershipBtn.click().catch(() => {});
   }
-  if (!clicked) return false;
   await page.waitForLoadState('domcontentloaded');
   await waitForAngular(page);
 
+  // Wait for the create-user modal to render.
+  const modal = page.locator('.modal.in, .modal.show').first();
+  if (!await safeIsVisible(modal, 8_000)) return false;
+
   const ts = Date.now();
+  const userId = `${name.toLowerCase()}-${ts}`;
+  const password = 'E2eTest123!';
+  const fullName = `${name} LN-${ts}`;
+
   try {
-    await ssUsersPage.fillForm({
-      FirstName: name,
-      LastName: `LN-${ts}`,
-      Email: `${name.toLowerCase()}-${ts}@e2e-test.local`,
-      name,
-      username: `${name.toLowerCase()}-${ts}`,
-    });
-    await ssUsersPage.clickSave();
+    // Required fields — fill by ng-model selector for resilience.
+    await modal.locator('input[ng-model="model.UserName"]').first().fill(userId);
+    await modal.locator('input[ng-model="model.Password"]').first().fill(password);
+    await modal.locator('input[ng-model="model.FirstName"]').first().fill(name);
+    await modal.locator('input[ng-model="model.LastName"]').first().fill(`LN-${ts}`);
+    await modal.locator('input[ng-model="model.FullName"]').first().fill(fullName);
+    // Email is optional but useful for identifying the test user.
+    await modal.locator('input[ng-model="model.Email"]').first()
+      .fill(`${name.toLowerCase()}-${ts}@e2e-test.local`).catch(() => {});
+    // Status select — pick "Active".
+    const statusSel = modal.locator('select[name="selStatus"]').first();
+    if (await statusSel.isVisible({ timeout: 2_000 }).catch(() => false)) {
+      const activeOpt = statusSel.locator('option:has-text("Active")').first();
+      const val = await activeOpt.getAttribute('value').catch(() => null);
+      if (val) await statusSel.selectOption(val);
+      else await statusSel.selectOption({ index: 1 });
+    }
+
+    // Submit.
+    const submitBtn = modal.locator('button.btn-primary:has-text("Submit")').first();
+    if (!await safeIsVisible(submitBtn, 3_000)) return false;
+    await submitBtn.click();
     await page.waitForLoadState('networkidle').catch(() => {});
+    // Modal should close on success.
     return true;
   } catch {
     return false;
