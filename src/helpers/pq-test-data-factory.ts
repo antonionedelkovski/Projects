@@ -136,43 +136,65 @@ export async function createPersonViaSS(page: Page, name: string): Promise<boole
       else await statusSel.selectOption({ index: 1 });
     }
 
-    // Iterate ui-selects that still show "Select..." placeholder text.
-    // The qa-auto New Membership user modal uses a non-standard ui-select
-    // class structure — detect empty single-selects by visible "Select..."
-    // text inside the container. Track attempts to avoid re-clicking the
-    // same container if the choices dropdown didn't open.
-    const attempted = new Set<number>();
+    // qa-auto modal uses non-standard ui-select structure. The visible
+    // toggle is a <div> with aria-label "Select box activate" (cursor:
+    // pointer). Find all elements with text "Select..." that are
+    // clickable, click each one in turn, and pick first option from
+    // whatever dropdown appears.
+    const attemptedSelectorIds = new Set<string>();
     for (let i = 0; i < 12; i++) {
-      const opened = await page.evaluate((alreadyDone: number[]) => {
+      const targetData = await page.evaluate((doneIds: string[]) => {
         const modalEl = document.querySelector('.modal.in, .modal.show');
-        if (!modalEl) return -1;
-        const containers = Array.from(modalEl.querySelectorAll('.ui-select-container, .ui-select'));
-        for (let idx = 0; idx < containers.length; idx++) {
-          if (alreadyDone.includes(idx)) continue;
-          const c = containers[idx] as HTMLElement;
-          if (!c.offsetParent) continue;
-          if (c.classList.contains('ui-select-multiple')) continue;
-          const showsSelect = Array.from(c.querySelectorAll('*')).some((el) => {
-            if (!(el as HTMLElement).offsetParent) return false;
-            const t = (el.textContent ?? '').trim();
-            return /^Select\.{1,3}$/.test(t);
-          });
-          if (!showsSelect) continue;
-          const toggle = c.querySelector(
-            'span.ui-select-toggle, .ui-select-match, span.btn.form-control, [role="button"], button',
-          ) ?? c;
-          (toggle as HTMLElement).click();
-          return idx;
+        if (!modalEl) return null;
+        const allEls = Array.from(modalEl.querySelectorAll('*'));
+        for (const el of allEls) {
+          const e = el as HTMLElement;
+          if (!e.offsetParent) continue;
+          // Read ONLY this element's own text (not descendants).
+          const ownText = Array.from(el.childNodes)
+            .filter(n => n.nodeType === Node.TEXT_NODE)
+            .map(n => (n.textContent ?? '').trim())
+            .join('');
+          if (!/^Select\.{1,3}$/.test(ownText)) continue;
+          // Find the nearest clickable ancestor (cursor:pointer or button).
+          let target: HTMLElement = e;
+          let walker: HTMLElement | null = e;
+          for (let depth = 0; depth < 5 && walker; depth++) {
+            const style = window.getComputedStyle(walker);
+            if (style.cursor === 'pointer' || walker.tagName === 'BUTTON') {
+              target = walker;
+              break;
+            }
+            walker = walker.parentElement;
+          }
+          // Build a stable id from outer HTML hash to dedupe.
+          const id = (target.outerHTML ?? '').slice(0, 200);
+          if (doneIds.includes(id)) continue;
+          target.scrollIntoView({ block: 'center' });
+          target.click();
+          return { id };
         }
-        return -1;
-      }, [...attempted]);
-      if (opened < 0) break;
-      attempted.add(opened);
+        return null;
+      }, [...attemptedSelectorIds]);
+      if (!targetData) break;
+      attemptedSelectorIds.add(targetData.id);
       await page.waitForTimeout(500);
-      const choice = page.locator('.ui-select-choices-row:visible').first();
-      if (await safeIsVisible(choice, 2_500)) {
-        await choice.click().catch(() => {});
-      } else {
+      // Try multiple choice locators.
+      let picked = false;
+      for (const sel of [
+        '.ui-select-choices-row:visible',
+        '[role="option"]:visible',
+        '.dropdown-menu li:visible',
+        '[role="listbox"] [role="option"]:visible',
+      ]) {
+        const choice = page.locator(sel).first();
+        if (await safeIsVisible(choice, 1_500)) {
+          await choice.click().catch(() => {});
+          picked = true;
+          break;
+        }
+      }
+      if (!picked) {
         await page.keyboard.press('Escape').catch(() => {});
       }
       await page.waitForTimeout(300);
