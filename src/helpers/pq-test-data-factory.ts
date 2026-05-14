@@ -136,38 +136,44 @@ export async function createPersonViaSS(page: Page, name: string): Promise<boole
       else await statusSel.selectOption({ index: 1 });
     }
 
-    // Iterate ALL empty ui-selects in the modal (those with visible
-    // placeholder) and fill each with first option. Covers Primary
-    // facility + Department + Citizenship + Permission profile etc.
-    // Limit iterations to 10 to avoid runaway.
-    for (let i = 0; i < 10; i++) {
-      const opened = await page.evaluate(() => {
+    // Iterate ui-selects that still show "Select..." placeholder text.
+    // The qa-auto New Membership user modal uses a non-standard ui-select
+    // class structure — detect empty single-selects by visible "Select..."
+    // text inside the container. Track attempts to avoid re-clicking the
+    // same container if the choices dropdown didn't open.
+    const attempted = new Set<number>();
+    for (let i = 0; i < 12; i++) {
+      const opened = await page.evaluate((alreadyDone: number[]) => {
         const modalEl = document.querySelector('.modal.in, .modal.show');
-        if (!modalEl) return false;
-        for (const container of Array.from(modalEl.querySelectorAll('.ui-select-container'))) {
-          if (!(container as HTMLElement).offsetParent) continue;
-          if (container.classList.contains('ui-select-multiple')) continue;
-          const ph = container.querySelector('.ui-select-placeholder');
-          if (!ph || !(ph as HTMLElement).offsetParent) continue;
-          // Empty single-select. Click toggle.
-          const toggle = container.querySelector(
-            'span.ui-select-toggle, .ui-select-match, span.btn.form-control',
-          );
-          if (toggle) {
-            (toggle as HTMLElement).click();
-            return true;
-          }
+        if (!modalEl) return -1;
+        const containers = Array.from(modalEl.querySelectorAll('.ui-select-container, .ui-select'));
+        for (let idx = 0; idx < containers.length; idx++) {
+          if (alreadyDone.includes(idx)) continue;
+          const c = containers[idx] as HTMLElement;
+          if (!c.offsetParent) continue;
+          if (c.classList.contains('ui-select-multiple')) continue;
+          const showsSelect = Array.from(c.querySelectorAll('*')).some((el) => {
+            if (!(el as HTMLElement).offsetParent) return false;
+            const t = (el.textContent ?? '').trim();
+            return /^Select\.{1,3}$/.test(t);
+          });
+          if (!showsSelect) continue;
+          const toggle = c.querySelector(
+            'span.ui-select-toggle, .ui-select-match, span.btn.form-control, [role="button"], button',
+          ) ?? c;
+          (toggle as HTMLElement).click();
+          return idx;
         }
-        return false;
-      });
-      if (!opened) break;
-      await page.waitForTimeout(400);
+        return -1;
+      }, [...attempted]);
+      if (opened < 0) break;
+      attempted.add(opened);
+      await page.waitForTimeout(500);
       const choice = page.locator('.ui-select-choices-row:visible').first();
       if (await safeIsVisible(choice, 2_500)) {
         await choice.click().catch(() => {});
       } else {
         await page.keyboard.press('Escape').catch(() => {});
-        break;
       }
       await page.waitForTimeout(300);
     }
