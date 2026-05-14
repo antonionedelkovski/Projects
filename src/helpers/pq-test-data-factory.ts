@@ -136,25 +136,51 @@ export async function createPersonViaSS(page: Page, name: string): Promise<boole
       else await statusSel.selectOption({ index: 1 });
     }
 
-    // Primary facility — marked with * in the modal even though probe didn't
-    // detect ngRequired. ui-select first-option pick.
-    for (const labelText of ['Primary facility', 'Citizenship', 'Department', 'Permission profile']) {
-      const picker = modal.locator(`label:has-text("${labelText}")`).first()
-        .locator('xpath=ancestor::div[contains(@class,"row") or contains(@class,"col") or contains(@class,"form-group")][1]')
-        .locator('.ui-select-container').first();
-      if (!await safeIsVisible(picker, 1_500)) continue;
-      // Skip if already filled (no placeholder visible).
-      const placeholder = picker.locator('.ui-select-placeholder');
-      if (!await safeIsVisible(placeholder, 500)) continue;
-      await picker.click().catch(() => {});
-      await page.waitForTimeout(400);
+    // Primary facility + Department are marked with * required on the
+    // live modal even though probe didn't detect ngRequired. The form
+    // uses <div> elements for labels (not <label>), so locate by text
+    // node then find the next ui-select-container sibling.
+    for (const labelText of ['Primary facility', 'Department', 'Citizenship', 'Permission profile']) {
+      const pickerOpened = await page.evaluate((label: string) => {
+        const modalEl = document.querySelector('.modal.in, .modal.show');
+        if (!modalEl) return false;
+        // Find an element whose own text contains the label.
+        for (const el of modalEl.querySelectorAll('div, span, generic, label')) {
+          const ownText = Array.from(el.childNodes)
+            .filter(n => n.nodeType === Node.TEXT_NODE)
+            .map(n => (n.textContent ?? '').trim())
+            .join(' ');
+          if (!new RegExp(`^${label}\\b`, 'i').test(ownText)) continue;
+          // Walk up to find a row/form-group container, then find the ui-select.
+          let parent: Element | null = el.parentElement;
+          while (parent && parent !== modalEl) {
+            const uiSel = parent.querySelector('.ui-select-container');
+            if (uiSel && (uiSel as HTMLElement).offsetParent) {
+              const placeholder = uiSel.querySelector('.ui-select-placeholder');
+              if (!placeholder || !(placeholder as HTMLElement).offsetParent) {
+                return true; // already filled
+              }
+              const toggle = uiSel.querySelector('span.ui-select-toggle, .ui-select-match, .btn');
+              if (toggle) {
+                (toggle as HTMLElement).click();
+                return true;
+              }
+            }
+            parent = parent.parentElement;
+          }
+        }
+        return false;
+      }, labelText);
+      if (!pickerOpened) continue;
+      await page.waitForTimeout(500);
+      // Click first valid choice.
       const choice = page.locator('.ui-select-choices-row:visible').first();
       if (await safeIsVisible(choice, 2_000)) {
         await choice.click().catch(() => {});
       } else {
         await page.keyboard.press('Escape').catch(() => {});
       }
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(300);
     }
 
     // Submit.
