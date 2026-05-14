@@ -136,13 +136,35 @@ export async function createPersonViaSS(page: Page, name: string): Promise<boole
       else await statusSel.selectOption({ index: 1 });
     }
 
+    // Primary facility — marked with * in the modal even though probe didn't
+    // detect ngRequired. ui-select first-option pick.
+    for (const labelText of ['Primary facility', 'Citizenship', 'Department', 'Permission profile']) {
+      const picker = modal.locator(`label:has-text("${labelText}")`).first()
+        .locator('xpath=ancestor::div[contains(@class,"row") or contains(@class,"col") or contains(@class,"form-group")][1]')
+        .locator('.ui-select-container').first();
+      if (!await safeIsVisible(picker, 1_500)) continue;
+      // Skip if already filled (no placeholder visible).
+      const placeholder = picker.locator('.ui-select-placeholder');
+      if (!await safeIsVisible(placeholder, 500)) continue;
+      await picker.click().catch(() => {});
+      await page.waitForTimeout(400);
+      const choice = page.locator('.ui-select-choices-row:visible').first();
+      if (await safeIsVisible(choice, 2_000)) {
+        await choice.click().catch(() => {});
+      } else {
+        await page.keyboard.press('Escape').catch(() => {});
+      }
+      await page.waitForTimeout(200);
+    }
+
     // Submit.
     const submitBtn = modal.locator('button.btn-primary:has-text("Submit")').first();
     if (!await safeIsVisible(submitBtn, 3_000)) return false;
     await submitBtn.click();
-    await page.waitForLoadState('networkidle').catch(() => {});
-    // Modal should close on success.
-    return true;
+    await page.waitForTimeout(3_000);
+    // Success indicator: modal closes within 10s.
+    const closed = await modal.waitFor({ state: 'hidden', timeout: 10_000 }).then(() => true).catch(() => false);
+    return closed;
   } catch {
     return false;
   }
