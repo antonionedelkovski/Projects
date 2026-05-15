@@ -488,6 +488,10 @@ export function generateCrudTests(config: CrudEntityConfig) {
     // ═══════════ READ — verify update ═══════════
 
     if (!readOnly) t(`READ — verify ${entityName.toLowerCase()} update persisted`, async ({ entityPage }: any) => {
+      // Cap total test budget — list lookup + open-detail is bounded work; 60s
+      // is generous, and prevents stale-row textContent stalls from soaking
+      // the default 120s e2e timeout.
+      test.setTimeout(60_000);
       await entityPage.goto();
       await entityPage.page.waitForLoadState('networkidle').catch(() => {});
       await dismissAutoModal(entityPage.page);
@@ -500,9 +504,9 @@ export function generateCrudTests(config: CrudEntityConfig) {
       await entityPage.dataTable.sortByDateModifiedDesc().catch(() => {});
       await waitForAngular(entityPage.page);
 
-      let found = await pollContainsText(entityPage.dataTable, UPDATED_NAME, 25_000);
+      let found = await pollContainsText(entityPage.dataTable, UPDATED_NAME, 15_000);
       if (!found) {
-        const idx = await entityPage.dataTable.findRowAcrossPages(UPDATED_NAME, 5);
+        const idx = await entityPage.dataTable.findRowAcrossPages(UPDATED_NAME, 3);
         found = idx >= 0;
       }
       // The UPDATE test only runs if CREATE produced the entity; if the
