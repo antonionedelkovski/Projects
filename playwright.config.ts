@@ -29,7 +29,9 @@ export default defineConfig({
   workers: process.env.CI ? '50%' : Number(process.env.PLAYWRIGHT_WORKERS ?? 4),
 
   reporter: [
-    ['list'],
+    // No `list` reporter: it emits Unicode glyphs (› ✓ ✘) that mojibake when
+    // stdout is redirected to a file and read with Windows PowerShell's
+    // Get-Content (ANSI default). TestLogReporter covers verbose output in ASCII.
     ['./src/reporters/test-log-reporter.ts'],
     ['html', { open: 'never' }],
     ...(process.env.FULL_REPORT ? [
@@ -197,7 +199,10 @@ export default defineConfig({
       name: 'ensure-data',
       testDir: './tests/setup',
       testMatch: /ensure-test-data\.setup\.ts/,
-      workers: 1,
+      // 7 module checks are independent (DQ/PQ-Jobs/Courses/People/AQ/PPAP/PPR).
+      // Each opens its own browser context — safe to parallelize.
+      workers: 3,
+      fullyParallel: true,
       use: CHROME_WITH_AUTH,
       dependencies: ['auth-setup'],
     },

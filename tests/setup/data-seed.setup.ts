@@ -391,12 +391,19 @@ setup('seed workflow data via browser', async ({ page, browser }) => {
           missing.push(plan);
           continue;
         }
-        if (plan.target === 'Archived') continue; // off-dashboard, trust cache
-        const table =
-          plan.target === 'Draft' ? dashboard.draftDataTable :
-          plan.target === 'Approvals' ? dashboard.approvalsDataTable :
-          dashboard.issuedDataTable;
-        const found = await table.containsText(plan.title).catch(() => false);
+        // Verify against the table where the doc actually lives (cached.status),
+        // NOT where we wanted it (plan.target). Workflow fallbacks (B→Issued,
+        // E→Issued) are recorded in the cache and stay that way — re-seeding
+        // wouldn't change the outcome on this env, so don't.
+        if (cachedDoc.status === 'Archived') continue; // off-dashboard, trust cache
+        let table;
+        if (cachedDoc.status === 'Draft') table = dashboard.draftDataTable;
+        else if (cachedDoc.status === 'Approvals') table = dashboard.approvalsDataTable;
+        else if (cachedDoc.status === 'Issued') table = dashboard.issuedDataTable;
+        else { missing.push(plan); continue; }
+        // Use across-pages: qa-auto accumulates E2E-* docs (globalTeardown 404s
+        // on listDocuments and can't cleanup), pushing seed docs to page 2+.
+        const found = await table.containsTextAcrossPages(plan.title, 5).catch(() => false);
         if (!found) missing.push(plan);
       }
       if (missing.length === 0) {

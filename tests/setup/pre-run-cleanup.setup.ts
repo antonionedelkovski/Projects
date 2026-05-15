@@ -68,7 +68,7 @@ setup('clean leftover E2E entities from previous runs', async ({ page }) => {
       }
 
       // Count E2E-* rows
-      const e2eRows = table.locator('tbody tr').filter({ hasText: /E2E-/ });
+      const e2eRows = table.locator('tbody tr').filter({ hasText: /E2E-(?!SEED-)/ });
       const e2eCount = await e2eRows.count();
       console.log(`[pre-cleanup] PQ ${pqPage.name}: found ${e2eCount} E2E-* rows`);
 
@@ -77,7 +77,7 @@ setup('clean leftover E2E entities from previous runs', async ({ page }) => {
       // Delete E2E rows — PQ tables may have inline Delete action
       let deleted = 0;
       for (let attempt = 0; attempt < Math.min(e2eCount, 15) && hasTimeBudget(); attempt++) {
-        const currentRows = table.locator('tbody tr').filter({ hasText: /E2E-/ });
+        const currentRows = table.locator('tbody tr').filter({ hasText: /E2E-(?!SEED-)/ });
         const count = await currentRows.count();
         if (count === 0) break;
 
@@ -144,7 +144,7 @@ setup('clean leftover E2E entities from previous runs', async ({ page }) => {
           await waitForAngular(page);
 
           const table = page.locator(SEL.ssDataTable).first();
-          const e2eRows = table.locator('tbody tr').filter({ hasText: /E2E-/ });
+          const e2eRows = table.locator('tbody tr').filter({ hasText: /E2E-(?!SEED-)/ });
           const e2eCount = await e2eRows.count();
           console.log(`[pre-cleanup] SS ${ssPageName}: found ${e2eCount} E2E-* rows`);
 
@@ -164,7 +164,7 @@ setup('clean leftover E2E entities from previous runs', async ({ page }) => {
 
           let deleted = 0;
           for (let attempt = 0; attempt < Math.min(e2eCount, 20) && hasTimeBudget(); attempt++) {
-            const currentRows = table.locator('tbody tr').filter({ hasText: /E2E-/ });
+            const currentRows = table.locator('tbody tr').filter({ hasText: /E2E-(?!SEED-)/ });
             const count = await currentRows.count();
             if (count === 0) break;
 
@@ -217,14 +217,14 @@ setup('clean leftover E2E entities from previous runs', async ({ page }) => {
 
         // AQ uses regular <table> elements (not ng-table)
         const table = page.locator('table').first();
-        const e2eRows = table.locator('tbody tr').filter({ hasText: /E2E-/ });
+        const e2eRows = table.locator('tbody tr').filter({ hasText: /E2E-(?!SEED-)/ });
         const e2eCount = await e2eRows.count();
         console.log(`[pre-cleanup] AQ All Audits: found ${e2eCount} E2E-* rows`);
 
         if (e2eCount > 0) {
           let deleted = 0;
           for (let attempt = 0; attempt < Math.min(e2eCount, 10) && hasTimeBudget(); attempt++) {
-            const currentRows = table.locator('tbody tr').filter({ hasText: /E2E-/ });
+            const currentRows = table.locator('tbody tr').filter({ hasText: /E2E-(?!SEED-)/ });
             const count = await currentRows.count();
             if (count === 0) break;
 
@@ -276,14 +276,14 @@ setup('clean leftover E2E entities from previous runs', async ({ page }) => {
         await page.waitForLoadState('networkidle').catch(() => {});
 
         const table = page.locator('table').first();
-        const e2eRows = table.locator('tbody tr').filter({ hasText: /E2E-/ });
+        const e2eRows = table.locator('tbody tr').filter({ hasText: /E2E-(?!SEED-)/ });
         const e2eCount = await e2eRows.count();
         console.log(`[pre-cleanup] PPAP Dashboard: found ${e2eCount} E2E-* rows`);
 
         if (e2eCount > 0) {
           let deleted = 0;
           for (let attempt = 0; attempt < Math.min(e2eCount, 10) && hasTimeBudget(); attempt++) {
-            const currentRows = table.locator('tbody tr').filter({ hasText: /E2E-/ });
+            const currentRows = table.locator('tbody tr').filter({ hasText: /E2E-(?!SEED-)/ });
             const count = await currentRows.count();
             if (count === 0) break;
 

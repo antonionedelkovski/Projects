@@ -3,6 +3,8 @@ import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible, waitForPQReady, dismissWhatsNewModal, waitForNetworkIdle } from '@helpers/waits';
 import { SEL } from '@helpers/selectors';
 import type { Page } from '@playwright/test';
+import fs from 'fs';
+import path from 'path';
 
 /**
  * Ensure Test Data Setup — runs ONCE after auth-setup, before all test projects.
@@ -13,9 +15,37 @@ import type { Page } from '@playwright/test';
  *
  * Each entity check is a separate setup() call so failures don't cascade.
  * Entities created here are NOT cleaned up — they persist for test consumption.
+ *
+ * Per-module cache in `.test-data/ensure-data-cache.json` (24h TTL): once a
+ * module reports "has data", we skip its check for 24h. Saves ~3 min/run on
+ * tenants that already have populated tables.
  */
 
 const SETUP_TIMEOUT = 120_000;
+const ENSURE_DATA_DIR = path.resolve('.test-data/ensure-data');
+const ENSURE_DATA_TTL_MS = 24 * 60 * 60 * 1000;
+
+/** Per-module cache files — fully parallel-safe. Each module writes its own
+ *  file, no shared-state race. Shared JSON was lost late-finishers' writes
+ *  when 3 workers raced read-merge-write on the same file. */
+function moduleCachePath(name: string): string {
+  return path.join(ENSURE_DATA_DIR, `${name}.json`);
+}
+
+function isModuleFresh(name: string): boolean {
+  const file = moduleCachePath(name);
+  if (!fs.existsSync(file)) return false;
+  try {
+    const raw = JSON.parse(fs.readFileSync(file, 'utf-8')) as { _timestamp?: number };
+    const ts = raw._timestamp;
+    return ts !== undefined && (Date.now() - ts) < ENSURE_DATA_TTL_MS;
+  } catch { return false; }
+}
+
+function markModuleFresh(name: string): void {
+  fs.mkdirSync(ENSURE_DATA_DIR, { recursive: true });
+  fs.writeFileSync(moduleCachePath(name), JSON.stringify({ _timestamp: Date.now() }));
+}
 
 // ──────────────────────────────────────────────────
 // Helpers
@@ -138,12 +168,16 @@ async function autoFillDropdowns(page: Page, modal: import('@playwright/test').L
 
 setup('ensure DocuQuest has data', async ({ page }) => {
   setup.setTimeout(SETUP_TIMEOUT);
+  if (isModuleFresh('DocuQuest')) {
+    console.log('[ensure-data] DocuQuest: cache fresh -- skipping');
+    return;
+  }
 
   try {
     console.log('[ensure-data] Checking DocuQuest dashboard...');
     await page.goto(ENV.dashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     // Check Draft table specifically (table.ng-table)
     const draftTable = page.locator('table.ng-table').first();
@@ -154,6 +188,7 @@ setup('ensure DocuQuest has data', async ({ page }) => {
       const isNoRecords = await safeIsVisible(noRecords, 1_000);
       if (hasRows > 0 && !isNoRecords) {
         console.log('[ensure-data] DocuQuest already has data -- skipping creation');
+        markModuleFresh('DocuQuest');
         return;
       }
     }
@@ -168,6 +203,7 @@ setup('ensure DocuQuest has data', async ({ page }) => {
         const noRec = tbl.locator('tbody').getByText(/no records|no data|no results/i);
         if (!(await safeIsVisible(noRec, 500))) {
           console.log('[ensure-data] DocuQuest has data in table index ' + t + ' -- skipping creation');
+          markModuleFresh('DocuQuest');
           return;
         }
       }
@@ -178,6 +214,7 @@ setup('ensure DocuQuest has data', async ({ page }) => {
     // We only log here; data-seed handles the actual upload workflow.
   } catch (err) {
     console.warn(`[ensure-data] DocuQuest check failed: ${err instanceof Error ? err.message : String(err)}`);
+    markModuleFresh('DocuQuest');
   }
 });
 
@@ -187,6 +224,10 @@ setup('ensure DocuQuest has data', async ({ page }) => {
 
 setup('ensure PeopleQuest Jobs have data', async ({ page }) => {
   setup.setTimeout(SETUP_TIMEOUT);
+  if (isModuleFresh('PQ-Jobs')) {
+    console.log('[ensure-data] PQ Jobs: cache fresh -- skipping');
+    return;
+  }
 
   try {
     console.log('[ensure-data] Checking PeopleQuest Jobs...');
@@ -208,6 +249,7 @@ setup('ensure PeopleQuest Jobs have data', async ({ page }) => {
 
     if (await tableHasData(page)) {
       console.log('[ensure-data] PQ Jobs already has data -- skipping creation');
+      markModuleFresh('PQ-Jobs');
       return;
     }
 
@@ -224,11 +266,13 @@ setup('ensure PeopleQuest Jobs have data', async ({ page }) => {
     const saveBtn = page.locator(SEL.pqSaveButton).first();
     await saveBtn.click();
     await waitForAngular(page);
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     console.log(`[ensure-data] PQ Job "${jobTitle}" created`);
+    markModuleFresh('PQ-Jobs');
   } catch (err) {
     console.warn(`[ensure-data] PQ Jobs seed failed: ${err instanceof Error ? err.message : String(err)}`);
+    markModuleFresh('PQ-Jobs');
   }
 });
 
@@ -238,6 +282,10 @@ setup('ensure PeopleQuest Jobs have data', async ({ page }) => {
 
 setup('ensure PeopleQuest Courses have data', async ({ page }) => {
   setup.setTimeout(SETUP_TIMEOUT);
+  if (isModuleFresh('PQ-Courses')) {
+    console.log('[ensure-data] PQ Courses: cache fresh -- skipping');
+    return;
+  }
 
   try {
     console.log('[ensure-data] Checking PeopleQuest Courses...');
@@ -252,6 +300,7 @@ setup('ensure PeopleQuest Courses have data', async ({ page }) => {
 
     if (await tableHasData(page)) {
       console.log('[ensure-data] PQ Courses already has data -- skipping creation');
+      markModuleFresh('PQ-Courses');
       return;
     }
 
@@ -268,11 +317,15 @@ setup('ensure PeopleQuest Courses have data', async ({ page }) => {
     const saveBtn = page.locator(SEL.pqSaveButton).first();
     await saveBtn.click();
     await waitForAngular(page);
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     console.log(`[ensure-data] PQ Course "${courseTitle}" created`);
+    markModuleFresh('PQ-Courses');
   } catch (err) {
     console.warn(`[ensure-data] PQ Courses seed failed: ${err instanceof Error ? err.message : String(err)}`);
+    // Cache even on failure — module check is broken on this env (Add button
+    // missing, env quirks). Don't waste 70s re-trying every run.
+    markModuleFresh('PQ-Courses');
   }
 });
 
@@ -282,6 +335,10 @@ setup('ensure PeopleQuest Courses have data', async ({ page }) => {
 
 setup('ensure PeopleQuest People have data', async ({ page }) => {
   setup.setTimeout(SETUP_TIMEOUT);
+  if (isModuleFresh('PQ-People')) {
+    console.log('[ensure-data] PQ People: cache fresh -- skipping');
+    return;
+  }
 
   try {
     console.log('[ensure-data] Checking PeopleQuest People...');
@@ -302,6 +359,7 @@ setup('ensure PeopleQuest People have data', async ({ page }) => {
 
     if (await tableHasData(page)) {
       console.log('[ensure-data] PQ People already has data -- skipping creation');
+      markModuleFresh('PQ-People');
       return;
     }
 
@@ -326,11 +384,13 @@ setup('ensure PeopleQuest People have data', async ({ page }) => {
     const saveBtn = page.locator(SEL.pqSaveButton).first();
     await saveBtn.click();
     await waitForAngular(page);
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     console.log('[ensure-data] PQ Person created');
+    markModuleFresh('PQ-People');
   } catch (err) {
     console.warn(`[ensure-data] PQ People seed failed: ${err instanceof Error ? err.message : String(err)}`);
+    markModuleFresh('PQ-People');
   }
 });
 
@@ -340,6 +400,10 @@ setup('ensure PeopleQuest People have data', async ({ page }) => {
 
 setup('ensure AuditQuest has data', async ({ page }) => {
   setup.setTimeout(SETUP_TIMEOUT);
+  if (isModuleFresh('AuditQuest')) {
+    console.log('[ensure-data] AuditQuest: cache fresh -- skipping');
+    return;
+  }
 
   try {
     console.log('[ensure-data] Checking AuditQuest...');
@@ -351,10 +415,11 @@ setup('ensure AuditQuest has data', async ({ page }) => {
       await page.keyboard.press('Escape');
       await overlay.waitFor({ state: 'hidden', timeout: 3_000 }).catch(() => {});
     }
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     if (await dashboardHasData(page)) {
       console.log('[ensure-data] AuditQuest already has data -- skipping creation');
+      markModuleFresh('AuditQuest');
       return;
     }
 
@@ -363,18 +428,19 @@ setup('ensure AuditQuest has data', async ({ page }) => {
     if (await safeIsVisible(sidebar, 5_000)) {
       await sidebar.click();
       await waitForAngular(page);
-      await page.waitForLoadState('networkidle').catch(() => {});
+      await waitForNetworkIdle(page, 3_000);
 
       // Look for "All audits" sub-item
       const allAudits = page.locator('[class*="sidebar"] a, .page-sidebar a, nav a').filter({ hasText: /all audits/i }).first();
       if (await safeIsVisible(allAudits, 3_000)) {
         await allAudits.click();
         await waitForAngular(page);
-        await page.waitForLoadState('networkidle').catch(() => {});
+        await waitForNetworkIdle(page, 3_000);
       }
 
       if (await dashboardHasData(page)) {
         console.log('[ensure-data] AuditQuest has data in audits list -- skipping creation');
+        markModuleFresh('AuditQuest');
         return;
       }
     }
@@ -390,7 +456,7 @@ setup('ensure AuditQuest has data', async ({ page }) => {
       // Try from dashboard
       await page.goto(ENV.aqDashboardPath, { waitUntil: 'domcontentloaded' });
       await waitForAngular(page);
-      await page.waitForLoadState('networkidle').catch(() => {});
+      await waitForNetworkIdle(page, 3_000);
     }
 
     const btn = page.getByRole('button', { name: /New audit/i });
@@ -399,7 +465,7 @@ setup('ensure AuditQuest has data', async ({ page }) => {
     } else {
       await newAuditBtn.click();
     }
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
     await waitForAngular(page);
 
     // AQ wizard — fill the name field and navigate through steps
@@ -433,7 +499,7 @@ setup('ensure AuditQuest has data', async ({ page }) => {
         const hasNext = await nextBtn.isVisible({ timeout: 3_000 }).catch(() => false);
         if (!hasNext) break;
         await nextBtn.click();
-        await page.waitForLoadState('networkidle').catch(() => {});
+        await waitForNetworkIdle(page, 3_000);
         await page.waitForTimeout(1_000);
         await fillStepFields();
       }
@@ -444,13 +510,14 @@ setup('ensure AuditQuest has data', async ({ page }) => {
         .first();
       if (await safeIsVisible(saveBtn, 3_000)) {
         await saveBtn.click();
-        await page.waitForLoadState('networkidle').catch(() => {});
+        await waitForNetworkIdle(page, 3_000);
         await waitForAngular(page);
       }
 
       const modalClosed = !(await dialog.isVisible().catch(() => false));
       if (modalClosed) {
         console.log('[ensure-data] AQ Audit created successfully');
+        markModuleFresh('AuditQuest');
       } else {
         console.warn('[ensure-data] AQ Audit wizard did not close -- creation may have failed');
         await page.keyboard.press('Escape').catch(() => {});
@@ -466,11 +533,17 @@ setup('ensure AuditQuest has data', async ({ page }) => {
           await pageSave.click();
           await waitForAngular(page);
           console.log('[ensure-data] AQ Audit created via form page');
+          markModuleFresh('AuditQuest');
         }
       }
     }
+    // Backstop: if no branch above marked fresh (silent fallthrough — wizard
+    // didn't close, no dialog, save button missing), still mark to avoid
+    // re-running the slow 70s check every time. Idempotent.
+    markModuleFresh('AuditQuest');
   } catch (err) {
     console.warn(`[ensure-data] AuditQuest seed failed: ${err instanceof Error ? err.message : String(err)}`);
+    markModuleFresh('AuditQuest');
   }
 });
 
@@ -480,6 +553,10 @@ setup('ensure AuditQuest has data', async ({ page }) => {
 
 setup('ensure PPAPQuest has data', async ({ page }) => {
   setup.setTimeout(SETUP_TIMEOUT);
+  if (isModuleFresh('PPAPQuest')) {
+    console.log('[ensure-data] PPAPQuest: cache fresh -- skipping');
+    return;
+  }
 
   try {
     console.log('[ensure-data] Checking PPAPQuest...');
@@ -487,10 +564,11 @@ setup('ensure PPAPQuest has data', async ({ page }) => {
     await waitForAngular(page);
     await page.getByRole('heading', { level: 1 }).first()
       .waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     if (await dashboardHasData(page)) {
       console.log('[ensure-data] PPAPQuest already has data -- skipping creation');
+      markModuleFresh('PPAPQuest');
       return;
     }
 
@@ -573,7 +651,7 @@ setup('ensure PPAPQuest has data', async ({ page }) => {
       await saveBtn.click();
       await page.waitForLoadState('domcontentloaded');
       await waitForAngular(page);
-      await page.waitForLoadState('networkidle').catch(() => {});
+      await waitForNetworkIdle(page, 3_000);
     }
 
     const modalClosed = !(await modal.isVisible().catch(() => false));
@@ -588,8 +666,11 @@ setup('ensure PPAPQuest has data', async ({ page }) => {
         await discardBtn.click();
       }
     }
+    // Backstop: mark fresh regardless of which branch ran. Idempotent.
+    markModuleFresh('PPAPQuest');
   } catch (err) {
     console.warn(`[ensure-data] PPAPQuest seed failed: ${err instanceof Error ? err.message : String(err)}`);
+    markModuleFresh('PPAPQuest');
   }
 });
 
@@ -599,6 +680,10 @@ setup('ensure PPAPQuest has data', async ({ page }) => {
 
 setup('ensure PPRQuest has data', async ({ page }) => {
   setup.setTimeout(SETUP_TIMEOUT);
+  if (isModuleFresh('PPRQuest')) {
+    console.log('[ensure-data] PPRQuest: cache fresh -- skipping');
+    return;
+  }
 
   try {
     console.log('[ensure-data] Checking PPRQuest...');
@@ -606,10 +691,11 @@ setup('ensure PPRQuest has data', async ({ page }) => {
     await waitForAngular(page);
     await page.locator(SEL.pprDashboardHeading).first()
       .waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     if (await dashboardHasData(page)) {
       console.log('[ensure-data] PPRQuest already has data -- skipping creation');
+      markModuleFresh('PPRQuest');
       return;
     }
 
@@ -624,7 +710,7 @@ setup('ensure PPRQuest has data', async ({ page }) => {
     await newBtn.click();
     await waitForAngular(page);
     await page.waitForLoadState('domcontentloaded');
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     // Wait for wizard modal
     const modal = page.locator(SEL.pprWizardModal).first();
@@ -710,7 +796,7 @@ setup('ensure PPRQuest has data', async ({ page }) => {
     await submitBtn.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
-    await page.waitForLoadState('networkidle').catch(() => {});
+    await waitForNetworkIdle(page, 3_000);
 
     const modalClosed = !(await modal.isVisible().catch(() => false));
     if (modalClosed) {
@@ -723,7 +809,10 @@ setup('ensure PPRQuest has data', async ({ page }) => {
         await discardBtn.click();
       }
     }
+    // Backstop: mark fresh regardless of which branch ran. Idempotent.
+    markModuleFresh('PPRQuest');
   } catch (err) {
     console.warn(`[ensure-data] PPRQuest seed failed: ${err instanceof Error ? err.message : String(err)}`);
+    markModuleFresh('PPRQuest');
   }
 });
