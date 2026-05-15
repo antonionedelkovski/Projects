@@ -31,7 +31,7 @@ async function globalTeardown() {
 
     if (!Array.isArray(documents)) {
       console.warn(
-        `[global-teardown] listDocuments did not return an array — got: ${JSON.stringify(documents).substring(0, 200)}`,
+        `[global-teardown] listDocuments did not return an array -- got: ${JSON.stringify(documents).substring(0, 200)}`,
       );
       return;
     }
@@ -54,13 +54,16 @@ async function globalTeardown() {
       return undefined;
     };
 
+    // Whitelist E2E-SEED-* — those are stable-titled fixtures owned by
+    // data-seed.setup.ts. Wiping them every run forces a 15-min re-seed.
+    // Leave them so the seed cache (.test-data/seeded.json) survives runs.
     const e2eDocs = documents.filter((d) => {
       const t = titleOf(d as Record<string, unknown>);
-      return t !== undefined && t.startsWith('E2E-');
+      return t !== undefined && t.startsWith('E2E-') && !t.startsWith('E2E-SEED-');
     });
 
     console.log(
-      `[global-teardown] listDocuments returned ${documents.length} docs; ${e2eDocs.length} match E2E-* prefix.`,
+      `[global-teardown] listDocuments returned ${documents.length} docs; ${e2eDocs.length} match E2E-* (excluding E2E-SEED-*).`,
     );
 
     if (e2eDocs.length === 0) return;
