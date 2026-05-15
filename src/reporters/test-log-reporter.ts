@@ -5,20 +5,24 @@ import type {
   Suite,
   TestCase,
   TestResult,
+  TestStep,
 } from '@playwright/test/reporter';
 import * as fs from 'fs';
 import * as path from 'path';
 
 /**
- * TestLogReporter — verbose per-test start/end logging.
+ * TestLogReporter -- verbose per-test start/end + step logging.
  *
  * Emits, for every test:
- *   ▶ START   [project] describe › title
- *   ✓ PASS    [project] describe › title (3.4s)
- *   ✘ FAIL    [project] describe › title (3.4s) — <first error line>
- *   ⊘ SKIP    [project] describe › title (reason)
+ *   > START   [project] describe > title
+ *     . STEP   <step name>
+ *     . DONE   <step name> (1.2s)
+ *   OK PASS   [project] describe > title (3.4s)
+ *   X  FAIL   [project] describe > title (3.4s) -- <first error line>
+ *   -  SKIP   [project] describe > title (reason)
  *
  * Writes the same lines to `results/test-log.txt` (truncated per run).
+ * Tail live with:  Get-Content results/test-log.txt -Wait
  */
 class TestLogReporter implements Reporter {
   private logFile = path.resolve(process.cwd(), 'results', 'test-log.txt');
@@ -30,12 +34,26 @@ class TestLogReporter implements Reporter {
     this.logStream = fs.createWriteStream(this.logFile, { flags: 'w' });
 
     const total = suite.allTests().length;
-    const header = `=== Test run started ${new Date().toISOString()} — ${total} tests ===`;
+    const header = `=== Test run started ${new Date().toISOString()} -- ${total} tests ===`;
     this.write(header);
   }
 
   onTestBegin(test: TestCase, _result: TestResult): void {
-    this.write(`▶ START   ${this.label(test)}`);
+    this.write(`>  START   ${this.label(test)}`);
+  }
+
+  onStepBegin(_test: TestCase, _result: TestResult, step: TestStep): void {
+    // Only log user-authored test.step() calls; skip internal expect/fixture/pw:api noise.
+    if (step.category !== 'test.step') return;
+    this.write(`   .  STEP   ${step.title}`);
+  }
+
+  onStepEnd(_test: TestCase, _result: TestResult, step: TestStep): void {
+    if (step.category !== 'test.step') return;
+    const dur = `${(step.duration / 1000).toFixed(1)}s`;
+    const err = step.error ? ` -- ${stripAnsi(step.error.message ?? '').split('\n')[0].slice(0, 160)}` : '';
+    const marker = step.error ? 'X' : '.';
+    this.write(`   ${marker}  DONE   ${step.title} (${dur})${err}`);
   }
 
   onTestEnd(test: TestCase, result: TestResult): void {
@@ -43,26 +61,26 @@ class TestLogReporter implements Reporter {
     const label = this.label(test);
 
     if (result.status === 'passed') {
-      this.write(`✓ PASS    ${label} (${dur})`);
+      this.write(`OK PASS    ${label} (${dur})`);
       return;
     }
     if (result.status === 'skipped') {
       const reason = test.annotations.find((a) => a.type === 'skip')?.description ?? '';
-      this.write(`⊘ SKIP    ${label}${reason ? ` (${reason})` : ''}`);
+      this.write(`-  SKIP    ${label}${reason ? ` (${reason})` : ''}`);
       return;
     }
     if (result.status === 'timedOut') {
-      this.write(`✘ TIMEOUT ${label} (${dur})`);
+      this.write(`X  TIMEOUT ${label} (${dur})`);
       return;
     }
     if (result.status === 'interrupted') {
-      this.write(`✘ INTERRUPTED ${label} (${dur})`);
+      this.write(`X  INTERRUPTED ${label} (${dur})`);
       return;
     }
     // failed
-    const firstErrLine = (result.error?.message ?? 'unknown error').split('\n')[0].slice(0, 200);
+    const firstErrLine = stripAnsi(result.error?.message ?? 'unknown error').split('\n')[0].slice(0, 200);
     const retryNote = result.retry > 0 ? ` [retry ${result.retry}]` : '';
-    this.write(`✘ FAIL    ${label}${retryNote} (${dur}) — ${firstErrLine}`);
+    this.write(`X  FAIL    ${label}${retryNote} (${dur}) -- ${firstErrLine}`);
   }
 
   onEnd(result: FullResult): Promise<void> | void {
@@ -70,20 +88,55 @@ class TestLogReporter implements Reporter {
     this.logStream?.end();
   }
 
-  /** Build "[project] describe › title" from a TestCase. */
+  /** Build "[project] describe > title" from a TestCase. */
   private label(test: TestCase): string {
     // titlePath = [<root>, <project>, <file>, ...<describe blocks>, <title>]
     const path = test.titlePath();
     const project = path[1] || '';
-    const describePlusTitle = path.slice(3).filter(Boolean).join(' › ');
+    const describePlusTitle = path.slice(3).filter(Boolean).join(' > ');
     const projectLabel = project ? `[${project}] ` : '';
     return `${projectLabel}${describePlusTitle}`;
   }
 
   private write(line: string): void {
-    console.log(line);
-    this.logStream?.write(line + '\n');
+    const clean = toAscii(line);
+    console.log(clean);
+    this.logStream?.write(clean + '\n');
   }
+}
+
+/** Strip ANSI color/style escape sequences so logs are readable in plain tail/cat. */
+function stripAnsi(s: string): string {
+  // eslint-disable-next-line no-control-regex
+  return s.replace(/\x1B\[[0-9;]*m/g, '');
+}
+
+// Map common typographic glyphs (em dash, smart quotes, etc.) that appear in
+// test titles/messages to ASCII equivalents, then drop any other non-ASCII
+// codepoint. Windows PowerShell 5.1 Get-Content defaults to ANSI decoding, so
+// UTF-8 multi-byte sequences in the log render as mojibake without this.
+const ASCII_MAP: Record<number, string> = {
+  0x00a0: ' ',   // non-breaking space
+  0x2013: '-',   // en dash
+  0x2014: '--',  // em dash
+  0x2018: "'",   // left single quote
+  0x2019: "'",   // right single quote (apostrophe)
+  0x201c: '"',   // left double quote
+  0x201d: '"',   // right double quote
+  0x2026: '...', // ellipsis
+  0x2022: '*',   // bullet
+  0x203a: '>',   // right single angle quote
+  0x2039: '<',   // left single angle quote
+};
+function toAscii(s: string): string {
+  let out = '';
+  for (const ch of s) {
+    const cp = ch.codePointAt(0) ?? 0;
+    if (cp < 0x80) out += ch;
+    else if (ASCII_MAP[cp] !== undefined) out += ASCII_MAP[cp];
+    else out += '?';
+  }
+  return out;
 }
 
 export default TestLogReporter;

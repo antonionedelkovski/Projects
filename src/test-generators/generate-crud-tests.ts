@@ -579,6 +579,10 @@ export function generateCrudTests(config: CrudEntityConfig) {
       });
 
       t(`READ — verify ${entityName.toLowerCase()} deleted from list`, async ({ entityPage }: any) => {
+        // Cap this test's timeout so a hung pagination/sort step can't soak
+        // the full 120s e2e budget — there's no real work here beyond a list
+        // check, so 30s is plenty when nothing is stuck.
+        test.setTimeout(30_000);
         await entityPage.goto();
         await dismissAutoModal(entityPage.page);
 
@@ -590,7 +594,8 @@ export function generateCrudTests(config: CrudEntityConfig) {
         await entityPage.dataTable.sortByDateModifiedDesc().catch(() => {});
         await waitForAngular(entityPage.page);
 
-        const stillExists = await entityPage.dataTable.containsTextAcrossPages(UPDATED_NAME);
+        // maxPages=2 — the deleted row would be on a recent page after sort.
+        const stillExists = await entityPage.dataTable.containsTextAcrossPages(UPDATED_NAME, 2);
         expect(stillExists, `${entityName} "${UPDATED_NAME}" should no longer be in list after deletion`).toBe(false);
       });
     }

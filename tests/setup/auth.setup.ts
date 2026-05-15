@@ -76,6 +76,10 @@ async function waitForPortalRedirect(page: import('@playwright/test').Page) {
  * Global auth setup — runs ONCE before any browser project.
  */
 setup('authenticate via OIDC login', async ({ page }) => {
+  // Per-test timeout bumped to 180s so two retries each up to ~70s actually fit.
+  // The default global 60s timeout was killing the first retry before the
+  // second could start, producing back-to-back "TIMEOUT 65s" failures.
+  setup.setTimeout(180_000);
   // Retry the entire auth flow up to 2 times — OIDC redirects are inherently flaky
   // (network timeouts, stale cookies, identity provider intermittent errors).
   const MAX_RETRIES = 2;

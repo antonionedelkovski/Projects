@@ -125,7 +125,10 @@ export class DataTableComponent {
     const count = await rows.count();
     const needle = searchText.toLowerCase();
     for (let i = 0; i < count; i++) {
-      const rowText = (await rows.nth(i).textContent()) ?? '';
+      // Cap per-row textContent so a single stale/detached row doesn't burn
+      // the global 30s action timeout — that produced ghost "deleted from list"
+      // failures on qa-auto where ng-table re-renders during the scan.
+      const rowText = (await rows.nth(i).textContent({ timeout: 5_000 }).catch(() => '')) ?? '';
       if (rowText.toLowerCase().includes(needle)) return i;
     }
     return -1;

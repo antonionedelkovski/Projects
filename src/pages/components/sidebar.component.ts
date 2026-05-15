@@ -31,9 +31,10 @@ export class SidebarComponent {
     const count = await links.count();
     const needle = linkText.toLowerCase().trim();
 
-    // First pass: exact match on normalized textContent
+    // First pass: exact match on normalized textContent. Per-link timeout
+    // capped so a stale/detached link can't soak the global 30s action budget.
     for (let i = 0; i < count; i++) {
-      const raw = (await links.nth(i).textContent()) ?? '';
+      const raw = (await links.nth(i).textContent({ timeout: 3_000 }).catch(() => '')) ?? '';
       const text = raw.replace(/\s+/g, ' ').trim().toLowerCase();
       if (text === needle) {
         await links.nth(i).click();
