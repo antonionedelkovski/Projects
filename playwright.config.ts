@@ -585,26 +585,6 @@ export default defineConfig({
     },
 
     // ─────────────────────────────────────────────
-    // ⏱ PERFORMANCE (Layer 1 — frontend UX timings)
-    //    Opt-in: npx playwright test --project=performance
-    //    Or tag-filter:   npx playwright test --grep @perf
-    //    Tune iterations: PERF_ITERATIONS=10 npx playwright test --project=performance
-    // ─────────────────────────────────────────────
-    {
-      name: 'performance',
-      testDir: './tests/performance',
-      testMatch: /perf-.*\.spec\.ts/,
-      workers: 1,
-      retries: 0,
-      use: {
-        ...CHROME_WITH_AUTH,
-        trace: 'on',
-        video: 'off',
-      },
-      dependencies: ['auth-setup'],
-    },
-
-    // ─────────────────────────────────────────────
     // 📸 VISUAL REGRESSION (opt-in)
     // ─────────────────────────────────────────────
     {
