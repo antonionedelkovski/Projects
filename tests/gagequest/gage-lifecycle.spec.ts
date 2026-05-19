@@ -4,6 +4,7 @@ import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
 import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
+import { autoFillRequiredFieldsDetailed } from '@helpers/auto-fill-form';
 
 /**
  * GageQuest Full Lifecycle — create equipment, verify dashboard, navigate sidebar, tabs, cleanup.
@@ -118,6 +119,19 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
     if (await safeIsVisible(textarea, 2_000)) {
       await textarea.fill('E2E automated test equipment for GageQuest lifecycle');
       await waitForAngular(page);
+    }
+
+    // Auto-fill any additional required fields the env demands.
+    const fillResult = await test.step('Auto-fill remaining required fields', async () => {
+      return autoFillRequiredFieldsDetailed(page, undefined, {
+        overrides: { Name: equipmentName, Title: equipmentName, 'Equipment name': equipmentName },
+      });
+    });
+    console.log(`[gage-lifecycle] Auto-fill detected=${fillResult.detected.length} filled=${fillResult.filled.length} skipped=${fillResult.skipped.length}`);
+    console.log(`[gage-lifecycle] Detected: ${fillResult.detected.join(' | ')}`);
+    console.log(`[gage-lifecycle] Filled:   ${fillResult.filled.join(' | ')}`);
+    if (fillResult.skipped.length > 0) {
+      console.log(`[gage-lifecycle] Skipped:  ${fillResult.skipped.join(' | ')}`);
     }
 
     // Submit the form

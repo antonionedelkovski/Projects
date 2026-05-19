@@ -3,6 +3,7 @@ import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { findSidebarLink, tryNavigateToSidebar } from '@helpers/sidebar-nav';
+import { autoFillRequiredFieldsDetailed } from '@helpers/auto-fill-form';
 
 /**
  * EHSQuest Full Incident Lifecycle — business logic E2E tests.
@@ -143,6 +144,19 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
           await waitForAngular(page);
         }
       }
+    }
+
+    // Auto-fill any additional required fields the env demands.
+    const fillResult = await test.step('Auto-fill remaining required fields', async () => {
+      return autoFillRequiredFieldsDetailed(page, formScope, {
+        overrides: { Title: incidentTitle, Name: incidentTitle, 'Incident title': incidentTitle },
+      });
+    });
+    console.log(`[ehs-lifecycle] Auto-fill detected=${fillResult.detected.length} filled=${fillResult.filled.length} skipped=${fillResult.skipped.length}`);
+    console.log(`[ehs-lifecycle] Detected: ${fillResult.detected.join(' | ')}`);
+    console.log(`[ehs-lifecycle] Filled:   ${fillResult.filled.join(' | ')}`);
+    if (fillResult.skipped.length > 0) {
+      console.log(`[ehs-lifecycle] Skipped:  ${fillResult.skipped.join(' | ')}`);
     }
 
     // Submit

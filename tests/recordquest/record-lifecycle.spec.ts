@@ -4,6 +4,7 @@ import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
 import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
+import { autoFillRequiredFieldsDetailed } from '@helpers/auto-fill-form';
 
 /**
  * RecordQuest Full Lifecycle — create record, verify dashboard, navigate sidebar, tabs, cleanup.
@@ -106,6 +107,19 @@ test.describe('@critical @e2e RecordQuest — Full Lifecycle', () => {
           await body.fill('E2E automated test record for RecordQuest lifecycle');
         }
       }
+    }
+
+    // Auto-fill any additional required fields the env demands beyond what we explicitly set above.
+    const fillResult = await test.step('Auto-fill remaining required fields', async () => {
+      return autoFillRequiredFieldsDetailed(page, undefined, {
+        overrides: { Title: recordTitle, 'Record title': recordTitle, Name: recordTitle },
+      });
+    });
+    console.log(`[record-lifecycle] Auto-fill detected=${fillResult.detected.length} filled=${fillResult.filled.length} skipped=${fillResult.skipped.length}`);
+    console.log(`[record-lifecycle] Detected fields: ${fillResult.detected.join(' | ')}`);
+    console.log(`[record-lifecycle] Filled: ${fillResult.filled.join(' | ')}`);
+    if (fillResult.skipped.length > 0) {
+      console.log(`[record-lifecycle] Skipped (could not fill): ${fillResult.skipped.join(' | ')}`);
     }
 
     // Submit the form

@@ -3,6 +3,7 @@ import { TIMEOUTS } from '@config/timeouts';
 import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { tryNavigateToSidebar } from '@helpers/sidebar-nav';
+import { autoFillRequiredFields } from '@helpers/auto-fill-form';
 
 /**
  * SurveyQuest Lifecycle — serial navigation, survey CRUD, and sidebar verification.
@@ -86,14 +87,11 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
     await page.waitForTimeout(500);
 
     // Look for survey creation button
-    const newBtn = page.locator(
-      'button:has-text("New Survey"), a:has-text("New Survey"), '
-      + 'button:has-text("New survey"), a:has-text("New survey"), '
-      + 'button:has-text("Create"), a:has-text("Create"), '
-      + 'button:has-text("New"), a:has-text("New"), '
-      + 'button:has-text("Add"), a:has-text("Add"), '
-      + '[class*="btn-new"], [class*="btn-add"]',
-    ).first();
+    const newBtn = page
+      .locator('button, a, [class*="btn-new"], [class*="btn-add"]')
+      .filter({ hasText: /^(new survey|add survey|create survey|create|new|add)$/i })
+      .filter({ hasNotText: /what'?s/i })
+      .first();
     const hasNewBtn = await safeIsVisible(newBtn, 10_000);
 
     if (hasNewBtn) {
@@ -128,13 +126,11 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 
-    const newBtn = page.locator(
-      'button:has-text("New Survey"), a:has-text("New Survey"), '
-      + 'button:has-text("New survey"), a:has-text("New survey"), '
-      + 'button:has-text("Create"), a:has-text("Create"), '
-      + 'button:has-text("New"), a:has-text("New"), '
-      + 'button:has-text("Add"), a:has-text("Add")',
-    ).first();
+    const newBtn = page
+      .locator('button, a')
+      .filter({ hasText: /^(new survey|add survey|create survey|create|new|add)$/i })
+      .filter({ hasNotText: /what'?s/i })
+      .first();
     const hasNewBtn = await safeIsVisible(newBtn, 10_000);
     test.skip(!hasNewBtn, 'Create button not available — cannot test form opening');
 
@@ -175,13 +171,11 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
     await page.waitForTimeout(500);
 
     // Open create form
-    const newBtn = page.locator(
-      'button:has-text("New Survey"), a:has-text("New Survey"), '
-      + 'button:has-text("New survey"), a:has-text("New survey"), '
-      + 'button:has-text("Create"), a:has-text("Create"), '
-      + 'button:has-text("New"), a:has-text("New"), '
-      + 'button:has-text("Add"), a:has-text("Add")',
-    ).first();
+    const newBtn = page
+      .locator('button, a')
+      .filter({ hasText: /^(new survey|add survey|create survey|create|new|add)$/i })
+      .filter({ hasNotText: /what'?s/i })
+      .first();
     const hasNewBtn = await safeIsVisible(newBtn, 10_000);
     test.skip(!hasNewBtn, 'Create button not found — cannot fill form');
 
@@ -222,18 +216,14 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
     console.log(`[survey-lifecycle] Filling survey with title: ${surveyTitle}`);
 
-    // Fill any required dropdowns
-    const selects = page.locator('.modal.in select, .modal.show select, form select');
-    const selectCount = await selects.count();
-    for (let i = 0; i < selectCount; i++) {
-      const sel = selects.nth(i);
-      if (await safeIsVisible(sel, 1_000)) {
-        const options = sel.locator('option:not([value=""]):not([disabled])');
-        if (await options.count() > 0) {
-          await sel.selectOption({ index: 1 }).catch(() => {});
-        }
-      }
-    }
+    // Auto-fill any additional required fields the env demands beyond title.
+    // Targets the "Form did not close — env requires fields not specified in test" failure mode.
+    const extraFilled = await test.step('Auto-fill remaining required fields', async () => {
+      return autoFillRequiredFields(page, undefined, {
+        overrides: { Title: surveyTitle, Name: surveyTitle },
+      });
+    });
+    console.log(`[survey-lifecycle] Auto-filled ${extraFilled} additional required fields`);
 
     // Click Save / Submit
     const saveBtn = page.locator(
