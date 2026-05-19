@@ -3,6 +3,16 @@
 Playwright E2E tests for the IntellaQuest portal (DocuQuest, PeopleQuest, System Setup, AuditQuest, PPAPQuest).
 AngularJS frontend with .NET backend. QA environment at `https://qa-auto.intellaquest.com` (active as of 2026-04-30; `portalqa.isoquestonline.com` is decommissioned for testing).
 
+## Project rules (read these for any test work)
+
+Before writing or refactoring tests, consult `.claude/rules/`:
+- `.claude/rules/authoring.md` — writing new specs (MUST / NEVER / ALWAYS)
+- `.claude/rules/refactoring.md` — editing existing specs
+- `.claude/rules/anti-patterns.md` — canonical blocklist (`/audit-spec` uses this)
+- `.claude/rules/architecture.md` — fixtures, POM, path aliases, project deps
+
+Slash commands: `/new-spec`, `/audit-spec`, `/triage`. Skills: `e2e-author`, `e2e-refactor` auto-activate.
+
 ## Commands
 
 ```bash
