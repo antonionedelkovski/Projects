@@ -1,0 +1,25 @@
+=== Test run started 2026-05-15T13:42:27.588Z -- 12 tests ===
+>  START   [auth-setup] authenticate via OIDC login
+OK PASS    [auth-setup] authenticate via OIDC login (11.7s)
+>  START   [auth-setup-admin] authenticate admin via OIDC login
+>  START   [ensure-data] ensure DocuQuest has data
+>  START   [ensure-data] ensure PeopleQuest Jobs have data
+>  START   [ensure-data] ensure PeopleQuest Courses have data
+OK PASS    [auth-setup-admin] authenticate admin via OIDC login (0.7s)
+OK PASS    [ensure-data] ensure DocuQuest has data (3.5s)
+>  START   [ensure-data] ensure PeopleQuest People have data
+OK PASS    [ensure-data] ensure PeopleQuest Jobs have data (13.7s)
+>  START   [ensure-data] ensure AuditQuest has data
+OK PASS    [ensure-data] ensure PeopleQuest People have data (13.2s)
+>  START   [ensure-data] ensure PPAPQuest has data
+OK PASS    [ensure-data] ensure PPAPQuest has data (2.4s)
+>  START   [ensure-data] ensure PPRQuest has data
+OK PASS    [ensure-data] ensure PPRQuest has data (2.8s)
+OK PASS    [ensure-data] ensure PeopleQuest Courses have data (68.7s)
+OK PASS    [ensure-data] ensure AuditQuest has data (72.1s)
+>  START   [ensure-test-profile] ensure "Test" document profile exists
+X  FAIL    [ensure-test-profile] ensure "Test" document profile exists (70.2s) -- Error: [ensure-test-profile] Could not navigate to profiles list: TimeoutError: page.goto: Timeout 60000ms exceeded.
+>  START   [ensure-test-profile] ensure "Test" document profile exists
+X  FAIL    [ensure-test-profile] ensure "Test" document profile exists [retry 1] (65.3s) -- Error: [ensure-test-profile] Could not navigate to profiles list: TimeoutError: page.goto: Timeout 60000ms exceeded.
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+=== Test run finished status=failed ===

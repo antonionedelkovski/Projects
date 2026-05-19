@@ -1,0 +1,848 @@
+=== Test run started 2026-05-15T14:45:48.580Z -- 605 tests ===
+>  START   [auth-setup] authenticate via OIDC login
+OK PASS    [auth-setup] authenticate via OIDC login (8.3s)
+>  START   [auth-setup-admin] authenticate admin via OIDC login
+>  START   [ensure-data] ensure DocuQuest has data
+>  START   [ensure-data] ensure PeopleQuest Jobs have data
+>  START   [ensure-data] ensure PeopleQuest Courses have data
+OK PASS    [ensure-data] ensure PeopleQuest Courses have data (0.6s)
+>  START   [ensure-data] ensure PeopleQuest People have data
+OK PASS    [ensure-data] ensure DocuQuest has data (0.6s)
+>  START   [ensure-data] ensure AuditQuest has data
+OK PASS    [ensure-data] ensure PeopleQuest Jobs have data (0.7s)
+>  START   [ensure-data] ensure PPAPQuest has data
+OK PASS    [auth-setup-admin] authenticate admin via OIDC login (0.7s)
+OK PASS    [ensure-data] ensure PeopleQuest People have data (0.4s)
+>  START   [ensure-data] ensure PPRQuest has data
+OK PASS    [ensure-data] ensure AuditQuest has data (0.4s)
+OK PASS    [ensure-data] ensure PPAPQuest has data (0.4s)
+OK PASS    [ensure-data] ensure PPRQuest has data (0.5s)
+>  START   [ensure-test-profile] ensure "Test" document profile exists
+OK PASS    [ensure-test-profile] ensure "Test" document profile exists (6.4s)
+>  START   [approval-setup] configure approval workflow on Test document profile
+OK PASS    [approval-setup] configure approval workflow on Test document profile (7.0s)
+>  START   [data-seed] seed workflow data via browser
+OK PASS    [data-seed] seed workflow data via browser (0.2s)
+>  START   [docuquest] @critical @smoke Authentication -- User Login > [01] Unauthenticated user is redirected to the login page with correct OIDC URL
+>  START   [peoplequest] @smoke PeopleQuest -- Navigation Smoke > [01] back navigation returns to PeopleQuest
+OK PASS    [docuquest] @critical @smoke Authentication -- User Login > [01] Unauthenticated user is redirected to the login page with correct OIDC URL (2.1s)
+>  START   [docuquest] @critical @smoke Authentication -- User Login > [02] Valid credentials log the user in and produce correct dashboard state
+OK PASS    [docuquest] @critical @smoke Authentication -- User Login > [02] Valid credentials log the user in and produce correct dashboard state (5.8s)
+>  START   [docuquest] @critical @smoke Authentication -- User Login > [03] Invalid credentials show a specific error message on the login page
+OK PASS    [peoplequest] @smoke PeopleQuest -- Navigation Smoke > [01] back navigation returns to PeopleQuest (10.5s)
+>  START   [peoplequest] @smoke PeopleQuest -- Tables Smoke > [02] Jobs table has data rows
+OK PASS    [docuquest] @critical @smoke Authentication -- User Login > [03] Invalid credentials show a specific error message on the login page (2.6s)
+>  START   [docuquest] @critical @smoke Authentication -- User Login > [04] Forgot password link navigates to the account recovery page
+OK PASS    [docuquest] @critical @smoke Authentication -- User Login > [04] Forgot password link navigates to the account recovery page (2.9s)
+>  START   [docuquest] @regression Auth Session -- Persistence & Logout > [05] Back button after logout does not show sensitive dashboard data
+OK PASS    [peoplequest] @smoke PeopleQuest -- Tables Smoke > [02] Jobs table has data rows (11.8s)
+>  START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [03] Capture dashboard baseline state
+OK PASS    [docuquest] @regression Auth Session -- Persistence & Logout > [05] Back button after logout does not show sensitive dashboard data (11.1s)
+>  START   [docuquest] @critical @regression Authentication -- User Logout > [06] Logging out redirects the user to the login page with correct auth URL
+OK PASS    [docuquest] @critical @regression Authentication -- User Logout > [06] Logging out redirects the user to the login page with correct auth URL (4.1s)
+>  START   [docuquest] @critical @regression Authentication -- User Logout > [07] Accessing the dashboard after logout requires re-authentication
+OK PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [03] Capture dashboard baseline state (8.6s)
+>  START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [04] Create a Job entity
+OK PASS    [docuquest] @critical @regression Authentication -- User Logout > [07] Accessing the dashboard after logout requires re-authentication (14.1s)
+>  START   [docuquest] @resilience @regression Session Resilience > [08] Clearing cookies mid-session redirects to login
+OK PASS    [docuquest] @resilience @regression Session Resilience > [08] Clearing cookies mid-session redirects to login (12.7s)
+>  START   [docuquest] @resilience @regression Session Resilience > [09] Unauthenticated API requests are rejected
+OK PASS    [docuquest] @resilience @regression Session Resilience > [09] Unauthenticated API requests are rejected (7.3s)
+>  START   [docuquest] @resilience @regression Session Resilience > [10] Page refresh preserves authenticated session
+OK PASS    [docuquest] @resilience @regression Session Resilience > [10] Page refresh preserves authenticated session (3.7s)
+>  START   [docuquest] @e2e Document Control Center Verification > [01] upload document with all metadata fields
+OK PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [04] Create a Job entity (73.0s)
+>  START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [05] Create a Course entity
+OK PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [05] Create a Course entity (34.3s)
+>  START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [06] Create a Person entity
+-  SKIP    [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [06] Create a Person entity (Add Personnel button not visible on All Personnel Profiles -- current user lacks create permission on qa-auto)
+>  START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification > [07] Dashboard still loads after entity creation
+OK PASS    [docuquest] @e2e Document Control Center Verification > [01] upload document with all metadata fields (128.0s)
+>  START   [docuquest] @e2e Document Control Center Verification > [02] Control Center shows correct Key Properties
+X  TIMEOUT [docuquest] @e2e Document Control Center Verification > [02] Control Center shows correct Key Properties (60.0s)
+>  START   [docuquest] @e2e Document Control Center Verification > [03] Additional Properties section displays rendering settings
+-  SKIP    [docuquest] @e2e Document Control Center Verification > [03] Additional Properties section displays rendering settings
+>  START   [docuquest] @e2e Document Control Center Verification > [04] Access/permissions section is populated
+-  SKIP    [docuquest] @e2e Document Control Center Verification > [04] Access/permissions section is populated
+>  START   [docuquest] @e2e Document Control Center Verification > [05] Review/Retention policies display correctly
+-  SKIP    [docuquest] @e2e Document Control Center Verification > [05] Review/Retention policies display correctly
+>  START   [docuquest] @e2e Document Control Center Verification > [06] metadata persists after page reload
+-  SKIP    [docuquest] @e2e Document Control Center Verification > [06] metadata persists after page reload
+>  START   [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [07] upload document for metadata edit tests
+X  FAIL    [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [07] upload document for metadata edit tests (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [08] navigate to document detail -- verify title
+-  SKIP    [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [08] navigate to document detail -- verify title
+>  START   [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [09] verify Control Center metadata fields are populated
+-  SKIP    [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [09] verify Control Center metadata fields are populated
+>  START   [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [10] open Additional Properties edit and verify form fields
+-  SKIP    [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [10] open Additional Properties edit and verify form fields
+>  START   [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [11] add a revision comment and verify it appears after reload
+-  SKIP    [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [11] add a revision comment and verify it appears after reload
+>  START   [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [12] return to dashboard and navigate back -- verify metadata and actions persist
+-  SKIP    [docuquest] @e2e Document Metadata Edit Workflow -- Controller Actions > [12] return to dashboard and navigate back -- verify metadata and actions persist
+>  START   [docuquest] @regression Document Detail -- Feature Verification > [13] Upload document for detail page verification
+-  SKIP    [docuquest] @regression Document Detail -- Feature Verification > [13] Upload document for detail page verification
+>  START   [docuquest] @regression Document Detail -- Feature Verification > [14] Navigate to detail -- verify status, actions, and document ID
+-  SKIP    [docuquest] @regression Document Detail -- Feature Verification > [14] Navigate to detail -- verify status, actions, and document ID
+>  START   [docuquest] @regression Document Detail -- Feature Verification > [15] Verify detail page tabs are present
+-  SKIP    [docuquest] @regression Document Detail -- Feature Verification > [15] Verify detail page tabs are present
+>  START   [docuquest] @regression Document Detail -- Feature Verification > [16] Verify metadata fields and section headings
+-  SKIP    [docuquest] @regression Document Detail -- Feature Verification > [16] Verify metadata fields and section headings
+>  START   [docuquest] @regression Document Versioning -- Revision & Version Info on Detail Page > [17] document detail page shows version or revision information in metadata
+-  SKIP    [docuquest] @regression Document Versioning -- Revision & Version Info on Detail Page > [17] document detail page shows version or revision information in metadata
+>  START   [docuquest] @regression Revision History -- Versions, Dates & Authors > [18] each revision entry shows version, date, and author
+-  SKIP    [docuquest] @regression Revision History -- Versions, Dates & Authors > [18] each revision entry shows version, date, and author
+>  START   [docuquest] @regression Revision History -- Versions, Dates & Authors > [19] past revision comments are visible
+-  SKIP    [docuquest] @regression Revision History -- Versions, Dates & Authors > [19] past revision comments are visible
+>  START   [docuquest] @regression Revision History -- Versions, Dates & Authors > [20] revisions follow sequential numbering pattern
+-  SKIP    [docuquest] @regression Revision History -- Versions, Dates & Authors > [20] revisions follow sequential numbering pattern
+>  START   [docuquest] @regression Sticky Notes -- CRUD & Reminders > [21] CREATE -- create a sticky note and verify it appears in the list
+-  SKIP    [docuquest] @regression Sticky Notes -- CRUD & Reminders > [21] CREATE -- create a sticky note and verify it appears in the list
+>  START   [docuquest] @regression Sticky Notes -- CRUD & Reminders > [22] READ -- verify sticky note persists after page reload
+-  SKIP    [docuquest] @regression Sticky Notes -- CRUD & Reminders > [22] READ -- verify sticky note persists after page reload
+>  START   [docuquest] @regression Sticky Notes -- CRUD & Reminders > [23] DELETE -- remove a sticky note and verify count decreases
+-  SKIP    [docuquest] @regression Sticky Notes -- CRUD & Reminders > [23] DELETE -- remove a sticky note and verify count decreases
+>  START   [docuquest] @e2e Document Licensing -- Additional Document Properties > [24] upload a new Draft document
+-  SKIP    [docuquest] @e2e Document Licensing -- Additional Document Properties > [24] upload a new Draft document
+>  START   [docuquest] @e2e Document Licensing -- Additional Document Properties > [25] navigate to document detail -- Additional Document Properties section exists
+-  SKIP    [docuquest] @e2e Document Licensing -- Additional Document Properties > [25] navigate to document detail -- Additional Document Properties section exists
+>  START   [docuquest] @e2e Document Licensing -- Additional Document Properties > [26] click Edit button to open Additional Document Properties editor
+-  SKIP    [docuquest] @e2e Document Licensing -- Additional Document Properties > [26] click Edit button to open Additional Document Properties editor
+>  START   [docuquest] @e2e Document Licensing -- Additional Document Properties > [27] set number of licenses to 10 and save
+-  SKIP    [docuquest] @e2e Document Licensing -- Additional Document Properties > [27] set number of licenses to 10 and save
+>  START   [docuquest] @e2e Document Licensing -- Additional Document Properties > [28] reload page -- license value of 10 persists
+-  SKIP    [docuquest] @e2e Document Licensing -- Additional Document Properties > [28] reload page -- license value of 10 persists
+>  START   [docuquest] @e2e Document Licensing -- Additional Document Properties > [29] update license count from 10 to 5 and save
+-  SKIP    [docuquest] @e2e Document Licensing -- Additional Document Properties > [29] update license count from 10 to 5 and save
+>  START   [docuquest] @e2e Document Licensing -- Additional Document Properties > [30] reload page -- updated license value of 5 persists
+-  SKIP    [docuquest] @e2e Document Licensing -- Additional Document Properties > [30] reload page -- updated license value of 5 persists
+>  START   [docuquest] @regression QR Code Modal -- Sharing & Download > [31] QR code button is visible on document toolbar
+-  SKIP    [docuquest] @regression QR Code Modal -- Sharing & Download > [31] QR code button is visible on document toolbar
+>  START   [docuquest] @regression QR Code Modal -- Sharing & Download > [32] QR code modal opens and displays image
+-  SKIP    [docuquest] @regression QR Code Modal -- Sharing & Download > [32] QR code modal opens and displays image
+>  START   [docuquest] @regression QR Code Modal -- Sharing & Download > [33] modal has current-version option
+-  SKIP    [docuquest] @regression QR Code Modal -- Sharing & Download > [33] modal has current-version option
+>  START   [docuquest] @regression QR Code Modal -- Sharing & Download > [34] modal has permalink option
+-  SKIP    [docuquest] @regression QR Code Modal -- Sharing & Download > [34] modal has permalink option
+>  START   [docuquest] @regression QR Code Modal -- Sharing & Download > [35] QR code download produces a file
+-  SKIP    [docuquest] @regression QR Code Modal -- Sharing & Download > [35] QR code download produces a file
+>  START   [docuquest] @regression QR Code Modal -- Sharing & Download > [36] modal dismisses cleanly
+-  SKIP    [docuquest] @regression QR Code Modal -- Sharing & Download > [36] modal dismisses cleanly
+>  START   [docuquest] @regression Approval History -- Audit Trail Verification > [37] issued document has approval history entries with structured data
+-  SKIP    [docuquest] @regression Approval History -- Audit Trail Verification > [37] issued document has approval history entries with structured data
+>  START   [docuquest] @regression Approval History -- Audit Trail Verification > [38] approval history entries have valid date formats
+-  SKIP    [docuquest] @regression Approval History -- Audit Trail Verification > [38] approval history entries have valid date formats
+>  START   [docuquest] @regression Download Native Document Variant > [39] download native document produces a file or popup
+-  SKIP    [docuquest] @regression Download Native Document Variant > [39] download native document produces a file or popup
+>  START   [docuquest] @regression Download Native Document Variant > [40] native download URL differs from standard download URL
+-  SKIP    [docuquest] @regression Download Native Document Variant > [40] native download URL differs from standard download URL
+>  START   [docuquest] @regression Archive Workflow -- Button & State Verification > [41] archive button is visible on an issued document
+-  SKIP    [docuquest] @regression Archive Workflow -- Button & State Verification > [41] archive button is visible on an issued document
+>  START   [docuquest] @regression Archive Workflow -- Button & State Verification > [42] archive approvals tab exists on dashboard
+-  SKIP    [docuquest] @regression Archive Workflow -- Button & State Verification > [42] archive approvals tab exists on dashboard
+>  START   [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [43] stage an Issued document for Share menu tests
+-  SKIP    [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [43] stage an Issued document for Share menu tests
+>  START   [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [44] Share dropdown opens from the document action bar
+-  SKIP    [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [44] Share dropdown opens from the document action bar
+>  START   [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [45] Share menu exposes a Permalink option
+-  SKIP    [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [45] Share menu exposes a Permalink option
+>  START   [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [46] Clicking Permalink produces a shareable URL
+-  SKIP    [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [46] Clicking Permalink produces a shareable URL
+>  START   [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [47] Permalink URL references this document and resolves to its detail page
+-  SKIP    [docuquest] @regression @share-permalink @issued Document Sharing -- Permalink > [47] Permalink URL references this document and resolves to its detail page
+>  START   [docuquest] @smoke Document Preview -- Viewer & Content Verification > [48] [P01] preview button is visible on the document detail page
+-  SKIP    [docuquest] @smoke Document Preview -- Viewer & Content Verification > [48] [P01] preview button is visible on the document detail page
+>  START   [docuquest] @smoke Document Preview -- Viewer & Content Verification > [49] [P02] clicking preview triggers an action (navigation, popup, or inline)
+-  SKIP    [docuquest] @smoke Document Preview -- Viewer & Content Verification > [49] [P02] clicking preview triggers an action (navigation, popup, or inline)
+>  START   [docuquest] @regression Document Preview -- Multi-State & Edge Cases > [50] [P04] preview is available on Draft documents
+-  SKIP    [docuquest] @regression Document Preview -- Multi-State & Edge Cases > [50] [P04] preview is available on Draft documents
+>  START   [docuquest] @regression Document Preview -- Multi-State & Edge Cases > [51] [P07] preview does not break page state -- actions and title persist
+-  SKIP    [docuquest] @regression Document Preview -- Multi-State & Edge Cases > [51] [P07] preview does not break page state -- actions and title persist
+>  START   [docuquest] @smoke Document Download -- File Access & Validation > [52] [D02] download dropdown shows Download and Download native options
+-  SKIP    [docuquest] @smoke Document Download -- File Access & Validation > [52] [D02] download dropdown shows Download and Download native options
+>  START   [docuquest] @smoke Document Download -- File Access & Validation > [53] [D03] download URL is valid and well-formed
+-  SKIP    [docuquest] @smoke Document Download -- File Access & Validation > [53] [D03] download URL is valid and well-formed
+>  START   [docuquest] @smoke Document Download -- File Access & Validation > [54] [D04] clicking download triggers a browser action
+-  SKIP    [docuquest] @smoke Document Download -- File Access & Validation > [54] [D04] clicking download triggers a browser action
+>  START   [docuquest] @regression Document Download -- Multi-State & Edge Cases > [55] [D09] sequential download URL requests return consistent URLs
+-  SKIP    [docuquest] @regression Document Download -- Multi-State & Edge Cases > [55] [D09] sequential download URL requests return consistent URLs
+>  START   [docuquest] @regression Document Download -- Multi-State & Edge Cases > [56] [D10] clicking download does not navigate away from the detail page
+-  SKIP    [docuquest] @regression Document Download -- Multi-State & Edge Cases > [56] [D10] clicking download does not navigate away from the detail page
+>  START   [docuquest] @e2e Preview & Download Combined -- Coexistence Verification > [57] [PD02] download URL is accessible after previewing a document
+-  SKIP    [docuquest] @e2e Preview & Download Combined -- Coexistence Verification > [57] [PD02] download URL is accessible after previewing a document
+>  START   [docuquest] @e2e Preview & Download Combined -- Coexistence Verification > [58] [PD03] preview works correctly after downloading a document
+-  SKIP    [docuquest] @e2e Preview & Download Combined -- Coexistence Verification > [58] [PD03] preview works correctly after downloading a document
+>  START   [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [59] [E01] upload a document for preview and download verification
+-  SKIP    [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [59] [E01] upload a document for preview and download verification
+>  START   [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [60] [E02] navigate to uploaded document detail page
+-  SKIP    [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [60] [E02] navigate to uploaded document detail page
+>  START   [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [61] [E03] preview is available on newly uploaded document
+-  SKIP    [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [61] [E03] preview is available on newly uploaded document
+>  START   [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [62] [E04] download URL is valid for freshly uploaded document
+-  SKIP    [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [62] [E04] download URL is valid for freshly uploaded document
+>  START   [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [63] [E05] page remains functional after preview and download on same document
+-  SKIP    [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [63] [E05] page remains functional after preview and download on same document
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [64] stage an Issued document for Download tests
+-  SKIP    [docuquest] @regression @download @issued Document Download -- Issued > [64] stage an Issued document for Download tests
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [65] Download dropdown exposes both Download and Download native
+-  SKIP    [docuquest] @regression @download @issued Document Download -- Issued > [65] Download dropdown exposes both Download and Download native
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [66] Download URL returns a file (rendered PDF)
+-  SKIP    [docuquest] @regression @download @issued Document Download -- Issued > [66] Download URL returns a file (rendered PDF)
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [67] Download native URL returns a file (original upload)
+-  SKIP    [docuquest] @regression @download @issued Document Download -- Issued > [67] Download native URL returns a file (original upload)
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [68] Clicking Download triggers a browser download event
+-  SKIP    [docuquest] @regression @download @issued Document Download -- Issued > [68] Clicking Download triggers a browser download event
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [69] Clicking Download native triggers a browser download event
+-  SKIP    [docuquest] @regression @download @issued Document Download -- Issued > [69] Clicking Download native triggers a browser download event
+>  START   [docuquest] @regression Document Versioning -- Revision & Version Info on Detail Page > [17] document detail page shows version or revision information in metadata
+X  FAIL    [docuquest] @regression Document Versioning -- Revision & Version Info on Detail Page > [17] document detail page shows version or revision information in metadata [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @regression Revision History -- Versions, Dates & Authors > [18] each revision entry shows version, date, and author
+-  SKIP    [docuquest] @regression Revision History -- Versions, Dates & Authors > [18] each revision entry shows version, date, and author
+>  START   [docuquest] @regression Revision History -- Versions, Dates & Authors > [19] past revision comments are visible
+-  SKIP    [docuquest] @regression Revision History -- Versions, Dates & Authors > [19] past revision comments are visible
+>  START   [docuquest] @regression Revision History -- Versions, Dates & Authors > [20] revisions follow sequential numbering pattern
+-  SKIP    [docuquest] @regression Revision History -- Versions, Dates & Authors > [20] revisions follow sequential numbering pattern
+>  START   [docuquest] @regression Approval History -- Audit Trail Verification > [37] issued document has approval history entries with structured data
+-  SKIP    [docuquest] @regression Approval History -- Audit Trail Verification > [37] issued document has approval history entries with structured data
+>  START   [docuquest] @regression Approval History -- Audit Trail Verification > [38] approval history entries have valid date formats
+-  SKIP    [docuquest] @regression Approval History -- Audit Trail Verification > [38] approval history entries have valid date formats
+>  START   [docuquest] @regression Download Native Document Variant > [39] download native document produces a file or popup
+-  SKIP    [docuquest] @regression Download Native Document Variant > [39] download native document produces a file or popup
+>  START   [docuquest] @regression Download Native Document Variant > [40] native download URL differs from standard download URL
+-  SKIP    [docuquest] @regression Download Native Document Variant > [40] native download URL differs from standard download URL
+>  START   [docuquest] @regression Archive Workflow -- Button & State Verification > [41] archive button is visible on an issued document
+-  SKIP    [docuquest] @regression Archive Workflow -- Button & State Verification > [41] archive button is visible on an issued document
+>  START   [docuquest] @regression Archive Workflow -- Button & State Verification > [42] archive approvals tab exists on dashboard
+-  SKIP    [docuquest] @regression Archive Workflow -- Button & State Verification > [42] archive approvals tab exists on dashboard
+>  START   [docuquest] @smoke Document Preview -- Viewer & Content Verification > [48] [P01] preview button is visible on the document detail page
+-  SKIP    [docuquest] @smoke Document Preview -- Viewer & Content Verification > [48] [P01] preview button is visible on the document detail page
+>  START   [docuquest] @smoke Document Preview -- Viewer & Content Verification > [49] [P02] clicking preview triggers an action (navigation, popup, or inline)
+-  SKIP    [docuquest] @smoke Document Preview -- Viewer & Content Verification > [49] [P02] clicking preview triggers an action (navigation, popup, or inline)
+>  START   [docuquest] @regression Document Preview -- Multi-State & Edge Cases > [50] [P04] preview is available on Draft documents
+-  SKIP    [docuquest] @regression Document Preview -- Multi-State & Edge Cases > [50] [P04] preview is available on Draft documents
+>  START   [docuquest] @regression Document Preview -- Multi-State & Edge Cases > [51] [P07] preview does not break page state -- actions and title persist
+-  SKIP    [docuquest] @regression Document Preview -- Multi-State & Edge Cases > [51] [P07] preview does not break page state -- actions and title persist
+>  START   [docuquest] @smoke Document Download -- File Access & Validation > [52] [D02] download dropdown shows Download and Download native options
+-  SKIP    [docuquest] @smoke Document Download -- File Access & Validation > [52] [D02] download dropdown shows Download and Download native options
+>  START   [docuquest] @smoke Document Download -- File Access & Validation > [53] [D03] download URL is valid and well-formed
+-  SKIP    [docuquest] @smoke Document Download -- File Access & Validation > [53] [D03] download URL is valid and well-formed
+>  START   [docuquest] @smoke Document Download -- File Access & Validation > [54] [D04] clicking download triggers a browser action
+-  SKIP    [docuquest] @smoke Document Download -- File Access & Validation > [54] [D04] clicking download triggers a browser action
+>  START   [docuquest] @regression Document Download -- Multi-State & Edge Cases > [55] [D09] sequential download URL requests return consistent URLs
+-  SKIP    [docuquest] @regression Document Download -- Multi-State & Edge Cases > [55] [D09] sequential download URL requests return consistent URLs
+>  START   [docuquest] @regression Document Download -- Multi-State & Edge Cases > [56] [D10] clicking download does not navigate away from the detail page
+-  SKIP    [docuquest] @regression Document Download -- Multi-State & Edge Cases > [56] [D10] clicking download does not navigate away from the detail page
+>  START   [docuquest] @e2e Preview & Download Combined -- Coexistence Verification > [57] [PD02] download URL is accessible after previewing a document
+-  SKIP    [docuquest] @e2e Preview & Download Combined -- Coexistence Verification > [57] [PD02] download URL is accessible after previewing a document
+>  START   [docuquest] @e2e Preview & Download Combined -- Coexistence Verification > [58] [PD03] preview works correctly after downloading a document
+-  SKIP    [docuquest] @e2e Preview & Download Combined -- Coexistence Verification > [58] [PD03] preview works correctly after downloading a document
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 1: Upload a new document with a unique lifecycle title
+X  FAIL    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 1: Upload a new document with a unique lifecycle title (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 2: Verify the document appears in the Draft Documents table by title
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 2: Verify the document appears in the Draft Documents table by title
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 3: Navigate to document detail and verify Draft state actions
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 3: Navigate to document detail and verify Draft state actions
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 4: Submit document for approval -- state transition from Draft to Approvals
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 4: Submit document for approval -- state transition from Draft to Approvals
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 5: Verify document left Drafts and appeared in Approvals or Issued
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 5: Verify document left Drafts and appeared in Approvals or Issued
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 6: Navigate to document in Approvals (or Issued) and verify state actions
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 6: Navigate to document in Approvals (or Issued) and verify state actions
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 7: Approve document -- state transition from Approvals to Issued
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 7: Approve document -- state transition from Approvals to Issued
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 8: Verify document left Approvals and appeared in Issued Documents
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 8: Verify document left Approvals and appeared in Issued Documents
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 9: Upload a second document to verify system handles multiple uploads
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 9: Upload a second document to verify system handles multiple uploads
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 10: Final verification -- both documents trackable, dashboard intact
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 10: Final verification -- both documents trackable, dashboard intact
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [01] upload places new document in Drafts
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [01] upload places new document in Drafts
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [02] submit-or-issue moves document out of Drafts
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [02] submit-or-issue moves document out of Drafts
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [03] document landed in Approvals (or directly Issued)
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [03] document landed in Approvals (or directly Issued)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [04] requesting changes from Approvals moves document to Change Requests
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [04] requesting changes from Approvals moves document to Change Requests
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [05] document appears in Change Requests tab
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [05] document appears in Change Requests tab
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [06] revising from Change Requests sends document back to Approvals
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [06] revising from Change Requests sends document back to Approvals
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [07] revised document returns to Approvals
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [07] revised document returns to Approvals
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [08] approving the revised document issues it
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [08] approving the revised document issues it
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [09] document is Issued and cleared from Approvals/Change Requests
+-  SKIP    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [09] document is Issued and cleared from Approvals/Change Requests
+>  START   [docuquest] @e2e Revision Cycle with Version History > [10] Upload and issue document -- version 1
+-  SKIP    [docuquest] @e2e Revision Cycle with Version History > [10] Upload and issue document -- version 1
+>  START   [docuquest] @e2e Revision Cycle with Version History > [11] Request change on issued document
+-  SKIP    [docuquest] @e2e Revision Cycle with Version History > [11] Request change on issued document
+>  START   [docuquest] @e2e Revision Cycle with Version History > [12] Revise the document from Change Requests
+-  SKIP    [docuquest] @e2e Revision Cycle with Version History > [12] Revise the document from Change Requests
+>  START   [docuquest] @e2e Revision Cycle with Version History > [13] Re-issue revised document
+-  SKIP    [docuquest] @e2e Revision Cycle with Version History > [13] Re-issue revised document
+>  START   [docuquest] @e2e Revision Cycle with Version History > [14] Revision History tab shows both versions
+-  SKIP    [docuquest] @e2e Revision Cycle with Version History > [14] Revision History tab shows both versions
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [15] Upload a new document
+-  SKIP    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [15] Upload a new document
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [16] Issue rev #0 -- it becomes the active Issued version
+-  SKIP    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [16] Issue rev #0 -- it becomes the active Issued version
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [17] Click Revise on Issued rev #0 -- creates a new Draft (rev #1)
+-  SKIP    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [17] Click Revise on Issued rev #0 -- creates a new Draft (rev #1)
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [18] Issue rev #1 -- system should auto-archive rev #0
+-  SKIP    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [18] Issue rev #1 -- system should auto-archive rev #0
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [19] Draft documents do NOT have an "Archive" button
+-  SKIP    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [19] Draft documents do NOT have an "Archive" button
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [20] Upload document and add comment on Draft
+-  SKIP    [docuquest] @e2e Comments Persist Through Workflow > [20] Upload document and add comment on Draft
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [21] Submit document for approval
+-  SKIP    [docuquest] @e2e Comments Persist Through Workflow > [21] Submit document for approval
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [22] Comment persists in next state and add second comment
+-  SKIP    [docuquest] @e2e Comments Persist Through Workflow > [22] Comment persists in next state and add second comment
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [23] Approve document and verify comments persist on Issued document
+-  SKIP    [docuquest] @e2e Comments Persist Through Workflow > [23] Approve document and verify comments persist on Issued document
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [24] Add comment on Issued document and verify persistence after reload
+-  SKIP    [docuquest] @e2e Comments Persist Through Workflow > [24] Add comment on Issued document and verify persistence after reload
+>  START   [docuquest] @e2e Approval History Audit Trail > [25] Upload and submit document for approval
+-  SKIP    [docuquest] @e2e Approval History Audit Trail > [25] Upload and submit document for approval
+>  START   [docuquest] @e2e Approval History Audit Trail > [26] Reject document with reason (or verify Issued)
+-  SKIP    [docuquest] @e2e Approval History Audit Trail > [26] Reject document with reason (or verify Issued)
+>  START   [docuquest] @e2e Approval History Audit Trail > [27] Revise and re-submit document (or verify Issued)
+-  SKIP    [docuquest] @e2e Approval History Audit Trail > [27] Revise and re-submit document (or verify Issued)
+>  START   [docuquest] @e2e Approval History Audit Trail > [28] Approve the revised document (or verify Issued)
+-  SKIP    [docuquest] @e2e Approval History Audit Trail > [28] Approve the revised document (or verify Issued)
+>  START   [docuquest] @e2e Approval History Audit Trail > [29] Final history shows audit trail on Issued document
+-  SKIP    [docuquest] @e2e Approval History Audit Trail > [29] Final history shows audit trail on Issued document
+>  START   [docuquest] @regression Full Revision Cycle -- Reject, Revise, Resubmit > [30] Upload a document that will go through the revision cycle
+-  SKIP    [docuquest] @regression Full Revision Cycle -- Reject, Revise, Resubmit > [30] Upload a document that will go through the revision cycle
+>  START   [docuquest] @regression Document Comments -- CRUD > [31] CREATE -- submit a comment and verify it appears
+-  SKIP    [docuquest] @regression Document Comments -- CRUD > [31] CREATE -- submit a comment and verify it appears
+>  START   [docuquest] @regression Document Comments -- CRUD > [32] CREATE -- submit a second comment to verify multiple comments
+-  SKIP    [docuquest] @regression Document Comments -- CRUD > [32] CREATE -- submit a second comment to verify multiple comments
+>  START   [docuquest] @regression Document Comments -- CRUD > [33] Comment input clears after successful submission
+-  SKIP    [docuquest] @regression Document Comments -- CRUD > [33] Comment input clears after successful submission
+>  START   [docuquest] @regression Archive Workflow -- Document Archival Process > [34] Clicking an archived document row opens its details
+-  SKIP    [docuquest] @regression Archive Workflow -- Document Archival Process > [34] Clicking an archived document row opens its details
+>  START   [docuquest] @regression Periodic Review -- Review Cycle & Actions > [35] Clicking a periodic review document navigates to detail
+-  SKIP    [docuquest] @regression Periodic Review -- Review Cycle & Actions > [35] Clicking a periodic review document navigates to detail
+>  START   [docuquest] @regression Feedback Requests -- Request & Collection Flow > [36] Feedback Requests table displays data or proper empty state
+-  SKIP    [docuquest] @regression Feedback Requests -- Request & Collection Flow > [36] Feedback Requests table displays data or proper empty state
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [37] Upload a new Draft document for periodic review configuration
+-  SKIP    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [37] Upload a new Draft document for periodic review configuration
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [38] Navigate to Draft detail -- Periodic Review section or tab exists
+-  SKIP    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [38] Navigate to Draft detail -- Periodic Review section or tab exists
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [39] Edit Periodic Review section -- set 365 days, save, reload and verify persisted
+-  SKIP    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [39] Edit Periodic Review section -- set 365 days, save, reload and verify persisted
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [40] Issue the document -- verify it leaves Draft and appears in Issued
+-  SKIP    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [40] Issue the document -- verify it leaves Draft and appears in Issued
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [41] Periodic Review section persists and is read-only on Issued documents
+-  SKIP    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [41] Periodic Review section persists and is read-only on Issued documents
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [42] Upload a new document and issue it
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [42] Upload a new document and issue it
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [43] Navigate to Issued document detail -- Follow flag icon is visible
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [43] Navigate to Issued document detail -- Follow flag icon is visible
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [44] Click Follow flag -- toast appears and state changes
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [44] Click Follow flag -- toast appears and state changes
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [45] Reload page -- follow state persists
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [45] Reload page -- follow state persists
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [46] Click Unfollow -- toast appears and state reverts
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [46] Click Unfollow -- toast appears and state reverts
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [47] Reload page -- unfollow state persists
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [47] Reload page -- unfollow state persists
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [48] FrontPage shows follow flag icons on document links
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [48] FrontPage shows follow flag icons on document links
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [49] Upload a new Draft document for feedback testing
+-  SKIP    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [49] Upload a new Draft document for feedback testing
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [50] Navigate to Draft detail -- "Request Feedback" action is available
+-  SKIP    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [50] Navigate to Draft detail -- "Request Feedback" action is available
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [51] Initiate feedback request -- fill recipient and message, submit
+-  SKIP    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [51] Initiate feedback request -- fill recipient and message, submit
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [52] Reload and verify feedback appears on its Feedbacks tab
+-  SKIP    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [52] Reload and verify feedback appears on its Feedbacks tab
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [53] Navigate to Feedback section via sidebar left navigation
+-  SKIP    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [53] Navigate to Feedback section via sidebar left navigation
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [54] Open feedback request from Feedbacks tab and post a reply
+-  SKIP    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [54] Open feedback request from Feedbacks tab and post a reply
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [55] Verify "Request Feedback" is NOT available on Issued documents
+-  SKIP    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [55] Verify "Request Feedback" is NOT available on Issued documents
+>  START   [docuquest] @e2e Role-Based Action Verification > [56] Upload document to Draft
+-  SKIP    [docuquest] @e2e Role-Based Action Verification > [56] Upload document to Draft
+>  START   [docuquest] @e2e Role-Based Action Verification > [57] Standard user sees Submit but NOT Approve/Reject on own Draft
+-  SKIP    [docuquest] @e2e Role-Based Action Verification > [57] Standard user sees Submit but NOT Approve/Reject on own Draft
+>  START   [docuquest] @e2e Role-Based Action Verification > [58] Submit for approval and verify actions change
+-  SKIP    [docuquest] @e2e Role-Based Action Verification > [58] Submit for approval and verify actions change
+>  START   [docuquest] @e2e Role-Based Action Verification > [59] Admin user sees different action set on Approvals document (or verify Issued)
+-  SKIP    [docuquest] @e2e Role-Based Action Verification > [59] Admin user sees different action set on Approvals document (or verify Issued)
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [60] Upload document
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [60] Upload document
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [61] Submit for approval
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [61] Submit for approval
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [62] Approve document (or verify already Issued)
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [62] Approve document (or verify already Issued)
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [63] Archive issued document and verify it leaves Issued table
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [63] Archive issued document and verify it leaves Issued table
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [64] Document appears in Archive Approvals tab
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [64] Document appears in Archive Approvals tab
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [65] Dashboard fully functional after archive lifecycle
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [65] Dashboard fully functional after archive lifecycle
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+>  START   [docuquest] @regression Archive Workflow -- Document Archival Process > [34] Clicking an archived document row opens its details
+X  FAIL    [docuquest] @regression Archive Workflow -- Document Archival Process > [34] Clicking an archived document row opens its details [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @regression Periodic Review -- Review Cycle & Actions > [35] Clicking a periodic review document navigates to detail
+-  SKIP    [docuquest] @regression Periodic Review -- Review Cycle & Actions > [35] Clicking a periodic review document navigates to detail
+>  START   [docuquest] @regression Feedback Requests -- Request & Collection Flow > [36] Feedback Requests table displays data or proper empty state
+-  SKIP    [docuquest] @regression Feedback Requests -- Request & Collection Flow > [36] Feedback Requests table displays data or proper empty state
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+>  START   [docuquest] @smoke @regression Search & Navigation > [01] @smoke Search for "Seed" returns dropdown results containing the search term
+X  FAIL    [docuquest] @smoke @regression Search & Navigation > [01] @smoke Search for "Seed" returns dropdown results containing the search term (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @smoke @regression Search & Navigation > [02] Search with partial match returns relevant results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [02] Search with partial match returns relevant results
+>  START   [docuquest] @smoke @regression Search & Navigation > [03] @smoke Clicking a search result navigates to a detail page with matching title
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [03] @smoke Clicking a search result navigates to a detail page with matching title
+>  START   [docuquest] @smoke @regression Search & Navigation > [04] @smoke Searching for a different term produces different results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [04] @smoke Searching for a different term produces different results
+>  START   [docuquest] @smoke @regression Search & Navigation > [05] @smoke Searching for a non-existent term returns zero results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [05] @smoke Searching for a non-existent term returns zero results
+>  START   [docuquest] @smoke @regression Search & Navigation > [06] @smoke Search with special characters does not break the page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [06] @smoke Search with special characters does not break the page
+>  START   [docuquest] @smoke @regression Search & Navigation > [07] Search works after navigating back from a document detail page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [07] Search works after navigating back from a document detail page
+>  START   [docuquest] @smoke @regression Search & Navigation > [08] Sidebar navigation to Dashboard loads the dashboard page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [08] Sidebar navigation to Dashboard loads the dashboard page
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [09] Clicking a row in the Approvals table navigates to a detail page with document ID in URL
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [09] Clicking a row in the Approvals table navigates to a detail page with document ID in URL
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [10] Clicking a row in the Draft Documents table navigates to detail with correct title
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [10] Clicking a row in the Draft Documents table navigates to detail with correct title
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [11] Clicking a row in the Issued Documents table navigates to detail with correct title
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [11] Clicking a row in the Issued Documents table navigates to detail with correct title
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [12] Create document with all required fields succeeds with HTTP 200
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [12] Create document with all required fields succeeds with HTTP 200
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [13] Create document with minimum fields (title + file) is handled by validation
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [13] Create document with minimum fields (title + file) is handled by validation
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [14] Document search finds an uploaded document by title
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [14] Document search finds an uploaded document by title
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [15] Search by document name returns matching results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [15] Search by document name returns matching results
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [16] Search by document type returns results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [16] Search by document type returns results
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [17] Multiple criteria narrows results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [17] Multiple criteria narrows results
+>  START   [docuquest] @regression Unicode & Special Character Handling > [18] document title with accented characters persists correctly
+-  SKIP    [docuquest] @regression Unicode & Special Character Handling > [18] document title with accented characters persists correctly
+>  START   [docuquest] @regression Unicode & Special Character Handling > [19] document title with numbers and hyphens persists
+-  SKIP    [docuquest] @regression Unicode & Special Character Handling > [19] document title with numbers and hyphens persists
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [20] search with single character returns results or empty
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [20] search with single character returns results or empty
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [21] search with long string (200+ chars) does not break page
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [21] search with long string (200+ chars) does not break page
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [22] rapid sequential searches do not cause errors
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [22] rapid sequential searches do not cause errors
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [23] browser back button from document detail returns to dashboard
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [23] browser back button from document detail returns to dashboard
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [24] page refresh on dashboard preserves content
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [24] page refresh on dashboard preserves content
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [25] double-click on sidebar link does not break navigation
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [25] double-click on sidebar link does not break navigation
+>  START   [docuquest] @regression Table State Edge Cases > [26] workflow tabs all load without errors
+-  SKIP    [docuquest] @regression Table State Edge Cases > [26] workflow tabs all load without errors
+>  START   [docuquest] @regression Table State Edge Cases > [27] empty table shows appropriate empty state
+-  SKIP    [docuquest] @regression Table State Edge Cases > [27] empty table shows appropriate empty state
+>  START   [docuquest] @smoke @regression Search & Navigation > [01] @smoke Search for "Seed" returns dropdown results containing the search term
+X  FAIL    [docuquest] @smoke @regression Search & Navigation > [01] @smoke Search for "Seed" returns dropdown results containing the search term [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @smoke @regression Search & Navigation > [02] Search with partial match returns relevant results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [02] Search with partial match returns relevant results
+>  START   [docuquest] @smoke @regression Search & Navigation > [03] @smoke Clicking a search result navigates to a detail page with matching title
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [03] @smoke Clicking a search result navigates to a detail page with matching title
+>  START   [docuquest] @smoke @regression Search & Navigation > [04] @smoke Searching for a different term produces different results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [04] @smoke Searching for a different term produces different results
+>  START   [docuquest] @smoke @regression Search & Navigation > [05] @smoke Searching for a non-existent term returns zero results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [05] @smoke Searching for a non-existent term returns zero results
+>  START   [docuquest] @smoke @regression Search & Navigation > [06] @smoke Search with special characters does not break the page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [06] @smoke Search with special characters does not break the page
+>  START   [docuquest] @smoke @regression Search & Navigation > [07] Search works after navigating back from a document detail page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [07] Search works after navigating back from a document detail page
+>  START   [docuquest] @smoke @regression Search & Navigation > [08] Sidebar navigation to Dashboard loads the dashboard page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [08] Sidebar navigation to Dashboard loads the dashboard page
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [09] Clicking a row in the Approvals table navigates to a detail page with document ID in URL
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [09] Clicking a row in the Approvals table navigates to a detail page with document ID in URL
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [10] Clicking a row in the Draft Documents table navigates to detail with correct title
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [10] Clicking a row in the Draft Documents table navigates to detail with correct title
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [11] Clicking a row in the Issued Documents table navigates to detail with correct title
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [11] Clicking a row in the Issued Documents table navigates to detail with correct title
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [12] Create document with all required fields succeeds with HTTP 200
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [12] Create document with all required fields succeeds with HTTP 200
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [13] Create document with minimum fields (title + file) is handled by validation
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [13] Create document with minimum fields (title + file) is handled by validation
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [14] Document search finds an uploaded document by title
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [14] Document search finds an uploaded document by title
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [15] Search by document name returns matching results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [15] Search by document name returns matching results
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [16] Search by document type returns results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [16] Search by document type returns results
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [17] Multiple criteria narrows results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [17] Multiple criteria narrows results
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [20] search with single character returns results or empty
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [20] search with single character returns results or empty
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [21] search with long string (200+ chars) does not break page
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [21] search with long string (200+ chars) does not break page
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [22] rapid sequential searches do not cause errors
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [22] rapid sequential searches do not cause errors
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [23] browser back button from document detail returns to dashboard
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [23] browser back button from document detail returns to dashboard
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [24] page refresh on dashboard preserves content
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [24] page refresh on dashboard preserves content
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [25] double-click on sidebar link does not break navigation
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [25] double-click on sidebar link does not break navigation
+>  START   [docuquest] @regression Table State Edge Cases > [26] workflow tabs all load without errors
+-  SKIP    [docuquest] @regression Table State Edge Cases > [26] workflow tabs all load without errors
+>  START   [docuquest] @regression Table State Edge Cases > [27] empty table shows appropriate empty state
+-  SKIP    [docuquest] @regression Table State Edge Cases > [27] empty table shows appropriate empty state
+>  START   [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [01] XSS payload in document title is escaped on render
+X  FAIL    [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [01] XSS payload in document title is escaped on render (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [02] HTML entities in search do not execute
+-  SKIP    [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [02] HTML entities in search do not execute
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully
+-  SKIP    [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+-  SKIP    [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+>  START   [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+-  SKIP    [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully
+X  FAIL    [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+-  SKIP    [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+>  START   [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+-  SKIP    [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [01] Upload a new document with a unique title
+X  FAIL    [docuquest] @critical @regression Upload -- Draft Verification > [01] Upload a new document with a unique title (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [02] Newly uploaded document appears in the Draft Documents table by its exact title
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [02] Newly uploaded document appears in the Draft Documents table by its exact title
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [03] Newly uploaded document is findable via search
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [03] Newly uploaded document is findable via search
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [04] Draft document row contains the uploaded title and has populated metadata columns
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [04] Draft document row contains the uploaded title and has populated metadata columns
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [05] Uploading a second document: both documents appear in the Draft table
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [05] Uploading a second document: both documents appear in the Draft table
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [06] Draft Documents table maintains correct column structure after uploads
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [06] Draft Documents table maintains correct column structure after uploads
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [07] Dashboard remains fully functional after multiple uploads
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [07] Dashboard remains fully functional after multiple uploads
+>  START   [docuquest] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts
+-  SKIP    [docuquest] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts
+>  START   [docuquest] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+>  START   [docuquest] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+>  START   [docuquest] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+>  START   [docuquest] @regression Upload -- Post-Upload Integration > [15] Upload API call returns 200 and is captured by the API monitor
+-  SKIP    [docuquest] @regression Upload -- Post-Upload Integration > [15] Upload API call returns 200 and is captured by the API monitor
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [22] Profile selection populates dependent Document Type dropdown
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [22] Profile selection populates dependent Document Type dropdown
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [23] Reference Number field becomes enabled after Document Type selection
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [23] Reference Number field becomes enabled after Document Type selection
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [24] Switching profile clears dependent Document Type selection
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [24] Switching profile clears dependent Document Type selection
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [25] Document owner search returns filtered results
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [25] Document owner search returns filtered results
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [26] Full wizard upload ? navigate to detail ? verify all metadata persisted
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [26] Full wizard upload ? navigate to detail ? verify all metadata persisted
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [27] Metadata fields on detail page match what was entered in the wizard
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [27] Metadata fields on detail page match what was entered in the wizard
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [28] Second profile produces different document types than first profile
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [28] Second profile produces different document types than first profile
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [29] Upload with "Test" profile name verifies profile-specific behavior
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [29] Upload with "Test" profile name verifies profile-specific behavior
+>  START   [docuquest] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+>  START   [docuquest] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts
+X  FAIL    [docuquest] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+>  START   [docuquest] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+>  START   [docuquest] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+>  START   [docuquest] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+>  START   [docuquest] @e2e Workflow State Machine > [01] Upload document for approval flow
+X  FAIL    [docuquest] @e2e Workflow State Machine > [01] Upload document for approval flow (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @e2e Workflow State Machine > [02] Upload document for rejection flow
+-  SKIP    [docuquest] @e2e Workflow State Machine > [02] Upload document for rejection flow
+>  START   [docuquest] @e2e Workflow State Machine > [03] Both documents appear in Draft table
+-  SKIP    [docuquest] @e2e Workflow State Machine > [03] Both documents appear in Draft table
+>  START   [docuquest] @e2e Workflow State Machine > [04] Submit approval document for approval (or issue directly)
+-  SKIP    [docuquest] @e2e Workflow State Machine > [04] Submit approval document for approval (or issue directly)
+>  START   [docuquest] @e2e Workflow State Machine > [05] Submit rejection document for approval (or issue directly)
+-  SKIP    [docuquest] @e2e Workflow State Machine > [05] Submit rejection document for approval (or issue directly)
+>  START   [docuquest] @e2e Workflow State Machine > [06] Submitted documents no longer in Draft
+-  SKIP    [docuquest] @e2e Workflow State Machine > [06] Submitted documents no longer in Draft
+>  START   [docuquest] @e2e Workflow State Machine > [07] Quick Approval moves document from Approvals to Issued (or verify already Issued)
+-  SKIP    [docuquest] @e2e Workflow State Machine > [07] Quick Approval moves document from Approvals to Issued (or verify already Issued)
+>  START   [docuquest] @e2e Workflow State Machine > [08] Quick Rejection moves document from Approvals to Change Requests (or verify already Issued)
+-  SKIP    [docuquest] @e2e Workflow State Machine > [08] Quick Rejection moves document from Approvals to Change Requests (or verify already Issued)
+>  START   [docuquest] @e2e Workflow State Machine > [09] No document appears in both Approvals and Change Requests
+-  SKIP    [docuquest] @e2e Workflow State Machine > [09] No document appears in both Approvals and Change Requests
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [10] Upload 3 documents with unique batch titles
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [10] Upload 3 documents with unique batch titles
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [11] Submit all 3 documents for approval
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [11] Submit all 3 documents for approval
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [12] Verify all 3 documents appear in Approvals or Issued
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [12] Verify all 3 documents appear in Approvals or Issued
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [13] Approve document A from detail page (or verify already Issued)
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [13] Approve document A from detail page (or verify already Issued)
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [14] Reject document B with reason from detail page (or verify already Issued)
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [14] Reject document B with reason from detail page (or verify already Issued)
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [15] Approve document C from detail page (or verify already Issued)
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [15] Approve document C from detail page (or verify already Issued)
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [16] Verify A and C in Issued, B not in Approvals
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [16] Verify A and C in Issued, B not in Approvals
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [17] Approvals tab no longer contains any batch documents
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [17] Approvals tab no longer contains any batch documents
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [18] Final dashboard integrity after batch review session
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [18] Final dashboard integrity after batch review session
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+>  START   [docuquest] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+-  SKIP    [docuquest] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+>  START   [docuquest] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+-  SKIP    [docuquest] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+>  START   [docuquest] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+-  SKIP    [docuquest] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [36] Standard user uploads a document and it appears in Drafts
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [36] Standard user uploads a document and it appears in Drafts
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [37] Standard user submits document for approval
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [37] Standard user submits document for approval
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [38] Admin user sees the document in Approvals and approves it (or verify already Issued)
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [38] Admin user sees the document in Approvals and approves it (or verify already Issued)
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [39] Approved document appears in Issued Documents for standard user
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [39] Approved document appears in Issued Documents for standard user
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [40] Admin user rejects a document and it moves to Change Requests (or verify direct issue)
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [40] Admin user rejects a document and it moves to Change Requests (or verify direct issue)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [41] Standard user uploads and submits a document for approval
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [41] Standard user uploads and submits a document for approval
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [42] Admin user rejects the submitted document with a reason (or verify already Issued)
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [42] Admin user rejects the submitted document with a reason (or verify already Issued)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [43] Standard user sees the rejected document in Change Requests (or verify Issued)
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [43] Standard user sees the rejected document in Change Requests (or verify Issued)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [44] Standard user revises the rejected document (or verify Issued)
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [44] Standard user revises the rejected document (or verify Issued)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued)
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [46] Approved revised document appears in Issued Documents
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [46] Approved revised document appears in Issued Documents
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [47] upload and submit document for approval
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [47] upload and submit document for approval
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [48] REJECTION #1 -- reject the submitted document (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [48] REJECTION #1 -- reject the submitted document (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [49] REVISE #1 -- revise from Change Requests (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [49] REVISE #1 -- revise from Change Requests (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [50] REJECTION #2 -- reject the revised document again (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [50] REJECTION #2 -- reject the revised document again (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [51] REVISE #2 -- revise from Change Requests again (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [51] REVISE #2 -- revise from Change Requests again (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [52] APPROVE -- approve after two rejection cycles (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [52] APPROVE -- approve after two rejection cycles (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [53] verify document is now Issued after double rejection cycle
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [53] verify document is now Issued after double rejection cycle
+>  START   [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [54] upload first document with a specific title
+-  SKIP    [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [54] upload first document with a specific title
+>  START   [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [55] upload second document with SAME file but different title
+-  SKIP    [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [55] upload second document with SAME file but different title
+>  START   [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [56] both documents exist independently in Draft table
+-  SKIP    [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [56] both documents exist independently in Draft table
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar
+X  FAIL    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+>  START   [docuquest] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+-  SKIP    [docuquest] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+>  START   [docuquest] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+-  SKIP    [docuquest] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+>  START   [docuquest] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+-  SKIP    [docuquest] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+>  START   [docuquest] @migrated Basic Document Lifecycle > upload ? draft ? issue ? issued
+X  FAIL    [docuquest] @migrated Basic Document Lifecycle > upload ? draft ? issue ? issued (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @migrated Basic Document Lifecycle > upload ? draft ? issue ? issued
+X  FAIL    [docuquest] @migrated Basic Document Lifecycle > upload ? draft ? issue ? issued [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @migrated Upload -- Draft Verification > upload, verify in Drafts, search, second upload, dashboard remains intact
+X  FAIL    [docuquest] @migrated Upload -- Draft Verification > upload, verify in Drafts, search, second upload, dashboard remains intact (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @migrated Upload -- Draft Verification > upload, verify in Drafts, search, second upload, dashboard remains intact
+X  FAIL    [docuquest] @migrated Upload -- Draft Verification > upload, verify in Drafts, search, second upload, dashboard remains intact [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)

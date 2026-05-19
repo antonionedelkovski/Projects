@@ -1,0 +1,103 @@
+=== Test run started 2026-05-14T12:57:21.002Z -- 50 tests ===
+>  START   [auth-setup] authenticate via OIDC login
+OK PASS    [auth-setup] authenticate via OIDC login (5.8s)
+>  START   [auth-setup-admin] authenticate admin via OIDC login
+>  START   [ensure-data] ensure DocuQuest has data
+OK PASS    [auth-setup-admin] authenticate admin via OIDC login (0.6s)
+OK PASS    [ensure-data] ensure DocuQuest has data (3.0s)
+>  START   [ensure-data] ensure PeopleQuest Jobs have data
+OK PASS    [ensure-data] ensure PeopleQuest Jobs have data (13.2s)
+>  START   [ensure-data] ensure PeopleQuest Courses have data
+OK PASS    [ensure-data] ensure PeopleQuest Courses have data (68.2s)
+>  START   [ensure-data] ensure PeopleQuest People have data
+OK PASS    [ensure-data] ensure PeopleQuest People have data (13.1s)
+>  START   [ensure-data] ensure AuditQuest has data
+OK PASS    [ensure-data] ensure AuditQuest has data (71.0s)
+>  START   [ensure-data] ensure PPAPQuest has data
+OK PASS    [ensure-data] ensure PPAPQuest has data (2.4s)
+>  START   [ensure-data] ensure PPRQuest has data
+OK PASS    [ensure-data] ensure PPRQuest has data (2.5s)
+>  START   [ensure-test-profile] ensure "Test" document profile exists
+OK PASS    [ensure-test-profile] ensure "Test" document profile exists (6.8s)
+>  START   [approval-setup] configure approval workflow on Test document profile
+OK PASS    [approval-setup] configure approval workflow on Test document profile (4.8s)
+>  START   [data-seed] seed workflow data via browser
+OK PASS    [data-seed] seed workflow data via browser (880.7s)
+>  START   [docuquest] @critical @smoke Authentication -- User Login > [01] Unauthenticated user is redirected to the login page with correct OIDC URL
+OK PASS    [docuquest] @critical @smoke Authentication -- User Login > [01] Unauthenticated user is redirected to the login page with correct OIDC URL (3.2s)
+>  START   [docuquest] @critical @smoke Authentication -- User Login > [02] Valid credentials log the user in and produce correct dashboard state
+OK PASS    [docuquest] @critical @smoke Authentication -- User Login > [02] Valid credentials log the user in and produce correct dashboard state (5.8s)
+>  START   [docuquest] @critical @smoke Authentication -- User Login > [03] Invalid credentials show a specific error message on the login page
+OK PASS    [docuquest] @critical @smoke Authentication -- User Login > [03] Invalid credentials show a specific error message on the login page (2.5s)
+>  START   [docuquest] @critical @smoke Authentication -- User Login > [04] Forgot password link navigates to the account recovery page
+OK PASS    [docuquest] @critical @smoke Authentication -- User Login > [04] Forgot password link navigates to the account recovery page (2.9s)
+>  START   [docuquest] @critical @regression Authentication -- User Logout > [06] Logging out redirects the user to the login page with correct auth URL
+OK PASS    [docuquest] @critical @regression Authentication -- User Logout > [06] Logging out redirects the user to the login page with correct auth URL (3.8s)
+>  START   [docuquest] @critical @regression Authentication -- User Logout > [07] Accessing the dashboard after logout requires re-authentication
+OK PASS    [docuquest] @critical @regression Authentication -- User Logout > [07] Accessing the dashboard after logout requires re-authentication (11.2s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 1: Upload a new document with a unique lifecycle title
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 1: Upload a new document with a unique lifecycle title (127.6s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 2: Verify the document appears in the Draft Documents table by title
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 2: Verify the document appears in the Draft Documents table by title (5.5s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 3: Navigate to document detail and verify Draft state actions
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 3: Navigate to document detail and verify Draft state actions (54.7s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 4: Submit document for approval -- state transition from Draft to Approvals
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 4: Submit document for approval -- state transition from Draft to Approvals (33.9s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 5: Verify document left Drafts and appeared in Approvals or Issued
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 5: Verify document left Drafts and appeared in Approvals or Issued (6.3s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 6: Navigate to document in Approvals (or Issued) and verify state actions
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 6: Navigate to document in Approvals (or Issued) and verify state actions (3.3s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 7: Approve document -- state transition from Approvals to Issued
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 7: Approve document -- state transition from Approvals to Issued (3.7s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 8: Verify document left Approvals and appeared in Issued Documents
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 8: Verify document left Approvals and appeared in Issued Documents (4.9s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 9: Upload a second document to verify system handles multiple uploads
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 9: Upload a second document to verify system handles multiple uploads (123.9s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 10: Final verification -- both documents trackable, dashboard intact
+-  SKIP    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 10: Final verification -- both documents trackable, dashboard intact (First document "E2E-FullLifecycle-1778764555031" not found in Issued Documents -- approval workflow may not have completed)
+>  START   [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [01] XSS payload in document title is escaped on render
+OK PASS    [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [01] XSS payload in document title is escaped on render (126.5s)
+>  START   [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [02] HTML entities in search do not execute
+-  SKIP    [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [02] HTML entities in search do not execute (Search input not visible)
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully
+OK PASS    [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully (145.4s)
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+OK PASS    [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error (123.9s)
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+OK PASS    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors (7.5s)
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors (Advanced search not available)
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+OK PASS    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items (1.4s)
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation (Issued table empty on this env -- data-seed did not produce Issued docs)
+>  START   [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+OK PASS    [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates (122.4s)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [01] Upload a new document with a unique title
+OK PASS    [docuquest] @critical @regression Upload -- Draft Verification > [01] Upload a new document with a unique title (125.1s)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [02] Newly uploaded document appears in the Draft Documents table by its exact title
+OK PASS    [docuquest] @critical @regression Upload -- Draft Verification > [02] Newly uploaded document appears in the Draft Documents table by its exact title (3.0s)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [03] Newly uploaded document is findable via search
+OK PASS    [docuquest] @critical @regression Upload -- Draft Verification > [03] Newly uploaded document is findable via search (3.8s)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [04] Draft document row contains the uploaded title and has populated metadata columns
+OK PASS    [docuquest] @critical @regression Upload -- Draft Verification > [04] Draft document row contains the uploaded title and has populated metadata columns (5.7s)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [05] Uploading a second document: both documents appear in the Draft table
+OK PASS    [docuquest] @critical @regression Upload -- Draft Verification > [05] Uploading a second document: both documents appear in the Draft table (132.8s)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [06] Draft Documents table maintains correct column structure after uploads
+OK PASS    [docuquest] @critical @regression Upload -- Draft Verification > [06] Draft Documents table maintains correct column structure after uploads (3.0s)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [07] Dashboard remains fully functional after multiple uploads
+OK PASS    [docuquest] @critical @regression Upload -- Draft Verification > [07] Dashboard remains fully functional after multiple uploads (3.4s)
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+OK PASS    [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators (5.0s)
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+OK PASS    [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error (32.8s)
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+OK PASS    [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error (28.6s)
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+OK PASS    [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error (29.4s)
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+OK PASS    [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error (29.4s)
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+OK PASS    [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts (8.5s)
+[global-teardown] listDocuments did not return an array — got: {"_status":404,"_ok":false}
+=== Test run finished status=passed ===

@@ -1,0 +1,511 @@
+
+Running 166 tests using 3 workers
+
+[1A[2K[1/166] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/166] [ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[1A[2K[ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[ss-seed] Starting SS seed setup at 2026-05-18T11:02:32.257Z
+
+[1A[2K[ss-seed] Cache found — 52m old (TTL: 240m). Verifying cached entities...
+
+[1A[2K[ss-seed] Verifying cached Department: "E2E-Shared-Dept-1779099021164"...
+
+[1A[2K[ss-seed]   Department "E2E-Shared-Dept-1779099021164" in table: true
+
+[1A[2K[ss-seed] Verifying cached Profile: "E2E-Shared-Profile-1779099021164"...
+
+[1A[2K[ss-seed]   Profile "E2E-Shared-Profile-1779099021164" in table: true
+
+[1A[2K[ss-seed] Verifying cached Process: "E2E-Shared-Process-1779099021164"...
+
+[1A[2K[ss-seed]   Process "E2E-Shared-Process-1779099021164" in table: true
+
+[1A[2K[ss-seed] All cached SS entities verified present — skipping seed.
+
+[1A[2K[3/166] [system-setup] › tests\system-setup\admin-lifecycle.spec.ts:31:7 › @migrated SS Admin Lifecycle › department -> profile -> site -> process
+[1A[2K[4/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:13:7 › @regression System Setup — Document Types › [01] Document Types table has data
+[1A[2K[5/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:34:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [01] Phase 1: Create a new Department
+[1A[2K[6/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:26:7 › @regression System Setup — Document Types › [02] Document Types search filters table
+[1A[2K[system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:34:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [01] Phase 1: Create a new Department
+[SS] Created Department: "E2E-Lifecycle-Dept-1779102181205"
+
+[1A[2K[7/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:56:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [02] Phase 1 Verify: Department appears in Departments table
+[1A[2K[8/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:71:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [03] Phase 2: Create a Permission Profile
+[1A[2K[9/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:58:7 › @regression System Setup — Document Types › [03] Document Types row click navigates to detail
+[1A[2K[system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:71:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [03] Phase 2: Create a Permission Profile
+[SS] Created Permission Profile: "E2E-Lifecycle-Profile-1779102181205"
+
+[1A[2K[10/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:98:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [04] Phase 2 Verify: Permission Profile appears in table
+[1A[2K[11/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:138:7 › @regression System Setup — Document Types CRUD › [04] CREATE — add new document type
+[1A[2K[12/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:112:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [05] Phase 2 Detail: Permission Profile detail shows permissions section
+[1A[2K[13/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:139:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [06] Phase 3: Verify an existing Site
+[1A[2K[14/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:189:7 › @regression System Setup — Document Types CRUD › [05] READ — verify new document type in table
+[1A[2K[15/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:155:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [07] Phase 3 Verify: Site exists in Sites table
+[1A[2K[16/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:230:7 › @regression System Setup — Document Types CRUD › [06] DELETE — remove test document type
+[1A[2K[17/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:174:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [08] Phase 4: Create a Process
+[1A[2K[18/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:290:7 › @regression System Setup — Dashboard Content › [07] dashboard heading and page content render
+[1A[2K[19/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:302:7 › @regression System Setup — Entity Table Data › [08] Sites page has data table with rows
+[1A[2K[20/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:318:7 › @regression System Setup — Workflows Business Logic › [09] Workflows table has data
+[1A[2K[21/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:326:7 › @regression System Setup — Workflows Business Logic › [10] click workflow opens edit view with form fields
+[1A[2K[system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:174:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [08] Phase 4: Create a Process
+[SS] Created Workflow (Process): "E2E-Lifecycle-Process-1779102181205"
+
+[1A[2K[22/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:208:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [09] Phase 4 Verify: Process appears in Processes table
+[1A[2K[23/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:361:7 › @regression System Setup — Workflows Business Logic › [11] workflow search filters results
+[1A[2K[24/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:227:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [10] Phase 4 Detail: Process detail shows detail section
+[1A[2K[25/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:383:7 › @regression System Setup — Departments Business Logic › [12] Departments table has data and columns
+[1A[2K[26/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:260:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [11] Phase 5: All created entities exist in their respective tables
+[1A[2K[27/166] [system-setup] › tests\system-setup\ss-business-logic.spec.ts:394:7 › @regression System Setup — Departments Business Logic › [13] click department opens edit modal with name field
+[1A[2K[28/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:27:7 › System Setup Entity CRUD Lifecycle @e2e › [01] Create a Department via UI form
+[1A[2K[system-setup] › tests\system-setup\ss-entity-crud.spec.ts:27:7 › System Setup Entity CRUD Lifecycle @e2e › [01] Create a Department via UI form
+[SS] Created Department: "E2E-CRUDDept-1779102371116"
+
+[1A[2K[29/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:46:7 › System Setup Entity CRUD Lifecycle @e2e › [02] Verify Department detail fields persisted correctly
+[1A[2K[30/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:314:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [12] Phase 6: Dashboard remains functional after all operations
+[1A[2K[31/166] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:354:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [13] Phase 7: Cleanup — delete created entities in reverse order
+[1A[2K[32/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:69:7 › System Setup Entity CRUD Lifecycle @e2e › [03] Update Department fields
+[1A[2K[system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:354:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [13] Phase 7: Cleanup — delete created entities in reverse order
+[SS] Deleted Workflow (Process): "E2E-Lifecycle-Process-1779102181205"
+
+[1A[2K[system-setup] › tests\system-setup\ss-entity-crud.spec.ts:69:7 › System Setup Entity CRUD Lifecycle @e2e › [03] Update Department fields
+[SS] Updated Department: "E2E-CRUDDept-Updated-1779102371116"
+
+[1A[2K[33/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:96:7 › System Setup Entity CRUD Lifecycle @e2e › [04] Verify Department update persisted
+[1A[2K[34/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:126:7 › System Setup Entity CRUD Lifecycle @e2e › [05] Read existing Site from table
+[1A[2K[35/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:85:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [01] Create Admin Permission Profile
+[1A[2K[36/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:140:7 › System Setup Entity CRUD Lifecycle @e2e › [06] Verify existing Site detail fields
+[1A[2K[system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:354:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [13] Phase 7: Cleanup — delete created entities in reverse order
+[SS] Deleted Permission Profile: "E2E-Lifecycle-Profile-1779102181205"
+
+[1A[2K[37/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:164:8 › System Setup Entity CRUD Lifecycle @e2e › [11] Delete Department and verify removed
+[1A[2K[38/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:184:8 › System Setup Entity CRUD Lifecycle @e2e › [07] Delete Department successfully
+[1A[2K[39/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:246:7 › System Setup Entity CRUD Lifecycle @e2e › [07] KNOWN BUG — active department cannot be deleted
+[1A[2K[system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:85:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [01] Create Admin Permission Profile
+[SS] Created Permission Profile: "E2E-Admin-Profile-1779102460720"
+
+[1A[2K[40/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:99:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [02] Verify Admin Profile persists in table after reload
+[1A[2K[41/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:112:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [03] Verify Admin Profile field readback in edit modal
+[1A[2K[system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:354:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [13] Phase 7: Cleanup — delete created entities in reverse order
+[SS] Deleted Department: "E2E-Lifecycle-Dept-1779102181205"
+
+[1A[2K[42/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:29:7 › @e2e System Setup Permission Profiles Flow › [01] Create a Permission profile
+[1A[2K[43/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:129:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [04] Update Admin Profile (rename) and verify persistence
+[1A[2K[system-setup] › tests\system-setup\ss-roles-settings.spec.ts:29:7 › @e2e System Setup Permission Profiles Flow › [01] Create a Permission profile
+[SS] Created Permission Profile: "E2E-PermProfile-1779102495125"
+
+[1A[2K[44/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:49:7 › @e2e System Setup Permission Profiles Flow › [02] Permission profile appears in table
+[1A[2K[system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:129:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [04] Update Admin Profile (rename) and verify persistence
+[SS] Updated Permission Profile: "E2E-Admin-Profile-Upd-1779102460720" (renamed)
+
+[1A[2K[45/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:167:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [05] Toggle permission checkbox, save, reload, verify toggle persisted
+[1A[2K[46/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:66:7 › @e2e System Setup Permission Profiles Flow › [03] Permission profile detail has permission checkboxes
+[1A[2K[system-setup] › tests\system-setup\ss-entity-crud.spec.ts:246:7 › System Setup Entity CRUD Lifecycle @e2e › [07] KNOWN BUG — active department cannot be deleted
+[SS] BUG FIXED: Active department "E2E-ActiveDept-1779102479138" was deleted successfully!
+
+[1A[2K[47/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:350:7 › System Setup Table CRUD Interactions @e2e › [08] Create Department and verify it appears in Departments table
+[1A[2K[48/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:89:7 › @e2e System Setup Permission Profiles Flow › [04] Get and verify permission labels exist
+[1A[2K[49/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:129:7 › @e2e System Setup Permission Profiles Flow › [05] Toggle a permission and save
+[1A[2K[system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:167:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [05] Toggle permission checkbox, save, reload, verify toggle persisted
+[SS] Updated Permission Profile: "E2E-Admin-Profile-Upd-1779102460720" (toggled permission)
+
+[1A[2K[50/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:218:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [06] Create Reader Profile → reload → verify in table
+[1A[2K[system-setup] › tests\system-setup\ss-entity-crud.spec.ts:350:7 › System Setup Table CRUD Interactions @e2e › [08] Create Department and verify it appears in Departments table
+[SS] Created Department: "E2E-TableDept-1779102371116"
+
+[1A[2K[51/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:377:7 › System Setup Table CRUD Interactions @e2e › [09] Click Department row opens edit modal with correct field values
+[1A[2K[system-setup] › tests\system-setup\ss-roles-settings.spec.ts:129:7 › @e2e System Setup Permission Profiles Flow › [05] Toggle a permission and save
+[SS] Updated Permission Profile: "E2E-PermProfile-1779102495125" (toggled permission)
+
+[1A[2K[52/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:191:7 › @e2e System Setup Permission Profiles Flow › [06] Verify permission persists after reload
+[1A[2K[53/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:411:7 › System Setup Table CRUD Interactions @e2e › [10] Search Departments table finds the created Department
+[1A[2K[system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:218:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [06] Create Reader Profile → reload → verify in table
+[SS] Created Permission Profile: "E2E-Reader-Profile-1779102460720"
+
+[1A[2K[54/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:215:7 › @e2e System Setup Permission Profiles Flow › [07] Update permission profile name and verify in table
+[1A[2K[55/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:239:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [07] Create Contributor Profile → reload → verify in table
+[1A[2K[system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:239:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [07] Create Contributor Profile → reload → verify in table
+[SS] Created Permission Profile: "E2E-Contrib-Profile-1779102460720"
+
+[1A[2K[56/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:435:7 › System Setup Table CRUD Interactions @e2e › [11] Read existing Site from Sites table
+[1A[2K[57/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:262:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [08] Create Admin User in Personnel
+[1A[2K[system-setup] › tests\system-setup\ss-roles-settings.spec.ts:215:7 › @e2e System Setup Permission Profiles Flow › [07] Update permission profile name and verify in table
+[SS] Updated Permission Profile: "E2E-PermProfile-Updated-1779102495125" (renamed)
+
+[1A[2K[58/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:241:7 › @e2e System Setup Permission Profiles Flow › [08] Delete Permission profile and verify removed
+[1A[2K[59/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:454:7 › System Setup Table CRUD Interactions @e2e › [12] Click existing Site row navigates to detail with field values
+[1A[2K[60/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:502:7 › System Setup Table CRUD Interactions @e2e › [13] Permission profiles table has data and detail shows permissions
+[1A[2K[system-setup] › tests\system-setup\ss-roles-settings.spec.ts:241:7 › @e2e System Setup Permission Profiles Flow › [08] Delete Permission profile and verify removed
+[SS] Deleted Permission Profile: "E2E-PermProfile-Updated-1779102495125"
+
+[1A[2K[61/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:287:7 › @e2e System Setup Site Settings Management › [09] Site Settings page loads with form fields and readable values
+[1A[2K[62/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:548:7 › System Setup Table CRUD Interactions @e2e › [14] Processes table has data and detail page loads with fields
+[1A[2K[63/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:311:7 › @e2e System Setup Site Settings Management › [10] Site Settings save and cancel buttons function correctly
+[1A[2K[64/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:619:7 › System Setup Search & Filter Flow @e2e › [15] Search Departments by name and verify found
+[1A[2K[65/166] [system-setup] › tests\system-setup\ss-roles-settings.spec.ts:332:7 › @e2e System Setup Site Settings Management › [11] Cancel discards unsaved changes on Site Settings
+[1A[2K[66/166] [system-setup] › src\test-generators\generate-settings-tests.ts:82:5 › @regression System Setup — Settings CRUD › settings page loads with form content
+[1A[2K[67/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:648:7 › System Setup Search & Filter Flow @e2e › [16] Search for non-existent entity returns no results
+[1A[2K[68/166] [system-setup] › src\test-generators\generate-settings-tests.ts:96:5 › @regression System Setup — Settings CRUD › READ — retrieve form field labels
+[1A[2K[69/166] [system-setup] › src\test-generators\generate-settings-tests.ts:107:5 › @regression System Setup — Settings CRUD › READ — read current field values
+[1A[2K[70/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:666:7 › System Setup Search & Filter Flow @e2e › [17] Clear search restores full list
+[1A[2K[71/166] [system-setup] › src\test-generators\generate-settings-tests.ts:125:5 › @regression System Setup — Settings CRUD › save and cancel buttons are present
+[1A[2K[72/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:704:7 › System Setup Search & Filter Flow @e2e › [18] Permission profiles table supports search
+[1A[2K[73/166] [system-setup] › src\test-generators\generate-settings-tests.ts:142:5 › @regression System Setup — Settings CRUD › UPDATE — modify a field and save
+[1A[2K[74/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:732:7 › System Setup Search & Filter Flow @e2e › [19] Processes table supports search
+[1A[2K[system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:262:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [08] Create Admin User in Personnel
+[SS] Created Personnel User: "E2E-Admin-1779102460720 User"
+
+[1A[2K[75/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:283:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [09] Verify Admin User in table after reload
+[1A[2K[76/166] [system-setup] › src\test-generators\generate-settings-tests.ts:174:5 › @regression System Setup — Settings CRUD › READ — reload and verify update persisted
+[1A[2K[system-setup] › tests\system-setup\ss-entity-crud.spec.ts:732:7 › System Setup Search & Filter Flow @e2e › [19] Processes table supports search
+[SS] Processes search did not filter to empty — server-side search may not support full text match
+
+[1A[2K[77/166] [system-setup] › src\test-generators\generate-settings-tests.ts:190:5 › @regression System Setup — Settings CRUD › UPDATE — restore original field value
+[1A[2K[78/166] [system-setup] › tests\system-setup\ss-entity-crud.spec.ts:796:7 › System Setup Dashboard Data Verification @e2e › [20] Navigate from dashboard to Departments and find shared entity
+[1A[2K[79/166] [system-setup] › src\test-generators\generate-settings-tests.ts:228:5 › @regression System Setup — Settings CRUD › READ — verify restoration persisted
+[1A[2K[80/166] [system-setup] › src\test-generators\generate-settings-tests.ts:261:5 › @regression System Setup — Settings CRUD › settings sections are organized
+[1A[2K[81/166] [system-setup] › src\test-generators\generate-crud-tests.ts:229:5 › System Setup — Departments CRUD @regression › department list loads with data
+[1A[2K[82/166] [system-setup] › src\test-generators\generate-crud-tests.ts:253:20 › System Setup — Departments CRUD @regression › CREATE — add new department via form
+[1A[2K[83/166] [system-setup] › src\test-generators\generate-settings-tests.ts:275:5 › @regression System Setup — Settings CRUD › page renders without console errors
+[1A[2K[84/166] [system-setup] › src\test-generators\generate-settings-tests.ts:82:5 › @regression System Setup — Email Settings CRUD › email settings page loads with form content
+[1A[2K[85/166] [system-setup] › src\test-generators\generate-crud-tests.ts:330:20 › System Setup — Departments CRUD @regression › READ — verify created department appears in list
+[1A[2K[86/166] [system-setup] › src\test-generators\generate-settings-tests.ts:96:5 › @regression System Setup — Email Settings CRUD › READ — retrieve form field labels
+[1A[2K[87/166] [system-setup] › src\test-generators\generate-crud-tests.ts:360:20 › System Setup — Departments CRUD @regression › READ — open department detail and verify fields
+[1A[2K[88/166] [system-setup] › src\test-generators\generate-settings-tests.ts:107:5 › @regression System Setup — Email Settings CRUD › READ — read current field values
+[1A[2K[89/166] [system-setup] › src\test-generators\generate-crud-tests.ts:435:20 › System Setup — Departments CRUD @regression › UPDATE — edit department name and save changes
+[1A[2K[90/166] [system-setup] › src\test-generators\generate-settings-tests.ts:125:5 › @regression System Setup — Email Settings CRUD › save and cancel buttons are present
+[1A[2K[91/166] [system-setup] › src\test-generators\generate-settings-tests.ts:142:5 › @regression System Setup — Email Settings CRUD › UPDATE — modify a field and save
+[1A[2K[92/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:329:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [10] Verify Admin User field readback in edit modal
+[1A[2K[93/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:359:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [11] Update Admin User (rename LastName) and verify persistence
+[1A[2K[94/166] [system-setup] › src\test-generators\generate-crud-tests.ts:490:20 › System Setup — Departments CRUD @regression › READ — verify department update persisted
+[1A[2K[95/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:401:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [12] Create Reader User → reload → verify in table
+[1A[2K[96/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:449:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [13] Create Contributor User → reload → verify in table
+[1A[2K[97/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:493:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [14] DocuQuest dashboard accessible with functional upload button
+[1A[2K[98/166] [system-setup] › src\test-generators\generate-settings-tests.ts:174:5 › @regression System Setup — Email Settings CRUD › READ — reload and verify update persisted
+[1A[2K[99/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:513:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [15] PeopleQuest dashboard accessible with sidebar links
+[1A[2K[100/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:528:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [16] AuditQuest dashboard accessible with ARIA heading
+[1A[2K[101/166] [system-setup] › src\test-generators\generate-crud-tests.ts:609:5 › System Setup — Departments CRUD @regression › sort department table by column header
+[1A[2K[102/166] [system-setup] › src\test-generators\generate-settings-tests.ts:190:5 › @regression System Setup — Email Settings CRUD › UPDATE — restore original field value
+[1A[2K[103/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:540:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [17] Delete all Users → reload → verify each removed
+[1A[2K[104/166] [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:575:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [18] Delete all Profiles → reload → verify each removed
+[1A[2K[105/166] [system-setup] › src\test-generators\generate-settings-tests.ts:228:5 › @regression System Setup — Email Settings CRUD › READ — verify restoration persisted
+[1A[2K[106/166] [system-setup] › src\test-generators\generate-crud-tests.ts:663:22 › System Setup — Departments CRUD @regression › search filters department table
+[1A[2K[107/166] [system-setup] › src\test-generators\generate-settings-tests.ts:261:5 › @regression System Setup — Email Settings CRUD › settings sections are organized
+[1A[2K[108/166] [system-setup] › src\test-generators\generate-crud-tests.ts:229:5 › System Setup — Sites CRUD @regression › site list loads with data
+[1A[2K[109/166] [system-setup] › src\test-generators\generate-settings-tests.ts:275:5 › @regression System Setup — Email Settings CRUD › page renders without console errors
+[1A[2K[system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:575:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [18] Delete all Profiles → reload → verify each removed
+[SS] Deleted Permission Profile: "E2E-Contrib-Profile-1779102460720"
+
+[1A[2K[110/166] [system-setup] › src\test-generators\generate-settings-tests.ts:299:7 › @regression System Setup — Email Settings CRUD › email template section is present if available
+[1A[2K[111/166] [system-setup] › src\test-generators\generate-crud-tests.ts:609:5 › System Setup — Sites CRUD @regression › sort site table by column header
+[1A[2K[112/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:274:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [01] Models table loads with data
+[1A[2K[113/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:281:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [02] CREATE — add new model
+[1A[2K[114/166] [system-setup] › src\test-generators\generate-crud-tests.ts:663:22 › System Setup — Sites CRUD @regression › search filters site table
+[1A[2K[SS] Deleted Permission Profile: "E2E-Reader-Profile-1779102460720"
+
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:281:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [02] CREATE — add new model
+[SS] Created Model: "E2E-Model-1779102943248"
+
+[1A[2K[115/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:292:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [03] READ — verify model in list
+[1A[2K[116/166] [system-setup] › src\test-generators\generate-crud-tests.ts:229:5 › System Setup — Roles CRUD @regression › role list loads with data
+[1A[2K[117/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:297:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [04] DELETE — remove test model
+[1A[2K[118/166] [system-setup] › src\test-generators\generate-crud-tests.ts:253:20 › System Setup — Roles CRUD @regression › CREATE — add new role via form
+[1A[2K[system-setup] › tests\system-setup\ss-personnel-membership.spec.ts:575:7 › @e2e System Setup Personnel Membership — CRUD Lifecycle › [18] Delete all Profiles → reload → verify each removed
+[SS] Deleted Permission Profile: "E2E-Admin-Profile-Upd-1779102460720"
+
+[1A[2K[119/166] [system-setup] › tests\system-setup\ss-sc-tables.spec.ts:18:7 › @e2e System Setup — System Controls Tables › [01] Engineering change numbers — page loads with table
+[1A[2K[120/166] [system-setup] › tests\system-setup\ss-sc-tables.spec.ts:44:7 › @e2e System Setup — System Controls Tables › [02] Customers (3-level) — page loads with table
+[1A[2K[121/166] [system-setup] › tests\system-setup\ss-sc-tables.spec.ts:67:7 › @e2e System Setup — System Controls Tables › [03] Facility — Business split — page loads
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:297:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [04] DELETE — remove test model
+[SS] Deleted Model: "E2E-Model-1779102943248"
+
+[1A[2K[122/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:322:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [05] Locations table loads
+[1A[2K[123/166] [system-setup] › tests\system-setup\ss-sc-tables.spec.ts:83:7 › @e2e System Setup — System Controls Tables › [04] Settings — Modules Sequencing — page loads
+[1A[2K[124/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:329:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [06] CREATE — add new location
+[1A[2K[125/166] [system-setup] › src\test-generators\generate-crud-tests.ts:330:20 › System Setup — Roles CRUD @regression › READ — verify created role appears in list
+[1A[2K[126/166] [system-setup] › src\test-generators\generate-crud-tests.ts:360:20 › System Setup — Roles CRUD @regression › READ — open role detail and verify fields
+[1A[2K[127/166] [system-setup] › src\test-generators\generate-crud-tests.ts:435:20 › System Setup — Roles CRUD @regression › UPDATE — edit role name and save changes
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:329:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [06] CREATE — add new location
+[SS] Created Location: "E2E-Location-1779102943248"
+
+[1A[2K[128/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:340:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [07] READ — verify location in list
+[1A[2K[129/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:345:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [08] DELETE — remove test location
+[1A[2K[130/166] [system-setup] › src\test-generators\generate-crud-tests.ts:490:20 › System Setup — Roles CRUD @regression › READ — verify role update persisted
+[1A[2K[131/166] [system-setup] › src\test-generators\generate-crud-tests.ts:541:7 › System Setup — Roles CRUD @regression › DELETE — remove test role
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:345:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [08] DELETE — remove test location
+[SS] Deleted Location: "E2E-Location-1779102943248"
+
+[1A[2K[132/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:370:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [09] Programs table loads
+[1A[2K[133/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:377:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [10] CREATE — add new program
+[1A[2K[134/166] [system-setup] › src\test-generators\generate-crud-tests.ts:585:7 › System Setup — Roles CRUD @regression › READ — verify role deleted from list
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:377:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [10] CREATE — add new program
+[SS] Created Program: "E2E-Program-1779102943248"
+
+[1A[2K[135/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:388:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [11] READ — verify program in list
+[1A[2K[136/166] [system-setup] › src\test-generators\generate-crud-tests.ts:609:5 › System Setup — Roles CRUD @regression › sort role table by column header
+[1A[2K[137/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:393:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [12] DELETE — remove test program
+[1A[2K[138/166] [system-setup] › src\test-generators\generate-crud-tests.ts:663:22 › System Setup — Roles CRUD @regression › search filters role table
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:393:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [12] DELETE — remove test program
+[SS] Deleted Program: "E2E-Program-1779102943248"
+
+[1A[2K[139/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:418:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [13] Currencies table loads
+[1A[2K[140/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:425:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [14] CREATE — add new currency
+[1A[2K[141/166] [system-setup] › src\test-generators\generate-crud-tests.ts:695:7 › System Setup — Roles CRUD @regression › permission checkboxes are present on role detail
+[1A[2K[142/166] [system-setup] › src\test-generators\generate-crud-tests.ts:229:5 › System Setup — Workflows CRUD @regression › workflow list loads with data
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:425:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [14] CREATE — add new currency
+[SS] Created Currency: "E2E-Currency-1779102943248"
+
+[1A[2K[143/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:436:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [15] READ — verify currency in list
+[1A[2K[144/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:441:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [16] DELETE — remove test currency
+[1A[2K[145/166] [system-setup] › src\test-generators\generate-crud-tests.ts:253:20 › System Setup — Workflows CRUD @regression › CREATE — add new workflow via form
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:441:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [16] DELETE — remove test currency
+[SS] Deleted Currency: "E2E-Currency-1779102943248"
+
+[1A[2K[146/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:466:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [17] Contacts table loads
+[1A[2K[147/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:473:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [18] CREATE — add new contact
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:473:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [18] CREATE — add new contact
+[SS] Created Contact: "E2E-Contact-1779102943248"
+
+[1A[2K[148/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:491:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [19] READ — verify contact in list
+[1A[2K[149/166] [system-setup] › src\test-generators\generate-crud-tests.ts:330:20 › System Setup — Workflows CRUD @regression › READ — verify created workflow appears in list
+[1A[2K[150/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:496:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [20] DELETE — remove test contact
+[1A[2K  1) [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:496:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [20] DELETE — remove test contact 
+
+    Error: Contact "E2E-Contact-1779102943248" should be removed after deletion
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      508 |       // Verify entity was removed
+      509 |       const stillExists = await tableContains(page, TEST_NAME);
+    > 510 |       expect(stillExists, `Contact "${TEST_NAME}" should be removed after deletion`).toBe(false);
+          |                                                                                      ^
+      511 |       if (!stillExists) console.log(`[SS] Deleted Contact: "${TEST_NAME}"`);
+      512 |     });
+      513 |   });
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\system-setup\ss-sc-crud.spec.ts:510:86
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\system-setup-ss-sc-crud--r-b5ef9-ELETE-—-remove-test-contact-system-setup\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\system-setup-ss-sc-crud--r-b5ef9-ELETE-—-remove-test-contact-system-setup\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\system-setup-ss-sc-crud--r-b5ef9-ELETE-—-remove-test-contact-system-setup\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\system-setup-ss-sc-crud--r-b5ef9-ELETE-—-remove-test-contact-system-setup\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[151/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:521:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [21] Customers table loads
+[1A[2K[152/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:528:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [22] CREATE — add new customer
+[1A[2K[153/166] [system-setup] › src\test-generators\generate-crud-tests.ts:360:20 › System Setup — Workflows CRUD @regression › READ — open workflow detail and verify fields
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:528:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [22] CREATE — add new customer
+[SS] Created Customer: "E2E-Customer-1779103225507"
+
+[1A[2K[154/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:542:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [23] READ — verify customer in list
+[1A[2K[155/166] [system-setup] › src\test-generators\generate-crud-tests.ts:435:20 › System Setup — Workflows CRUD @regression › UPDATE — edit workflow name and save changes
+[1A[2K[156/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:547:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [24] DELETE — remove test customer
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:547:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [24] DELETE — remove test customer
+[SS] Deleted Customer: "E2E-Customer-1779103225507"
+
+[1A[2K[157/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:572:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [25] Suppliers table loads
+[1A[2K[158/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:584:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [26] CREATE — add new supplier
+[1A[2K[159/166] [system-setup] › src\test-generators\generate-crud-tests.ts:490:20 › System Setup — Workflows CRUD @regression › READ — verify workflow update persisted
+[1A[2K[160/166] [system-setup] › src\test-generators\generate-crud-tests.ts:541:7 › System Setup — Workflows CRUD @regression › DELETE — remove test workflow
+[1A[2K[161/166] [system-setup] › src\test-generators\generate-crud-tests.ts:585:7 › System Setup — Workflows CRUD @regression › READ — verify workflow deleted from list
+[1A[2K[162/166] [system-setup] › src\test-generators\generate-crud-tests.ts:609:5 › System Setup — Workflows CRUD @regression › sort workflow table by column header
+[1A[2K  2) [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:584:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [26] CREATE — add new supplier 
+
+    [31mTest timeout of 120000ms exceeded.[39m
+
+    Error: expect.toBeVisible: Target page, context or browser has been closed
+
+      194 |
+      195 |     const saveBtn = page.locator(SEL.ssSaveButton).first();
+    > 196 |     await expect(saveBtn).toBeVisible({ timeout: 5_000 });
+          |                           ^
+      197 |     await saveBtn.click();
+      198 |     await page.waitForLoadState('networkidle').catch(() => {});
+      199 |     await waitForAngular(page);
+        at fillAndSave (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\system-setup\ss-sc-crud.spec.ts:196:27)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\system-setup\ss-sc-crud.spec.ts:592:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\system-setup-ss-sc-crud--r-575e2-6-CREATE-—-add-new-supplier-system-setup\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\system-setup-ss-sc-crud--r-575e2-6-CREATE-—-add-new-supplier-system-setup\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\system-setup-ss-sc-crud--r-575e2-6-CREATE-—-add-new-supplier-system-setup\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\system-setup-ss-sc-crud--r-575e2-6-CREATE-—-add-new-supplier-system-setup\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[163/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:611:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [27] READ — verify supplier in list
+[1A[2K[164/166] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:619:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [28] DELETE — remove test supplier
+[1A[2K[165/166] [system-setup] › src\test-generators\generate-crud-tests.ts:663:22 › System Setup — Workflows CRUD @regression › search filters workflow table
+[1A[2K[166/166] [ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[1A[2K[ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[ss-cleanup] Starting SS cleanup teardown...
+
+[1A[2K[ss-cleanup] === Phase A: Deleting known shared entities ===
+
+[1A[2K[ss-cleanup] Registry contents: department="E2E-Shared-Dept-1779099021164", profile="E2E-Shared-Profile-1779099021164", process="E2E-Shared-Process-1779099021164"
+
+[1A[2K[ss-cleanup] Deleting shared Process: "E2E-Shared-Process-1779099021164"...
+
+[1A[2K[ss-cleanup]   Navigating to Processes page...
+
+[1A[2K[ss-cleanup]   Process "E2E-Shared-Process-1779099021164" found in table: false
+
+[1A[2K[ss-cleanup]   Process already gone — skipping
+
+[1A[2K[ss-cleanup] Deleting shared Profile: "E2E-Shared-Profile-1779099021164"...
+
+[1A[2K[ss-cleanup]   Navigating to Permission Profiles page...
+
+[1A[2K[ss-cleanup]   Profile "E2E-Shared-Profile-1779099021164" found in table: false
+
+[1A[2K[ss-cleanup]   Profile already gone — skipping
+
+[1A[2K[ss-cleanup] Deleting shared Department: "E2E-Shared-Dept-1779099021164"...
+
+[1A[2K[ss-cleanup]     Navigating to Departments to delete "E2E-Shared-Dept-1779099021164"...
+
+[1A[2K[ss-cleanup]     Department "E2E-Shared-Dept-1779099021164" found in table: false
+
+[1A[2K[ss-cleanup]     Department "E2E-Shared-Dept-1779099021164" already gone — skipping
+
+[1A[2K[ss-cleanup] === Phase B: Sweeping ALL leftover E2E-* entities ===
+
+[1A[2K[ss-cleanup] Sweeping Models (System Controls > Models)...
+
+[1A[2K[ss-cleanup]   Models page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Models
+
+[1A[2K[ss-cleanup]   Models: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Locations (System Controls > Locations)...
+
+[1A[2K[ss-cleanup]   Locations page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Locations
+
+[1A[2K[ss-cleanup]   Locations: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Programs (System Controls > Programs)...
+
+[1A[2K[ss-cleanup]   Programs page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Programs
+
+[1A[2K[ss-cleanup]   Programs: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Currencies (System Controls > Currencies)...
+
+[1A[2K[ss-cleanup]   Currencies page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Currencies
+
+[1A[2K[ss-cleanup]   Currencies: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Contacts (System Controls > Contacts)...
+
+[1A[2K[ss-cleanup]   Contacts page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Contacts
+
+[1A[2K[ss-cleanup]   Contacts: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Customers (System Controls > Customers > Customers)...
+
+[1A[2K[ss-cleanup]   Customers page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Customers
+
+[1A[2K[ss-cleanup]   Customers: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Suppliers (System Controls > Suppliers > Suppliers)...
+
+[1A[2K[ss-cleanup]   Suppliers page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Suppliers
+
+[1A[2K[ss-cleanup]   Suppliers: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Processes...
+
+[1A[2K[ss-cleanup]   Processes page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Processes
+
+[1A[2K[ss-cleanup]   Processes: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Permission Profiles...
+
+[1A[2K[ss-cleanup]   Permission Profiles page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Permission Profiles
+
+[1A[2K[ss-cleanup]   Permission Profiles: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Sites...
+
+[1A[2K[ss-cleanup]   Sites page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Sites
+
+[1A[2K[ss-cleanup]   Sites: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Departments (deactivate + delete)...
+
+[1A[2K[ss-cleanup]   Departments page loaded
+
+[1A[2K[ss-cleanup]   Found 1 E2E-* rows in Departments
+
+[1A[2K[ss-cleanup]   Deleting Department "E2E-TableDept-1779102155858" (1 remaining)...
+
+[1A[2K[ss-cleanup]     Navigating to Departments to delete "E2E-TableDept-1779102155858"...
+
+[1A[2K[ss-cleanup]     Department "E2E-TableDept-1779102155858" found in table: true
+
+[1A[2K[ss-cleanup]     Deactivating Department "E2E-TableDept-1779102155858" before deletion...
+
+[1A[2K[ss-cleanup]     Edit modal opened
+
+[1A[2K[ss-cleanup]     Active checkbox visible: false
+
+[1A[2K[ss-cleanup]     No Active checkbox found — closing modal
+
+[1A[2K[ss-cleanup]     Deleting Department "E2E-TableDept-1779102155858"...
+
+[1A[2K[SS] Deleted Department: "E2E-TableDept-1779102155858"
+
+[1A[2K[ss-cleanup]     ✓ Deleted Department: "E2E-TableDept-1779102155858"
+
+[1A[2K[ss-cleanup]   Swept 1/1 E2E Departments
+
+[1A[2K[ss-cleanup] === SS cleanup teardown complete ===
+
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  Slow test file: [system-setup] › src\test-generators\generate-crud-tests.ts (10.7m)
+  Slow test file: [system-setup] › tests\system-setup\ss-personnel-membership.spec.ts (8.7m)
+  Slow test file: [system-setup] › tests\system-setup\ss-entity-crud.spec.ts (6.9m)
+  Slow test file: [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts (5.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 failed
+    [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:496:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [20] DELETE — remove test contact 
+    [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:584:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [26] CREATE — add new supplier 
+  21 skipped
+  2 did not run
+  141 passed (22.9m)

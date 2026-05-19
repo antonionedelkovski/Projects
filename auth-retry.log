@@ -1,0 +1,14 @@
+
+Running 2 tests using 1 worker
+
+=== Test run started 2026-05-14T07:38:16.985Z — 2 tests ===
+▶ START   [auth-setup] authenticate via OIDC login
+  ✓  1 [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login (9.2s)
+✓ PASS    [auth-setup] authenticate via OIDC login (9.2s)
+▶ START   [auth-setup-admin] authenticate admin via OIDC login
+  ✓  2 [auth-setup-admin] › tests\setup\auth.setup.ts:126:6 › authenticate admin via OIDC login (609ms)
+✓ PASS    [auth-setup-admin] authenticate admin via OIDC login (0.6s)
+[global-teardown] listDocuments did not return an array — got: {"_status":404,"_ok":false}
+
+  2 passed (13.7s)
+=== Test run finished status=passed ===

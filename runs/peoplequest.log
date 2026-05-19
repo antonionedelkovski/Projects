@@ -1,0 +1,1454 @@
+
+Running 308 tests using 2 workers
+
+=== Test run started 2026-05-14T09:46:16.701Z — 308 tests ===
+▶ START   [auth-setup] authenticate via OIDC login
+  ✓    1 [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login (9.1s)
+✓ PASS    [auth-setup] authenticate via OIDC login (9.1s)
+▶ START   [auth-setup-admin] authenticate admin via OIDC login
+▶ START   [ensure-data] ensure DocuQuest has data
+[ensure-data] Checking DocuQuest dashboard...
+  ✓    2 [auth-setup-admin] › tests\setup\auth.setup.ts:126:6 › authenticate admin via OIDC login (643ms)
+✓ PASS    [auth-setup-admin] authenticate admin via OIDC login (0.6s)
+[ensure-data] DocuQuest has data in table index 1 -- skipping creation
+  ✓    3 [ensure-data] › tests\setup\ensure-test-data.setup.ts:139:6 › ensure DocuQuest has data (3.7s)
+✓ PASS    [ensure-data] ensure DocuQuest has data (3.7s)
+▶ START   [ensure-data] ensure PeopleQuest Jobs have data
+[ensure-data] Checking PeopleQuest Jobs...
+[ensure-data] PQ Jobs already has data -- skipping creation
+  ✓    4 [ensure-data] › tests\setup\ensure-test-data.setup.ts:188:6 › ensure PeopleQuest Jobs have data (14.1s)
+✓ PASS    [ensure-data] ensure PeopleQuest Jobs have data (14.1s)
+▶ START   [ensure-data] ensure PeopleQuest Courses have data
+[ensure-data] Checking PeopleQuest Courses...
+[ensure-data] PQ Courses empty -- creating seed Course...
+[ensure-data] PQ Courses seed failed: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.page-content button:has-text("Add"):not([disabled]), .page-content a:has-text("Add"):not(:has-text("What")), .page-content button:has-text("New"):not([disabled]), .page-content a:has-text("New"):not(:has-text("What"))').first()[22m
+
+  ✓    5 [ensure-data] › tests\setup\ensure-test-data.setup.ts:239:6 › ensure PeopleQuest Courses have data (1.1m)
+✓ PASS    [ensure-data] ensure PeopleQuest Courses have data (68.8s)
+▶ START   [ensure-data] ensure PeopleQuest People have data
+[ensure-data] Checking PeopleQuest People...
+[ensure-data] PQ People already has data -- skipping creation
+  ✓    6 [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest People have data (13.5s)
+✓ PASS    [ensure-data] ensure PeopleQuest People have data (13.5s)
+▶ START   [ensure-data] ensure AuditQuest has data
+[ensure-data] Checking AuditQuest...
+[ensure-data] AuditQuest has no data -- creating seed Audit...
+[ensure-data] AQ Audit wizard did not close -- creation may have failed
+  ✓    7 [ensure-data] › tests\setup\ensure-test-data.setup.ts:341:6 › ensure AuditQuest has data (1.2m)
+✓ PASS    [ensure-data] ensure AuditQuest has data (71.8s)
+▶ START   [ensure-data] ensure PPAPQuest has data
+[ensure-data] Checking PPAPQuest...
+[ensure-data] PPAPQuest already has data -- skipping creation
+  ✓    8 [ensure-data] › tests\setup\ensure-test-data.setup.ts:481:6 › ensure PPAPQuest has data (2.4s)
+✓ PASS    [ensure-data] ensure PPAPQuest has data (2.4s)
+▶ START   [ensure-data] ensure PPRQuest has data
+[ensure-data] Checking PPRQuest...
+[ensure-data] PPRQuest already has data -- skipping creation
+  ✓    9 [ensure-data] › tests\setup\ensure-test-data.setup.ts:600:6 › ensure PPRQuest has data (2.5s)
+✓ PASS    [ensure-data] ensure PPRQuest has data (2.5s)
+▶ START   [ensure-test-profile] ensure "Test" document profile exists
+  [1/4] Loading Document Profiles list at /docuquest/sites/qa-auto/system-controls/document-profiles...
+  [2/4] Searching list for profile "Test"...
+  [findProfileGuidByName] No GUID in row HTML; clicking Edit on row 6...
+  Profile "Test" already exists (b698b535-e238-4fe9-959a-b44000a5662a). Reusing.
+  ✓   10 [ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists (7.0s)
+✓ PASS    [ensure-test-profile] ensure "Test" document profile exists (7.0s)
+▶ START   [approval-setup] configure approval workflow on Test document profile
+  [1/5] Navigating to Test profile edit page...
+  URL: https://qa-auto.intellaquest.com/docuquest/sites/qa-auto/system-controls/document-profiles/edit-document-profile/b698b535-e238-4fe9-959a-b44000a5662a
+  [2/5] Checking for existing approval stages...
+  ✅ Stage already configured with approver "× 
+            Automation Admin <automation_admin>" — keeping existing configuration.
+  ✓   11 [approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile (5.1s)
+✓ PASS    [approval-setup] configure approval workflow on Test document profile (5.1s)
+▶ START   [data-seed] seed workflow data via browser
+  Seed cache is 21m old -- verifying...
+  "E2E-Seed-A-1778750043573" (Draft) not found -- re-seeding...
+  [1/6] Uploading "E2E-Seed-A-1778752190007" with "Test" profile...
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+  Upload succeeded for "E2E-Seed-A-1778752190007"
+  [2/6] Uploading "E2E-Seed-B-1778752190007" with "Test" profile...
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+  Upload succeeded for "E2E-Seed-B-1778752190007"
+  [3/6] Uploading "E2E-Seed-C-1778752190007" with "Test" profile...
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+  Upload succeeded for "E2E-Seed-C-1778752190007"
+  [4/6] Uploading "E2E-Seed-D-1778752190007" with "Test" profile...
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+  Upload succeeded for "E2E-Seed-D-1778752190007"
+  [5/6] Uploading "E2E-Seed-E-1778752190007" with "Test" profile...
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+  Upload succeeded for "E2E-Seed-E-1778752190007"
+  [6/6] Uploading "E2E-Seed-F-1778752190007" with "Test" profile...
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+  Upload succeeded for "E2E-Seed-F-1778752190007"
+  Confirmed "E2E-Seed-A-1778752190007" in Draft table (after retry)
+  Confirmed "E2E-Seed-B-1778752190007" in Draft table
+  Confirmed "E2E-Seed-C-1778752190007" in Draft table
+  Confirmed "E2E-Seed-D-1778752190007" in Draft table
+  Confirmed "E2E-Seed-E-1778752190007" in Draft table
+  Confirmed "E2E-Seed-F-1778752190007" in Draft table
+  Advancing "E2E-Seed-B-1778752190007" to Approvals...
+  "E2E-Seed-B-1778752190007" issued directly (no approval workflow) -- fallback from submitOrIssue
+  Advancing "E2E-Seed-C-1778752190007" to Issued...
+  "E2E-Seed-C-1778752190007" issued directly (no approval workflow) -- fallback from submitOrIssue
+  Advancing "E2E-Seed-E-1778752190007" to Issued, then Archiving...
+  "E2E-Seed-E-1778752190007" archived
+  Advancing "E2E-Seed-F-1778752190007" to Issued, then adding comments...
+  WARNING: Could not add comments to "E2E-Seed-F-1778752190007": locator.waitFor: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for locator('textarea[name*="comment"], textarea[name*="note"], [class*="comment"] textarea, [class*="note"] textarea, [class*="discussion"] textarea, input[name*="comment"], [class*="comment"] input[type="text"]').first() to be visible[22m
+
+  Verifying final document positions...
+  Verified: "E2E-Seed-A-1778752190007" is in Draft table
+  Verified: "E2E-Seed-B-1778752190007" is in Issued table
+  Verified: "E2E-Seed-C-1778752190007" is in Issued table
+  Verified: "E2E-Seed-D-1778752190007" is in Draft table
+  Verified: "E2E-Seed-E-1778752190007" archived (off-dashboard)
+  Verified: "E2E-Seed-F-1778752190007" is in Issued table
+  Seed metadata written to C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\.test-data\seeded.json
+  Final statuses: {
+  "E2E-Seed-A-1778752190007": "Draft",
+  "E2E-Seed-B-1778752190007": "Issued",
+  "E2E-Seed-C-1778752190007": "Issued",
+  "E2E-Seed-D-1778752190007": "Draft",
+  "E2E-Seed-E-1778752190007": "Archived",
+  "E2E-Seed-F-1778752190007": "Issued"
+}
+  ✓   12 [data-seed] › tests\setup\data-seed.setup.ts:71:6 › seed workflow data via browser (15.7m)
+✓ PASS    [data-seed] seed workflow data via browser (941.7s)
+▶ START   [peoplequest] @smoke PeopleQuest — Navigation Smoke › [01] back navigation returns to PeopleQuest
+  ✓   13 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:18:7 › @smoke PeopleQuest — Navigation Smoke › [01] back navigation returns to PeopleQuest (10.1s)
+✓ PASS    [peoplequest] @smoke PeopleQuest — Navigation Smoke › [01] back navigation returns to PeopleQuest (10.1s)
+▶ START   [peoplequest] @smoke PeopleQuest — Tables Smoke › [02] Jobs table has data rows
+  ✓   14 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:39:7 › @smoke PeopleQuest — Tables Smoke › [02] Jobs table has data rows (11.1s)
+✓ PASS    [peoplequest] @smoke PeopleQuest — Tables Smoke › [02] Jobs table has data rows (11.1s)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [03] Capture dashboard baseline state
+[Baseline] Widget count: 0, Table has data: false
+  ✓   15 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:68:7 › @e2e PeopleQuest Dashboard Data Verification › [03] Capture dashboard baseline state (8.4s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [03] Capture dashboard baseline state (8.4s)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [04] Create a Job entity
+[PQ] Created Job: "E2E-DashJob-1778753132165"
+  ✓   16 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:92:7 › @e2e PeopleQuest Dashboard Data Verification › [04] Create a Job entity (1.1m)
+✓ PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [04] Create a Job entity (68.4s)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [05] Create a Course entity
+[PQ] Created Course: "E2E-DashCourse-1778753132165"
+  ✓   17 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:111:7 › @e2e PeopleQuest Dashboard Data Verification › [05] Create a Course entity (35.9s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [05] Create a Course entity (35.9s)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [06] Create a Person entity
+  -   18 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:128:7 › @e2e PeopleQuest Dashboard Data Verification › [06] Create a Person entity
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [06] Create a Person entity (Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [07] Dashboard still loads after entity creation
+  ✓   19 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:170:7 › @e2e PeopleQuest Dashboard Data Verification › [07] Dashboard still loads after entity creation (9.0s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [07] Dashboard still loads after entity creation (9.0s)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [08] Dashboard widgets/tables present real data
+  -   20 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:189:7 › @e2e PeopleQuest Dashboard Data Verification › [08] Dashboard widgets/tables present real data
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [08] Dashboard widgets/tables present real data (Dashboard has no widgets or table data on qa-auto — current user/profile lacks dashboard data)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [09] Navigate from dashboard to Jobs and find created Job
+  ✓   21 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:221:7 › @e2e PeopleQuest Dashboard Data Verification › [09] Navigate from dashboard to Jobs and find created Job (16.9s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [09] Navigate from dashboard to Jobs and find created Job (16.9s)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [10] Navigate from dashboard to Courses and find created Course
+  ✓   22 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:239:7 › @e2e PeopleQuest Dashboard Data Verification › [10] Navigate from dashboard to Courses and find created Course (16.2s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [10] Navigate from dashboard to Courses and find created Course (16.2s)
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [11] Navigate from dashboard to People and find created Person
+  ✘   23 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:257:7 › @e2e PeopleQuest Dashboard Data Verification › [11] Navigate from dashboard to People and find created Person (200ms)
+✘ FAIL    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [11] Navigate from dashboard to People and find created Person (0.2s) — Error: Person should have been created in earlier test
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [12] Cleanup — delete Person
+  -   24 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:277:7 › @e2e PeopleQuest Dashboard Data Verification › [12] Cleanup — delete Person
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [12] Cleanup — delete Person
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [13] Cleanup — delete Course
+  -   25 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:299:7 › @e2e PeopleQuest Dashboard Data Verification › [13] Cleanup — delete Course
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [13] Cleanup — delete Course
+▶ START   [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [14] Cleanup — delete Job
+  -   26 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:325:7 › @e2e PeopleQuest Dashboard Data Verification › [14] Cleanup — delete Job
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Dashboard Data Verification › [14] Cleanup — delete Job
+▶ START   [peoplequest] @regression PeopleQuest — Accessibility › [15] PQ Dashboard has no critical WCAG violations
+  ✓   27 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:400:7 › @regression PeopleQuest — Accessibility › [15] PQ Dashboard has no critical WCAG violations (3.6s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Accessibility › [15] PQ Dashboard has no critical WCAG violations (3.6s)
+▶ START   [peoplequest] @regression PeopleQuest — Accessibility › [16] PQ Jobs page has no critical WCAG violations
+  ✓   28 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:412:7 › @regression PeopleQuest — Accessibility › [16] PQ Jobs page has no critical WCAG violations (3.7s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Accessibility › [16] PQ Jobs page has no critical WCAG violations (3.7s)
+▶ START   [peoplequest] @regression PeopleQuest — Accessibility › [17] PQ People page has no critical WCAG violations
+  ✓   29 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:424:7 › @regression PeopleQuest — Accessibility › [17] PQ People page has no critical WCAG violations (3.1s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Accessibility › [17] PQ People page has no critical WCAG violations (3.1s)
+▶ START   [peoplequest] @regression PeopleQuest — Accessibility › [18] PQ Reports page has no critical WCAG violations
+  ✓   30 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:436:7 › @regression PeopleQuest — Accessibility › [18] PQ Reports page has no critical WCAG violations (2.9s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Accessibility › [18] PQ Reports page has no critical WCAG violations (2.9s)
+▶ START   [peoplequest] @regression PeopleQuest — Person Detail View › [19] person list loads with data
+  ✓   31 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:457:7 › @regression PeopleQuest — Person Detail View › [19] person list loads with data (11.2s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Person Detail View › [19] person list loads with data (11.2s)
+▶ START   [peoplequest] @regression PeopleQuest — Person Detail View › [20] click person to open detail page
+  ✓   32 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:467:7 › @regression PeopleQuest — Person Detail View › [20] click person to open detail page (14.3s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Person Detail View › [20] click person to open detail page (14.3s)
+▶ START   [peoplequest] @regression PeopleQuest — Person Detail View › [21] person detail has training status section
+  ✓   33 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:486:7 › @regression PeopleQuest — Person Detail View › [21] person detail has training status section (14.1s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Person Detail View › [21] person detail has training status section (14.1s)
+▶ START   [peoplequest] @regression PeopleQuest — Person Detail View › [22] navigate back to person list from detail
+  ✓   34 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:505:7 › @regression PeopleQuest — Person Detail View › [22] navigate back to person list from detail (22.7s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Person Detail View › [22] navigate back to person list from detail (22.7s)
+▶ START   [peoplequest] @regression PeopleQuest — Course Detail View › [23] course list loads with data
+  ✓   35 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:562:7 › @regression PeopleQuest — Course Detail View › [23] course list loads with data (10.4s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Course Detail View › [23] course list loads with data (10.4s)
+▶ START   [peoplequest] @regression PeopleQuest — Course Detail View › [24] click course to open detail page
+  ✓   36 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:572:7 › @regression PeopleQuest — Course Detail View › [24] click course to open detail page (13.6s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Course Detail View › [24] click course to open detail page (13.6s)
+▶ START   [peoplequest] @regression PeopleQuest — Course Detail View › [25] course detail has linked section content
+  ✓   37 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:588:7 › @regression PeopleQuest — Course Detail View › [25] course detail has linked section content (13.6s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Course Detail View › [25] course detail has linked section content (13.6s)
+▶ START   [peoplequest] @regression PeopleQuest — Job Detail View › [26] job list loads with data
+  ✓   38 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:615:7 › @regression PeopleQuest — Job Detail View › [26] job list loads with data (11.2s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Job Detail View › [26] job list loads with data (11.2s)
+▶ START   [peoplequest] @regression PeopleQuest — Job Detail View › [27] click job to open detail page
+  ✓   39 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:625:7 › @regression PeopleQuest — Job Detail View › [27] click job to open detail page (14.6s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Job Detail View › [27] click job to open detail page (14.6s)
+▶ START   [peoplequest] @regression PeopleQuest — Job Detail View › [28] job detail has training requirements or linked content
+  ✓   40 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:641:7 › @regression PeopleQuest — Job Detail View › [28] job detail has training requirements or linked content (14.0s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Job Detail View › [28] job detail has training requirements or linked content (14.0s)
+▶ START   [peoplequest] @regression PeopleQuest — Job Detail View › [29] job detail has sub-section with Add capability
+  ✓   41 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:660:7 › @regression PeopleQuest — Job Detail View › [29] job detail has sub-section with Add capability (14.0s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Job Detail View › [29] job detail has sub-section with Add capability (14.0s)
+▶ START   [peoplequest] @regression PeopleQuest — Dashboard Data › [30] dashboard has widgets or sections
+  ✓   42 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:689:7 › @regression PeopleQuest — Dashboard Data › [30] dashboard has widgets or sections (5.3s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Dashboard Data › [30] dashboard has widgets or sections (5.3s)
+▶ START   [peoplequest] @regression PeopleQuest — Navigation Coverage › [31] navigate to Jobs page
+  ✓   43 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:707:7 › @regression PeopleQuest — Navigation Coverage › [31] navigate to Jobs page (12.8s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Navigation Coverage › [31] navigate to Jobs page (12.8s)
+▶ START   [peoplequest] @regression PeopleQuest — Navigation Coverage › [32] navigate to Courses page
+  ✓   44 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:717:7 › @regression PeopleQuest — Navigation Coverage › [32] navigate to Courses page (12.3s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Navigation Coverage › [32] navigate to Courses page (12.3s)
+▶ START   [peoplequest] @regression PeopleQuest — Navigation Coverage › [33] navigate to Training Records page
+  ✓   45 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:728:7 › @regression PeopleQuest — Navigation Coverage › [33] navigate to Training Records page (12.9s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Navigation Coverage › [33] navigate to Training Records page (12.9s)
+▶ START   [peoplequest] @regression PeopleQuest — Navigation Coverage › [34] navigate to Tests page
+  ✓   46 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:738:7 › @regression PeopleQuest — Navigation Coverage › [34] navigate to Tests page (12.2s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Navigation Coverage › [34] navigate to Tests page (12.2s)
+▶ START   [peoplequest] @regression PeopleQuest — Navigation Coverage › [35] page renders without console errors
+  ✓   47 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:748:7 › @regression PeopleQuest — Navigation Coverage › [35] page renders without console errors (12.8s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Navigation Coverage › [35] page renders without console errors (12.8s)
+▶ START   [peoplequest] @regression PeopleQuest — Dashboard Widget Drill-Down › [36] dashboard widgets render with data
+  -   48 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:774:7 › @regression PeopleQuest — Dashboard Widget Drill-Down › [36] dashboard widgets render with data
+⊘ SKIP    [peoplequest] @regression PeopleQuest — Dashboard Widget Drill-Down › [36] dashboard widgets render with data (No widgets on dashboard — feature may not be configured)
+▶ START   [peoplequest] @regression PeopleQuest — Dashboard Widget Drill-Down › [37] training summary section is present
+  -   49 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:783:7 › @regression PeopleQuest — Dashboard Widget Drill-Down › [37] training summary section is present
+⊘ SKIP    [peoplequest] @regression PeopleQuest — Dashboard Widget Drill-Down › [37] training summary section is present (Training summary section not present on dashboard)
+▶ START   [peoplequest] @regression PeopleQuest — Dashboard Widget Drill-Down › [38] section table scoped by heading returns data
+  -   50 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:793:7 › @regression PeopleQuest — Dashboard Widget Drill-Down › [38] section table scoped by heading returns data
+⊘ SKIP    [peoplequest] @regression PeopleQuest — Dashboard Widget Drill-Down › [38] section table scoped by heading returns data (No dashboard section tables have data)
+▶ START   [peoplequest] @regression PeopleQuest — Training Records Business Logic › [39] training records table has data
+  ✓   51 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:826:7 › @regression PeopleQuest — Training Records Business Logic › [39] training records table has data (10.8s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Training Records Business Logic › [39] training records table has data (10.8s)
+▶ START   [peoplequest] @regression PeopleQuest — Training Records Business Logic › [40] status badges are visible on training records
+  ✓   52 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:834:7 › @regression PeopleQuest — Training Records Business Logic › [40] status badges are visible on training records (9.7s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Training Records Business Logic › [40] status badges are visible on training records (9.7s)
+▶ START   [peoplequest] @regression PeopleQuest — Training Records Business Logic › [41] filterByStatus changes visible rows
+  -   53 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:843:7 › @regression PeopleQuest — Training Records Business Logic › [41] filterByStatus changes visible rows
+⊘ SKIP    [peoplequest] @regression PeopleQuest — Training Records Business Logic › [41] filterByStatus changes visible rows (Status filter dropdown not visible on this page)
+▶ START   [peoplequest] @regression PeopleQuest — Training Records Business Logic › [42] training record search filters results
+  ✓   54 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:865:7 › @regression PeopleQuest — Training Records Business Logic › [42] training record search filters results (12.6s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Training Records Business Logic › [42] training record search filters results (12.6s)
+▶ START   [peoplequest] @regression PeopleQuest — Person Detail Business Logic › [43] people table has data
+  ✓   55 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:887:7 › @regression PeopleQuest — Person Detail Business Logic › [43] people table has data (10.7s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Person Detail Business Logic › [43] people table has data (10.7s)
+▶ START   [peoplequest] @regression PeopleQuest — Person Detail Business Logic › [44] click person row navigates to detail
+  ✓   56 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:895:7 › @regression PeopleQuest — Person Detail Business Logic › [44] click person row navigates to detail (14.2s)
+✓ PASS    [peoplequest] @regression PeopleQuest — Person Detail Business Logic › [44] click person row navigates to detail (14.2s)
+▶ START   [peoplequest] @regression PeopleQuest — Person Detail Business Logic › [45] person detail page shows training sub-table
+  -   57 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:917:7 › @regression PeopleQuest — Person Detail Business Logic › [45] person detail page shows training sub-table
+⊘ SKIP    [peoplequest] @regression PeopleQuest — Person Detail Business Logic › [45] person detail page shows training sub-table (Training sub-table not present on this person — profile may not include training)
+▶ START   [peoplequest] @regression PeopleQuest — Person Detail Business Logic › [46] compliance indicators visible on people list
+  -   58 [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:941:7 › @regression PeopleQuest — Person Detail Business Logic › [46] compliance indicators visible on people list
+⊘ SKIP    [peoplequest] @regression PeopleQuest — Person Detail Business Logic › [46] compliance indicators visible on people list (No compliance indicators visible — feature may not be enabled)
+▶ START   [peoplequest] @e2e PeopleQuest Document Tab Integration › [01] Setup — create Job in PeopleQuest
+[PQ] Created Job: "E2E-DocTab-Job-1778753704871"
+  ✓   59 [peoplequest] › tests\peoplequest\pq-document-tab.spec.ts:20:7 › @e2e PeopleQuest Document Tab Integration › [01] Setup — create Job in PeopleQuest (1.1m)
+✓ PASS    [peoplequest] @e2e PeopleQuest Document Tab Integration › [01] Setup — create Job in PeopleQuest (66.6s)
+▶ START   [peoplequest] @e2e PeopleQuest Document Tab Integration › [02] Navigate to document and verify PeopleQuest tab exists
+  ✓   60 [peoplequest] › tests\peoplequest\pq-document-tab.spec.ts:37:7 › @e2e PeopleQuest Document Tab Integration › [02] Navigate to document and verify PeopleQuest tab exists (7.6s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Document Tab Integration › [02] Navigate to document and verify PeopleQuest tab exists (7.6s)
+▶ START   [peoplequest] @e2e PeopleQuest Document Tab Integration › [03] JOBS section has table with column headers
+  -   61 [peoplequest] › tests\peoplequest\pq-document-tab.spec.ts:61:7 › @e2e PeopleQuest Document Tab Integration › [03] JOBS section has table with column headers
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Document Tab Integration › [03] JOBS section has table with column headers (JOBS table not found on PQ tab)
+▶ START   [peoplequest] @e2e PeopleQuest Document Tab Integration › [04] Add document as job requirement
+  -   62 [peoplequest] › tests\peoplequest\pq-document-tab.spec.ts:91:7 › @e2e PeopleQuest Document Tab Integration › [04] Add document as job requirement
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Document Tab Integration › [04] Add document as job requirement (Add button not found on PQ tab JOBS section — page may not have loaded)
+▶ START   [peoplequest] @e2e PeopleQuest Document Tab Integration › [05] Bidirectional — Job detail shows document in training requirements
+  -   63 [peoplequest] › tests\peoplequest\pq-document-tab.spec.ts:157:7 › @e2e PeopleQuest Document Tab Integration › [05] Bidirectional — Job detail shows document in training requirements
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Document Tab Integration › [05] Bidirectional — Job detail shows document in training requirements (Prior test did not create linkage — env may not have the required pages enabled)
+▶ START   [peoplequest] @e2e PeopleQuest Document Tab Integration › [06] Remove job linkage from document
+  -   64 [peoplequest] › tests\peoplequest\pq-document-tab.spec.ts:188:7 › @e2e PeopleQuest Document Tab Integration › [06] Remove job linkage from document
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Document Tab Integration › [06] Remove job linkage from document (Linkage was not created in prior test — env may not have the required pages enabled)
+▶ START   [peoplequest] @e2e PeopleQuest Document Tab Integration › [07] Cleanup — delete Job
+[PQ] Deleted Job: "E2E-DocTab-Job-1778753704871"
+  ✓   65 [peoplequest] › tests\peoplequest\pq-document-tab.spec.ts:228:7 › @e2e PeopleQuest Document Tab Integration › [07] Cleanup — delete Job (23.9s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Document Tab Integration › [07] Cleanup — delete Job (23.9s)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › job list loads with data
+  ✓   66 [peoplequest] › src\test-generators\generate-crud-tests.ts:229:5 › @regression PeopleQuest -- Jobs CRUD › job list loads with data (12.3s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Jobs CRUD › job list loads with data (12.3s)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › CREATE — add new job via form
+  ✓   67 [peoplequest] › src\test-generators\generate-crud-tests.ts:253:20 › @regression PeopleQuest -- Jobs CRUD › CREATE — add new job via form (1.1m)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Jobs CRUD › CREATE — add new job via form (66.5s)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › READ — verify created job appears in list
+  ✓   68 [peoplequest] › src\test-generators\generate-crud-tests.ts:330:20 › @regression PeopleQuest -- Jobs CRUD › READ — verify created job appears in list (13.5s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Jobs CRUD › READ — verify created job appears in list (13.5s)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › READ — open job detail and verify fields
+  ✓   69 [peoplequest] › src\test-generators\generate-crud-tests.ts:360:20 › @regression PeopleQuest -- Jobs CRUD › READ — open job detail and verify fields (49.1s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Jobs CRUD › READ — open job detail and verify fields (49.1s)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › UPDATE — edit job name and save changes
+  -   70 [peoplequest] › src\test-generators\generate-crud-tests.ts:435:20 › @regression PeopleQuest -- Jobs CRUD › UPDATE — edit job name and save changes
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Jobs CRUD › UPDATE — edit job name and save changes (Save button not available for edit — edit mode may not have activated or page uses inline editing)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › READ — verify job update persisted
+  -   71 [peoplequest] › src\test-generators\generate-crud-tests.ts:490:20 › @regression PeopleQuest -- Jobs CRUD › READ — verify job update persisted
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Jobs CRUD › READ — verify job update persisted (Updated job "E2E-TestJob-1778753803672-Updated" not found — prior CREATE/UPDATE step was skipped or entity moved off visible page)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › DELETE — remove test job
+  -   72 [peoplequest] › src\test-generators\generate-crud-tests.ts:537:7 › @regression PeopleQuest -- Jobs CRUD › DELETE — remove test job
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Jobs CRUD › DELETE — remove test job (Test job not found for delete — update may have failed)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › READ — verify job deleted from list
+  ✓   73 [peoplequest] › src\test-generators\generate-crud-tests.ts:581:7 › @regression PeopleQuest -- Jobs CRUD › READ — verify job deleted from list (24.0s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Jobs CRUD › READ — verify job deleted from list (24.0s)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › sort job table by column header
+  ✓   74 [peoplequest] › src\test-generators\generate-crud-tests.ts:600:5 › @regression PeopleQuest -- Jobs CRUD › sort job table by column header (19.8s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Jobs CRUD › sort job table by column header (19.8s)
+▶ START   [peoplequest] @regression PeopleQuest -- Jobs CRUD › search filters job table
+  -   75 [peoplequest] › src\test-generators\generate-crud-tests.ts:654:22 › @regression PeopleQuest -- Jobs CRUD › search filters job table
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Jobs CRUD › search filters job table (Search input not available on this page)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › course list loads with data
+[session-guard] Session expired — re-authenticating as user...
+[session-guard] Re-authentication complete — cookies saved to .auth/user.json
+  ✓   76 [peoplequest] › src\test-generators\generate-crud-tests.ts:229:5 › @regression PeopleQuest -- Courses CRUD › course list loads with data (17.2s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Courses CRUD › course list loads with data (17.2s)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › CREATE — add new course via form
+  ✓   77 [peoplequest] › src\test-generators\generate-crud-tests.ts:253:20 › @regression PeopleQuest -- Courses CRUD › CREATE — add new course via form (34.2s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Courses CRUD › CREATE — add new course via form (34.2s)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › READ — verify created course appears in list
+  ✓   78 [peoplequest] › src\test-generators\generate-crud-tests.ts:330:20 › @regression PeopleQuest -- Courses CRUD › READ — verify created course appears in list (13.0s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Courses CRUD › READ — verify created course appears in list (13.0s)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › READ — open course detail and verify fields
+  ✓   79 [peoplequest] › src\test-generators\generate-crud-tests.ts:360:20 › @regression PeopleQuest -- Courses CRUD › READ — open course detail and verify fields (53.2s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Courses CRUD › READ — open course detail and verify fields (53.2s)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › UPDATE — edit course name and save changes
+  -   80 [peoplequest] › src\test-generators\generate-crud-tests.ts:435:20 › @regression PeopleQuest -- Courses CRUD › UPDATE — edit course name and save changes
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Courses CRUD › UPDATE — edit course name and save changes (Save button not available for edit — edit mode may not have activated or page uses inline editing)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › READ — verify course update persisted
+  -   81 [peoplequest] › src\test-generators\generate-crud-tests.ts:490:20 › @regression PeopleQuest -- Courses CRUD › READ — verify course update persisted
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Courses CRUD › READ — verify course update persisted (Updated course "E2E-TestCourse-1778753803674-Updated" not found — prior CREATE/UPDATE step was skipped or entity moved off visible page)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › DELETE — remove test course
+  -   82 [peoplequest] › src\test-generators\generate-crud-tests.ts:537:7 › @regression PeopleQuest -- Courses CRUD › DELETE — remove test course
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Courses CRUD › DELETE — remove test course (Test course not found for delete — update may have failed)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › READ — verify course deleted from list
+  ✓   83 [peoplequest] › src\test-generators\generate-crud-tests.ts:581:7 › @regression PeopleQuest -- Courses CRUD › READ — verify course deleted from list (17.6s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Courses CRUD › READ — verify course deleted from list (17.6s)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › sort course table by column header
+  ✓   84 [peoplequest] › src\test-generators\generate-crud-tests.ts:600:5 › @regression PeopleQuest -- Courses CRUD › sort course table by column header (19.0s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Courses CRUD › sort course table by column header (19.0s)
+▶ START   [peoplequest] @regression PeopleQuest -- Courses CRUD › search filters course table
+  -   85 [peoplequest] › src\test-generators\generate-crud-tests.ts:654:22 › @regression PeopleQuest -- Courses CRUD › search filters course table
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Courses CRUD › search filters course table (Search input not available on this page)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › person list loads with data
+  ✓   86 [peoplequest] › src\test-generators\generate-crud-tests.ts:229:5 › @regression PeopleQuest -- People/Personnel CRUD › person list loads with data (11.9s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › person list loads with data (11.9s)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › CREATE — add new person via form
+  -   87 [peoplequest] › src\test-generators\generate-crud-tests.ts:253:20 › @regression PeopleQuest -- People/Personnel CRUD › CREATE — add new person via form
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › CREATE — add new person via form (Add button not visible on Person page — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › READ — verify created person appears in list
+  -   88 [peoplequest] › src\test-generators\generate-crud-tests.ts:330:20 › @regression PeopleQuest -- People/Personnel CRUD › READ — verify created person appears in list
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › READ — verify created person appears in list (Created person "E2E-TestPerson-1778753803675" not found in table — entity may be on a later page or creation failed)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › READ — open person detail and verify fields
+  -   89 [peoplequest] › src\test-generators\generate-crud-tests.ts:360:20 › @regression PeopleQuest -- People/Personnel CRUD › READ — open person detail and verify fields
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › READ — open person detail and verify fields (Test person not found in list — creation may have failed)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › UPDATE — edit person name and save changes
+  -   90 [peoplequest] › src\test-generators\generate-crud-tests.ts:435:20 › @regression PeopleQuest -- People/Personnel CRUD › UPDATE — edit person name and save changes
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › UPDATE — edit person name and save changes (Test person not found in list — creation may have failed)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › READ — verify person update persisted
+  -   91 [peoplequest] › src\test-generators\generate-crud-tests.ts:490:20 › @regression PeopleQuest -- People/Personnel CRUD › READ — verify person update persisted
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › READ — verify person update persisted (Updated person "E2E-TestPerson-1778753803675-Updated" not found — prior CREATE/UPDATE step was skipped or entity moved off visible page)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › DELETE — remove test person
+  -   92 [peoplequest] › src\test-generators\generate-crud-tests.ts:537:7 › @regression PeopleQuest -- People/Personnel CRUD › DELETE — remove test person
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › DELETE — remove test person (Test person not found for delete — update may have failed)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › READ — verify person deleted from list
+  ✓   93 [peoplequest] › src\test-generators\generate-crud-tests.ts:581:7 › @regression PeopleQuest -- People/Personnel CRUD › READ — verify person deleted from list (17.2s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › READ — verify person deleted from list (17.2s)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › sort person table by column header
+  ✓   94 [peoplequest] › src\test-generators\generate-crud-tests.ts:600:5 › @regression PeopleQuest -- People/Personnel CRUD › sort person table by column header (16.9s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › sort person table by column header (16.9s)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › search filters person table
+  -   95 [peoplequest] › src\test-generators\generate-crud-tests.ts:654:22 › @regression PeopleQuest -- People/Personnel CRUD › search filters person table
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › search filters person table (Search input not available on this page)
+▶ START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › compliance indicators visible
+  ✓   96 [peoplequest] › src\test-generators\generate-crud-tests.ts:686:7 › @regression PeopleQuest -- People/Personnel CRUD › compliance indicators visible (10.8s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD › compliance indicators visible (10.8s)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › test list loads with data
+  ✓   97 [peoplequest] › src\test-generators\generate-crud-tests.ts:229:5 › @regression PeopleQuest -- Tests/Exams CRUD › test list loads with data (11.1s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › test list loads with data (11.1s)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › CREATE — add new test via form
+  -   98 [peoplequest] › src\test-generators\generate-crud-tests.ts:253:20 › @regression PeopleQuest -- Tests/Exams CRUD › CREATE — add new test via form
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › CREATE — add new test via form (Test "E2E-TestExam-1778753803675" not found in table after creation — form may have additional required fields)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › READ — verify created test appears in list
+  -   99 [peoplequest] › src\test-generators\generate-crud-tests.ts:330:20 › @regression PeopleQuest -- Tests/Exams CRUD › READ — verify created test appears in list
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › READ — verify created test appears in list (Created test "E2E-TestExam-1778753803675" not found in table — entity may be on a later page or creation failed)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › READ — open test detail and verify fields
+  -  100 [peoplequest] › src\test-generators\generate-crud-tests.ts:360:20 › @regression PeopleQuest -- Tests/Exams CRUD › READ — open test detail and verify fields
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › READ — open test detail and verify fields (Test test not found in list — creation may have failed)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › UPDATE — edit test name and save changes
+  -  101 [peoplequest] › src\test-generators\generate-crud-tests.ts:435:20 › @regression PeopleQuest -- Tests/Exams CRUD › UPDATE — edit test name and save changes
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › UPDATE — edit test name and save changes (Test test not found in list — creation may have failed)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › READ — verify test update persisted
+  -  102 [peoplequest] › src\test-generators\generate-crud-tests.ts:490:20 › @regression PeopleQuest -- Tests/Exams CRUD › READ — verify test update persisted
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › READ — verify test update persisted (Updated test "E2E-TestExam-1778753803675-Updated" not found — prior CREATE/UPDATE step was skipped or entity moved off visible page)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › DELETE — remove test test
+  -  103 [peoplequest] › src\test-generators\generate-crud-tests.ts:537:7 › @regression PeopleQuest -- Tests/Exams CRUD › DELETE — remove test test
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › DELETE — remove test test (Test test not found for delete — update may have failed)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › READ — verify test deleted from list
+  ✓  104 [peoplequest] › src\test-generators\generate-crud-tests.ts:581:7 › @regression PeopleQuest -- Tests/Exams CRUD › READ — verify test deleted from list (16.1s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › READ — verify test deleted from list (16.1s)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › sort test table by column header
+  ✓  105 [peoplequest] › src\test-generators\generate-crud-tests.ts:600:5 › @regression PeopleQuest -- Tests/Exams CRUD › sort test table by column header (15.3s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › sort test table by column header (15.3s)
+▶ START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › search filters test table
+  -  106 [peoplequest] › src\test-generators\generate-crud-tests.ts:654:22 › @regression PeopleQuest -- Tests/Exams CRUD › search filters test table
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD › search filters test table (Search input not available on this page)
+▶ START   [peoplequest] @regression PeopleQuest -- Training Records CRUD › training record list loads with data
+  ✓  107 [peoplequest] › src\test-generators\generate-crud-tests.ts:229:5 › @regression PeopleQuest -- Training Records CRUD › training record list loads with data (12.1s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Training Records CRUD › training record list loads with data (12.1s)
+▶ START   [peoplequest] @regression PeopleQuest -- Training Records CRUD › sort training record table by column header
+  ✓  108 [peoplequest] › src\test-generators\generate-crud-tests.ts:600:5 › @regression PeopleQuest -- Training Records CRUD › sort training record table by column header (19.5s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Training Records CRUD › sort training record table by column header (19.5s)
+▶ START   [peoplequest] @regression PeopleQuest -- Training Records CRUD › search filters training record table
+  -  109 [peoplequest] › src\test-generators\generate-crud-tests.ts:654:22 › @regression PeopleQuest -- Training Records CRUD › search filters training record table
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Training Records CRUD › search filters training record table (Search input not available on this page)
+▶ START   [peoplequest] @regression PeopleQuest -- Training Records CRUD › filter by status if dropdown available
+  ✓  110 [peoplequest] › src\test-generators\generate-crud-tests.ts:686:7 › @regression PeopleQuest -- Training Records CRUD › filter by status if dropdown available (14.9s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Training Records CRUD › filter by status if dropdown available (14.9s)
+▶ START   [peoplequest] @regression PeopleQuest -- Training Records CRUD › status indicators render correctly
+  ✓  111 [peoplequest] › src\test-generators\generate-crud-tests.ts:686:7 › @regression PeopleQuest -- Training Records CRUD › status indicators render correctly (11.1s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Training Records CRUD › status indicators render correctly (11.1s)
+▶ START   [peoplequest] @regression PeopleQuest -- Course Schedules › course schedule list loads with data
+  ✓  112 [peoplequest] › src\test-generators\generate-crud-tests.ts:229:5 › @regression PeopleQuest -- Course Schedules › course schedule list loads with data (18.8s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Course Schedules › course schedule list loads with data (18.8s)
+▶ START   [peoplequest] @regression PeopleQuest -- Course Schedules › sort course schedule table by column header
+  -  113 [peoplequest] › src\test-generators\generate-crud-tests.ts:600:5 › @regression PeopleQuest -- Course Schedules › sort course schedule table by column header
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Course Schedules › sort course schedule table by column header (Table has no data for sort test — entity may not have been created yet)
+▶ START   [peoplequest] @regression PeopleQuest -- Course Categories › course category list loads with data
+  ✓  114 [peoplequest] › src\test-generators\generate-crud-tests.ts:229:5 › @regression PeopleQuest -- Course Categories › course category list loads with data (1.3m)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Course Categories › course category list loads with data (79.4s)
+▶ START   [peoplequest] @regression PeopleQuest -- Course Categories › sort course category table by column header
+  ✓  115 [peoplequest] › src\test-generators\generate-crud-tests.ts:600:5 › @regression PeopleQuest -- Course Categories › sort course category table by column header (1.4m)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Course Categories › sort course category table by column header (83.6s)
+▶ START   [peoplequest] @regression PeopleQuest -- Test Groups › test group list loads with data
+  ✓  116 [peoplequest] › src\test-generators\generate-crud-tests.ts:229:5 › @regression PeopleQuest -- Test Groups › test group list loads with data (1.3m)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Test Groups › test group list loads with data (78.0s)
+▶ START   [peoplequest] @regression PeopleQuest -- Test Groups › sort test group table by column header
+  ✓  117 [peoplequest] › src\test-generators\generate-crud-tests.ts:600:5 › @regression PeopleQuest -- Test Groups › sort test group table by column header (1.4m)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Test Groups › sort test group table by column header (82.1s)
+▶ START   [peoplequest] @regression PeopleQuest -- Organization Chart › [01] Organization Chart page loads
+  -  118 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:268:7 › @regression PeopleQuest -- Organization Chart › [01] Organization Chart page loads
+⊘ SKIP    [peoplequest] @regression PeopleQuest -- Organization Chart › [01] Organization Chart page loads (Organization Chart has no visible content — chart may not be configured in QA)
+▶ START   [peoplequest] @regression PeopleQuest -- Organization Chart › [02] Organization Chart has heading
+  ✓  119 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:284:7 › @regression PeopleQuest -- Organization Chart › [02] Organization Chart has heading (8.5s)
+✓ PASS    [peoplequest] @regression PeopleQuest -- Organization Chart › [02] Organization Chart has heading (8.5s)
+▶ START   [peoplequest] @e2e PeopleQuest Table Structure & Navigation › [03] Training Records table has proper column structure with data
+  ✓  120 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:310:7 › @e2e PeopleQuest Table Structure & Navigation › [03] Training Records table has proper column structure with data (15.5s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Table Structure & Navigation › [03] Training Records table has proper column structure with data (15.5s)
+▶ START   [peoplequest] @e2e PeopleQuest Table Structure & Navigation › [04] Tests table has proper structure
+  ✓  121 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:350:7 › @e2e PeopleQuest Table Structure & Navigation › [04] Tests table has proper structure (13.6s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Table Structure & Navigation › [04] Tests table has proper structure (13.6s)
+▶ START   [peoplequest] @e2e PeopleQuest Table Structure & Navigation › [05] Jobs table headers consistent after navigation cycle
+  ✓  122 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:370:7 › @e2e PeopleQuest Table Structure & Navigation › [05] Jobs table headers consistent after navigation cycle (27.0s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Table Structure & Navigation › [05] Jobs table headers consistent after navigation cycle (27.0s)
+▶ START   [peoplequest] @e2e PeopleQuest Search & Filter Flow › [06] Search for non-existent entity returns no results
+  ✓  123 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:404:7 › @e2e PeopleQuest Search & Filter Flow › [06] Search for non-existent entity returns no results (11.3s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Search & Filter Flow › [06] Search for non-existent entity returns no results (11.3s)
+▶ START   [peoplequest] @e2e PeopleQuest Search & Filter Flow › [07] Clear search restores full list
+  ✓  124 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:426:7 › @e2e PeopleQuest Search & Filter Flow › [07] Clear search restores full list (16.0s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Search & Filter Flow › [07] Clear search restores full list (16.0s)
+▶ START   [peoplequest] @e2e PeopleQuest Search & Filter Flow › [08] Filter Training Records by status
+  -  125 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:455:7 › @e2e PeopleQuest Search & Filter Flow › [08] Filter Training Records by status
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Search & Filter Flow › [08] Filter Training Records by status (Status filter not available on Training Records page)
+▶ START   [peoplequest] @e2e PeopleQuest Search & Filter Flow › [09] Search Courses by partial name
+  ✓  126 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:497:7 › @e2e PeopleQuest Search & Filter Flow › [09] Search Courses by partial name (13.1s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Search & Filter Flow › [09] Search Courses by partial name (13.1s)
+▶ START   [peoplequest] @persist @regression PQ Persistent Entities › [10] Create a Job
+  -  127 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:547:7 › @persist @regression PQ Persistent Entities › [10] Create a Job
+⊘ SKIP    [peoplequest] @persist @regression PQ Persistent Entities › [10] Create a Job (Job "E2E-PersistJob-1778753803676" not found after save — modal-flake or env required-field gap)
+▶ START   [peoplequest] @persist @regression PQ Persistent Entities › [11] Verify Job detail fields
+  -  128 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:578:7 › @persist @regression PQ Persistent Entities › [11] Verify Job detail fields
+⊘ SKIP    [peoplequest] @persist @regression PQ Persistent Entities › [11] Verify Job detail fields (Job was not created in [01] (modal-flake or env required-field gap))
+▶ START   [peoplequest] @persist @regression PQ Persistent Entities › [12] Create a Course
+[PQ] Created Course: "E2E-PersistCourse-1778753803676"
+  ✓  129 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:592:7 › @persist @regression PQ Persistent Entities › [12] Create a Course (34.4s)
+✓ PASS    [peoplequest] @persist @regression PQ Persistent Entities › [12] Create a Course (34.4s)
+▶ START   [peoplequest] @persist @regression PQ Persistent Entities › [13] Update Course with description
+[PQ] Updated Course: "E2E-PersistCourse-1778753803676"
+  ✓  130 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:609:7 › @persist @regression PQ Persistent Entities › [13] Update Course with description (1.1m)
+✓ PASS    [peoplequest] @persist @regression PQ Persistent Entities › [13] Update Course with description (67.9s)
+▶ START   [peoplequest] @persist @regression PQ Persistent Entities › [14] Create a Person
+  ✘  131 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:624:7 › @persist @regression PQ Persistent Entities › [14] Create a Person (1.2m)
+✘ FAIL    [peoplequest] @persist @regression PQ Persistent Entities › [14] Create a Person (74.0s) — Error: SS Personnel create should succeed
+▶ START   [peoplequest] @persist @regression PQ Persistent Entities › [15] Person detail page loads with correct data
+  -  132 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:672:7 › @persist @regression PQ Persistent Entities › [15] Person detail page loads with correct data
+⊘ SKIP    [peoplequest] @persist @regression PQ Persistent Entities › [15] Person detail page loads with correct data
+▶ START   [peoplequest] @persist @regression PQ Persistent Entities › [16] Create a Training Record
+  -  133 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:689:7 › @persist @regression PQ Persistent Entities › [16] Create a Training Record
+⊘ SKIP    [peoplequest] @persist @regression PQ Persistent Entities › [16] Create a Training Record
+▶ START   [peoplequest] @persist @regression PQ Persistent Entities › [17] Training Record detail fields are correct
+  -  134 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:711:7 › @persist @regression PQ Persistent Entities › [17] Training Record detail fields are correct
+⊘ SKIP    [peoplequest] @persist @regression PQ Persistent Entities › [17] Training Record detail fields are correct
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [18] Create Competence Level
+[PQ] Created Competence Level: "E2E-Competence-Level-1778755767968"
+  ✓  135 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:756:9 › @e2e PQ System Controls CRUD › [18] Create Competence Level (20.8s)
+✓ PASS    [peoplequest] @e2e PQ System Controls CRUD › [18] Create Competence Level (20.8s)
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [18] Create Cost Center
+[PQ] Created Cost Center: "E2E-Cost-Center-1778755767968"
+  ✓  136 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:756:9 › @e2e PQ System Controls CRUD › [18] Create Cost Center (20.8s)
+✓ PASS    [peoplequest] @e2e PQ System Controls CRUD › [18] Create Cost Center (20.8s)
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [18] Create Education
+[PQ] Created Education: "E2E-Education-1778755767968"
+  ✓  137 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:756:9 › @e2e PQ System Controls CRUD › [18] Create Education (20.8s)
+✓ PASS    [peoplequest] @e2e PQ System Controls CRUD › [18] Create Education (20.8s)
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [18] Create Experience
+[PQ] Created Experience: "E2E-Experience-1778755767968"
+  ✓  138 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:756:9 › @e2e PQ System Controls CRUD › [18] Create Experience (20.6s)
+✓ PASS    [peoplequest] @e2e PQ System Controls CRUD › [18] Create Experience (20.6s)
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [18] Create Skills
+[PQ] Created Skills: "E2E-Skills-1778755767968"
+  ✓  139 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:756:9 › @e2e PQ System Controls CRUD › [18] Create Skills (20.7s)
+✓ PASS    [peoplequest] @e2e PQ System Controls CRUD › [18] Create Skills (20.7s)
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [18] Create Effectiveness Review Method
+[PQ] Created Effectiveness Review Method: "E2E-Effectiveness-Review-Method-1778755767968"
+  ✓  140 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:756:9 › @e2e PQ System Controls CRUD › [18] Create Effectiveness Review Method (20.5s)
+✓ PASS    [peoplequest] @e2e PQ System Controls CRUD › [18] Create Effectiveness Review Method (20.5s)
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [19] Verify all created entities persist after navigation cycle
+  ✓  141 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:811:7 › @e2e PQ System Controls CRUD › [19] Verify all created entities persist after navigation cycle (39.3s)
+✓ PASS    [peoplequest] @e2e PQ System Controls CRUD › [19] Verify all created entities persist after navigation cycle (39.3s)
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [20] Edit a System Control entry
+[session-guard] Session expired — re-authenticating as user...
+[session-guard] Re-authentication complete — cookies saved to .auth/user.json
+  -  142 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:838:7 › @e2e PQ System Controls CRUD › [20] Edit a System Control entry
+⊘ SKIP    [peoplequest] @e2e PQ System Controls CRUD › [20] Edit a System Control entry (Cannot find editable field on detail page — edit form may not be available)
+▶ START   [peoplequest] @e2e PQ System Controls CRUD › [21] Delete all created System Control entities
+[PQ] Deleted Competence Level: "E2E-Competence-Level-1778755767968"
+[PQ] Deleted Cost Center: "E2E-Cost-Center-1778755767968"
+[PQ] Deleted Education: "E2E-Education-1778755767968"
+[PQ] Deleted Experience: "E2E-Experience-1778755767968"
+[PQ] Deleted Skills: "E2E-Skills-1778755767968"
+[PQ] Deleted Effectiveness Review Method: "E2E-Effectiveness-Review-Method-1778755767968"
+  ✓  143 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:892:7 › @e2e PQ System Controls CRUD › [21] Delete all created System Control entities (1.5m)
+✓ PASS    [peoplequest] @e2e PQ System Controls CRUD › [21] Delete all created System Control entities (91.6s)
+▶ START   [peoplequest] @e2e PeopleQuest Module Data Round-Trip › [22] Create a Job for round-trip testing
+[PQ] Created Job: "E2E-RoundTrip-Job-1778755767968"
+  ✓  144 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:994:7 › @e2e PeopleQuest Module Data Round-Trip › [22] Create a Job for round-trip testing (1.1m)
+✓ PASS    [peoplequest] @e2e PeopleQuest Module Data Round-Trip › [22] Create a Job for round-trip testing (66.6s)
+▶ START   [peoplequest] @e2e PeopleQuest Module Data Round-Trip › [23] Create a Course for round-trip testing
+[PQ] Created Course: "E2E-RoundTrip-Course-1778755767968"
+  ✓  145 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:1011:7 › @e2e PeopleQuest Module Data Round-Trip › [23] Create a Course for round-trip testing (34.1s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Module Data Round-Trip › [23] Create a Course for round-trip testing (34.1s)
+▶ START   [peoplequest] @e2e PeopleQuest Module Data Round-Trip › [24] Cleanup — delete Course
+[PQ] Deleted Course: "E2E-RoundTrip-Course-1778755767968"
+  ✓  146 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:1028:7 › @e2e PeopleQuest Module Data Round-Trip › [24] Cleanup — delete Course (21.6s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Module Data Round-Trip › [24] Cleanup — delete Course (21.6s)
+▶ START   [peoplequest] @e2e PeopleQuest Module Data Round-Trip › [25] Cleanup — delete Job
+[PQ] Deleted Job: "E2E-RoundTrip-Job-1778755767968"
+  ✓  147 [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:1051:7 › @e2e PeopleQuest Module Data Round-Trip › [25] Cleanup — delete Job (21.7s)
+✓ PASS    [peoplequest] @e2e PeopleQuest Module Data Round-Trip › [25] Cleanup — delete Job (21.7s)
+▶ START   [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [01] Reports page loads with report type selector
+  ✓  148 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:22:7 › @e2e PQ Reports — Page Structure & Report Types › [01] Reports page loads with report type selector (16.2s)
+✓ PASS    [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [01] Reports page loads with report type selector (16.2s)
+▶ START   [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [02] Job report renders with meaningful columns
+  -  149 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:76:7 › @e2e PQ Reports — Page Structure & Report Types › [02] Job report renders with meaningful columns
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [02] Job report renders with meaningful columns (Report type selector not available)
+▶ START   [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [03] Personnel/People report renders with employee data
+  -  150 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:106:7 › @e2e PQ Reports — Page Structure & Report Types › [03] Personnel/People report renders with employee data
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [03] Personnel/People report renders with employee data (Report type selector not available — page layout may differ in QA)
+▶ START   [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [04] Training report renders with training status data
+  -  151 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:147:7 › @e2e PQ Reports — Page Structure & Report Types › [04] Training report renders with training status data
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [04] Training report renders with training status data (Training report type not available — report types may not be configured in QA)
+▶ START   [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [05] Course report renders with course catalog data
+  -  152 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:189:7 › @e2e PQ Reports — Page Structure & Report Types › [05] Course report renders with course catalog data
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [05] Course report renders with course catalog data (Report type selector not available)
+▶ START   [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [06] Test/Assessment report renders with competence data
+  -  153 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:227:7 › @e2e PQ Reports — Page Structure & Report Types › [06] Test/Assessment report renders with competence data
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [06] Test/Assessment report renders with competence data (Test/Assessment report type not available in this QA env — admin config required)
+▶ START   [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [07] Navigate between report types and verify data consistency
+  -  154 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:263:7 › @e2e PQ Reports — Page Structure & Report Types › [07] Navigate between report types and verify data consistency
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Page Structure & Report Types › [07] Navigate between report types and verify data consistency (Report type selector not available)
+▶ START   [peoplequest] @e2e PQ Reports — Drill-Down & Export › [08] Report table rows are clickable for drill-down analysis
+  -  155 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:312:7 › @e2e PQ Reports — Drill-Down & Export › [08] Report table rows are clickable for drill-down analysis
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Drill-Down & Export › [08] Report table rows are clickable for drill-down analysis (Report has no data rows on this env — drill-down cannot be exercised)
+▶ START   [peoplequest] @e2e PQ Reports — Drill-Down & Export › [09] Report data rows have complete non-empty cell values
+  -  156 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:348:7 › @e2e PQ Reports — Drill-Down & Export › [09] Report data rows have complete non-empty cell values
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Drill-Down & Export › [09] Report data rows have complete non-empty cell values (Report has no data rows on this env — quality check cannot be exercised)
+▶ START   [peoplequest] @e2e PQ Reports — Drill-Down & Export › [10] Export report data to file
+  ✘  157 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:385:7 › @e2e PQ Reports — Drill-Down & Export › [10] Export report data to file (11.4s)
+✘ FAIL    [peoplequest] @e2e PQ Reports — Drill-Down & Export › [10] Export report data to file (11.4s) — Error: Report must have data (factory guarantees PQ data)
+▶ START   [peoplequest] @e2e PQ Reports — Drill-Down & Export › [11] Test Usage tab shows associated documents and courses
+  -  158 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:436:7 › @e2e PQ Reports — Drill-Down & Export › [11] Test Usage tab shows associated documents and courses
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Drill-Down & Export › [11] Test Usage tab shows associated documents and courses
+▶ START   [peoplequest] @e2e PQ Reports — Data Validation › [12] Create a Job for report validation
+[PQ] Created Job: "E2E-ReportJob-1778756359111"
+  ✓  159 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:529:7 › @e2e PQ Reports — Data Validation › [12] Create a Job for report validation (1.1m)
+✓ PASS    [peoplequest] @e2e PQ Reports — Data Validation › [12] Create a Job for report validation (66.6s)
+▶ START   [peoplequest] @e2e PQ Reports — Data Validation › [13] Create a Course for report validation
+[PQ] Created Course: "E2E-ReportCourse-1778756359111"
+  ✓  160 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:546:7 › @e2e PQ Reports — Data Validation › [13] Create a Course for report validation (34.6s)
+✓ PASS    [peoplequest] @e2e PQ Reports — Data Validation › [13] Create a Course for report validation (34.6s)
+▶ START   [peoplequest] @e2e PQ Reports — Data Validation › [14] Reports page loads with selector
+  ✓  161 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:563:7 › @e2e PQ Reports — Data Validation › [14] Reports page loads with selector (21.4s)
+✓ PASS    [peoplequest] @e2e PQ Reports — Data Validation › [14] Reports page loads with selector (21.4s)
+▶ START   [peoplequest] @e2e PQ Reports — Data Validation › [15] Job report contains the created Job
+  -  162 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:598:7 › @e2e PQ Reports — Data Validation › [15] Job report contains the created Job
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Data Validation › [15] Job report contains the created Job (Job report type not selectable in QA)
+▶ START   [peoplequest] @e2e PQ Reports — Data Validation › [16] Course report contains the created Course
+  -  163 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:632:7 › @e2e PQ Reports — Data Validation › [16] Course report contains the created Course
+⊘ SKIP    [peoplequest] @e2e PQ Reports — Data Validation › [16] Course report contains the created Course (Course report type not selectable in QA)
+▶ START   [peoplequest] @e2e PQ Reports — Data Validation › [17] Cleanup — delete Course
+[PQ] Deleted Course: "E2E-ReportCourse-1778756359111"
+  ✓  164 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:666:7 › @e2e PQ Reports — Data Validation › [17] Cleanup — delete Course (21.9s)
+✓ PASS    [peoplequest] @e2e PQ Reports — Data Validation › [17] Cleanup — delete Course (21.9s)
+▶ START   [peoplequest] @e2e PQ Reports — Data Validation › [18] Cleanup — delete Job
+[PQ] Deleted Job: "E2E-ReportJob-1778756359111"
+  ✓  165 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:687:7 › @e2e PQ Reports — Data Validation › [18] Cleanup — delete Job (21.1s)
+✓ PASS    [peoplequest] @e2e PQ Reports — Data Validation › [18] Cleanup — delete Job (21.1s)
+▶ START   [peoplequest] @regression PQ Reports — Page Basics › [19] Reports page loads via sidebar navigation
+  ✓  166 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:717:7 › @regression PQ Reports — Page Basics › [19] Reports page loads via sidebar navigation (8.3s)
+✓ PASS    [peoplequest] @regression PQ Reports — Page Basics › [19] Reports page loads via sidebar navigation (8.3s)
+▶ START   [peoplequest] @regression PQ Reports — Page Basics › [20] Reports page loads via direct URL
+  ✓  167 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:730:7 › @regression PQ Reports — Page Basics › [20] Reports page loads via direct URL (8.2s)
+✓ PASS    [peoplequest] @regression PQ Reports — Page Basics › [20] Reports page loads via direct URL (8.2s)
+▶ START   [peoplequest] @regression PQ Reports — Page Basics › [21] Report type selector or report links are available
+  ✓  168 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:737:7 › @regression PQ Reports — Page Basics › [21] Report type selector or report links are available (18.3s)
+✓ PASS    [peoplequest] @regression PQ Reports — Page Basics › [21] Report type selector or report links are available (18.3s)
+▶ START   [peoplequest] @regression PQ Reports — Page Basics › [22] Report table has column headers
+  ✓  169 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:757:7 › @regression PQ Reports — Page Basics › [22] Report table has column headers (8.4s)
+✓ PASS    [peoplequest] @regression PQ Reports — Page Basics › [22] Report table has column headers (8.4s)
+▶ START   [peoplequest] @regression PQ Reports — Page Basics › [23] Export button is visible and enabled
+  -  170 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:767:7 › @regression PQ Reports — Page Basics › [23] Export button is visible and enabled
+⊘ SKIP    [peoplequest] @regression PQ Reports — Page Basics › [23] Export button is visible and enabled (Export button not present on Reports page in this env)
+▶ START   [peoplequest] @regression PQ Reports — Tests Page › [24] Tests page loads via sidebar navigation
+  ✓  171 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:784:7 › @regression PQ Reports — Tests Page › [24] Tests page loads via sidebar navigation (9.1s)
+✓ PASS    [peoplequest] @regression PQ Reports — Tests Page › [24] Tests page loads via sidebar navigation (9.1s)
+▶ START   [peoplequest] @regression PQ Reports — Tests Page › [25] Tests page loads via direct URL
+  ✓  172 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:795:7 › @regression PQ Reports — Tests Page › [25] Tests page loads via direct URL (9.1s)
+✓ PASS    [peoplequest] @regression PQ Reports — Tests Page › [25] Tests page loads via direct URL (9.1s)
+▶ START   [peoplequest] @regression PQ Reports — Tests Page › [26] Tests search filters table
+  ✓  173 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:802:7 › @regression PQ Reports — Tests Page › [26] Tests search filters table (10.5s)
+✓ PASS    [peoplequest] @regression PQ Reports — Tests Page › [26] Tests search filters table (10.5s)
+▶ START   [peoplequest] @regression PQ Reports — Tests Page › [27] Test detail page loads on row click
+  ✓  174 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:811:7 › @regression PQ Reports — Tests Page › [27] Test detail page loads on row click (13.2s)
+✓ PASS    [peoplequest] @regression PQ Reports — Tests Page › [27] Test detail page loads on row click (13.2s)
+▶ START   [peoplequest] @regression PQ Reports — Tests Page › [28] Test detail page has results table
+  ✓  175 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:834:7 › @regression PQ Reports — Tests Page › [28] Test detail page has results table (13.2s)
+✓ PASS    [peoplequest] @regression PQ Reports — Tests Page › [28] Test detail page has results table (13.2s)
+▶ START   [peoplequest] @regression PQ Reports — Navigation Coverage › [29] Navigate to Training Effectiveness
+  -  176 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:864:7 › @regression PQ Reports — Navigation Coverage › [29] Navigate to Training Effectiveness
+⊘ SKIP    [peoplequest] @regression PQ Reports — Navigation Coverage › [29] Navigate to Training Effectiveness (Training Effectiveness page not enabled on this env — admin config required)
+▶ START   [peoplequest] @regression PQ Reports — Navigation Coverage › [30] Navigate to Courses page
+  ✓  177 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:882:7 › @regression PQ Reports — Navigation Coverage › [30] Navigate to Courses page (9.2s)
+✓ PASS    [peoplequest] @regression PQ Reports — Navigation Coverage › [30] Navigate to Courses page (9.2s)
+▶ START   [peoplequest] @regression PQ Reports — Navigation Coverage › [31] Navigate to System Controls sub-item
+  -  178 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:890:7 › @regression PQ Reports — Navigation Coverage › [31] Navigate to System Controls sub-item
+⊘ SKIP    [peoplequest] @regression PQ Reports — Navigation Coverage › [31] Navigate to System Controls sub-item (System Controls sub-menu navigation failed — menu may not be expanded or available)
+▶ START   [peoplequest] @regression PQ Reports — Stability › [32] No console errors on reports page
+  ✓  179 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:912:7 › @regression PQ Reports — Stability › [32] No console errors on reports page (8.3s)
+✓ PASS    [peoplequest] @regression PQ Reports — Stability › [32] No console errors on reports page (8.3s)
+▶ START   [peoplequest] @regression PQ Reports — Stability › [33] No console errors on tests page
+  ✓  180 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:939:7 › @regression PQ Reports — Stability › [33] No console errors on tests page (9.0s)
+✓ PASS    [peoplequest] @regression PQ Reports — Stability › [33] No console errors on tests page (9.0s)
+▶ START   [peoplequest] @regression PQ Reports — Stability › [34] Report by Job renders with content via navigateToReportByType
+  ✓  181 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:966:7 › @regression PQ Reports — Stability › [34] Report by Job renders with content via navigateToReportByType (11.3s)
+✓ PASS    [peoplequest] @regression PQ Reports — Stability › [34] Report by Job renders with content via navigateToReportByType (11.3s)
+▶ START   [peoplequest] @regression PQ Reports — Stability › [35] Report by Personnel renders with content via navigateToReportByType
+  ✓  182 [peoplequest] › tests\peoplequest\pq-reports.spec.ts:979:7 › @regression PQ Reports — Stability › [35] Report by Personnel renders with content via navigateToReportByType (11.3s)
+✓ PASS    [peoplequest] @regression PQ Reports — Stability › [35] Report by Personnel renders with content via navigateToReportByType (11.3s)
+▶ START   [peoplequest] @e2e PQ Job-Course Linkage › [01] Create a Course for linkage testing
+[PQ] Created Course: "E2E-LinkCourse-1778756793099"
+  ✓  183 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:37:7 › @e2e PQ Job-Course Linkage › [01] Create a Course for linkage testing (34.6s)
+✓ PASS    [peoplequest] @e2e PQ Job-Course Linkage › [01] Create a Course for linkage testing (34.6s)
+▶ START   [peoplequest] @e2e PQ Job-Course Linkage › [02] Create a Job for linkage testing
+[PQ] Created Job: "E2E-LinkJob-1778756793099"
+  ✓  184 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:54:7 › @e2e PQ Job-Course Linkage › [02] Create a Job for linkage testing (1.1m)
+✓ PASS    [peoplequest] @e2e PQ Job-Course Linkage › [02] Create a Job for linkage testing (66.9s)
+▶ START   [peoplequest] @e2e PQ Job-Course Linkage › [03] Add Course as training requirement on Job detail
+  -  185 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:76:7 › @e2e PQ Job-Course Linkage › [03] Add Course as training requirement on Job detail
+⊘ SKIP    [peoplequest] @e2e PQ Job-Course Linkage › [03] Add Course as training requirement on Job detail (Training requirements section not rendered on this job — QA env limitation)
+▶ START   [peoplequest] @e2e PQ Job-Course Linkage › [04] Verify Course appears in Job training requirements table
+  -  186 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:163:7 › @e2e PQ Job-Course Linkage › [04] Verify Course appears in Job training requirements table
+⊘ SKIP    [peoplequest] @e2e PQ Job-Course Linkage › [04] Verify Course appears in Job training requirements table (ensureJobCourseLinkage failed (likely Training section absent on env): ensureJobCourseLinkage: Training requirements section not visible on Job "E2E-LinkJob-1778756793099")
+▶ START   [peoplequest] @e2e PQ Job-Course Linkage › [05] Verify Job appears in Course linked jobs table (bidirectional)
+  -  187 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:201:7 › @e2e PQ Job-Course Linkage › [05] Verify Job appears in Course linked jobs table (bidirectional)
+⊘ SKIP    [peoplequest] @e2e PQ Job-Course Linkage › [05] Verify Job appears in Course linked jobs table (bidirectional) (ensureJobCourseLinkage failed (likely Training section absent on env): ensureJobCourseLinkage: Training requirements section not visible on Job "E2E-LinkJob-1778756793099")
+▶ START   [peoplequest] @e2e PQ Job-Course Linkage › [06] Remove Course from Job, verify removal propagates
+  -  188 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:243:7 › @e2e PQ Job-Course Linkage › [06] Remove Course from Job, verify removal propagates
+⊘ SKIP    [peoplequest] @e2e PQ Job-Course Linkage › [06] Remove Course from Job, verify removal propagates (ensureJobCourseLinkage failed (likely Training section absent on env): ensureJobCourseLinkage: Training requirements section not visible on Job "E2E-LinkJob-1778756793099")
+▶ START   [peoplequest] @e2e PQ Job-Course Linkage › [07] Cleanup — delete Job
+[PQ] Deleted Job: "E2E-LinkJob-1778756793099"
+  ✓  189 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:297:7 › @e2e PQ Job-Course Linkage › [07] Cleanup — delete Job (23.0s)
+✓ PASS    [peoplequest] @e2e PQ Job-Course Linkage › [07] Cleanup — delete Job (23.0s)
+▶ START   [peoplequest] @e2e PQ Job-Course Linkage › [08] Cleanup — delete Course
+[PQ] Deleted Course: "E2E-LinkCourse-1778756793099"
+  ✓  190 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:314:7 › @e2e PQ Job-Course Linkage › [08] Cleanup — delete Course (23.1s)
+✓ PASS    [peoplequest] @e2e PQ Job-Course Linkage › [08] Cleanup — delete Course (23.1s)
+▶ START   [peoplequest] @e2e PQ Person-Job Training Cascade › [09] Create a Course (training need)
+[PQ] Created Course: "E2E-CascCourse-1778756793099"
+  ✓  191 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:365:7 › @e2e PQ Person-Job Training Cascade › [09] Create a Course (training need) (34.6s)
+✓ PASS    [peoplequest] @e2e PQ Person-Job Training Cascade › [09] Create a Course (training need) (34.6s)
+▶ START   [peoplequest] @e2e PQ Person-Job Training Cascade › [10] Create a Job and link Course as training requirement
+[PQ] Created Job: "E2E-CascJob-1778756793099"
+  -  192 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:382:7 › @e2e PQ Person-Job Training Cascade › [10] Create a Job and link Course as training requirement
+⊘ SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade › [10] Create a Job and link Course as training requirement (Training requirements section not rendered on this job — QA env limitation)
+▶ START   [peoplequest] @e2e PQ Person-Job Training Cascade › [11] Create Person and assign to Job
+  -  193 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:474:7 › @e2e PQ Person-Job Training Cascade › [11] Create Person and assign to Job
+⊘ SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade › [11] Create Person and assign to Job (Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @e2e PQ Person-Job Training Cascade › [12] Verify Person training table shows required Course
+  -  194 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:564:7 › @e2e PQ Person-Job Training Cascade › [12] Verify Person training table shows required Course
+⊘ SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade › [12] Verify Person training table shows required Course (ensureJobCourseLinkage failed (likely Training section absent on env): ensureJobCourseLinkage: Training requirements section not visible on Job "E2E-CascJob-1778756793099")
+▶ START   [peoplequest] @e2e PQ Person-Job Training Cascade › [13] Verify Person appears in Job assigned people (if visible)
+  ✘  195 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:612:7 › @e2e PQ Person-Job Training Cascade › [13] Verify Person appears in Job assigned people (if visible) (1.1m)
+✘ FAIL    [peoplequest] @e2e PQ Person-Job Training Cascade › [13] Verify Person appears in Job assigned people (if visible) (66.8s) — Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+▶ START   [peoplequest] @e2e PQ Person-Job Training Cascade › [14] Cleanup — delete Person
+  -  196 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:650:7 › @e2e PQ Person-Job Training Cascade › [14] Cleanup — delete Person
+⊘ SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade › [14] Cleanup — delete Person
+▶ START   [peoplequest] @e2e PQ Person-Job Training Cascade › [15] Cleanup — delete Job
+  -  197 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:667:7 › @e2e PQ Person-Job Training Cascade › [15] Cleanup — delete Job
+⊘ SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade › [15] Cleanup — delete Job
+▶ START   [peoplequest] @e2e PQ Person-Job Training Cascade › [16] Cleanup — delete Course
+  -  198 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:684:7 › @e2e PQ Person-Job Training Cascade › [16] Cleanup — delete Course
+⊘ SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade › [16] Cleanup — delete Course
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [17] Create Course A
+[PQ] Created Course: "E2E-CourseA-1778757439821"
+  ✓  199 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:744:7 › @e2e PQ Multi-Job Assignment & Cascade › [17] Create Course A (34.8s)
+✓ PASS    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [17] Create Course A (34.8s)
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [18] Create Course B
+[PQ] Created Course: "E2E-CourseB-1778757439821"
+  ✓  200 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:761:7 › @e2e PQ Multi-Job Assignment & Cascade › [18] Create Course B (35.2s)
+✓ PASS    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [18] Create Course B (35.2s)
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [19] Create Job A with Course A requirement
+[PQ] Created Job: "E2E-JobA-1778757439821"
+  -  201 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:778:7 › @e2e PQ Multi-Job Assignment & Cascade › [19] Create Job A with Course A requirement
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [19] Create Job A with Course A requirement (Training requirements section not rendered on this job — QA env limitation)
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [20] Create Job B with Course B requirement
+[PQ] Created Job: "E2E-JobB-1778757439821"
+  -  202 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:849:7 › @e2e PQ Multi-Job Assignment & Cascade › [20] Create Job B with Course B requirement
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [20] Create Job B with Course B requirement (Training sub-section Add button not present on Job detail — env may not expose Training section)
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [21] Create Person with Primary Job A
+  -  203 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:911:7 › @e2e PQ Multi-Job Assignment & Cascade › [21] Create Person with Primary Job A
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [21] Create Person with Primary Job A (Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [22] Verify Person has Job A requirements
+  -  204 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:960:7 › @e2e PQ Multi-Job Assignment & Cascade › [22] Verify Person has Job A requirements
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [22] Verify Person has Job A requirements (ensureJobCourseLinkage failed (likely Training section absent on env): ensureJobCourseLinkage: Training requirements section not visible on Job "E2E-JobA-1778757439821")
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [23] Add Secondary Job B to Person
+  ✘  205 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1013:7 › @e2e PQ Multi-Job Assignment & Cascade › [23] Add Secondary Job B to Person (1.1m)
+✘ FAIL    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [23] Add Secondary Job B to Person (67.0s) — Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [24] Verify Person has requirements from both Jobs
+  -  206 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1075:7 › @e2e PQ Multi-Job Assignment & Cascade › [24] Verify Person has requirements from both Jobs
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [24] Verify Person has requirements from both Jobs
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [25] Remove Secondary Job B from Person
+  -  207 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1146:7 › @e2e PQ Multi-Job Assignment & Cascade › [25] Remove Secondary Job B from Person
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [25] Remove Secondary Job B from Person
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [26] Verify only Job A requirements remain after removing Job B
+  -  208 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1221:7 › @e2e PQ Multi-Job Assignment & Cascade › [26] Verify only Job A requirements remain after removing Job B
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [26] Verify only Job A requirements remain after removing Job B
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [27] Cleanup — delete Person
+  -  209 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1279:7 › @e2e PQ Multi-Job Assignment & Cascade › [27] Cleanup — delete Person
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [27] Cleanup — delete Person
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [28] Cleanup — delete Jobs
+  -  210 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1298:7 › @e2e PQ Multi-Job Assignment & Cascade › [28] Cleanup — delete Jobs
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [28] Cleanup — delete Jobs
+▶ START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [29] Cleanup — delete Courses
+  -  211 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1318:7 › @e2e PQ Multi-Job Assignment & Cascade › [29] Cleanup — delete Courses
+⊘ SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade › [29] Cleanup — delete Courses
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [30] Setup — create Course
+[PQ] Created Course: "E2E-CompCourse-1778757839791"
+  ✓  212 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1374:7 › @e2e PQ Training Record Compliance › [30] Setup — create Course (35.1s)
+✓ PASS    [peoplequest] @e2e PQ Training Record Compliance › [30] Setup — create Course (35.1s)
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [31] Setup — create Job and link Course as requirement
+[PQ] Created Job: "E2E-CompJob-1778757839791"
+  -  213 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1391:7 › @e2e PQ Training Record Compliance › [31] Setup — create Job and link Course as requirement
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [31] Setup — create Job and link Course as requirement (Training requirements section not rendered on this job — QA env limitation)
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [32] Setup — create Person and assign to Job
+  -  214 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1462:7 › @e2e PQ Training Record Compliance › [32] Setup — create Person and assign to Job
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [32] Setup — create Person and assign to Job (Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [33] Verify Person training table shows required Course (pre-condition)
+  -  215 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1545:7 › @e2e PQ Training Record Compliance › [33] Verify Person training table shows required Course (pre-condition)
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [33] Verify Person training table shows required Course (pre-condition) (ensureJobCourseLinkage failed (likely Training section absent on env): ensureJobCourseLinkage: Training requirements section not visible on Job "E2E-CompJob-1778757839791")
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [34] Create Training Record linking Person to Course
+  ✘  216 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1593:7 › @e2e PQ Training Record Compliance › [34] Create Training Record linking Person to Course (1.1m)
+✘ FAIL    [peoplequest] @e2e PQ Training Record Compliance › [34] Create Training Record linking Person to Course (67.4s) — Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [35] Verify Training Record detail shows Person and Course
+  -  217 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1674:7 › @e2e PQ Training Record Compliance › [35] Verify Training Record detail shows Person and Course
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [35] Verify Training Record detail shows Person and Course
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [36] Verify Person training status updated
+  -  218 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1717:7 › @e2e PQ Training Record Compliance › [36] Verify Person training status updated
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [36] Verify Person training status updated
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [37] Cleanup — delete Training Record
+  -  219 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1769:7 › @e2e PQ Training Record Compliance › [37] Cleanup — delete Training Record
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [37] Cleanup — delete Training Record
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [38] Cleanup — delete Person
+  -  220 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1790:7 › @e2e PQ Training Record Compliance › [38] Cleanup — delete Person
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [38] Cleanup — delete Person
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [39] Cleanup — delete Job
+  -  221 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1807:7 › @e2e PQ Training Record Compliance › [39] Cleanup — delete Job
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [39] Cleanup — delete Job
+▶ START   [peoplequest] @e2e PQ Training Record Compliance › [40] Cleanup — delete Course
+  -  222 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1824:7 › @e2e PQ Training Record Compliance › [40] Cleanup — delete Course
+⊘ SKIP    [peoplequest] @e2e PQ Training Record Compliance › [40] Cleanup — delete Course
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [41] Create Course (training requirement)
+[PQ] Created Course: "E2E-ComplCourse-1778758119250"
+  ✓  223 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1866:7 › @e2e PQ Compliance Data Flow › [41] Create Course (training requirement) (35.2s)
+✓ PASS    [peoplequest] @e2e PQ Compliance Data Flow › [41] Create Course (training requirement) (35.2s)
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [42] Create Job and link Course as training requirement
+[PQ] Created Job: "E2E-ComplJob-1778758119250"
+  -  224 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1883:7 › @e2e PQ Compliance Data Flow › [42] Create Job and link Course as training requirement
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [42] Create Job and link Course as training requirement (Training requirements section not rendered on this job — QA env limitation)
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [43] Create Person and assign to Job
+  -  225 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1954:7 › @e2e PQ Compliance Data Flow › [43] Create Person and assign to Job
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [43] Create Person and assign to Job (Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [44] Person detail shows compliance data before training
+  -  226 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2037:7 › @e2e PQ Compliance Data Flow › [44] Person detail shows compliance data before training
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [44] Person detail shows compliance data before training (ensurePerson failed (likely Add Personnel missing on qa-auto): ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable)
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [45] People list shows compliance indicators per employee
+  ✘  227 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2085:7 › @e2e PQ Compliance Data Flow › [45] People list shows compliance indicators per employee (1.1m)
+✘ FAIL    [peoplequest] @e2e PQ Compliance Data Flow › [45] People list shows compliance indicators per employee (67.1s) — Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [46] Create Training Record for Person + Course
+  -  228 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2120:7 › @e2e PQ Compliance Data Flow › [46] Create Training Record for Person + Course
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [46] Create Training Record for Person + Course
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [47] Training Records table shows the new record
+  -  229 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2196:7 › @e2e PQ Compliance Data Flow › [47] Training Records table shows the new record
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [47] Training Records table shows the new record
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [48] Training Records support status-based filtering
+  -  230 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2244:7 › @e2e PQ Compliance Data Flow › [48] Training Records support status-based filtering
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [48] Training Records support status-based filtering
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [49] Person compliance status reflects training completion
+  -  231 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2295:7 › @e2e PQ Compliance Data Flow › [49] Person compliance status reflects training completion
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [49] Person compliance status reflects training completion
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [50] Dashboard shows compliance data after training
+  -  232 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2353:7 › @e2e PQ Compliance Data Flow › [50] Dashboard shows compliance data after training
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [50] Dashboard shows compliance data after training
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [51] Cross-module navigation without errors after compliance changes
+  -  233 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2374:7 › @e2e PQ Compliance Data Flow › [51] Cross-module navigation without errors after compliance changes
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [51] Cross-module navigation without errors after compliance changes
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [52] Cleanup — delete Training Record
+  -  234 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2425:7 › @e2e PQ Compliance Data Flow › [52] Cleanup — delete Training Record
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [52] Cleanup — delete Training Record
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [53] Cleanup — delete Person
+  -  235 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2448:7 › @e2e PQ Compliance Data Flow › [53] Cleanup — delete Person
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [53] Cleanup — delete Person
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [54] Cleanup — delete Job
+  -  236 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2465:7 › @e2e PQ Compliance Data Flow › [54] Cleanup — delete Job
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [54] Cleanup — delete Job
+▶ START   [peoplequest] @e2e PQ Compliance Data Flow › [55] Cleanup — delete Course
+  -  237 [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2482:7 › @e2e PQ Compliance Data Flow › [55] Cleanup — delete Course
+⊘ SKIP    [peoplequest] @e2e PQ Compliance Data Flow › [55] Cleanup — delete Course
+▶ START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [01] Create a new Job definition
+[PQ] Created Job: "E2E-Lifecycle-Job-1778758416662"
+  ✓  238 [peoplequest] › tests\peoplequest\pq-training.spec.ts:29:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [01] Create a new Job definition (1.1m)
+✓ PASS    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [01] Create a new Job definition (67.0s)
+▶ START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [02] Job appears in Jobs table
+  ✓  239 [peoplequest] › tests\peoplequest\pq-training.spec.ts:49:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [02] Job appears in Jobs table (13.6s)
+✓ PASS    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [02] Job appears in Jobs table (13.6s)
+▶ START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [03] Create a Course for training
+[PQ] Created Course: "E2E-Lifecycle-Course-1778758416662"
+  ✓  240 [peoplequest] › tests\peoplequest\pq-training.spec.ts:66:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [03] Create a Course for training (34.6s)
+✓ PASS    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [03] Create a Course for training (34.6s)
+▶ START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [04] Course appears in Courses table
+  ✓  241 [peoplequest] › tests\peoplequest\pq-training.spec.ts:86:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [04] Course appears in Courses table (13.0s)
+✓ PASS    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [04] Course appears in Courses table (13.0s)
+▶ START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [05] Create a Person (employee)
+  -  242 [peoplequest] › tests\peoplequest\pq-training.spec.ts:103:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [05] Create a Person (employee)
+⊘ SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [05] Create a Person (employee) (Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [06] Person appears in People table
+  -  243 [peoplequest] › tests\peoplequest\pq-training.spec.ts:136:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [06] Person appears in People table
+⊘ SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [06] Person appears in People table (ensurePerson failed (likely Add Personnel missing on qa-auto): ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable)
+▶ START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [07] Dashboard reflects training data after entity creation
+  ✘  244 [peoplequest] › tests\peoplequest\pq-training.spec.ts:158:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [07] Dashboard reflects training data after entity creation (1.1m)
+✘ FAIL    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [07] Dashboard reflects training data after entity creation (67.3s) — Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+▶ START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [08] Cleanup — delete created entities in reverse order
+  -  245 [peoplequest] › tests\peoplequest\pq-training.spec.ts:199:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [08] Cleanup — delete created entities in reverse order
+⊘ SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [08] Cleanup — delete created entities in reverse order
+▶ START   [peoplequest] @e2e PeopleQuest Training Records Flow › [09] Create a Training Record via UI
+  -  246 [peoplequest] › tests\peoplequest\pq-training.spec.ts:327:7 › @e2e PeopleQuest Training Records Flow › [09] Create a Training Record via UI
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow › [09] Create a Training Record via UI (ensureRecord failed (form likely requires additional fields on qa-auto): ensureRecord: Training Record "E2E-TrainingRec-1778758701004" not found after create — form may require additional fields)
+▶ START   [peoplequest] @e2e PeopleQuest Training Records Flow › [10] Training Record appears in table
+  ✘  247 [peoplequest] › tests\peoplequest\pq-training.spec.ts:345:7 › @e2e PeopleQuest Training Records Flow › [10] Training Record appears in table (1.6m)
+✘ FAIL    [peoplequest] @e2e PeopleQuest Training Records Flow › [10] Training Record appears in table (96.4s) — Error: ensureRecord: Training Record "E2E-TrainingRec-1778758701004" not found after create — form may require additional fields
+▶ START   [peoplequest] @e2e PeopleQuest Training Records Flow › [11] Training Record detail loads with correct fields
+  -  248 [peoplequest] › tests\peoplequest\pq-training.spec.ts:361:7 › @e2e PeopleQuest Training Records Flow › [11] Training Record detail loads with correct fields
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow › [11] Training Record detail loads with correct fields
+▶ START   [peoplequest] @e2e PeopleQuest Training Records Flow › [12] Status badges are visible on Training Records page
+  -  249 [peoplequest] › tests\peoplequest\pq-training.spec.ts:386:7 › @e2e PeopleQuest Training Records Flow › [12] Status badges are visible on Training Records page
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow › [12] Status badges are visible on Training Records page
+▶ START   [peoplequest] @e2e PeopleQuest Training Records Flow › [13] Filter by status shows relevant records
+  -  250 [peoplequest] › tests\peoplequest\pq-training.spec.ts:396:7 › @e2e PeopleQuest Training Records Flow › [13] Filter by status shows relevant records
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow › [13] Filter by status shows relevant records
+▶ START   [peoplequest] @e2e PeopleQuest Training Records Flow › [14] Update Training Record status/fields
+  -  251 [peoplequest] › tests\peoplequest\pq-training.spec.ts:435:7 › @e2e PeopleQuest Training Records Flow › [14] Update Training Record status/fields
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow › [14] Update Training Record status/fields
+▶ START   [peoplequest] @e2e PeopleQuest Training Records Flow › [15] Verify update persisted after reload
+  -  252 [peoplequest] › tests\peoplequest\pq-training.spec.ts:479:7 › @e2e PeopleQuest Training Records Flow › [15] Verify update persisted after reload
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow › [15] Verify update persisted after reload
+▶ START   [peoplequest] @e2e PeopleQuest Training Records Flow › [16] Delete Training Record and verify removed
+  -  253 [peoplequest] › tests\peoplequest\pq-training.spec.ts:503:7 › @e2e PeopleQuest Training Records Flow › [16] Delete Training Record and verify removed
+⊘ SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow › [16] Delete Training Record and verify removed
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [17] Setup — create Course
+[PQ] Created Course: "E2E-TrnComp-Course-1778758907375"
+  ✓  254 [peoplequest] › tests\peoplequest\pq-training.spec.ts:558:7 › @e2e PQ Training Completion Flow › [17] Setup — create Course (35.3s)
+✓ PASS    [peoplequest] @e2e PQ Training Completion Flow › [17] Setup — create Course (35.3s)
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [18] Setup — create Job with Course requirement
+[PQ] Created Job: "E2E-TrnComp-Job-1778758907375"
+  ✓  255 [peoplequest] › tests\peoplequest\pq-training.spec.ts:578:7 › @e2e PQ Training Completion Flow › [18] Setup — create Job with Course requirement (1.8m)
+✓ PASS    [peoplequest] @e2e PQ Training Completion Flow › [18] Setup — create Job with Course requirement (109.6s)
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [19] Setup — create Person with Job
+  -  256 [peoplequest] › tests\peoplequest\pq-training.spec.ts:629:7 › @e2e PQ Training Completion Flow › [19] Setup — create Person with Job
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [19] Setup — create Person with Job (Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [20] Dashboard shows pending training after setup
+  -  257 [peoplequest] › tests\peoplequest\pq-training.spec.ts:650:7 › @e2e PQ Training Completion Flow › [20] Dashboard shows pending training after setup
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [20] Dashboard shows pending training after setup (ensurePerson failed (likely Add Personnel missing on qa-auto): ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable)
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [21] Discovery — find training completion actions
+  ✘  258 [peoplequest] › tests\peoplequest\pq-training.spec.ts:696:7 › @e2e PQ Training Completion Flow › [21] Discovery — find training completion actions (1.1m)
+✘ FAIL    [peoplequest] @e2e PQ Training Completion Flow › [21] Discovery — find training completion actions (67.0s) — Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [22] Attempt Agreement training completion
+  -  259 [peoplequest] › tests\peoplequest\pq-training.spec.ts:759:7 › @e2e PQ Training Completion Flow › [22] Attempt Agreement training completion
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [22] Attempt Agreement training completion
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [23] Verify training status changed
+  -  260 [peoplequest] › tests\peoplequest\pq-training.spec.ts:846:7 › @e2e PQ Training Completion Flow › [23] Verify training status changed
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [23] Verify training status changed
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [24] Supervisor completes Course training
+  -  261 [peoplequest] › tests\peoplequest\pq-training.spec.ts:874:7 › @e2e PQ Training Completion Flow › [24] Supervisor completes Course training
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [24] Supervisor completes Course training
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [25] Verify Course training completed on Person detail
+  -  262 [peoplequest] › tests\peoplequest\pq-training.spec.ts:970:7 › @e2e PQ Training Completion Flow › [25] Verify Course training completed on Person detail
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [25] Verify Course training completed on Person detail
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [26] Dashboard reflects training completion status
+  -  263 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1015:7 › @e2e PQ Training Completion Flow › [26] Dashboard reflects training completion status
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [26] Dashboard reflects training completion status
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [27] Cleanup — delete Person
+  -  264 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1052:7 › @e2e PQ Training Completion Flow › [27] Cleanup — delete Person
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [27] Cleanup — delete Person
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [28] Cleanup — delete Job
+  -  265 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1076:7 › @e2e PQ Training Completion Flow › [28] Cleanup — delete Job
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [28] Cleanup — delete Job
+▶ START   [peoplequest] @e2e PQ Training Completion Flow › [29] Cleanup — delete Course
+  -  266 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1104:7 › @e2e PQ Training Completion Flow › [29] Cleanup — delete Course
+⊘ SKIP    [peoplequest] @e2e PQ Training Completion Flow › [29] Cleanup — delete Course
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [30] Phase 0: Setup — create Competence Level in System Controls
+[PQ] Created Competence Level: "E2E-CompLevel-1778759204224"
+  ✓  267 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1151:7 › @e2e PQ Competence Assessment & Tracking › [30] Phase 0: Setup — create Competence Level in System Controls (27.1s)
+✓ PASS    [peoplequest] @e2e PQ Competence Assessment & Tracking › [30] Phase 0: Setup — create Competence Level in System Controls (27.1s)
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [31] Phase 1: Create Course as competence domain
+[PQ] Created Course: "E2E-Competence-Course-1778759204224"
+  ✓  268 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1240:7 › @e2e PQ Competence Assessment & Tracking › [31] Phase 1: Create Course as competence domain (35.9s)
+✓ PASS    [peoplequest] @e2e PQ Competence Assessment & Tracking › [31] Phase 1: Create Course as competence domain (35.9s)
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [32] Phase 2a: Create Test for competence measurement
+  -  269 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1264:7 › @e2e PQ Competence Assessment & Tracking › [32] Phase 2a: Create Test for competence measurement
+⊘ SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking › [32] Phase 2a: Create Test for competence measurement (ensureTest failed (form likely requires additional fields on qa-auto): ensureTest: failed to create or find Test "E2E-Competence-Test-1778759204224")
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [33] Phase 2b: Verify Test appears in Tests list
+  ✘  270 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1293:7 › @e2e PQ Competence Assessment & Tracking › [33] Phase 2b: Verify Test appears in Tests list (41.9s)
+✘ FAIL    [peoplequest] @e2e PQ Competence Assessment & Tracking › [33] Phase 2b: Verify Test appears in Tests list (41.9s) — Error: ensureTest: failed to create or find Test "E2E-Competence-Test-1778759204224"
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [34] Phase 3a: Test detail page has results/scores section
+  -  271 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1311:7 › @e2e PQ Competence Assessment & Tracking › [34] Phase 3a: Test detail page has results/scores section
+⊘ SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking › [34] Phase 3a: Test detail page has results/scores section
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [35] Phase 3b: Test field values persist correctly
+  -  272 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1350:7 › @e2e PQ Competence Assessment & Tracking › [35] Phase 3b: Test field values persist correctly
+⊘ SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking › [35] Phase 3b: Test field values persist correctly
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [36] Phase 4: Update Test and verify changes persist
+  -  273 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1369:7 › @e2e PQ Competence Assessment & Tracking › [36] Phase 4: Update Test and verify changes persist
+⊘ SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking › [36] Phase 4: Update Test and verify changes persist
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [37] Phase 5: Tests table has structure for tracking assessments
+  -  274 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1404:7 › @e2e PQ Competence Assessment & Tracking › [37] Phase 5: Tests table has structure for tracking assessments
+⊘ SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking › [37] Phase 5: Tests table has structure for tracking assessments
+▶ START   [peoplequest] @e2e PQ Competence Assessment & Tracking › [38] Cleanup — delete test entities
+  -  275 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1443:7 › @e2e PQ Competence Assessment & Tracking › [38] Cleanup — delete test entities
+⊘ SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking › [38] Cleanup — delete test entities
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [39] Setup — create Course
+[PQ] Created Course: "E2E-Effect-Course-1778759360925"
+  ✓  276 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1535:7 › @e2e PQ Training Effectiveness & Competence Flow › [39] Setup — create Course (35.0s)
+✓ PASS    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [39] Setup — create Course (35.0s)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [40] Setup — create Job with Course requirement
+[PQ] Created Job: "E2E-Effect-Job-1778759360925"
+  ✓  277 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1552:7 › @e2e PQ Training Effectiveness & Competence Flow › [40] Setup — create Job with Course requirement (2.2m)
+✓ PASS    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [40] Setup — create Job with Course requirement (134.0s)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [41] Setup — create Person with Job
+  -  278 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1598:7 › @e2e PQ Training Effectiveness & Competence Flow › [41] Setup — create Person with Job
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [41] Setup — create Person with Job (Add Personnel button not visible on All Personnel Profiles — current user lacks create permission on qa-auto)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [42] Navigate to Training Effectiveness module
+  -  279 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1619:7 › @e2e PQ Training Effectiveness & Competence Flow › [42] Navigate to Training Effectiveness module
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [42] Navigate to Training Effectiveness module (Training Effectiveness page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [43] Verify Training Effectiveness table has data
+  -  280 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1643:7 › @e2e PQ Training Effectiveness & Competence Flow › [43] Verify Training Effectiveness table has data
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [43] Verify Training Effectiveness table has data (Training Effectiveness page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [44] Click record and open effectiveness review
+  -  281 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1684:7 › @e2e PQ Training Effectiveness & Competence Flow › [44] Click record and open effectiveness review
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [44] Click record and open effectiveness review (No effectiveness data to review — prior test skipped or table not accessible)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [45] Complete effectiveness review
+  -  282 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1730:7 › @e2e PQ Training Effectiveness & Competence Flow › [45] Complete effectiveness review
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [45] Complete effectiveness review (No effectiveness data — prior test skipped or table not accessible)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [46] Verify effectiveness status updated
+  -  283 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1813:7 › @e2e PQ Training Effectiveness & Competence Flow › [46] Verify effectiveness status updated
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [46] Verify effectiveness status updated (No effectiveness data — prior test skipped or table not accessible)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [47] Navigate to Competence Evaluation
+  -  284 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1835:7 › @e2e PQ Training Effectiveness & Competence Flow › [47] Navigate to Competence Evaluation
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [47] Navigate to Competence Evaluation (Evaluation of Competence page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [48] Verify competence assessment reflected in Evaluation
+  -  285 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1859:7 › @e2e PQ Training Effectiveness & Competence Flow › [48] Verify competence assessment reflected in Evaluation
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [48] Verify competence assessment reflected in Evaluation (Evaluation of Competence page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [49] Cleanup — delete Person
+  ✓  286 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1906:7 › @e2e PQ Training Effectiveness & Competence Flow › [49] Cleanup — delete Person (148ms)
+✓ PASS    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [49] Cleanup — delete Person (0.1s)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [50] Cleanup — delete Job
+[PQ] Deleted Job: "E2E-Effect-Job-1778759360925"
+  ✓  287 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1929:7 › @e2e PQ Training Effectiveness & Competence Flow › [50] Cleanup — delete Job (24.4s)
+✓ PASS    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [50] Cleanup — delete Job (24.4s)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [51] Cleanup — delete Course
+[PQ] Deleted Course: "E2E-Effect-Course-1778759360925"
+[PQ] Cleanup: Course "E2E-Effect-Course-1778759360925" still present after delete — search index may lag
+  ✓  288 [peoplequest] › tests\peoplequest\pq-training.spec.ts:1952:7 › @e2e PQ Training Effectiveness & Competence Flow › [51] Cleanup — delete Course (35.4s)
+✓ PASS    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow › [51] Cleanup — delete Course (35.4s)
+▶ START   [peoplequest] @regression PQ Evaluation of Competence › [52] competence evaluation page loads
+  -  289 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2001:7 › @regression PQ Evaluation of Competence › [52] competence evaluation page loads
+⊘ SKIP    [peoplequest] @regression PQ Evaluation of Competence › [52] competence evaluation page loads (Evaluation of Competence page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Evaluation of Competence › [53] competence records table renders
+  -  290 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2015:7 › @regression PQ Evaluation of Competence › [53] competence records table renders
+⊘ SKIP    [peoplequest] @regression PQ Evaluation of Competence › [53] competence records table renders (Evaluation of Competence page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Evaluation of Competence › [54] click record shows detail
+  -  291 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2035:7 › @regression PQ Evaluation of Competence › [54] click record shows detail
+⊘ SKIP    [peoplequest] @regression PQ Evaluation of Competence › [54] click record shows detail (Evaluation of Competence page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Evaluation of Competence › [55] filter by status/person
+  -  292 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2064:7 › @regression PQ Evaluation of Competence › [55] filter by status/person
+⊘ SKIP    [peoplequest] @regression PQ Evaluation of Competence › [55] filter by status/person (Evaluation of Competence page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Evaluation of Competence › [56] navigate back to list
+  -  293 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2089:7 › @regression PQ Evaluation of Competence › [56] navigate back to list
+⊘ SKIP    [peoplequest] @regression PQ Evaluation of Competence › [56] navigate back to list (Evaluation of Competence page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Evaluation of Competence › [57] breadcrumbs contain evaluation context
+  -  294 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2120:7 › @regression PQ Evaluation of Competence › [57] breadcrumbs contain evaluation context
+⊘ SKIP    [peoplequest] @regression PQ Evaluation of Competence › [57] breadcrumbs contain evaluation context (Evaluation of Competence page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Training Effectiveness › [58] training effectiveness page loads
+  -  295 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2148:7 › @regression PQ Training Effectiveness › [58] training effectiveness page loads
+⊘ SKIP    [peoplequest] @regression PQ Training Effectiveness › [58] training effectiveness page loads (Training Effectiveness page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Training Effectiveness › [59] effectiveness table renders
+  -  296 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2162:7 › @regression PQ Training Effectiveness › [59] effectiveness table renders
+⊘ SKIP    [peoplequest] @regression PQ Training Effectiveness › [59] effectiveness table renders (Training Effectiveness page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Training Effectiveness › [60] click evaluation shows detail
+  -  297 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2180:7 › @regression PQ Training Effectiveness › [60] click evaluation shows detail
+⊘ SKIP    [peoplequest] @regression PQ Training Effectiveness › [60] click evaluation shows detail (Training Effectiveness page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Training Effectiveness › [61] filter by status/period
+  -  298 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2210:7 › @regression PQ Training Effectiveness › [61] filter by status/period
+⊘ SKIP    [peoplequest] @regression PQ Training Effectiveness › [61] filter by status/period (Training Effectiveness page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Training Effectiveness › [62] navigate back to list
+  -  299 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2235:7 › @regression PQ Training Effectiveness › [62] navigate back to list
+⊘ SKIP    [peoplequest] @regression PQ Training Effectiveness › [62] navigate back to list (Training Effectiveness page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @regression PQ Training Effectiveness › [63] breadcrumbs contain training effectiveness context
+  -  300 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2266:7 › @regression PQ Training Effectiveness › [63] breadcrumbs contain training effectiveness context
+⊘ SKIP    [peoplequest] @regression PQ Training Effectiveness › [63] breadcrumbs contain training effectiveness context (Training Effectiveness page not enabled in QA env — admin config required)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Reporting › [64] navigate to Training Effectiveness page
+[pq-effectiveness] Heading: "Training Effectiveness"
+  ✓  301 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2304:7 › @e2e PQ Training Effectiveness & Reporting › [64] navigate to Training Effectiveness page (1.8m)
+✓ PASS    [peoplequest] @e2e PQ Training Effectiveness & Reporting › [64] navigate to Training Effectiveness page (107.4s)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Reporting › [65] Training Effectiveness has report/chart content
+[pq-effectiveness] Chart: true, Table: true, Report: false, Empty: false
+  ✓  302 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2337:7 › @e2e PQ Training Effectiveness & Reporting › [65] Training Effectiveness has report/chart content (1.9m)
+✓ PASS    [peoplequest] @e2e PQ Training Effectiveness & Reporting › [65] Training Effectiveness has report/chart content (113.2s)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Reporting › [66] navigate to Reports and select Job report type
+  -  303 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2376:7 › @e2e PQ Training Effectiveness & Reporting › [66] navigate to Reports and select Job report type
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting › [66] navigate to Reports and select Job report type (Report type selector not available on Reports page)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Reporting › [67] Job report renders with data columns
+  -  304 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2403:7 › @e2e PQ Training Effectiveness & Reporting › [67] Job report renders with data columns
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting › [67] Job report renders with data columns (Report type selector not available)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Reporting › [68] navigate to Reports and select Training report type
+  -  305 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2434:7 › @e2e PQ Training Effectiveness & Reporting › [68] navigate to Reports and select Training report type
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting › [68] navigate to Reports and select Training report type (Report type selector not available)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Reporting › [69] Training report renders with data
+  -  306 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2475:7 › @e2e PQ Training Effectiveness & Reporting › [69] Training report renders with data
+⊘ SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting › [69] Training report renders with data (Report type selector not available)
+▶ START   [peoplequest] @e2e PQ Training Effectiveness & Reporting › [70] Reports page has export capability
+[pq-effectiveness] Export button (broad search): false
+  ✓  307 [peoplequest] › tests\peoplequest\pq-training.spec.ts:2516:7 › @e2e PQ Training Effectiveness & Reporting › [70] Reports page has export capability (19.4s)
+✓ PASS    [peoplequest] @e2e PQ Training Effectiveness & Reporting › [70] Reports page has export capability (19.4s)
+▶ START   [peoplequest] @migrated Basic Training Lifecycle › create Job + Course + Person; dashboard reflects them
+  · STEP   Create Job
+  · DONE   Create Job (69.1s)
+  · STEP   Create Course
+  · DONE   Create Course (36.5s)
+  · STEP   Create Person
+  · DONE   Create Person (14.2s)
+  · STEP   Created entities are tracked for cleanup
+  · DONE   Created entities are tracked for cleanup (0.0s)
+  · STEP   Dashboard is structurally intact after entity creation
+  · DONE   Dashboard is structurally intact after entity creation (5.1s)
+  ✓  308 [peoplequest] › tests\peoplequest\training-lifecycle.spec.ts:33:7 › @migrated Basic Training Lifecycle › create Job + Course + Person; dashboard reflects them (2.9m)
+✓ PASS    [peoplequest] @migrated Basic Training Lifecycle › create Job + Course + Person; dashboard reflects them (173.1s)
+[global-teardown] listDocuments did not return an array — got: {"_status":404,"_ok":false}
+
+
+  1) [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:257:7 › @e2e PeopleQuest Dashboard Data Verification › [11] Navigate from dashboard to People and find created Person 
+
+    Error: Person should have been created in earlier test
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      261 |     page,
+      262 |   }) => {
+    > 263 |     expect(personCreated, 'Person should have been created in earlier test').toBe(true);
+          |                                                                              ^
+      264 |
+      265 |     await pqDashboardPage.goto();
+      266 |     await dismissWhatsNewModal(page);
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-dashboard.spec.ts:263:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-dashboard---b02ef-ple-and-find-created-Person-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-dashboard---b02ef-ple-and-find-created-Person-peoplequest\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-dashboard---b02ef-ple-and-find-created-Person-peoplequest\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-dashboard---b02ef-ple-and-find-created-Person-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-dashboard---b02ef-ple-and-find-created-Person-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:624:7 › @persist @regression PQ Persistent Entities › [14] Create a Person 
+
+    Error: SS Personnel create should succeed
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      632 |       ssOk = await createPersonViaSS(page, personName);
+      633 |     }
+    > 634 |     expect(ssOk, 'SS Personnel create should succeed').toBe(true);
+          |                                                        ^
+      635 |
+      636 |     // Verify in SS list (proven path).
+      637 |     await ssUsersPage.goto();
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-entity-crud.spec.ts:634:56
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-entity-crud-52681-Entities-14-Create-a-Person-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-entity-crud-52681-Entities-14-Create-a-Person-peoplequest\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-entity-crud-52681-Entities-14-Create-a-Person-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-entity-crud-52681-Entities-14-Create-a-Person-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [peoplequest] › tests\peoplequest\pq-reports.spec.ts:385:7 › @e2e PQ Reports — Drill-Down & Export › [10] Export report data to file 
+
+    Error: Report must have data (factory guarantees PQ data)
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      389 |
+      390 |     const hasData = await pqReportsPage.dataTable.hasData();
+    > 391 |     expect(hasData, 'Report must have data (factory guarantees PQ data)').toBe(true);
+          |                                                                           ^
+      392 |
+      393 |     const hasExport = await pqReportsPage.hasExportButton();
+      394 |     test.skip(!hasExport, 'Export button not available in QA');
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-reports.spec.ts:391:75
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-reports--e2-7d6b7--Export-report-data-to-file-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-reports--e2-7d6b7--Export-report-data-to-file-peoplequest\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-reports--e2-7d6b7--Export-report-data-to-file-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-reports--e2-7d6b7--Export-report-data-to-file-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:612:7 › @e2e PQ Person-Job Training Cascade › [13] Verify Person appears in Job assigned people (if visible) 
+
+    Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+
+       at ..\src\helpers\pq-test-data-factory.ts:421
+
+      419 |     const ssCreated = await createPersonViaSS(page, name);
+      420 |     if (!ssCreated) {
+    > 421 |       throw new Error(
+          |             ^
+      422 |         'ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable',
+      423 |       );
+      424 |     }
+        at ensurePerson (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\pq-test-data-factory.ts:421:13)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-requirements.spec.ts:627:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-ea6c2-assigned-people-if-visible--peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-requirement-ea6c2-assigned-people-if-visible--peoplequest\error-context.md
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-ea6c2-assigned-people-if-visible--peoplequest\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-ea6c2-assigned-people-if-visible--peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-requirement-ea6c2-assigned-people-if-visible--peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1013:7 › @e2e PQ Multi-Job Assignment & Cascade › [23] Add Secondary Job B to Person 
+
+    Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+
+       at ..\src\helpers\pq-test-data-factory.ts:421
+
+      419 |     const ssCreated = await createPersonViaSS(page, name);
+      420 |     if (!ssCreated) {
+    > 421 |       throw new Error(
+          |             ^
+      422 |         'ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable',
+      423 |       );
+      424 |     }
+        at ensurePerson (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\pq-test-data-factory.ts:421:13)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-requirements.spec.ts:1019:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-2871a-d-Secondary-Job-B-to-Person-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-requirement-2871a-d-Secondary-Job-B-to-Person-peoplequest\error-context.md
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-2871a-d-Secondary-Job-B-to-Person-peoplequest\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-2871a-d-Secondary-Job-B-to-Person-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-requirement-2871a-d-Secondary-Job-B-to-Person-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1593:7 › @e2e PQ Training Record Compliance › [34] Create Training Record linking Person to Course 
+
+    Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+
+       at ..\src\helpers\pq-test-data-factory.ts:421
+
+      419 |     const ssCreated = await createPersonViaSS(page, name);
+      420 |     if (!ssCreated) {
+    > 421 |       throw new Error(
+          |             ^
+      422 |         'ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable',
+      423 |       );
+      424 |     }
+        at ensurePerson (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\pq-test-data-factory.ts:421:13)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-requirements.spec.ts:1609:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-74340-rd-linking-Person-to-Course-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-requirement-74340-rd-linking-Person-to-Course-peoplequest\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-74340-rd-linking-Person-to-Course-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-requirement-74340-rd-linking-Person-to-Course-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2085:7 › @e2e PQ Compliance Data Flow › [45] People list shows compliance indicators per employee 
+
+    Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+
+       at ..\src\helpers\pq-test-data-factory.ts:390
+
+      388 |   await pqPeoplePage.search(name).catch(() => {});
+      389 |   await pqPeoplePage.dataTable.sortByDateModifiedDesc().catch(() => {});
+    > 390 |   if (await pqPeoplePage.dataTable.containsTextAcrossPages(name)) {
+          |             ^
+      391 |     // Person already exists. If jobName given, ensure assignment too.
+      392 |     if (jobName) {
+      393 |       const assigned = await ensurePersonJobAssignment(pqPeoplePage, page, name, jobName);
+        at ensurePerson (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\pq-test-data-factory.ts:390:13)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-requirements.spec.ts:2100:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-56ffc-nce-indicators-per-employee-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-requirement-56ffc-nce-indicators-per-employee-peoplequest\error-context.md
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-56ffc-nce-indicators-per-employee-peoplequest\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-requirement-56ffc-nce-indicators-per-employee-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-requirement-56ffc-nce-indicators-per-employee-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [peoplequest] › tests\peoplequest\pq-training.spec.ts:158:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [07] Dashboard reflects training data after entity creation 
+
+    Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+
+       at ..\src\helpers\pq-test-data-factory.ts:427
+
+      425 |     const ssCreated = await createPersonViaSS(page, name);
+      426 |     if (!ssCreated) {
+    > 427 |       throw new Error(
+          |             ^
+      428 |         'ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable',
+      429 |       );
+      430 |     }
+        at ensurePerson (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\pq-test-data-factory.ts:427:13)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-training.spec.ts:174:22
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\test-results\.playwright-artifacts-13\traces\323455c1085908266c49-b6c4bf5b1741c0287ac0-recording6.trace'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\test-results\.playwright-artifacts-13\traces\323455c1085908266c49-b6c4bf5b1741c0287ac0-recording6.trace'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-training--e-a37cd--data-after-entity-creation-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-training--e-a37cd--data-after-entity-creation-peoplequest\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-training--e-a37cd--data-after-entity-creation-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-training--e-a37cd--data-after-entity-creation-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [peoplequest] › tests\peoplequest\pq-training.spec.ts:345:7 › @e2e PeopleQuest Training Records Flow › [10] Training Record appears in table 
+
+    Error: ensureRecord: Training Record "E2E-TrainingRec-1778758701004" not found after create — form may require additional fields
+
+      318 |     const found = await pqTrainingRecordsPage.dataTable.containsText(recordName);
+      319 |     if (!found) {
+    > 320 |       throw new Error(
+          |             ^
+      321 |         `ensureRecord: Training Record "${recordName}" not found after create — form may require additional fields`,
+      322 |       );
+      323 |     }
+        at ensureRecord (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-training.spec.ts:320:13)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-training.spec.ts:349:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-training--e-5e7bf-ing-Record-appears-in-table-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-training--e-5e7bf-ing-Record-appears-in-table-peoplequest\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-training--e-5e7bf-ing-Record-appears-in-table-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-training--e-5e7bf-ing-Record-appears-in-table-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [peoplequest] › tests\peoplequest\pq-training.spec.ts:696:7 › @e2e PQ Training Completion Flow › [21] Discovery — find training completion actions 
+
+    Error: ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable
+
+       at ..\src\helpers\pq-test-data-factory.ts:427
+
+      425 |     const ssCreated = await createPersonViaSS(page, name);
+      426 |     if (!ssCreated) {
+    > 427 |       throw new Error(
+          |             ^
+      428 |         'ensurePerson: PQ "Add" is membership-only AND SS Personnel create path failed — both Create-Person UIs unreachable',
+      429 |       );
+      430 |     }
+        at ensurePerson (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\pq-test-data-factory.ts:427:13)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-training.spec.ts:712:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-training--e-567bb-training-completion-actions-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-training--e-567bb-training-completion-actions-peoplequest\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-training--e-567bb-training-completion-actions-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-training--e-567bb-training-completion-actions-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [peoplequest] › tests\peoplequest\pq-training.spec.ts:1293:7 › @e2e PQ Competence Assessment & Tracking › [33] Phase 2b: Verify Test appears in Tests list 
+
+    Error: ensureTest: failed to create or find Test "E2E-Competence-Test-1778759204224"
+
+       at ..\src\helpers\pq-test-data-factory.ts:647
+
+      645 |   const found = await pqTestsPage.dataTable.containsText(name).catch(() => false);
+      646 |   if (!found) {
+    > 647 |     throw new Error(`ensureTest: failed to create or find Test "${name}"`);
+          |           ^
+      648 |   }
+      649 |   return true;
+      650 | }
+        at ensureTest (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\pq-test-data-factory.ts:647:11)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-training.spec.ts:1297:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-training--e-43e07--Test-appears-in-Tests-list-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\peoplequest-pq-training--e-43e07--Test-appears-in-Tests-list-peoplequest\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-training--e-43e07--Test-appears-in-Tests-list-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-training--e-43e07--Test-appears-in-Tests-list-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: [peoplequest] › src\test-generators\generate-crud-tests.ts (27.2m)
+  Slow test file: [data-seed] › tests\setup\data-seed.setup.ts (15.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  11 failed
+    [peoplequest] › tests\peoplequest\pq-dashboard.spec.ts:257:7 › @e2e PeopleQuest Dashboard Data Verification › [11] Navigate from dashboard to People and find created Person 
+    [peoplequest] › tests\peoplequest\pq-entity-crud.spec.ts:624:7 › @persist @regression PQ Persistent Entities › [14] Create a Person 
+    [peoplequest] › tests\peoplequest\pq-reports.spec.ts:385:7 › @e2e PQ Reports — Drill-Down & Export › [10] Export report data to file 
+    [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:612:7 › @e2e PQ Person-Job Training Cascade › [13] Verify Person appears in Job assigned people (if visible) 
+    [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1013:7 › @e2e PQ Multi-Job Assignment & Cascade › [23] Add Secondary Job B to Person 
+    [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:1593:7 › @e2e PQ Training Record Compliance › [34] Create Training Record linking Person to Course 
+    [peoplequest] › tests\peoplequest\pq-requirements.spec.ts:2085:7 › @e2e PQ Compliance Data Flow › [45] People list shows compliance indicators per employee 
+    [peoplequest] › tests\peoplequest\pq-training.spec.ts:158:7 › @e2e Full Training Lifecycle: Job -> Course -> Person -> Training › [07] Dashboard reflects training data after entity creation 
+    [peoplequest] › tests\peoplequest\pq-training.spec.ts:345:7 › @e2e PeopleQuest Training Records Flow › [10] Training Record appears in table 
+    [peoplequest] › tests\peoplequest\pq-training.spec.ts:696:7 › @e2e PQ Training Completion Flow › [21] Discovery — find training completion actions 
+    [peoplequest] › tests\peoplequest\pq-training.spec.ts:1293:7 › @e2e PQ Competence Assessment & Tracking › [33] Phase 2b: Verify Test appears in Tests list 
+  101 skipped
+  52 did not run
+  144 passed (2.3h)
+=== Test run finished status=failed ===

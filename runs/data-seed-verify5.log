@@ -1,0 +1,27 @@
+=== Test run started 2026-05-15T14:06:51.213Z -- 12 tests ===
+>  START   [auth-setup] authenticate via OIDC login
+OK PASS    [auth-setup] authenticate via OIDC login (6.2s)
+>  START   [auth-setup-admin] authenticate admin via OIDC login
+>  START   [ensure-data] ensure PeopleQuest Jobs have data
+>  START   [ensure-data] ensure PeopleQuest Courses have data
+>  START   [ensure-data] ensure DocuQuest has data
+OK PASS    [auth-setup-admin] authenticate admin via OIDC login (0.7s)
+OK PASS    [ensure-data] ensure DocuQuest has data (0.6s)
+OK PASS    [ensure-data] ensure PeopleQuest Jobs have data (0.6s)
+>  START   [ensure-data] ensure PeopleQuest People have data
+>  START   [ensure-data] ensure AuditQuest has data
+OK PASS    [ensure-data] ensure PeopleQuest People have data (0.3s)
+>  START   [ensure-data] ensure PPAPQuest has data
+OK PASS    [ensure-data] ensure PPAPQuest has data (0.2s)
+>  START   [ensure-data] ensure PPRQuest has data
+OK PASS    [ensure-data] ensure PPRQuest has data (0.2s)
+OK PASS    [ensure-data] ensure PeopleQuest Courses have data (68.6s)
+OK PASS    [ensure-data] ensure AuditQuest has data (71.8s)
+>  START   [ensure-test-profile] ensure "Test" document profile exists
+OK PASS    [ensure-test-profile] ensure "Test" document profile exists (6.1s)
+>  START   [approval-setup] configure approval workflow on Test document profile
+OK PASS    [approval-setup] configure approval workflow on Test document profile (4.7s)
+>  START   [data-seed] seed workflow data via browser
+OK PASS    [data-seed] seed workflow data via browser (0.2s)
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+=== Test run finished status=passed ===

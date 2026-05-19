@@ -1,0 +1,307 @@
+
+Running 31 tests using 1 worker
+
+[1A[2K[1/31] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/31] [ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[1A[2K[ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[ss-seed] Starting SS seed setup at 2026-05-18T11:30:37.568Z
+
+[1A[2K[ss-seed] Cache found — 80m old (TTL: 240m). Verifying cached entities...
+
+[1A[2K[ss-seed] Verifying cached Department: "E2E-Shared-Dept-1779099021164"...
+
+[1A[2K[ss-seed]   Department "E2E-Shared-Dept-1779099021164" in table: false
+
+[1A[2K[ss-seed]   Department not found — will re-seed
+
+[1A[2K[ss-seed] === Creating shared Department ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Dept-1779103837568"
+
+[1A[2K[ss-seed] Navigating to Departments page...
+
+[1A[2K[ss-seed] Departments page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with name...
+
+[1A[2K[ss-seed] Form filled. Saving...
+
+[1A[2K[ss-seed] Save succeeded (toast received).
+
+[1A[2K[ss-seed] Navigating back to Departments to verify creation...
+
+[1A[2K[ss-seed] Department "E2E-Shared-Dept-1779103837568" found in table: true
+
+[1A[2K[SS] Created Department: "E2E-Shared-Dept-1779103837568"
+
+[1A[2K[ss-seed] ✓ Department "E2E-Shared-Dept-1779103837568" created and verified successfully
+
+[1A[2K[ss-seed] === Creating shared Permission Profile ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Profile-1779103837568"
+
+[1A[2K[ss-seed] Navigating to Permission Profiles page...
+
+[1A[2K[ss-seed] Permission Profiles page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with Title...
+
+[1A[2K[ss-seed] Form filled. Clicking Save (no toast expected in QA)...
+
+[1A[2K[ss-seed] Save clicked.
+
+[1A[2K[ss-seed] Navigating back to Permission Profiles to verify creation...
+
+[1A[2K[ss-seed] Profile "E2E-Shared-Profile-1779103837568" found in table: true
+
+[1A[2K[SS] Created Permission Profile: "E2E-Shared-Profile-1779103837568"
+
+[1A[2K[ss-seed] ✓ Profile "E2E-Shared-Profile-1779103837568" created and verified successfully
+
+[1A[2K[ss-seed] === Creating shared Process ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Process-1779103837568"
+
+[1A[2K[ss-seed] Navigating to Processes page...
+
+[1A[2K[ss-seed] Processes page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with title...
+
+[1A[2K[ss-seed] Form filled. Saving...
+
+[1A[2K[ss-seed] Save succeeded (toast received).
+
+[1A[2K[ss-seed] Navigating back to Processes to verify creation...
+
+[1A[2K[ss-seed] Process "E2E-Shared-Process-1779103837568" found in table: true
+
+[1A[2K[SS] Created Workflow (Process): "E2E-Shared-Process-1779103837568"
+
+[1A[2K[ss-seed] ✓ Process "E2E-Shared-Process-1779103837568" created and verified successfully
+
+[1A[2K[ss-seed] === Seed Summary ===
+
+[1A[2K[ss-seed]   Department: E2E-Shared-Dept-1779103837568
+
+[1A[2K[ss-seed]   Profile:    E2E-Shared-Profile-1779103837568
+
+[1A[2K[ss-seed]   Process:    E2E-Shared-Process-1779103837568
+
+[1A[2K[ss-seed]   Timestamp:  1779103837568
+
+[1A[2K[ss-seed] Registry written to .ss-entities/shared.json
+
+[1A[2K[3/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:274:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [01] Models table loads with data
+[1A[2K[4/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:281:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [02] CREATE — add new model
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:281:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [02] CREATE — add new model
+[SS] Created Model: "E2E-Model-1779103930868"
+
+[1A[2K[5/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:292:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [03] READ — verify model in list
+[1A[2K[6/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:297:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [04] DELETE — remove test model
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:297:9 › @regression System Setup — System Controls Inline CRUD › Models inline CRUD › [04] DELETE — remove test model
+[SS] Deleted Model: "E2E-Model-1779103930868"
+
+[1A[2K[7/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:322:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [05] Locations table loads
+[1A[2K[8/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:329:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [06] CREATE — add new location
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:329:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [06] CREATE — add new location
+[SS] Created Location: "E2E-Location-1779103930869"
+
+[1A[2K[9/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:340:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [07] READ — verify location in list
+[1A[2K[10/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:345:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [08] DELETE — remove test location
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:345:9 › @regression System Setup — System Controls Inline CRUD › Locations inline CRUD › [08] DELETE — remove test location
+[SS] Deleted Location: "E2E-Location-1779103930869"
+
+[1A[2K[11/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:370:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [09] Programs table loads
+[1A[2K[12/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:377:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [10] CREATE — add new program
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:377:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [10] CREATE — add new program
+[SS] Created Program: "E2E-Program-1779103930869"
+
+[1A[2K[13/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:388:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [11] READ — verify program in list
+[1A[2K[14/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:393:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [12] DELETE — remove test program
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:393:9 › @regression System Setup — System Controls Inline CRUD › Programs inline CRUD › [12] DELETE — remove test program
+[SS] Deleted Program: "E2E-Program-1779103930869"
+
+[1A[2K[15/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:418:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [13] Currencies table loads
+[1A[2K[16/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:425:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [14] CREATE — add new currency
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:425:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [14] CREATE — add new currency
+[SS] Created Currency: "E2E-Currency-1779103930869"
+
+[1A[2K[17/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:436:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [15] READ — verify currency in list
+[1A[2K[18/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:441:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [16] DELETE — remove test currency
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:441:9 › @regression System Setup — System Controls Inline CRUD › Currencies inline CRUD › [16] DELETE — remove test currency
+[SS] Deleted Currency: "E2E-Currency-1779103930869"
+
+[1A[2K[19/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:466:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [17] Contacts table loads
+[1A[2K[20/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:473:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [18] CREATE — add new contact
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:473:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [18] CREATE — add new contact
+[SS] Created Contact: "E2E-Contact-1779103930870"
+
+[1A[2K[21/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:491:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [19] READ — verify contact in list
+[1A[2K[22/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:496:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [20] DELETE — remove test contact
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:496:9 › @regression System Setup — System Controls Inline CRUD › Contacts inline CRUD › [20] DELETE — remove test contact
+[SS] Deleted Contact: "E2E-Contact-1779103930870"
+
+[1A[2K[23/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:524:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [21] Customers table loads
+[1A[2K[24/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:531:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [22] CREATE — add new customer
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:531:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [22] CREATE — add new customer
+[SS] Created Customer: "E2E-Customer-1779103930870"
+
+[1A[2K[25/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:545:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [23] READ — verify customer in list
+[1A[2K[26/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:550:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [24] DELETE — remove test customer
+[1A[2K[system-setup] › tests\system-setup\ss-sc-crud.spec.ts:550:9 › @regression System Setup — System Controls Inline CRUD › Customers inline CRUD › [24] DELETE — remove test customer
+[SS] Deleted Customer: "E2E-Customer-1779103930870"
+
+[1A[2K[27/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:575:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [25] Suppliers table loads
+[1A[2K[28/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:587:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [26] CREATE — add new supplier
+[1A[2K[29/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:615:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [27] READ — verify supplier in list
+[1A[2K[30/31] [system-setup] › tests\system-setup\ss-sc-crud.spec.ts:623:9 › @regression System Setup — System Controls Inline CRUD › Suppliers inline CRUD › [28] DELETE — remove test supplier
+[1A[2K[31/31] [ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[1A[2K[ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[ss-cleanup] Starting SS cleanup teardown...
+
+[1A[2K[ss-cleanup] === Phase A: Deleting known shared entities ===
+
+[1A[2K[ss-cleanup] Registry contents: department="E2E-Shared-Dept-1779103837568", profile="E2E-Shared-Profile-1779103837568", process="E2E-Shared-Process-1779103837568"
+
+[1A[2K[ss-cleanup] Deleting shared Process: "E2E-Shared-Process-1779103837568"...
+
+[1A[2K[ss-cleanup]   Navigating to Processes page...
+
+[1A[2K[ss-cleanup]   Process "E2E-Shared-Process-1779103837568" found in table: true
+
+[1A[2K[SS] Deleted Workflow (Process): "E2E-Shared-Process-1779103837568"
+
+[1A[2K[ss-cleanup]   ✓ Deleted shared Process: "E2E-Shared-Process-1779103837568"
+
+[1A[2K[ss-cleanup] Deleting shared Profile: "E2E-Shared-Profile-1779103837568"...
+
+[1A[2K[ss-cleanup]   Navigating to Permission Profiles page...
+
+[1A[2K[ss-cleanup]   Profile "E2E-Shared-Profile-1779103837568" found in table: true
+
+[1A[2K[ss-cleanup]   Clicking Delete row action...
+
+[1A[2K[ss-cleanup]   Confirm dialog visible: true
+
+[1A[2K[SS] Deleted Permission Profile: "E2E-Shared-Profile-1779103837568"
+
+[1A[2K[ss-cleanup]   ✓ Deleted shared Profile: "E2E-Shared-Profile-1779103837568"
+
+[1A[2K[ss-cleanup] Deleting shared Department: "E2E-Shared-Dept-1779103837568"...
+
+[1A[2K[ss-cleanup]     Navigating to Departments to delete "E2E-Shared-Dept-1779103837568"...
+
+[1A[2K[ss-cleanup]     Department "E2E-Shared-Dept-1779103837568" found in table: true
+
+[1A[2K[ss-cleanup]     Deactivating Department "E2E-Shared-Dept-1779103837568" before deletion...
+
+[1A[2K[ss-cleanup]     Edit modal opened
+
+[1A[2K[ss-cleanup]     Active checkbox visible: false
+
+[1A[2K[ss-cleanup]     No Active checkbox found — closing modal
+
+[1A[2K[ss-cleanup]     Deleting Department "E2E-Shared-Dept-1779103837568"...
+
+[1A[2K[SS] Deleted Department: "E2E-Shared-Dept-1779103837568"
+
+[1A[2K[ss-cleanup]     ✓ Deleted Department: "E2E-Shared-Dept-1779103837568"
+
+[1A[2K[ss-cleanup] === Phase B: Sweeping ALL leftover E2E-* entities ===
+
+[1A[2K[ss-cleanup] Sweeping Models (System Controls > Models)...
+
+[1A[2K[ss-cleanup]   Models page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Models
+
+[1A[2K[ss-cleanup]   Models: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Locations (System Controls > Locations)...
+
+[1A[2K[ss-cleanup]   Locations page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Locations
+
+[1A[2K[ss-cleanup]   Locations: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Programs (System Controls > Programs)...
+
+[1A[2K[ss-cleanup]   Programs page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Programs
+
+[1A[2K[ss-cleanup]   Programs: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Currencies (System Controls > Currencies)...
+
+[1A[2K[ss-cleanup]   Currencies page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Currencies
+
+[1A[2K[ss-cleanup]   Currencies: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Contacts (System Controls > Contacts)...
+
+[1A[2K[ss-cleanup]   Contacts page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Contacts
+
+[1A[2K[ss-cleanup]   Contacts: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Customers (System Controls > Customers > Customers)...
+
+[1A[2K[ss-cleanup]   Customers page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Customers
+
+[1A[2K[ss-cleanup]   Customers: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Suppliers (System Controls > Suppliers > Suppliers)...
+
+[1A[2K[ss-cleanup]   Suppliers page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Suppliers
+
+[1A[2K[ss-cleanup]   Suppliers: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Processes...
+
+[1A[2K[ss-cleanup]   Processes page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Processes
+
+[1A[2K[ss-cleanup]   Processes: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Permission Profiles...
+
+[1A[2K[ss-cleanup]   Permission Profiles page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Permission Profiles
+
+[1A[2K[ss-cleanup]   Permission Profiles: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Sites...
+
+[1A[2K[ss-cleanup]   Sites page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Sites
+
+[1A[2K[ss-cleanup]   Sites: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Departments (deactivate + delete)...
+
+[1A[2K[ss-cleanup]   Departments page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Departments
+
+[1A[2K[ss-cleanup]   Swept 0/0 E2E Departments
+
+[1A[2K[ss-cleanup] === SS cleanup teardown complete ===
+
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  Slow test file: [system-setup] › tests\system-setup\ss-sc-crud.spec.ts (6.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 skipped
+  28 passed (10.1m)

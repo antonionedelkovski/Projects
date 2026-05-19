@@ -1,0 +1,440 @@
+
+Running 132 tests using 2 workers
+
+=== Test run started 2026-05-14T09:46:18.098Z — 132 tests ===
+▶ START   [auth-setup] authenticate via OIDC login
+  ✓    1 [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login (8.0s)
+✓ PASS    [auth-setup] authenticate via OIDC login (8.0s)
+▶ START   [ensure-data] ensure DocuQuest has data
+[ensure-data] Checking DocuQuest dashboard...
+[ensure-data] DocuQuest has data in table index 1 -- skipping creation
+  ✓    2 [ensure-data] › tests\setup\ensure-test-data.setup.ts:139:6 › ensure DocuQuest has data (3.7s)
+✓ PASS    [ensure-data] ensure DocuQuest has data (3.7s)
+▶ START   [ensure-data] ensure PeopleQuest Jobs have data
+[ensure-data] Checking PeopleQuest Jobs...
+[ensure-data] PQ Jobs already has data -- skipping creation
+  ✓    3 [ensure-data] › tests\setup\ensure-test-data.setup.ts:188:6 › ensure PeopleQuest Jobs have data (14.2s)
+✓ PASS    [ensure-data] ensure PeopleQuest Jobs have data (14.2s)
+▶ START   [ensure-data] ensure PeopleQuest Courses have data
+[ensure-data] Checking PeopleQuest Courses...
+[ensure-data] PQ Courses empty -- creating seed Course...
+[ensure-data] PQ Courses seed failed: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.page-content button:has-text("Add"):not([disabled]), .page-content a:has-text("Add"):not(:has-text("What")), .page-content button:has-text("New"):not([disabled]), .page-content a:has-text("New"):not(:has-text("What"))').first()[22m
+
+  ✓    4 [ensure-data] › tests\setup\ensure-test-data.setup.ts:239:6 › ensure PeopleQuest Courses have data (1.1m)
+✓ PASS    [ensure-data] ensure PeopleQuest Courses have data (68.8s)
+▶ START   [ensure-data] ensure PeopleQuest People have data
+[ensure-data] Checking PeopleQuest People...
+[ensure-data] PQ People already has data -- skipping creation
+  ✓    5 [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest People have data (14.0s)
+✓ PASS    [ensure-data] ensure PeopleQuest People have data (14.0s)
+▶ START   [ensure-data] ensure AuditQuest has data
+[ensure-data] Checking AuditQuest...
+[ensure-data] AuditQuest has no data -- creating seed Audit...
+[ensure-data] AQ Audit wizard did not close -- creation may have failed
+  ✓    6 [ensure-data] › tests\setup\ensure-test-data.setup.ts:341:6 › ensure AuditQuest has data (1.2m)
+✓ PASS    [ensure-data] ensure AuditQuest has data (71.7s)
+▶ START   [ensure-data] ensure PPAPQuest has data
+[ensure-data] Checking PPAPQuest...
+[ensure-data] PPAPQuest already has data -- skipping creation
+  ✓    7 [ensure-data] › tests\setup\ensure-test-data.setup.ts:481:6 › ensure PPAPQuest has data (2.4s)
+✓ PASS    [ensure-data] ensure PPAPQuest has data (2.4s)
+▶ START   [ensure-data] ensure PPRQuest has data
+[ensure-data] Checking PPRQuest...
+[ensure-data] PPRQuest already has data -- skipping creation
+  ✓    8 [ensure-data] › tests\setup\ensure-test-data.setup.ts:600:6 › ensure PPRQuest has data (2.5s)
+✓ PASS    [ensure-data] ensure PPRQuest has data (2.5s)
+▶ START   [auditquest] @e2e AQ — List Page Interactions › [01] System Controls — click Add button and verify form opens
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [01] create new audit from dashboard
+  ✓   10 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:39:7 › @e2e AuditQuest — Full Audit Lifecycle › [01] create new audit from dashboard (3.2s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [01] create new audit from dashboard (3.2s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [02] verify audit creation wizard opens and is fillable
+  ✓    9 [auditquest] › tests\auditquest\aq-crud.spec.ts:34:7 › @e2e AQ — List Page Interactions › [01] System Controls — click Add button and verify form opens (4.9s)
+✓ PASS    [auditquest] @e2e AQ — List Page Interactions › [01] System Controls — click Add button and verify form opens (4.9s)
+▶ START   [auditquest] @e2e AQ — List Page Interactions › [02] Certifications — verify list has content
+  ✓   12 [auditquest] › tests\auditquest\aq-crud.spec.ts:57:7 › @e2e AQ — List Page Interactions › [02] Certifications — verify list has content (3.4s)
+✓ PASS    [auditquest] @e2e AQ — List Page Interactions › [02] Certifications — verify list has content (3.4s)
+▶ START   [auditquest] @e2e AQ — Search & Module Navigation › [03] dashboard search combobox is functional
+  ✓   13 [auditquest] › tests\auditquest\aq-crud.spec.ts:81:7 › @e2e AQ — Search & Module Navigation › [03] dashboard search combobox is functional (3.1s)
+✓ PASS    [auditquest] @e2e AQ — Search & Module Navigation › [03] dashboard search combobox is functional (3.1s)
+▶ START   [auditquest] @e2e AQ — Search & Module Navigation › [04] navigate to Audits via sub-menu items
+  ✓   14 [auditquest] › tests\auditquest\aq-crud.spec.ts:99:7 › @e2e AQ — Search & Module Navigation › [04] navigate to Audits via sub-menu items (3.2s)
+✓ PASS    [auditquest] @e2e AQ — Search & Module Navigation › [04] navigate to Audits via sub-menu items (3.2s)
+▶ START   [auditquest] @e2e AQ — Search & Module Navigation › [05] navigate to Improvements via sub-menu
+  ✓   15 [auditquest] › tests\auditquest\aq-crud.spec.ts:113:7 › @e2e AQ — Search & Module Navigation › [05] navigate to Improvements via sub-menu (3.3s)
+✓ PASS    [auditquest] @e2e AQ — Search & Module Navigation › [05] navigate to Improvements via sub-menu (3.3s)
+▶ START   [auditquest] @e2e AQ — Search & Module Navigation › [06] navigate to Calendar via sub-menu
+  ✓   16 [auditquest] › tests\auditquest\aq-crud.spec.ts:126:7 › @e2e AQ — Search & Module Navigation › [06] navigate to Calendar via sub-menu (3.5s)
+✓ PASS    [auditquest] @e2e AQ — Search & Module Navigation › [06] navigate to Calendar via sub-menu (3.5s)
+▶ START   [auditquest] @e2e AQ — Search & Module Navigation › [07] breadcrumbs update correctly per module
+  ✓   17 [auditquest] › tests\auditquest\aq-crud.spec.ts:138:7 › @e2e AQ — Search & Module Navigation › [07] breadcrumbs update correctly per module (8.4s)
+✓ PASS    [auditquest] @e2e AQ — Search & Module Navigation › [07] breadcrumbs update correctly per module (8.4s)
+▶ START   [auditquest] @e2e AQ — Module Data Round-Trip › [08] dashboard content loads with sections
+[AQ] Wizard could not save audit "E2E-Lifecycle-1778752169552" — downstream tests will skip.
+  ✓   11 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:53:7 › @e2e AuditQuest — Full Audit Lifecycle › [02] verify audit creation wizard opens and is fillable (29.4s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [02] verify audit creation wizard opens and is fillable (29.4s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [03] verify audit appears in All audits list
+  -   19 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:71:7 › @e2e AuditQuest — Full Audit Lifecycle › [03] verify audit appears in All audits list
+⊘ SKIP    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [03] verify audit appears in All audits list (Audit creation wizard did not complete on QA — downstream test skipped)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [04] open audit detail and verify content
+  ✓   18 [auditquest] › tests\auditquest\aq-crud.spec.ts:172:7 › @e2e AQ — Module Data Round-Trip › [08] dashboard content loads with sections (2.9s)
+✓ PASS    [auditquest] @e2e AQ — Module Data Round-Trip › [08] dashboard content loads with sections (2.9s)
+▶ START   [auditquest] @e2e AQ — Module Data Round-Trip › [09] navigate to Schedules — capture content
+  -   20 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:89:7 › @e2e AuditQuest — Full Audit Lifecycle › [04] open audit detail and verify content
+⊘ SKIP    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [04] open audit detail and verify content (Audit creation wizard did not complete on QA — downstream test skipped)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [05] navigate to Improvements and verify module loads
+  ✓   22 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:120:7 › @e2e AuditQuest — Full Audit Lifecycle › [05] navigate to Improvements and verify module loads (3.0s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [05] navigate to Improvements and verify module loads (3.0s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [06] navigate to Master schedule plans and verify content
+  ✓   21 [auditquest] › tests\auditquest\aq-crud.spec.ts:181:7 › @e2e AQ — Module Data Round-Trip › [09] navigate to Schedules — capture content (3.3s)
+✓ PASS    [auditquest] @e2e AQ — Module Data Round-Trip › [09] navigate to Schedules — capture content (3.3s)
+▶ START   [auditquest] @e2e AQ — Module Data Round-Trip › [10] navigate to Findings — capture content
+  ✓   24 [auditquest] › tests\auditquest\aq-crud.spec.ts:197:7 › @e2e AQ — Module Data Round-Trip › [10] navigate to Findings — capture content (3.6s)
+✓ PASS    [auditquest] @e2e AQ — Module Data Round-Trip › [10] navigate to Findings — capture content (3.6s)
+▶ START   [auditquest] @e2e AQ — Module Data Round-Trip › [11] return to dashboard — content persists after round-trip
+  ✓   23 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:137:7 › @e2e AuditQuest — Full Audit Lifecycle › [06] navigate to Master schedule plans and verify content (4.0s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [06] navigate to Master schedule plans and verify content (4.0s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [07] navigate to Calendar and verify it renders
+  ✓   25 [auditquest] › tests\auditquest\aq-crud.spec.ts:213:7 › @e2e AQ — Module Data Round-Trip › [11] return to dashboard — content persists after round-trip (3.2s)
+✓ PASS    [auditquest] @e2e AQ — Module Data Round-Trip › [11] return to dashboard — content persists after round-trip (3.2s)
+▶ START   [auditquest] @regression AQ — Audit CRUD › [12] CREATE — attempt to create audit via wizard
+  ✓   26 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:155:7 › @e2e AuditQuest — Full Audit Lifecycle › [07] navigate to Calendar and verify it renders (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [07] navigate to Calendar and verify it renders (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [08] navigate to Certifications and verify list content
+  ✓   28 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:171:7 › @e2e AuditQuest — Full Audit Lifecycle › [08] navigate to Certifications and verify list content (3.7s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [08] navigate to Certifications and verify list content (3.7s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [09] navigate to System Controls sub-page
+  ✓   29 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:186:7 › @e2e AuditQuest — Full Audit Lifecycle › [09] navigate to System Controls sub-page (3.2s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [09] navigate to System Controls sub-page (3.2s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [10] navigate to Settings and verify page
+  ✓   30 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:204:7 › @e2e AuditQuest — Full Audit Lifecycle › [10] navigate to Settings and verify page (3.0s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [10] navigate to Settings and verify page (3.0s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [11] return to dashboard — verify all sections still present
+  ✓   31 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:217:7 › @e2e AuditQuest — Full Audit Lifecycle › [11] return to dashboard — verify all sections still present (2.8s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [11] return to dashboard — verify all sections still present (2.8s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [12] sidebar is consistent across all modules
+  ✓   32 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:228:7 › @e2e AuditQuest — Full Audit Lifecycle › [12] sidebar is consistent across all modules (6.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [12] sidebar is consistent across all modules (6.3s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [13] clean up — delete test audit if created
+  ✓   33 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:251:7 › @e2e AuditQuest — Full Audit Lifecycle › [13] clean up — delete test audit if created (5.7s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Lifecycle › [13] clean up — delete test audit if created (5.7s)
+▶ START   [auditquest] @e2e AuditQuest — Audit Detail Interaction › [14] audit detail — check action buttons are present
+  ✓   34 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:297:7 › @e2e AuditQuest — Audit Detail Interaction › [14] audit detail — check action buttons are present (3.7s)
+✓ PASS    [auditquest] @e2e AuditQuest — Audit Detail Interaction › [14] audit detail — check action buttons are present (3.7s)
+▶ START   [auditquest] @e2e AuditQuest — Audit Detail Interaction › [15] navigate back via breadcrumb link
+[AQ] Wizard could not save audit "E2E-AQAudit-1778752169547" — downstream tests will skip.
+  ✓   27 [auditquest] › tests\auditquest\aq-crud.spec.ts:241:7 › @regression AQ — Audit CRUD › [12] CREATE — attempt to create audit via wizard (29.0s)
+✓ PASS    [auditquest] @regression AQ — Audit CRUD › [12] CREATE — attempt to create audit via wizard (29.0s)
+▶ START   [auditquest] @regression AQ — Audit CRUD › [13] READ — verify audit appears in list
+  -   36 [auditquest] › tests\auditquest\aq-crud.spec.ts:258:7 › @regression AQ — Audit CRUD › [13] READ — verify audit appears in list
+⊘ SKIP    [auditquest] @regression AQ — Audit CRUD › [13] READ — verify audit appears in list (AQ audit wizard did not complete on QA — downstream test skipped)
+▶ START   [auditquest] @regression AQ — Audit CRUD › [14] READ — open audit detail and verify content
+  -   37 [auditquest] › tests\auditquest\aq-crud.spec.ts:272:7 › @regression AQ — Audit CRUD › [14] READ — open audit detail and verify content
+⊘ SKIP    [auditquest] @regression AQ — Audit CRUD › [14] READ — open audit detail and verify content (AQ audit wizard did not complete on QA — downstream test skipped)
+▶ START   [auditquest] @regression AQ — Audit CRUD › [15] UPDATE — edit audit name
+  -   38 [auditquest] › tests\auditquest\aq-crud.spec.ts:294:7 › @regression AQ — Audit CRUD › [15] UPDATE — edit audit name
+⊘ SKIP    [auditquest] @regression AQ — Audit CRUD › [15] UPDATE — edit audit name (AQ audit wizard did not complete on QA — downstream test skipped)
+▶ START   [auditquest] @regression AQ — Audit CRUD › [16] READ — verify update persisted
+  -   39 [auditquest] › tests\auditquest\aq-crud.spec.ts:356:7 › @regression AQ — Audit CRUD › [16] READ — verify update persisted
+⊘ SKIP    [auditquest] @regression AQ — Audit CRUD › [16] READ — verify update persisted (Audit was not updated — skipping update verification)
+▶ START   [auditquest] @regression AQ — Audit CRUD › [17] DELETE — remove test audit
+  ✓   40 [auditquest] › tests\auditquest\aq-crud.spec.ts:379:7 › @regression AQ — Audit CRUD › [17] DELETE — remove test audit (203ms)
+✓ PASS    [auditquest] @regression AQ — Audit CRUD › [17] DELETE — remove test audit (0.2s)
+▶ START   [auditquest] @regression AQ — Audit CRUD › [18] sort audits — column header click
+  -   41 [auditquest] › tests\auditquest\aq-crud.spec.ts:425:7 › @regression AQ — Audit CRUD › [18] sort audits — column header click
+⊘ SKIP    [auditquest] @regression AQ — Audit CRUD › [18] sort audits — column header click (No clickable column header found on AQ all-audits grid in this QA env)
+▶ START   [auditquest] @regression AQ — Schedule Plan CRUD › [19] navigate to All audit plans
+  ✓   35 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:334:7 › @e2e AuditQuest — Audit Detail Interaction › [15] navigate back via breadcrumb link (5.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Audit Detail Interaction › [15] navigate back via breadcrumb link (5.3s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [16] navigate to AQ dashboard and verify content sections
+  ✓   42 [auditquest] › tests\auditquest\aq-crud.spec.ts:470:7 › @regression AQ — Schedule Plan CRUD › [19] navigate to All audit plans (3.1s)
+✓ PASS    [auditquest] @regression AQ — Schedule Plan CRUD › [19] navigate to All audit plans (3.1s)
+▶ START   [auditquest] @regression AQ — Schedule Plan CRUD › [20] CREATE — attempt to create schedule plan
+  ✓   43 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:407:7 › @e2e AuditQuest — Full Audit Execution Workflow › [16] navigate to AQ dashboard and verify content sections (2.9s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [16] navigate to AQ dashboard and verify content sections (2.9s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [17] navigate to All Audits and verify list has data
+  ✓   45 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:431:7 › @e2e AuditQuest — Full Audit Execution Workflow › [17] navigate to All Audits and verify list has data (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [17] navigate to All Audits and verify list has data (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [18] open first available audit detail page
+  ✓   44 [auditquest] › tests\auditquest\aq-crud.spec.ts:478:7 › @regression AQ — Schedule Plan CRUD › [20] CREATE — attempt to create schedule plan (5.5s)
+✓ PASS    [auditquest] @regression AQ — Schedule Plan CRUD › [20] CREATE — attempt to create schedule plan (5.5s)
+▶ START   [auditquest] @regression AQ — Schedule Plan CRUD › [21] READ — verify plan in list
+  -   47 [auditquest] › tests\auditquest\aq-crud.spec.ts:609:7 › @regression AQ — Schedule Plan CRUD › [21] READ — verify plan in list
+⊘ SKIP    [auditquest] @regression AQ — Schedule Plan CRUD › [21] READ — verify plan in list (AQ schedule plan wizard did not complete on QA — downstream test skipped)
+▶ START   [auditquest] @regression AQ — Schedule Plan CRUD › [22] DELETE — clean up test plan
+  ✓   48 [auditquest] › tests\auditquest\aq-crud.spec.ts:640:7 › @regression AQ — Schedule Plan CRUD › [22] DELETE — clean up test plan (188ms)
+✓ PASS    [auditquest] @regression AQ — Schedule Plan CRUD › [22] DELETE — clean up test plan (0.2s)
+▶ START   [auditquest] @regression AQ — Findings & Checklists Verification › [23] findings page has Add button and detail access
+  ✓   46 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:453:7 › @e2e AuditQuest — Full Audit Execution Workflow › [18] open first available audit detail page (4.0s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [18] open first available audit detail page (4.0s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [19] verify audit detail page structure — heading, breadcrumbs, status
+  -   49 [auditquest] › tests\auditquest\aq-crud.spec.ts:688:7 › @regression AQ — Findings & Checklists Verification › [23] findings page has Add button and detail access
+⊘ SKIP    [auditquest] @regression AQ — Findings & Checklists Verification › [23] findings page has Add button and detail access (Add/New improvement button not available on this page)
+▶ START   [auditquest] @regression AQ — Findings & Checklists Verification › [24] checklist groups page loads with Add button and persists after reload
+  ✓   50 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:481:7 › @e2e AuditQuest — Full Audit Execution Workflow › [19] verify audit detail page structure — heading, breadcrumbs, status (4.7s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [19] verify audit detail page structure — heading, breadcrumbs, status (4.7s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [20] navigate through all available audit detail tabs
+  ✓   51 [auditquest] › tests\auditquest\aq-crud.spec.ts:717:7 › @regression AQ — Findings & Checklists Verification › [24] checklist groups page loads with Add button and persists after reload (4.0s)
+✓ PASS    [auditquest] @regression AQ — Findings & Checklists Verification › [24] checklist groups page loads with Add button and persists after reload (4.0s)
+▶ START   [auditquest] @smoke AuditQuest — Navigation Smoke › [01] back navigation returns to AuditQuest
+  ✓   53 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:25:7 › @smoke AuditQuest — Navigation Smoke › [01] back navigation returns to AuditQuest (3.1s)
+✓ PASS    [auditquest] @smoke AuditQuest — Navigation Smoke › [01] back navigation returns to AuditQuest (3.1s)
+▶ START   [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [02] dashboard loads with expected section headings and audit-related content
+  ✓   52 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:539:7 › @e2e AuditQuest — Full Audit Execution Workflow › [20] navigate through all available audit detail tabs (3.9s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [20] navigate through all available audit detail tabs (3.9s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [21] navigate to Improvements and verify table loads
+  ✓   54 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:45:7 › @e2e AuditQuest — Dashboard Functional Verification › [02] dashboard loads with expected section headings and audit-related content (2.9s)
+✓ PASS    [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [02] dashboard loads with expected section headings and audit-related content (2.9s)
+▶ START   [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [03] "New audit" button click navigates to creation page
+  ✓   56 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:74:7 › @e2e AuditQuest — Dashboard Functional Verification › [03] "New audit" button click navigates to creation page (2.9s)
+✓ PASS    [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [03] "New audit" button click navigates to creation page (2.9s)
+▶ START   [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [04] search combobox accepts text input
+  ✓   55 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:589:7 › @e2e AuditQuest — Full Audit Execution Workflow › [21] navigate to Improvements and verify table loads (5.2s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [21] navigate to Improvements and verify table loads (5.2s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [22] click first improvement and verify detail fields
+  ✓   57 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:92:7 › @e2e AuditQuest — Dashboard Functional Verification › [04] search combobox accepts text input (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [04] search combobox accepts text input (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [05] dashboard section content has links or data items
+  ✓   58 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:627:7 › @e2e AuditQuest — Full Audit Execution Workflow › [22] click first improvement and verify detail fields (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [22] click first improvement and verify detail fields (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [23] navigate to Master Schedule Plans and verify table
+  ✓   59 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:113:7 › @e2e AuditQuest — Dashboard Functional Verification › [05] dashboard section content has links or data items (2.9s)
+✓ PASS    [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [05] dashboard section content has links or data items (2.9s)
+▶ START   [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [06] page reload preserves all dashboard sections
+  ✓   60 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:663:7 › @e2e AuditQuest — Full Audit Execution Workflow › [23] navigate to Master Schedule Plans and verify table (3.2s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [23] navigate to Master Schedule Plans and verify table (3.2s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [24] return to dashboard via sidebar and verify sections intact
+  ✓   62 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:688:7 › @e2e AuditQuest — Full Audit Execution Workflow › [24] return to dashboard via sidebar and verify sections intact (3.0s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [24] return to dashboard via sidebar and verify sections intact (3.0s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [25] verify no critical console errors throughout execution
+  ✓   63 [auditquest] › tests\auditquest\aq-audit-lifecycle.spec.ts:704:7 › @e2e AuditQuest — Full Audit Execution Workflow › [25] verify no critical console errors throughout execution (222ms)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Execution Workflow › [25] verify no critical console errors throughout execution (0.2s)
+▶ START   [auditquest] @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [01] CREATE — submit new Audit Type and verify it appears in the list
+  ✓   61 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:140:7 › @e2e AuditQuest — Dashboard Functional Verification › [06] page reload preserves all dashboard sections (5.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [06] page reload preserves all dashboard sections (5.3s)
+▶ START   [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [07] no critical console errors during dashboard interaction
+  ✓   65 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:157:7 › @e2e AuditQuest — Dashboard Functional Verification › [07] no critical console errors during dashboard interaction (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [07] no critical console errors during dashboard interaction (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [08] pending summary bar shows data
+  ✓   66 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:192:7 › @e2e AuditQuest — Dashboard Functional Verification › [08] pending summary bar shows data (2.8s)
+✓ PASS    [auditquest] @e2e AuditQuest — Dashboard Functional Verification › [08] pending summary bar shows data (2.8s)
+▶ START   [auditquest] @regression AuditQuest — Audit Detail Tabs › [09] navigate to audit detail from list
+  ✓   67 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:210:7 › @regression AuditQuest — Audit Detail Tabs › [09] navigate to audit detail from list (13.1s)
+✓ PASS    [auditquest] @regression AuditQuest — Audit Detail Tabs › [09] navigate to audit detail from list (13.1s)
+▶ START   [auditquest] @regression AuditQuest — Audit Detail Tabs › [10] audit detail has navigable tabs
+  -   64 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:124:7 › @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [01] CREATE — submit new Audit Type and verify it appears in the list
+⊘ SKIP    [auditquest] @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [01] CREATE — submit new Audit Type and verify it appears in the list (Audit Type modal did not close — form may require additional fields)
+▶ START   [auditquest] @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [02] READ — search for created entity and verify it is found
+  -   69 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:216:7 › @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [02] READ — search for created entity and verify it is found
+⊘ SKIP    [auditquest] @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [02] READ — search for created entity and verify it is found (Audit Type creation skipped or did not complete in previous test)
+▶ START   [auditquest] @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [03] CLICK — open entity detail and verify data matches
+  -   70 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:245:7 › @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [03] CLICK — open entity detail and verify data matches
+⊘ SKIP    [auditquest] @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [03] CLICK — open entity detail and verify data matches (Audit Type creation skipped or did not complete in previous test)
+▶ START   [auditquest] @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [04] DELETE — remove entity and verify it is gone from the list
+  -   71 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:277:7 › @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [04] DELETE — remove entity and verify it is gone from the list
+⊘ SKIP    [auditquest] @e2e AQ Logic — System Controls Entity CRUD Lifecycle › [04] DELETE — remove entity and verify it is gone from the list (Audit Type creation skipped or did not complete in previous test)
+▶ START   [auditquest] @e2e AQ Logic — Findings Search & Detail Workflow › [05] search findings list — get first finding and remember title
+  -   72 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:342:7 › @e2e AQ Logic — Findings Search & Detail Workflow › [05] search findings list — get first finding and remember title
+⊘ SKIP    [auditquest] @e2e AQ Logic — Findings Search & Detail Workflow › [05] search findings list — get first finding and remember title (AQ findings table shows "No records found" — QA filter state suppresses data; downstream serial tests will skip)
+▶ START   [auditquest] @e2e AQ Logic — Findings Search & Detail Workflow › [06] open finding detail — verify it has real data fields
+  -   73 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:395:7 › @e2e AQ Logic — Findings Search & Detail Workflow › [06] open finding detail — verify it has real data fields
+⊘ SKIP    [auditquest] @e2e AQ Logic — Findings Search & Detail Workflow › [06] open finding detail — verify it has real data fields (Findings list returned no rows in previous test — downstream test skipped)
+▶ START   [auditquest] @e2e AQ Logic — Findings Search & Detail Workflow › [07] navigate back from detail to findings list
+  -   74 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:467:7 › @e2e AQ Logic — Findings Search & Detail Workflow › [07] navigate back from detail to findings list
+⊘ SKIP    [auditquest] @e2e AQ Logic — Findings Search & Detail Workflow › [07] navigate back from detail to findings list (Findings list returned no rows in previous test — downstream test skipped)
+▶ START   [auditquest] @e2e AQ Logic — Audit Detail Tab & Action Workflow › [08] open audit → switch tabs → verify content changes
+  ✓   68 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:239:7 › @regression AuditQuest — Audit Detail Tabs › [10] audit detail has navigable tabs (13.2s)
+✓ PASS    [auditquest] @regression AuditQuest — Audit Detail Tabs › [10] audit detail has navigable tabs (13.2s)
+▶ START   [auditquest] @regression AuditQuest — Audit Detail Tabs › [11] breadcrumb navigation works from audit detail
+  ✓   75 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:503:7 › @e2e AQ Logic — Audit Detail Tab & Action Workflow › [08] open audit → switch tabs → verify content changes (10.0s)
+✓ PASS    [auditquest] @e2e AQ Logic — Audit Detail Tab & Action Workflow › [08] open audit → switch tabs → verify content changes (10.0s)
+▶ START   [auditquest] @e2e AQ Logic — Audit Detail Tab & Action Workflow › [09] audit detail shows valid status and has action buttons
+  ✓   77 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:576:7 › @e2e AQ Logic — Audit Detail Tab & Action Workflow › [09] audit detail shows valid status and has action buttons (4.4s)
+✓ PASS    [auditquest] @e2e AQ Logic — Audit Detail Tab & Action Workflow › [09] audit detail shows valid status and has action buttons (4.4s)
+▶ START   [auditquest] @e2e AQ Logic — Schedule Plan Detail Workflow › [10] open schedule plan detail → verify it has real data
+  ✓   76 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:275:7 › @regression AuditQuest — Audit Detail Tabs › [11] breadcrumb navigation works from audit detail (13.2s)
+✓ PASS    [auditquest] @regression AuditQuest — Audit Detail Tabs › [11] breadcrumb navigation works from audit detail (13.2s)
+▶ START   [auditquest] @regression AuditQuest — Finding Categories › [12] findings page loads with category indicators
+  ✓   79 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:317:7 › @regression AuditQuest — Finding Categories › [12] findings page loads with category indicators (2.9s)
+✓ PASS    [auditquest] @regression AuditQuest — Finding Categories › [12] findings page loads with category indicators (2.9s)
+▶ START   [auditquest] @regression AuditQuest — Finding Categories › [13] findings category filter dropdown exists
+  -   80 [auditquest] › tests\auditquest\aq-dashboard.spec.ts:333:7 › @regression AuditQuest — Finding Categories › [13] findings category filter dropdown exists
+⊘ SKIP    [auditquest] @regression AuditQuest — Finding Categories › [13] findings category filter dropdown exists (Category filter dropdown not found on Findings page in this QA environment)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Workflow › [01] create new audit via wizard (fill required fields, save)
+  -   78 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:623:7 › @e2e AQ Logic — Schedule Plan Detail Workflow › [10] open schedule plan detail → verify it has real data
+⊘ SKIP    [auditquest] @e2e AQ Logic — Schedule Plan Detail Workflow › [10] open schedule plan detail → verify it has real data (No schedule plan links)
+▶ START   [auditquest] @e2e AQ Logic — Calendar Navigation Workflow › [11] switch between calendar sub-menus and verify content loads
+[aq-workflow] Audit creation attempted: "E2E-Workflow-1778752334058"
+  ✓   81 [auditquest] › tests\auditquest\aq-full-workflow.spec.ts:46:7 › @e2e AuditQuest — Full Audit Workflow › [01] create new audit via wizard (fill required fields, save) (1.2m)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Workflow › [01] create new audit via wizard (fill required fields, save) (70.7s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Workflow › [02] navigate to audit detail and verify status badge
+[aq-workflow] Audit status badge: "131:18:52:33"
+  ✓   83 [auditquest] › tests\auditquest\aq-full-workflow.spec.ts:133:7 › @e2e AuditQuest — Full Audit Workflow › [02] navigate to audit detail and verify status badge (5.7s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Workflow › [02] navigate to audit detail and verify status badge (5.7s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Workflow › [03] switch between all detail tabs (Plan, Execute, Report, Follow-up)
+[aq-workflow] Tab "Audit Details" not visible
+[aq-workflow] Tab "Execution" not visible
+[aq-workflow] Tab "Summary" not visible
+[aq-workflow] Tab "Follow up" loaded successfully
+[aq-workflow] Tab "Improvement" loaded successfully
+[aq-workflow] Tab "Attachments" loaded successfully
+[aq-workflow] Tab "History" loaded successfully
+  ✓   84 [auditquest] › tests\auditquest\aq-full-workflow.spec.ts:178:7 › @e2e AuditQuest — Full Audit Workflow › [03] switch between all detail tabs (Plan, Execute, Report, Follow-up) (5.1s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Workflow › [03] switch between all detail tabs (Plan, Execute, Report, Follow-up) (5.1s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Workflow › [04] navigate to Findings from sidebar and verify page
+[aq-workflow] Findings page heading: "Dashboard"
+  ✓   85 [auditquest] › tests\auditquest\aq-full-workflow.spec.ts:242:7 › @e2e AuditQuest — Full Audit Workflow › [04] navigate to Findings from sidebar and verify page (13.1s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Workflow › [04] navigate to Findings from sidebar and verify page (13.1s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Workflow › [05] navigate to Improvements from sidebar and verify page
+[aq-workflow] Improvements page has relevant content: true
+  ✓   86 [auditquest] › tests\auditquest\aq-full-workflow.spec.ts:282:7 › @e2e AuditQuest — Full Audit Workflow › [05] navigate to Improvements from sidebar and verify page (3.1s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Workflow › [05] navigate to Improvements from sidebar and verify page (3.1s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Workflow › [06] navigate to Certifications and verify list
+[aq-workflow] Certifications heading: "Dashboard"
+  ✓   87 [auditquest] › tests\auditquest\aq-full-workflow.spec.ts:322:7 › @e2e AuditQuest — Full Audit Workflow › [06] navigate to Certifications and verify list (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Workflow › [06] navigate to Certifications and verify list (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Full Audit Workflow › [07] navigate to Reports and verify page structure
+  -   82 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:694:7 › @e2e AQ Logic — Calendar Navigation Workflow › [11] switch between calendar sub-menus and verify content loads
+⊘ SKIP    [auditquest] @e2e AQ Logic — Calendar Navigation Workflow › [11] switch between calendar sub-menus and verify content loads (No calendar sub-menus accessible)
+▶ START   [auditquest] @e2e AQ Logic — Calendar Navigation Workflow › [12] calendar page has interactive date navigation
+[aq-workflow] Reports heading: "Dashboard"
+[aq-workflow] Reports — selector: true, chart: true, table: false
+  ✓   88 [auditquest] › tests\auditquest\aq-full-workflow.spec.ts:360:7 › @e2e AuditQuest — Full Audit Workflow › [07] navigate to Reports and verify page structure (6.0s)
+✓ PASS    [auditquest] @e2e AuditQuest — Full Audit Workflow › [07] navigate to Reports and verify page structure (6.0s)
+▶ START   [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [01] navigate to All audit plans and verify Add button
+  ✓   90 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:34:7 › @e2e AuditQuest — Schedule Plan CRUD › [01] navigate to All audit plans and verify Add button (2.9s)
+✓ PASS    [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [01] navigate to All audit plans and verify Add button (2.9s)
+▶ START   [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [02] CREATE — verify Add schedule form opens and is fillable
+  ✓   91 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:51:7 › @e2e AuditQuest — Schedule Plan CRUD › [02] CREATE — verify Add schedule form opens and is fillable (3.8s)
+✓ PASS    [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [02] CREATE — verify Add schedule form opens and is fillable (3.8s)
+▶ START   [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [03] READ — verify schedule list has heading and content
+  ✓   92 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:106:7 › @e2e AuditQuest — Schedule Plan CRUD › [03] READ — verify schedule list has heading and content (3.0s)
+✓ PASS    [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [03] READ — verify schedule list has heading and content (3.0s)
+▶ START   [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [04] Attention sub-page loads with breadcrumbs
+  ✓   93 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:141:7 › @e2e AuditQuest — Schedule Plan CRUD › [04] Attention sub-page loads with breadcrumbs (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [04] Attention sub-page loads with breadcrumbs (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [05] About to expire sub-page loads
+  ✓   94 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:157:7 › @e2e AuditQuest — Schedule Plan CRUD › [05] About to expire sub-page loads (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [05] About to expire sub-page loads (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [06] Expired sub-page loads
+  ✓   95 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:185:7 › @e2e AuditQuest — Schedule Plan CRUD › [06] Expired sub-page loads (3.2s)
+✓ PASS    [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [06] Expired sub-page loads (3.2s)
+▶ START   [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [07] schedule list persists after page reload
+  ✓   96 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:213:7 › @e2e AuditQuest — Schedule Plan CRUD › [07] schedule list persists after page reload (4.7s)
+✓ PASS    [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [07] schedule list persists after page reload (4.7s)
+▶ START   [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [08] DELETE — clean up test schedule if created
+  -   97 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:235:7 › @e2e AuditQuest — Schedule Plan CRUD › [08] DELETE — clean up test schedule if created
+⊘ SKIP    [auditquest] @e2e AuditQuest — Schedule Plan CRUD › [08] DELETE — clean up test schedule if created (Schedule "E2E-Schedule-1778752441104" was not created — nothing to clean up)
+▶ START   [auditquest] @e2e AuditQuest — Findings Management › [09] navigate to All Improvements and verify list content
+  -   89 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:735:7 › @e2e AQ Logic — Calendar Navigation Workflow › [12] calendar page has interactive date navigation
+⊘ SKIP    [auditquest] @e2e AQ Logic — Calendar Navigation Workflow › [12] calendar page has interactive date navigation (No calendar navigation buttons found)
+▶ START   [auditquest] @e2e AQ Logic — Checklist Group Drill-Down › [13] open checklist group → verify items/structure → go back
+  ✓   98 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:290:7 › @e2e AuditQuest — Findings Management › [09] navigate to All Improvements and verify list content (3.1s)
+✓ PASS    [auditquest] @e2e AuditQuest — Findings Management › [09] navigate to All Improvements and verify list content (3.1s)
+▶ START   [auditquest] @e2e AuditQuest — Findings Management › [10] improvements page has Add button
+  -  100 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:314:7 › @e2e AuditQuest — Findings Management › [10] improvements page has Add button
+⊘ SKIP    [auditquest] @e2e AuditQuest — Findings Management › [10] improvements page has Add button (No Add button on Improvements page in this QA environment)
+▶ START   [auditquest] @e2e AuditQuest — Findings Management › [11] click first improvement to open detail and verify content
+  ✓  101 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:327:7 › @e2e AuditQuest — Findings Management › [11] click first improvement to open detail and verify content (3.7s)
+✓ PASS    [auditquest] @e2e AuditQuest — Findings Management › [11] click first improvement to open detail and verify content (3.7s)
+▶ START   [auditquest] @e2e AuditQuest — Findings Management › [12] check category indicators or status badges
+  -  102 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:380:7 › @e2e AuditQuest — Findings Management › [12] check category indicators or status badges
+⊘ SKIP    [auditquest] @e2e AuditQuest — Findings Management › [12] check category indicators or status badges (No category indicators or status badges found on Improvements page)
+▶ START   [auditquest] @e2e AuditQuest — Findings Management › [13] navigate to Improvement category System Control
+  -   99 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:775:7 › @e2e AQ Logic — Checklist Group Drill-Down › [13] open checklist group → verify items/structure → go back
+⊘ SKIP    [auditquest] @e2e AQ Logic — Checklist Group Drill-Down › [13] open checklist group → verify items/structure → go back (No checklist groups available)
+▶ START   [auditquest] @e2e AQ Logic — Multi-Module User Journey › [14] dashboard → audits → detail → findings → detail → dashboard
+  ✓  104 [auditquest] › tests\auditquest\aq-deep-validation.spec.ts:831:7 › @e2e AQ Logic — Multi-Module User Journey › [14] dashboard → audits → detail → findings → detail → dashboard (18.2s)
+✓ PASS    [auditquest] @e2e AQ Logic — Multi-Module User Journey › [14] dashboard → audits → detail → findings → detail → dashboard (18.2s)
+▶ START   [auditquest] @regression AuditQuest — Checklist Groups › [01] navigate to Checklist groups via System Controls
+  ✓  105 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:34:7 › @regression AuditQuest — Checklist Groups › [01] navigate to Checklist groups via System Controls (2.9s)
+✓ PASS    [auditquest] @regression AuditQuest — Checklist Groups › [01] navigate to Checklist groups via System Controls (2.9s)
+▶ START   [auditquest] @regression AuditQuest — Checklist Groups › [02] checklist group detail page loads on row click
+  -  106 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:44:7 › @regression AuditQuest — Checklist Groups › [02] checklist group detail page loads on row click
+⊘ SKIP    [auditquest] @regression AuditQuest — Checklist Groups › [02] checklist group detail page loads on row click (No checklist groups in this QA tenant — row-click test requires at least one row)
+▶ START   [auditquest] @regression AuditQuest — Checklist Groups › [03] search functionality on checklist groups
+  -  103 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:399:7 › @e2e AuditQuest — Findings Management › [13] navigate to Improvement category System Control
+⊘ SKIP    [auditquest] @e2e AuditQuest — Findings Management › [13] navigate to Improvement category System Control ("Improvement category" sub-menu absent in this QA tenant — skipping)
+▶ START   [auditquest] @e2e AuditQuest — Findings Management › [14] navigate to Improvement types System Control
+  ✓  108 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:424:7 › @e2e AuditQuest — Findings Management › [14] navigate to Improvement types System Control (3.2s)
+✓ PASS    [auditquest] @e2e AuditQuest — Findings Management › [14] navigate to Improvement types System Control (3.2s)
+▶ START   [auditquest] @e2e AuditQuest — Findings Management › [15] navigate to Root cause categories System Control
+  ✓  107 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:75:7 › @regression AuditQuest — Checklist Groups › [03] search functionality on checklist groups (9.1s)
+✓ PASS    [auditquest] @regression AuditQuest — Checklist Groups › [03] search functionality on checklist groups (9.1s)
+▶ START   [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Checklist groups
+  ✓  110 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:109:9 › @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Checklist groups (3.1s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Checklist groups (3.1s)
+▶ START   [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Standards
+  ✓  111 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:109:9 › @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Standards (3.0s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Standards (3.0s)
+▶ START   [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Audit types
+  ✓  112 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:109:9 › @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Audit types (3.3s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Audit types (3.3s)
+▶ START   [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Finding types
+  -  109 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:445:7 › @e2e AuditQuest — Findings Management › [15] navigate to Root cause categories System Control
+⊘ SKIP    [auditquest] @e2e AuditQuest — Findings Management › [15] navigate to Root cause categories System Control ("Root cause categories" sub-menu absent in this QA tenant — skipping)
+▶ START   [auditquest] @e2e AuditQuest — Findings Management › [16] navigate to Source of standards System Control
+  ✓  113 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:109:9 › @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Finding types (33.3s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Finding types (33.3s)
+▶ START   [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Finding categories
+  -  114 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:466:7 › @e2e AuditQuest — Findings Management › [16] navigate to Source of standards System Control
+⊘ SKIP    [auditquest] @e2e AuditQuest — Findings Management › [16] navigate to Source of standards System Control ("Source of standards" sub-menu absent in this QA tenant — skipping)
+▶ START   [auditquest] @e2e AuditQuest — Audit Views › [17] My audits page loads with content and breadcrumbs
+  ✓  116 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:496:7 › @e2e AuditQuest — Audit Views › [17] My audits page loads with content and breadcrumbs (3.3s)
+✓ PASS    [auditquest] @e2e AuditQuest — Audit Views › [17] My audits page loads with content and breadcrumbs (3.3s)
+▶ START   [auditquest] @e2e AuditQuest — Audit Views › [18] All audits page loads with New audit button
+  ✓  117 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:521:7 › @e2e AuditQuest — Audit Views › [18] All audits page loads with New audit button (3.1s)
+✓ PASS    [auditquest] @e2e AuditQuest — Audit Views › [18] All audits page loads with New audit button (3.1s)
+▶ START   [auditquest] @e2e AuditQuest — Audit Views › [19] breadcrumbs update between audit views
+  ✓  118 [auditquest] › tests\auditquest\aq-schedule-findings.spec.ts:543:7 › @e2e AuditQuest — Audit Views › [19] breadcrumbs update between audit views (5.7s)
+✓ PASS    [auditquest] @e2e AuditQuest — Audit Views › [19] breadcrumbs update between audit views (5.7s)
+  ✓  115 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:109:9 › @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Finding categories (32.9s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Finding categories (32.9s)
+▶ START   [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Audit scopes
+  ✓  119 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:109:9 › @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Audit scopes (32.9s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls Navigation › [04] [SC] navigate to System Controls → Audit scopes (32.9s)
+▶ START   [auditquest] @regression AuditQuest — System Controls Navigation › [05] [04b] at least one System Controls sub-item is navigable
+  ✓  120 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:129:7 › @regression AuditQuest — System Controls Navigation › [05] [04b] at least one System Controls sub-item is navigable (1.8m)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls Navigation › [05] [04b] at least one System Controls sub-item is navigable (107.9s)
+▶ START   [auditquest] @regression AuditQuest — Schedule & Findings Coverage › [06] audit schedule page loads with table
+  ✓  121 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:158:7 › @regression AuditQuest — Schedule & Findings Coverage › [06] audit schedule page loads with table (3.5s)
+✓ PASS    [auditquest] @regression AuditQuest — Schedule & Findings Coverage › [06] audit schedule page loads with table (3.5s)
+▶ START   [auditquest] @regression AuditQuest — Schedule & Findings Coverage › [07] findings page loads with category indicators
+  ✓  122 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:172:7 › @regression AuditQuest — Schedule & Findings Coverage › [07] findings page loads with category indicators (7.4s)
+✓ PASS    [auditquest] @regression AuditQuest — Schedule & Findings Coverage › [07] findings page loads with category indicators (7.4s)
+▶ START   [auditquest] @regression AuditQuest — System Controls CRUD › [08] Audit types — page has Add button and list content
+  ✓  123 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:199:7 › @regression AuditQuest — System Controls CRUD › [08] Audit types — page has Add button and list content (3.0s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls CRUD › [08] Audit types — page has Add button and list content (3.0s)
+▶ START   [auditquest] @regression AuditQuest — System Controls CRUD › [09] Audit types — verify Add form opens and is fillable
+  ✓  124 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:221:7 › @regression AuditQuest — System Controls CRUD › [09] Audit types — verify Add form opens and is fillable (4.8s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls CRUD › [09] Audit types — verify Add form opens and is fillable (4.8s)
+▶ START   [auditquest] @regression AuditQuest — System Controls CRUD › [10] clean up test SC item and verify deletion
+  ✓  125 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:273:7 › @regression AuditQuest — System Controls CRUD › [10] clean up test SC item and verify deletion (3.2s)
+✓ PASS    [auditquest] @regression AuditQuest — System Controls CRUD › [10] clean up test SC item and verify deletion (3.2s)
+▶ START   [auditquest] @regression AuditQuest — Certifications Functional › [11] All certifications page has list content
+  ✓  126 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:329:7 › @regression AuditQuest — Certifications Functional › [11] All certifications page has list content (3.0s)
+✓ PASS    [auditquest] @regression AuditQuest — Certifications Functional › [11] All certifications page has list content (3.0s)
+▶ START   [auditquest] @regression AuditQuest — Certifications Functional › [12] click first certification to open detail
+  ✓  127 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:345:7 › @regression AuditQuest — Certifications Functional › [12] click first certification to open detail (3.4s)
+✓ PASS    [auditquest] @regression AuditQuest — Certifications Functional › [12] click first certification to open detail (3.4s)
+▶ START   [auditquest] @regression AuditQuest — Certifications Functional › [13] navigate between certification sub-pages preserves sidebar
+  ✓  128 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:373:7 › @regression AuditQuest — Certifications Functional › [13] navigate between certification sub-pages preserves sidebar (5.6s)
+✓ PASS    [auditquest] @regression AuditQuest — Certifications Functional › [13] navigate between certification sub-pages preserves sidebar (5.6s)
+▶ START   [auditquest] @regression AuditQuest — Accessibility › [14] AQ Dashboard has no critical WCAG violations
+  ✓  129 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:429:7 › @regression AuditQuest — Accessibility › [14] AQ Dashboard has no critical WCAG violations (3.7s)
+✓ PASS    [auditquest] @regression AuditQuest — Accessibility › [14] AQ Dashboard has no critical WCAG violations (3.7s)
+▶ START   [auditquest] @regression AuditQuest — Accessibility › [15] AQ All Audits page has no critical WCAG violations
+  ✓  130 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:441:7 › @regression AuditQuest — Accessibility › [15] AQ All Audits page has no critical WCAG violations (4.2s)
+✓ PASS    [auditquest] @regression AuditQuest — Accessibility › [15] AQ All Audits page has no critical WCAG violations (4.2s)
+▶ START   [auditquest] @regression AuditQuest — Accessibility › [16] AQ Improvements page has no critical WCAG violations
+  ✓  131 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:453:7 › @regression AuditQuest — Accessibility › [16] AQ Improvements page has no critical WCAG violations (4.0s)
+✓ PASS    [auditquest] @regression AuditQuest — Accessibility › [16] AQ Improvements page has no critical WCAG violations (4.0s)
+▶ START   [auditquest] @regression AuditQuest — Accessibility › [17] AQ Settings page has no critical WCAG violations
+  ✓  132 [auditquest] › tests\auditquest\aq-system-controls.spec.ts:465:7 › @regression AuditQuest — Accessibility › [17] AQ Settings page has no critical WCAG violations (2.8s)
+✓ PASS    [auditquest] @regression AuditQuest — Accessibility › [17] AQ Settings page has no critical WCAG violations (2.8s)
+[global-teardown] listDocuments did not return an array — got: {"_status":404,"_ok":false}
+
+  28 skipped
+  104 passed (13.5m)
+=== Test run finished status=passed ===

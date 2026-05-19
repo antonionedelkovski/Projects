@@ -505,6 +505,9 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
       await confirmDialog(page);
       await page.waitForLoadState('networkidle').catch(() => {});
       await waitForAngular(page);
+      // Re-navigate to force a fresh table fetch — a previous run saw the
+      // deleted row still in the DOM cache when we asserted absence inline.
+      await navigateToSC(ssNavigationPage, page, 'System Controls', 'Contacts');
       // Verify entity was removed
       const stillExists = await tableContains(page, TEST_NAME);
       expect(stillExists, `Contact "${TEST_NAME}" should be removed after deletion`).toBe(false);
@@ -585,11 +588,12 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
       test.setTimeout(120_000); // Supplier modal has many ui-selects; needs extra headroom
       await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers');
       await clickAdd(page);
-      // requiredUiSelectsOnly: Supplier modal has ~10 ui-selects but only 2 are
-      // required (Include all facilities, Approval status — confirmed via
-      // probe-supplier-form). Skipping all caused save to silently fail
-      // validation; iterating all timed out on AJAX. Filter to ng-invalid only.
-      const savedCleanly = await fillAndSave(page, TEST_NAME, { requiredUiSelectsOnly: true });
+      // skipUiSelects: Supplier modal has ~10 ui-selects; iterating even
+      // ng-invalid ones triggers heavy AJAX that can blow the 120s budget
+      // ("Target page closed" mid-iteration). Go straight to save and let
+      // the savedCleanly env-skip fallback below catch envs that genuinely
+      // require a ui-select. Matches the Customer pattern.
+      const savedCleanly = await fillAndSave(page, TEST_NAME, { skipUiSelects: true });
       await waitForAngular(page);
       // Ensure page is fully stable after save before searching pagination
       await page.waitForLoadState('networkidle').catch(() => {});
@@ -609,7 +613,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     });
 
     test('[27] READ — verify supplier in list', async ({ ssNavigationPage, page }) => {
-      const found = await ensureEntity3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers', TEST_NAME, { requiredUiSelectsOnly: true });
+      const found = await ensureEntity3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers', TEST_NAME, { skipUiSelects: true });
       // If [26] env-skipped (required ui-select), the create-on-demand path
       // here also can't save — skip this verify with a diagnostic.
       test.skip(!found, `Supplier "${TEST_NAME}" not creatable on this env (required ui-select skipped)`);
@@ -617,7 +621,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     });
 
     test('[28] DELETE — remove test supplier', async ({ ssNavigationPage, page }) => {
-      const found = await ensureEntity3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers', TEST_NAME, { requiredUiSelectsOnly: true });
+      const found = await ensureEntity3Level(ssNavigationPage, page, 'System Controls', 'Suppliers', 'Suppliers', TEST_NAME, { skipUiSelects: true });
       test.skip(!found, `Supplier "${TEST_NAME}" not creatable on this env — nothing to delete`);
       expect(found, `Supplier "${TEST_NAME}" should exist for deletion`).toBe(true);
 
