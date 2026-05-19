@@ -5,7 +5,7 @@
  * @contributor — limited; cannot create departments/profiles/users
  * @admin    — full control over departments, profiles, users, processes
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@fixtures/index';
 import { ENV } from '@config/env';
 import { TIMEOUTS } from '@config/timeouts';
 import { waitForAngular, dismissWhatsNewModal, safeIsVisible } from '@helpers/waits';

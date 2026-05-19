@@ -5,7 +5,7 @@
  * @contributor — can create courses/jobs/people; cannot delete or assign permissions
  * @admin    — full control
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@fixtures/index';
 import { ENV } from '@config/env';
 import { TIMEOUTS } from '@config/timeouts';
 import { waitForAngular, dismissWhatsNewModal, safeIsVisible } from '@helpers/waits';

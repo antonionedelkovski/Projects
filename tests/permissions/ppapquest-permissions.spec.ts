@@ -5,7 +5,7 @@
  * @contributor — can create/edit; cannot approve or close
  * @admin    — full lifecycle
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@fixtures/index';
 import { ENV } from '@config/env';
 import { TIMEOUTS } from '@config/timeouts';
 import { waitForAngular, dismissWhatsNewModal, safeIsVisible } from '@helpers/waits';

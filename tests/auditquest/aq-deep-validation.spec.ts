@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { safeIsVisible, waitForAngular } from '@helpers/waits';
 
 /** Try to filter an AQ list page by searching for a specific entity name. */
@@ -110,7 +111,7 @@ test.describe('@e2e AQ Logic — System Controls Entity CRUD Lifecycle', () => {
         ENTITY_NAME,
         async () => {
           await page.goto(
-            'https://portalqa.isoquestonline.com/auditquest/sites/lawrence-qa/system-controls/audit-types',
+            `${ENV.baseUrl}${ENV.aqSitePath}/system-controls/audit-types`,
             { waitUntil: 'domcontentloaded' },
           );
           await page.waitForLoadState('networkidle').catch(() => {});

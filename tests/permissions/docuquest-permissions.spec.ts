@@ -8,7 +8,7 @@
  * Each describe block is tagged with its role; the playwright project's
  * `grep` filter picks the matching block under the correct storage state.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@fixtures/index';
 import { ENV } from '@config/env';
 import { TIMEOUTS } from '@config/timeouts';
 import { waitForAngular, dismissWhatsNewModal, safeIsVisible, expectToast } from '@helpers/waits';
