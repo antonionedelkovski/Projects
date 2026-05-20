@@ -1,4 +1,5 @@
 import { type Page, type Locator, expect, test } from '@playwright/test';
+import { SEL } from './selectors';
 
 /**
  * Wait for an API response matching a URL pattern and return it.
@@ -15,9 +16,10 @@ export async function waitForApi(page: Page, urlPattern: string | RegExp, method
 /**
  * Wait for a cg-notify toast / notification banner to appear, then verify its text.
  * The app uses angular cg-notify: `<div class="cg-notify-message alert alert-success">`.
+ * Canonical selector lives in SEL.toast.
  */
 export async function expectToast(page: Page, textPattern: RegExp, timeout = 10_000) {
-  const toast = page.locator('.cg-notify-message, [class*="toast"], [role="alert"]');
+  const toast = page.locator(SEL.toast);
   await expect(toast.filter({ hasText: textPattern }).first()).toBeVisible({ timeout });
 }
 
