@@ -329,7 +329,6 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
 
       await tab.click();
       await waitForAngular(page);
-      await page.waitForTimeout(500);
 
       // Verify tab content updates
       const contentArea = page.locator(

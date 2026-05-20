@@ -168,7 +168,7 @@ test.describe('@e2e InspectionQuest — Dashboard Actions & Navigation', () => {
     const hasClose = await safeIsVisible(closeBtn, 3_000);
     if (hasClose) {
       await closeBtn.click();
-      await page.waitForTimeout(500);
+      await waitForAngular(page);
     } else {
       await page.goto(INSPECTION_DASHBOARD);
       await waitForAngular(page);

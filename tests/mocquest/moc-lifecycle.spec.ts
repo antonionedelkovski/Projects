@@ -58,8 +58,8 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     const isModalOpen = await safeIsVisible(modal, 5_000);
     const formScope = isModalOpen ? modal : page.locator('.page-content').first();
 
-    // Allow form to fully render
-    await page.waitForTimeout(2_000);
+    // Allow form to fully render (AngularJS digest)
+    await waitForAngular(page);
 
     // Fill title field — try common patterns
     const titleInput = formScope.locator(
@@ -553,7 +553,6 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     // Type the change request title to filter
     await filterTarget.fill(changeRequestTitle);
     await waitForAngular(page);
-    await page.waitForTimeout(1_000);
 
     // Verify filter results
     const bodyText = await page.locator('.page-content').first().textContent().catch(() => '') ?? '';
@@ -608,7 +607,6 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     const headerText = await headers.first().textContent().catch(() => '') ?? '';
     await headers.first().click();
     await waitForAngular(page);
-    await page.waitForTimeout(500);
 
     const firstRowTextAfter = rowCountBefore > 0
       ? await page.locator('.page-content table tbody tr').first().textContent().catch(() => '') ?? ''

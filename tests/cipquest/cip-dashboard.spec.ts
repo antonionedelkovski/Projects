@@ -168,7 +168,7 @@ test.describe('@e2e CIPQuest — Dashboard Actions & Navigation', () => {
     const hasClose = await safeIsVisible(closeBtn, 3_000);
     if (hasClose) {
       await closeBtn.click();
-      await page.waitForTimeout(500);
+      await waitForAngular(page);
     } else {
       // Navigate back to dashboard
       await page.goto(CIP_DASHBOARD);

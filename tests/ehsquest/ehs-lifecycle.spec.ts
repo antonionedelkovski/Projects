@@ -59,7 +59,8 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     const isModalOpen = await safeIsVisible(modal, 5_000);
     const formScope = isModalOpen ? modal : page.locator('.page-content').first();
 
-    await page.waitForTimeout(2_000);
+    // Allow form to fully render (AngularJS digest)
+    await waitForAngular(page);
 
     // Fill title field
     const titleInput = formScope.locator(
@@ -602,7 +603,6 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
 
       await tab.click();
       await waitForAngular(page);
-      await page.waitForTimeout(500);
 
       // Verify tab content area is visible after switching
       const contentArea = page.locator(

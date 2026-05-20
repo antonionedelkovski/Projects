@@ -154,7 +154,7 @@ test.describe('@e2e GageQuest — Dashboard Actions & Navigation', () => {
     const hasClose = await safeIsVisible(closeBtn, 3_000);
     if (hasClose) {
       await closeBtn.click();
-      await page.waitForTimeout(500);
+      await waitForAngular(page);
     } else {
       await page.goto(GAGE_DASHBOARD);
       await waitForAngular(page);
