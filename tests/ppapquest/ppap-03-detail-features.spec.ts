@@ -218,14 +218,15 @@ test.describe('@regression PPAPQuest — Actions & Timeline', () => {
     const hasHide = await safeIsVisible(hideBtn, 3_000);
     if (hasHide) {
       await hideBtn.click();
-      await page.waitForTimeout(500);
+      // safeIsVisible(showBtn, 3_000) below polls; no fixed pad needed.
 
       const showBtn = page.locator('a:has-text("Show progress"), button:has-text("Show progress")').first();
       const toggled = await safeIsVisible(showBtn, 3_000);
       expect(toggled, 'Toggle should switch to "Show progress"').toBe(true);
 
       await showBtn.click();
-      await page.waitForTimeout(500);
+      // Toggle triggers AngularJS digest; wait before reading state.
+      await waitForAngular(page);
 
       const isVisible = await ppapDetailPage.isProgressVisible();
       expect(isVisible, 'Timeline should be visible after "Show progress"').toBe(true);

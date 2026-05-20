@@ -364,7 +364,8 @@ test.describe('@regression PPAPQuest — Wizard Validation & Edge Cases', () => 
 
     // --- Leave Title empty → try advance → verify blocked/error ---
     await ppapWizard.clickNext();
-    await page.waitForTimeout(500);
+    // Wizard step transition is AngularJS-driven; wait for digest to settle.
+    await waitForAngular(page);
 
     const step = await ppapWizard.getCurrentStep();
     const errors = await ppapWizard.getValidationErrors();

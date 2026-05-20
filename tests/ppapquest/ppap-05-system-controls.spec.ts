@@ -397,9 +397,8 @@ test.describe('@regression PPAPQuest — All PPAP List Features', () => {
         'ng-select, [class*="ng-select"], input:not([type="hidden"]):not([type="checkbox"]), select',
       ).count();
 
-      // Click to expand
+      // Click to expand — networkidle below covers the expand AJAX.
       await searchToggle.click();
-      await page.waitForTimeout(1_000);
       await page.waitForLoadState('networkidle').catch(() => {});
 
       // After expanding, check for new form elements
@@ -412,9 +411,8 @@ test.describe('@regression PPAPQuest — All PPAP List Features', () => {
       const expanded = afterCount > beforeCount || hasCollapse;
       expect(expanded, 'Search panel should expand (new form elements or collapse.show appeared)').toBe(true);
 
-      // Collapse again
+      // Collapse again — block ends here, next section reloads from scratch.
       await searchToggle.click();
-      await page.waitForTimeout(500);
     }
 
     // --- Batch actions ---
@@ -429,7 +427,7 @@ test.describe('@regression PPAPQuest — All PPAP List Features', () => {
 
       if (hasDropdown) {
         await withSelected.click();
-        await page.waitForTimeout(500);
+        // safeIsVisible(menu, 3_000) below polls; no fixed pad needed.
 
         const menu = page.locator('.dropdown-menu, [role="menu"]').first();
         const hasMenu = await safeIsVisible(menu, 3_000);

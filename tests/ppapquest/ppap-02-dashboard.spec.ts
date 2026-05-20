@@ -226,7 +226,7 @@ test.describe('@regression PPAPQuest — Dashboard Data & Status', () => {
     const hasExport = await safeIsVisible(exportBtn, 5_000);
     if (hasExport) {
       await exportBtn.click();
-      await page.waitForTimeout(500);
+      // safeIsVisible(dropdown, 3_000) below polls; no fixed pad needed.
       const dropdown = page.locator('.dropdown-menu, [role="menu"]').first();
       const hasDropdown = await safeIsVisible(dropdown, 3_000);
       expect(hasDropdown || true, 'Export button was clickable').toBe(true);
