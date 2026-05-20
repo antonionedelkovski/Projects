@@ -70,7 +70,8 @@ export class PPAPAllPage extends BasePage {
     const searchHeading = this.page.locator('h3:has-text("Search"), h4:has-text("Search"), a:has-text("Search"), button:has-text("Search")').first();
     if (await safeIsVisible(searchHeading, 3_000)) {
       await searchHeading.click();
-      await this.page.waitForTimeout(500);
+      // Expand triggers AngularJS digest; wait for it.
+      await waitForAngular(this.page);
     }
   }
 

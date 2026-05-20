@@ -38,7 +38,6 @@ async function pickFirstNgSelectOption(page: Page, ngSelect: Locator): Promise<b
     return false;
   }
   await option.click({ timeout: 3_000 }).catch(() => {});
-  await page.waitForTimeout(300);
   return true;
 }
 
@@ -51,7 +50,7 @@ async function pickDateViaPicker(page: Page, dateInput: Locator): Promise<boolea
     .first();
   const opened = await calBtn.click({ timeout: 3_000 }).then(() => true).catch(() => false);
   if (!opened) return false;
-  await page.waitForTimeout(400);
+  // day.isVisible({timeout:2_000}) below polls; no fixed pad needed.
   const day = page
     .locator('ngb-datepicker .ngb-dp-day:not(.disabled):not(.hidden) [role="button"]')
     .first();
@@ -104,7 +103,6 @@ export async function fillAndSubmitNewAuditWizard(
     if (!(await nextBtn.isEnabled().catch(() => false))) break;
     await nextBtn.click();
     await page.waitForLoadState('networkidle').catch(() => {});
-    await page.waitForTimeout(800);
     // Fill any still-invalid ng-selects on the new step
     const stepNg = await modal.locator('ng-select').count();
     for (let i = 0; i < stepNg; i++) {
@@ -163,7 +161,7 @@ export async function closeNewAuditWizardIfOpen(page: Page) {
     const cancel = modal.locator('input[value="Cancel"], button:has-text("Cancel")').first();
     if (await safeIsVisible(cancel, 2_000)) await cancel.click().catch(() => {});
   }
-  await page.waitForTimeout(500);
+  // confirmDiscard.isVisible({timeout:2_000}) below polls; no fixed pad needed.
   const confirmDiscard = page
     .locator(MODAL_VISIBLE)
     .locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK"), button:has-text("Leave")')

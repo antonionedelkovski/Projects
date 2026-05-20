@@ -1,6 +1,7 @@
 import { type Page, type Locator, expect } from '@playwright/test';
 import { SEL } from '@helpers/selectors';
 import { getTextContents } from '@helpers/locator-utils';
+import { waitForAngular } from '@helpers/waits';
 
 export class SidebarComponent {
   readonly root: Locator;
@@ -56,8 +57,9 @@ export class SidebarComponent {
   async navigateToSubMenu(parentText: string, childText: string) {
     // Click the parent item (top-level only) to expand its sub-menu
     await this.navigateTo(parentText);
-    // Allow sub-menu slide animation to complete
-    await this.page.waitForTimeout(500);
+    // Wait for AngularJS to apply the .open/.slide-in class that drives the
+    // sub-menu reveal — the subsequent isVisible() probes have no timeout.
+    await waitForAngular(this.page);
 
     // Wait for the sub-menu to become visible.
     // The expanded class may be "slide-in", "open", or "active" depending on app version.
@@ -90,7 +92,7 @@ export class SidebarComponent {
     if (!visibleSubMenu) {
       // Last resort: click parent again (toggle) and retry
       await this.navigateTo(parentText);
-      await this.page.waitForTimeout(1_000);
+      await waitForAngular(this.page);
       const retrySubMenu = this.root.locator('ul.sub-menu');
       const count = await retrySubMenu.count();
       for (let i = 0; i < count; i++) {

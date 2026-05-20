@@ -122,7 +122,7 @@ export class DashboardPage extends BasePage {
       });
     });
     // Brief wait for Angular to process the dismiss
-    await this.page.waitForTimeout(500);
+    await waitForAngular(this.page);
     // Clean up any orphaned backdrop (only if no other modal is open)
     await this.page.evaluate(() => {
       const anyModal = document.querySelector('.modal.in, .modal.show');
@@ -132,7 +132,7 @@ export class DashboardPage extends BasePage {
       }
     });
     // Brief wait to ensure the dismiss is fully processed before clicking Upload
-    await this.page.waitForTimeout(300);
+    await waitForAngular(this.page);
 
     // Step 2: Click the Upload button via page.evaluate() to bypass
     // Playwright's locator handler system entirely. This prevents the
@@ -302,7 +302,10 @@ export class DashboardPage extends BasePage {
       // cleanly rather than throwing past callers' status-check + skip logic.
       try {
         await this.page.keyboard.press('Escape').catch(() => {});
-        await this.page.waitForTimeout(500);
+        // Give the modal up to 1.5s to actually close before the visibility
+        // probe below (which has no timeout).
+        await this.page.locator('.modal.in, .modal.show').first()
+          .waitFor({ state: 'hidden', timeout: 1_500 }).catch(() => {});
         const stillOpen = await this.page.locator('.modal.in, .modal.show').first()
           .isVisible().catch(() => false);
         if (stillOpen) {

@@ -1,5 +1,5 @@
 import { type Page, type Locator, expect } from '@playwright/test';
-import { safeIsVisible } from '@helpers/waits';
+import { safeIsVisible, waitForAngular } from '@helpers/waits';
 import { getTextContents } from '@helpers/locator-utils';
 
 /**
@@ -280,7 +280,8 @@ export class DataTableComponent {
       const classes = await header.getAttribute('class') ?? '';
       if (classes.includes(targetClass)) return;
       await header.click();
-      await this.page.waitForTimeout(500);
+      // Sort triggers an AngularJS digest; wait for it before re-checking the class.
+      await waitForAngular(this.page);
     }
   }
 
@@ -348,7 +349,8 @@ export class DataTableComponent {
         }).catch(() => {});
         await nextBtn.click({ force: true, timeout: 5_000 });
       });
-      await this.page.waitForTimeout(500);
+      // Pagination click triggers an AngularJS digest + table re-render.
+      await waitForAngular(this.page);
 
       const foundIdx = await this.findRowIndexByText(searchText);
       if (foundIdx >= 0) return foundIdx;
