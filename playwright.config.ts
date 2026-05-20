@@ -20,6 +20,29 @@ const CHROME_WITH_AUTH = {
   storageState: '.auth/user.json',
 } as const;
 
+/**
+ * Standard project shape for modules that depend only on ensure-data and use
+ * the default auth session. Most non-DQ/PQ/SS modules follow this pattern;
+ * this helper collapses the boilerplate.
+ *
+ * @param name           Module name (also used to build the testMatch regex)
+ * @param workers        1 = serial (lifecycle modules), 4 = parallel (dashboard-only)
+ * @param fullyParallel  Enable Playwright parallel-within-file (dashboard-only)
+ */
+function ensureDataModule(
+  name: string,
+  { workers = 1, fullyParallel = false }: { workers?: number; fullyParallel?: boolean } = {},
+) {
+  return {
+    name,
+    testMatch: new RegExp(`${name}/`),
+    workers,
+    ...(fullyParallel ? { fullyParallel: true } : {}),
+    use: CHROME_WITH_AUTH,
+    dependencies: ['ensure-data'],
+  };
+}
+
 export default defineConfig({
   testDir: './tests',
   globalTeardown: './src/global-teardown.ts',
@@ -419,148 +442,26 @@ export default defineConfig({
     },
 
     // ─────────────────────────────────────────────
-    // 📝 PPRQUEST (5 files, 54 tests)
-    //    workers=1: lifecycle must create data before detail tests use it
+    // 🧩 SIMPLE MODULE PROJECTS (12)
+    //    All share the same shape: ensure-data dep + standard auth.
+    //    workers=1  → lifecycle modules (data creation must complete before
+    //                  subsequent tests in the same module read it)
+    //    workers=4 + fullyParallel=true → dashboard-only modules (read-only,
+    //                  safe to parallelize across files)
+    //    Defined via ensureDataModule(name, opts) at the top of this file.
     // ─────────────────────────────────────────────
-    {
-      name: 'pprquest',
-      testMatch: /pprquest\//,
-      workers: 1,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 🏭 CIPQUEST (2 files, 20 tests)
-    //    workers=1: lifecycle creates data before subsequent tests use it
-    // ─────────────────────────────────────────────
-    {
-      name: 'cipquest',
-      testMatch: /cipquest\//,
-      workers: 1,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 📏 GAGEQUEST (2 files, 20 tests)
-    //    workers=1: lifecycle creates data before subsequent tests use it
-    // ─────────────────────────────────────────────
-    {
-      name: 'gagequest',
-      testMatch: /gagequest\//,
-      workers: 1,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 🔎 INSPECTIONQUEST (1 file, 8 tests) — dashboard-only, fully parallel
-    // ─────────────────────────────────────────────
-    {
-      name: 'inspectionquest',
-      testMatch: /inspectionquest\//,
-      workers: 4,
-      fullyParallel: true,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 📁 RECORDQUEST (2 files, 18 tests)
-    //    workers=1: lifecycle creates data before subsequent tests use it
-    // ─────────────────────────────────────────────
-    {
-      name: 'recordquest',
-      testMatch: /recordquest\//,
-      workers: 1,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 📊 PROJECTQUEST (1 file, 8 tests) — dashboard-only, fully parallel
-    // ─────────────────────────────────────────────
-    {
-      name: 'projectquest',
-      testMatch: /projectquest\//,
-      workers: 4,
-      fullyParallel: true,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 🛠 PMQUEST (1 file, 8 tests) — dashboard-only, fully parallel
-    // ─────────────────────────────────────────────
-    {
-      name: 'pmquest',
-      testMatch: /pmquest\//,
-      workers: 4,
-      fullyParallel: true,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 📝 SURVEYQUEST (1 file, 8 tests) — dashboard-only, fully parallel
-    // ─────────────────────────────────────────────
-    {
-      name: 'surveyquest',
-      testMatch: /surveyquest\//,
-      workers: 4,
-      fullyParallel: true,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 📚 KNOWLEDGEQUEST (1 file, 8 tests) — dashboard-only, fully parallel
-    // ─────────────────────────────────────────────
-    {
-      name: 'knowledgequest',
-      testMatch: /knowledgequest\//,
-      workers: 4,
-      fullyParallel: true,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 🔄 MOCQUEST (1 file, 8 tests) — dashboard-only, fully parallel
-    // ─────────────────────────────────────────────
-    {
-      name: 'mocquest',
-      testMatch: /mocquest\//,
-      workers: 4,
-      fullyParallel: true,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 🛡 EHSQUEST (1 file, 8 tests) — dashboard-only, fully parallel
-    // ─────────────────────────────────────────────
-    {
-      name: 'ehsquest',
-      testMatch: /ehsquest\//,
-      workers: 4,
-      fullyParallel: true,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
-
-    // ─────────────────────────────────────────────
-    // 🤝 SUPPLIERQUEST (1 file, 8 tests) — dashboard-only, fully parallel
-    // ─────────────────────────────────────────────
-    {
-      name: 'supplierquest',
-      testMatch: /supplierquest\//,
-      workers: 4,
-      fullyParallel: true,
-      use: CHROME_WITH_AUTH,
-      dependencies: ['ensure-data'],
-    },
+    ensureDataModule('pprquest'),
+    ensureDataModule('cipquest'),
+    ensureDataModule('gagequest'),
+    ensureDataModule('recordquest'),
+    ensureDataModule('projectquest', { workers: 4, fullyParallel: true }),
+    ensureDataModule('inspectionquest', { workers: 4, fullyParallel: true }),
+    ensureDataModule('pmquest', { workers: 4, fullyParallel: true }),
+    ensureDataModule('surveyquest', { workers: 4, fullyParallel: true }),
+    ensureDataModule('knowledgequest', { workers: 4, fullyParallel: true }),
+    ensureDataModule('mocquest', { workers: 4, fullyParallel: true }),
+    ensureDataModule('ehsquest', { workers: 4, fullyParallel: true }),
+    ensureDataModule('supplierquest', { workers: 4, fullyParallel: true }),
 
     // ─────────────────────────────────────────────
     // 🔗 INTEGRATION (3 files, 33 tests)
