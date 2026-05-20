@@ -1,4 +1,4 @@
-import { type Page, type Locator, expect } from '@playwright/test';
+import { type Page, type Locator, expect, test } from '@playwright/test';
 
 /**
  * Wait for an API response matching a URL pattern and return it.
@@ -188,11 +188,12 @@ export async function dismissModalIfPresent(page: Page) {
     const btnVisible = await btn.isVisible().catch(() => false);
     if (btnVisible) {
       await btn.click({ timeout: 3_000 }).catch(() => {});
-      // Handle "Discard changes?" confirmation that may appear
-      await page.waitForTimeout(500);
-      const confirmBtn = page.locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK")').first();
-      const confirmVisible = await confirmBtn.isVisible().catch(() => false);
-      if (confirmVisible) {
+      // Handle "Discard changes?" confirmation that may appear.
+      // Wait for it to appear (up to 1.5s) instead of a fixed 500ms pad.
+      const confirmBtn = page.locator(
+        'button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK")',
+      ).first();
+      if (await safeIsVisible(confirmBtn, 1_500)) {
         await confirmBtn.click({ timeout: 2_000 }).catch(() => {});
       }
       await modal.waitFor({ state: 'hidden', timeout: 3_000 }).catch(() => {});
@@ -202,10 +203,9 @@ export async function dismissModalIfPresent(page: Page) {
 
   // Fallback: press Escape
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(500);
-  // Handle discard confirmation after Escape
+  // Handle discard confirmation after Escape (poll up to 1.5s for it to appear)
   const discardBtn = page.locator('button:has-text("Discard"), button:has-text("Yes")').first();
-  if (await discardBtn.isVisible().catch(() => false)) {
+  if (await safeIsVisible(discardBtn, 1_500)) {
     await discardBtn.click({ timeout: 2_000 }).catch(() => {});
   }
   await modal.waitFor({ state: 'hidden', timeout: 3_000 }).catch(() => {});
@@ -221,7 +221,10 @@ export async function waitForAngular(page: Page, timeout = 10_000) {
   // Use native setTimeout (not page.waitForTimeout) so it reliably races against
   // page.evaluate() — page.waitForTimeout is tied to Playwright internals and
   // does not guarantee the race resolves when a page has perpetually-pending requests.
-  const timeoutPromise = new Promise<void>(resolve => setTimeout(resolve, timeout));
+  let timedOut = false;
+  const timeoutPromise = new Promise<void>(resolve =>
+    setTimeout(() => { timedOut = true; resolve(); }, timeout),
+  );
   await Promise.race([
     page.evaluate(() => new Promise<void>(resolve => {
       const ng = (window as unknown as Record<string, unknown>).angular as
@@ -234,6 +237,20 @@ export async function waitForAngular(page: Page, timeout = 10_000) {
     })).catch(() => {}),
     timeoutPromise,
   ]);
+  // Surface the timeout to the trace/report instead of swallowing silently —
+  // helps forensics when a downstream assertion fails because Angular never
+  // settled. Outside test context (setup hooks, load handlers) test.info()
+  // throws; fall back to console.warn.
+  if (timedOut) {
+    try {
+      test.info().annotations.push({
+        type: 'angular-stability-timeout',
+        description: `waitForAngular hit its ${timeout}ms ceiling at ${page.url()}`,
+      });
+    } catch {
+      console.warn(`[waitForAngular] stability timeout (${timeout}ms) at ${page.url()}`);
+    }
+  }
 }
 
 /**

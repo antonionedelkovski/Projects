@@ -1,9 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
+import { ENV } from './config/env';
 
 dotenv.config();
 
-const BASE_URL = process.env.BASE_URL || 'https://portalqa.isoquestonline.com';
+// Resolve BASE_URL through @config/env so the env shape lives in one place and
+// matches the resolution tests use (rule architecture.md #19).
+const BASE_URL = process.env.BASE_URL || ENV.baseUrl;
 
 /** Skip pre-run cleanup for faster iteration: SKIP_CLEANUP=1 npx playwright test */
 const SKIP_CLEANUP = !!process.env.SKIP_CLEANUP;
@@ -23,7 +26,9 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: false, // default off — projects opt-in below
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 1,
+  // Local: 0 — new flake surfaces immediately during authoring instead of being
+  // masked by an auto-retry. CI keeps 2 to absorb qa-auto's transient 5xx.
+  retries: process.env.CI ? 2 : 0,
   // Aggressive parallelism (2026-05-11). Up from 2 workers. qa-auto may rate-limit
   // at this level — back down to 2 if you see widespread 502/503 or session loss.
   workers: process.env.CI ? '50%' : Number(process.env.PLAYWRIGHT_WORKERS ?? 4),

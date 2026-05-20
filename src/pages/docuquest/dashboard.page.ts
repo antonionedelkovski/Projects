@@ -57,7 +57,7 @@ export class DashboardPage extends BasePage {
     this.issuedDocumentsTable = DashboardPage.sectionTable(page, 'My Issued Documents');
 
     // Action buttons
-    this.uploadButton = page.locator(SEL.uploadDocumentButton).filter({ hasText: /Upload Document/i });
+    this.uploadButton = page.getByRole('link', { name: /Upload Document/i });
     this.quickApprovalButton = page.locator(SEL.workflowActionButton).filter({ hasText: /Quick Approval/i });
     this.quickRejectionButton = page.locator(SEL.workflowActionButton).filter({ hasText: /Quick Rejection/i });
     this.myFacilityDocumentsLink = page.locator(SEL.myFacilityDocumentsLink);

@@ -24,7 +24,7 @@ export class DocumentsPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.uploadButton = page.locator(SEL.uploadDocumentButton).filter({ hasText: /Upload Document/i });
+    this.uploadButton = page.getByRole('link', { name: /Upload Document/i });
     this.documentTable = page.locator(SEL.documentTable);
     this.searchTrigger = page.locator(SEL.searchPlaceholder);
     this.searchInput = page.locator(SEL.searchInput);

@@ -42,7 +42,8 @@ export const SEL = {
   searchPlaceholder: 'span.ui-select-toggle',
 
   // ── Action buttons ──
-  uploadDocumentButton: 'a.btn.btn-success.btn-sm',
+  // uploadDocumentButton removed — use `page.getByRole('link', { name: /Upload Document/i })`
+  // (the previous CSS-only selector matched every green small button on the page).
   myFacilityDocumentsLink: 'a.btn.btn-success.btn-sm[href*="my-facility-issued-documents"]',
 
   // ── Workflow action buttons/links (mix of <a> links and <button> elements) ──

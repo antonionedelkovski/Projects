@@ -155,6 +155,55 @@ export async function installSessionGuard(
     }
   };
 
+  /**
+   * If the page is on the OIDC login screen, re-authenticate and ensure we land
+   * back on `url`. Returns true if recovery ran (caller may want to skip downstream
+   * checks); false if no recovery was needed.
+   *
+   * Returns `null` when the context lost its browser/page (caller should
+   * `return null` to let the test fail on its own assertion).
+   */
+  const recoverFromOidcRedirectIfNeeded = async (
+    url: string,
+    options: Parameters<Page['goto']>[1],
+  ): Promise<true | false | null> => {
+    if (!isOidcLoginRedirect(page)) return false;
+
+    // After logout or intentional cookie-clearing, cookies will be empty —
+    // do NOT re-authenticate (test is verifying unauthenticated behavior).
+    const currentCookies = await page.context().cookies();
+    if (currentCookies.length === 0) return false;
+
+    await reauthenticate(page, opts);
+
+    const targetPath = new URL(url, ENV.baseUrl).pathname;
+    if (page.url().includes(targetPath)) return true;
+
+    // ReturnUrl may carry us there naturally. Wait briefly; if it doesn't,
+    // retry the goto (catching "interrupted" if a late redirect fires).
+    try {
+      await page.waitForURL((u) => u.pathname.includes(targetPath), { timeout: 10_000 });
+      return true;
+    } catch {
+      try {
+        await originalGoto(url, options);
+        return true;
+      } catch (retryErr) {
+        if (String(retryErr).includes('interrupted')) {
+          await page.waitForLoadState('domcontentloaded').catch(() => {});
+          return null;
+        }
+        throw retryErr;
+      }
+    }
+  };
+
+  const isContextClosedError = (msg: string): boolean =>
+    msg.includes('Target page') ||
+    msg.includes('Target closed') ||
+    msg.includes('Browser has been closed') ||
+    msg.includes('Context has been closed');
+
   page.goto = async function guardedGoto(
     url: string,
     options?: Parameters<Page['goto']>[1],
@@ -163,81 +212,25 @@ export async function installSessionGuard(
     try {
       response = await gotoWithTransientRetry(url, options);
     } catch (err) {
-      const msg = String(err);
-      if (msg.includes('Target page') || msg.includes('Target closed') ||
-          msg.includes('Browser has been closed') || msg.includes('Context has been closed')) {
-        return null; // Let test fail on its own assertion
-      }
+      if (isContextClosedError(String(err))) return null;
       throw err;
     }
 
-    if (isOidcLoginRedirect(page)) {
-      // Only re-authenticate if the context still has cookies.
-      // After logout or intentional cookie-clearing, cookies will be empty
-      // and we should NOT re-authenticate (the test is verifying unauthenticated behavior).
-      const currentCookies = await page.context().cookies();
-      if (currentCookies.length === 0) return response;
+    // First recovery check: server redirected to OIDC immediately.
+    const firstResult = await recoverFromOidcRedirectIfNeeded(url, options);
+    if (firstResult === null) return null;
 
-      await reauthenticate(page, opts);
-
-      // After re-auth, the OIDC callback's ReturnUrl may have already
-      // redirected to the target URL. Wait for it to arrive there naturally.
-      const targetPath = new URL(url, ENV.baseUrl).pathname;
-      if (!page.url().includes(targetPath)) {
-        // Give the ReturnUrl redirect time to complete before retrying
-        try {
-          await page.waitForURL((u) => u.pathname.includes(targetPath), { timeout: 10_000 });
-        } catch {
-          // ReturnUrl didn't get us there — retry, catching "interrupted" in case
-          // a late redirect fires simultaneously.
-          try {
-            return await originalGoto(url, options);
-          } catch (retryErr) {
-            if (String(retryErr).includes('interrupted')) {
-              await page.waitForLoadState('domcontentloaded').catch(() => {});
-              return null;
-            }
-            throw retryErr;
-          }
-        }
-      }
-    }
-
-    // Second check: wait for AngularJS digest cycle which may trigger
-    // a client-side redirect to OIDC after domcontentloaded.
+    // Second check: AngularJS digest cycle may trigger a client-side redirect
+    // to OIDC after domcontentloaded — wait for load before re-checking.
     try {
       await page.waitForLoadState('load', { timeout: 5_000 });
     } catch (loadErr) {
-      const msg = String(loadErr);
-      if (msg.includes('Target page') || msg.includes('Target closed') ||
-          msg.includes('Browser has been closed') || msg.includes('Context has been closed')) {
-        return null;
-      }
+      if (isContextClosedError(String(loadErr))) return null;
       /* proceed — page may not fully load before Angular redirects */
     }
 
-    if (isOidcLoginRedirect(page)) {
-      const currentCookies = await page.context().cookies();
-      if (currentCookies.length === 0) return response;
-
-      await reauthenticate(page, opts);
-      const targetPath = new URL(url, ENV.baseUrl).pathname;
-      if (!page.url().includes(targetPath)) {
-        try {
-          await page.waitForURL((u) => u.pathname.includes(targetPath), { timeout: 10_000 });
-        } catch {
-          try {
-            return await originalGoto(url, options);
-          } catch (retryErr) {
-            if (String(retryErr).includes('interrupted')) {
-              await page.waitForLoadState('domcontentloaded').catch(() => {});
-              return null;
-            }
-            throw retryErr;
-          }
-        }
-      }
-    }
+    const secondResult = await recoverFromOidcRedirectIfNeeded(url, options);
+    if (secondResult === null) return null;
 
     return response;
   };

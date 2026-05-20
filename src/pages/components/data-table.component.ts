@@ -325,13 +325,17 @@ export class DataTableComponent {
     if (!hasPagination) return -1;
 
     for (let p = 1; p < maxPages; p++) {
-      const nextBtn = pagination.locator('a, button').filter({ hasText: /next|›|»/i }).first();
+      // Locate the <li> that wraps the "next" control directly, so we can check
+      // its `disabled` class without an XPath ancestor walk (AP-12).
+      const nextLi = pagination.locator('li').filter({
+        has: this.page.locator('a, button').filter({ hasText: /next|›|»/i }),
+      }).first();
+      const nextBtn = nextLi.locator('a, button').first();
       const nextVisible = await nextBtn.isVisible().catch(() => false);
       if (!nextVisible) break;
 
       // Check if "next" is disabled (last page)
-      const parentLi = nextBtn.locator('xpath=ancestor::li').first();
-      const parentClasses = await parentLi.getAttribute('class').catch(() => '');
+      const parentClasses = await nextLi.getAttribute('class').catch(() => '');
       if (parentClasses?.includes('disabled')) break;
 
       // Use force:true to bypass actionability checks — modal backdrops or
