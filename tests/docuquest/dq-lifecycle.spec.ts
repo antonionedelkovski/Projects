@@ -1447,14 +1447,13 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
 
     // Wait for AngularJS to fully render the detail page sections
     await waitForAngular(page);
-    await page.waitForTimeout(2_000);
 
-    // Expand the "Revision and related comments" section if collapsed
+    // Expand the "Revision and related comments" section if collapsed.
+    // commentInput.isVisible({timeout:15_000}) below polls; no fixed pad needed.
     const revisionSection = page.getByText('Revision and related comments').first();
     if (await safeIsVisible(revisionSection, 3_000)) {
       await revisionSection.click();
       await waitForAngular(page);
-      await page.waitForTimeout(1_000);
     }
 
     let commentVisible = await documentDetailPage.commentInput
@@ -2067,14 +2066,13 @@ test.describe('@regression Document Comments -- CRUD', () => {
     await page.waitForLoadState('networkidle');
     await documentDetailPage.expectLoaded();
     await waitForAngular(page);
-    await page.waitForTimeout(2_000);
 
-    // Expand the "Revision and related comments" section if collapsed
+    // Expand the "Revision and related comments" section if collapsed.
+    // commentInput.isVisible({timeout:15_000}) below polls; no fixed pad needed.
     const revisionSection = page.getByText('Revision and related comments').first();
     if (await safeIsVisible(revisionSection, 3_000)) {
       await revisionSection.click();
       await waitForAngular(page);
-      await page.waitForTimeout(1_000);
     }
 
     let commentVisible = await documentDetailPage.commentInput
@@ -2498,8 +2496,6 @@ test.describe('@e2e Periodic Review Schedule -- Configure, Issue & Verify', () =
       await reviewTabAfterReload.click();
       await waitForAngular(page);
       await page.waitForLoadState('networkidle').catch(() => {});
-      // Allow extra time for tab content to render
-      await page.waitForTimeout(3_000);
     }
 
     // Verify the saved period value is still present on the page.
@@ -2839,9 +2835,6 @@ test.describe('@e2e Follow/Unfollow Document -- Flag Icon Lifecycle', () => {
     await page.waitForLoadState('networkidle');
     await documentDetailPage.expectLoaded();
     await waitForAngular(page);
-
-    // Wait for action bar to fully render (AngularJS deferred rendering)
-    await page.waitForTimeout(3_000);
 
     const btn = page.locator(
       'button:has-text("Unfollow"), a:has-text("Unfollow"), ' +

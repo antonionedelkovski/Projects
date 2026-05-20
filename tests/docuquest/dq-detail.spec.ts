@@ -354,7 +354,6 @@ test.describe('@e2e Document Metadata Edit Workflow — Controller Actions', () 
 
     // Wait for AngularJS to fully render sections before searching for edit link
     await waitForAngular(page);
-    await page.waitForTimeout(2_000);
 
     let editLink = documentDetailPage.getSectionEditLink('Additional Properties');
     let hasEditLink = await safeIsVisible(editLink, 10_000);
@@ -437,7 +436,6 @@ test.describe('@e2e Document Metadata Edit Workflow — Controller Actions', () 
       // Strategy 2: Scroll to bottom to reveal the comment section
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       await waitForAngular(page);
-      await page.waitForTimeout(1_000);
 
       // Strategy 3: Try clicking any collapsed panel to expand it
       const collapsed = page.locator('.panel-collapse:not(.in), .collapse:not(.in)').last();
@@ -835,8 +833,8 @@ test.describe('@regression Sticky Notes — CRUD & Reminders', () => {
       await documentDetailPage.openStickyNotesTab();
     }
 
-    // Verify the note appears — check all visible text in the content area
-    await page.waitForTimeout(2_000);
+    // Verify the note appears — let the digest render the new note before reading.
+    await waitForAngular(page);
     const contentText = await page.locator('.page-content').textContent() ?? '';
     expect(contentText, 'Created sticky note should be found in page content').toContain(TEST_NOTE_TEXT);
     stickyNoteCreated = true;
@@ -1562,9 +1560,9 @@ test.describe('@regression Download Native Document Variant', () => {
     const hasDownload = await safeIsVisible(documentDetailPage.downloadDropdownToggle, 5_000);
     test.skip(!hasDownload, 'Download button not visible');
 
-    // Open dropdown and check for both download links
+    // Open dropdown — wait for AngularJS digest before reading link locators.
     await documentDetailPage.downloadDropdownToggle.click();
-    await page.waitForTimeout(500);
+    await waitForAngular(page);
 
     const standardLink = page.locator('a[href*="download/document"]').first();
     const nativeLink = page.locator('a[href*="download/nativedocument"]').first();
@@ -1651,7 +1649,6 @@ test.describe('@regression Archive Workflow — Button & State Verification', ()
       await archiveTab.click();
       await page.waitForLoadState('networkidle').catch(() => {});
       await waitForAngular(page);
-      await page.waitForTimeout(2_000);
 
       // Verify the tab content loaded (table or empty message)
       // Use scoped selector to avoid matching ui-select ng-empty containers
@@ -2228,9 +2225,9 @@ test.describe('@smoke Document Download — File Access & Validation', () => {
     const hasDownload = await documentDetailPage.isDownloadAvailable();
     expect(hasDownload, 'Download button should be available').toBeTruthy();
 
-    // Use page.evaluate to check dropdown links after opening
+    // Use page.evaluate to check dropdown links after opening.
     await documentDetailPage.downloadDropdownToggle.click();
-    await page.waitForTimeout(500); // Bootstrap animation
+    await waitForAngular(page);
 
     const links = await page.evaluate(() => {
       const all = document.querySelectorAll<HTMLAnchorElement>('a[href]');
