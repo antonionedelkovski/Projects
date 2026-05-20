@@ -93,7 +93,8 @@ test.describe('@regression PPRQuest — Tab Content & Data Verification', () => 
     test.skip(!found, 'No PPR entries visible on this env — env-side data prerequisite missing');
 
     await pprDetailPage.clickTab('Problem details');
-    await page.waitForTimeout(1_000);
+    // Tab content is AJAX-loaded; let the digest settle before reading body text.
+    await waitForAngular(page);
 
     const bodyText = await page.locator('body').textContent().catch(() => '') ?? '';
     const bodyLower = bodyText.toLowerCase();
@@ -122,7 +123,8 @@ test.describe('@regression PPRQuest — Tab Content & Data Verification', () => 
     test.skip(!found, 'No PPR entries visible on this env — env-side data prerequisite missing');
 
     await pprDetailPage.clickTab('History');
-    await page.waitForTimeout(2_000);
+    // Tab content is AJAX-loaded; let the digest settle before counting items.
+    await waitForAngular(page);
 
     // PRRQuest History tab uses <ul><li> list items with date/user entries
     const historyItems = page.locator('li').filter({ hasText: /\d{2}\/\d{2}\/\d{4}|modified|created|changed/i });
@@ -158,7 +160,8 @@ test.describe('@regression PPRQuest — Tab Content & Data Verification', () => 
     test.skip(!found, 'No PPR entries visible on this env — env-side data prerequisite missing');
 
     await pprDetailPage.clickTab('Attachments');
-    await page.waitForTimeout(1_000);
+    // Tab content is AJAX-loaded; let the digest settle before reading body text.
+    await waitForAngular(page);
 
     const bodyText = await page.locator('.tab-content, .tab-pane.active, body').textContent().catch(() => '') ?? '';
     const bodyLower = bodyText.toLowerCase();
@@ -303,19 +306,18 @@ test.describe('@regression PPRQuest — Progress Timeline & Workflow Logic', () 
       test.skip(!(await safeIsVisible(hideFieldsBtn, 3_000)), 'Neither "Hide problem progress" nor "Hide Fields" found');
 
       await hideFieldsBtn.click();
-      await page.waitForTimeout(1_000);
-      // "Hide Fields" may not hide the timeline — just verify the button is toggleable
+      // safeIsVisible(showFieldsBtn, 3_000) below polls; no fixed pad needed.
       const showFieldsBtn = page.locator('button:has-text("Show Fields")').first();
       const toggled = await safeIsVisible(showFieldsBtn, 3_000);
       expect(toggled, '"Hide Fields" should toggle to "Show Fields"').toBe(true);
       await showFieldsBtn.click();
-      await page.waitForTimeout(500);
       return;
     }
 
     // BUSINESS LOGIC: Toggle should hide the timeline content
     await hideToggle.click();
-    await page.waitForTimeout(1_000);
+    // Toggle triggers AngularJS digest; wait before reading visibility.
+    await waitForAngular(page);
 
     const isHidden = !(await pprDetailPage.isProgressVisible());
     if (!isHidden) {
@@ -332,7 +334,8 @@ test.describe('@regression PPRQuest — Progress Timeline & Workflow Logic', () 
     const showToggle = page.locator(':text("Show problem progress")').first();
     await expect(showToggle).toBeVisible({ timeout: 3_000 });
     await showToggle.click();
-    await page.waitForTimeout(1_000);
+    // Toggle triggers AngularJS digest; wait before reading visibility.
+    await waitForAngular(page);
     expect(await pprDetailPage.isProgressVisible(), 'Timeline should be visible after clicking Show').toBe(true);
   });
 });
@@ -383,8 +386,8 @@ test.describe('@critical PPRQuest — Business Rule Enforcement', () => {
     const found = await navigateToFirstProblem(pprDashboardPage, page);
     test.skip(!found, 'No PPR entries visible on this env — env-side data prerequisite missing');
 
-    // Wait for all action buttons to render (export is a dropdown trigger)
-    await page.waitForTimeout(2_000);
+    // Wait for all action buttons to render (AngularJS digest after navigation).
+    await waitForAngular(page);
 
     const exportBtn = page.locator(
       'span.dropdown-toggle:has-text("Problem export"), ' +
@@ -394,9 +397,8 @@ test.describe('@critical PPRQuest — Business Rule Enforcement', () => {
     const hasExport = await safeIsVisible(exportBtn, 10_000);
     test.skip(!hasExport, 'Export button not visible on this problem — env-side feature/permission variance');
 
-    // Click to open the export dropdown
+    // Click to open the export dropdown — safeIsVisible(dropdown, 5_000) below polls.
     await exportBtn.click();
-    await page.waitForTimeout(1_000);
 
     // Export dropdown uses Bootstrap dropdown-menu or sibling ul
     const dropdown = page.locator('.dropdown-menu:visible, [role="menu"]:visible, .open > .dropdown-menu').first();

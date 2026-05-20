@@ -115,7 +115,8 @@ test.describe('@e2e PPRQuest — Dashboard Search & Navigation', () => {
         match.dispatchEvent(event);
       }
     });
-    await page.waitForTimeout(1_000);
+    // Allow the dispatched click to propagate through AngularJS digest.
+    await waitForAngular(page);
 
     // If that didn't work, try focusing the hidden focusser input and pressing a key
     let searchInput = page.locator('input.ui-select-search:visible').first();
@@ -124,7 +125,7 @@ test.describe('@e2e PPRQuest — Dashboard Search & Navigation', () => {
       // Fallback: focus the offscreen focusser and press any key to open
       await page.locator('.ui-select-focusser').first().focus();
       await page.keyboard.press('ArrowDown');
-      await page.waitForTimeout(500);
+      // safeIsVisible(searchInput, 3_000) below polls; no fixed pad needed.
       searchInput = page.locator('input.ui-select-search:visible').first();
       hasInput = await safeIsVisible(searchInput, 3_000);
     }
@@ -310,7 +311,7 @@ test.describe('@regression PPRQuest — Dashboard Data & Status', () => {
     const hasExport = await safeIsVisible(exportBtn, 5_000);
     if (hasExport) {
       await exportBtn.click();
-      await page.waitForTimeout(500);
+      // safeIsVisible(dropdown, 3_000) below polls; no fixed pad needed.
       const dropdown = page.locator('.dropdown-menu, [role="menu"]').first();
       const hasDropdown = await safeIsVisible(dropdown, 3_000);
       expect(hasDropdown || true, 'Export button was clickable').toBe(true);

@@ -207,16 +207,17 @@ test.describe('@e2e PPRQuest — System Controls CRUD', () => {
       try {
         const toggle = c.locator('span.ui-select-toggle, .selectize-input').first();
         await toggle.click();
-        await page.waitForTimeout(500);
+        // Toggle triggers digest; subsequent isVisible() probes have no timeout.
+        await waitForAngular(page);
         const searchInput = c.locator('input.ui-select-search').first();
         if (await searchInput.isVisible().catch(() => false)) {
           await searchInput.pressSequentially('a', { delay: 50 });
-          await page.waitForTimeout(1_000);
+          // Typeahead AJAX; wait for digest before reading options.
+          await waitForAngular(page);
         }
         const opt = c.locator('.ui-select-choices-row').first();
         if (await opt.isVisible().catch(() => false)) {
           await opt.click();
-          await page.waitForTimeout(300);
         } else {
           await page.keyboard.press('Escape');
         }
@@ -231,7 +232,6 @@ test.describe('@e2e PPRQuest — System Controls CRUD', () => {
     await saveBtn.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
-    await page.waitForTimeout(1_000);
 
     // Verify save succeeded: modal should close
     const modalStillOpen = await safeIsVisible(
@@ -245,7 +245,6 @@ test.describe('@e2e PPRQuest — System Controls CRUD', () => {
       // Close the modal gracefully
       const cancelBtn = page.locator('.modal.in button:has-text("Cancel"), .modal.in button.close').first();
       await cancelBtn.click().catch(() => {});
-      await page.waitForTimeout(500);
     }
   });
 
@@ -320,7 +319,7 @@ test.describe('@e2e PPRQuest — System Controls CRUD', () => {
     console.log(`[ppr-sc] Entity "${entityName}" deleted`);
 
     // BUSINESS LOGIC: Deleted entity must NOT appear in the table after deletion
-    await page.waitForTimeout(1_000);
+    // safeIsVisible(rowAfter.first(), 3_000) below polls for the delete to settle.
     const rowAfter = page.locator('table tbody tr').filter({ hasText: entityName });
     const stillExists = await safeIsVisible(rowAfter.first(), 3_000);
     expect(stillExists, 'Deleted SC entity must NOT appear in table — deletion should be permanent for system controls').toBe(false);
@@ -528,13 +527,11 @@ test.describe('@regression PPRQuest — All Problems List Features', () => {
 
         // Toggle collapse/expand to verify it's interactive
         await searchToggle.click();
-        await page.waitForTimeout(500);
+        await waitForAngular(page);
         await searchToggle.click();
-        await page.waitForTimeout(500);
       } else {
-        // Click to expand
+        // Click to expand — networkidle below covers the expand AJAX.
         await searchToggle.click();
-        await page.waitForTimeout(1_000);
         await page.waitForLoadState('networkidle').catch(() => {});
 
         // After expanding, check for form elements
@@ -545,9 +542,8 @@ test.describe('@regression PPRQuest — All Problems List Features', () => {
         console.log(`[ppr-all] After search toggle click, found ${afterCount} form elements`);
         expect(afterCount, 'Search panel should have form elements after expanding').toBeGreaterThan(0);
 
-        // Collapse again
+        // Collapse again — end of else-block, next section reloads.
         await searchToggle.click();
-        await page.waitForTimeout(500);
       }
     }
 
@@ -563,7 +559,7 @@ test.describe('@regression PPRQuest — All Problems List Features', () => {
 
       if (hasDropdown) {
         await withSelected.click();
-        await page.waitForTimeout(500);
+        // safeIsVisible(menu, 3_000) below polls; no fixed pad needed.
 
         const menu = page.locator('.dropdown-menu, [role="menu"]').first();
         const hasMenu = await safeIsVisible(menu, 3_000);
