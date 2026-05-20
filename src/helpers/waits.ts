@@ -304,9 +304,9 @@ export async function dismissAllAppsOverlay(page: Page) {
 
   if (!hasOverlay) return;
 
-  // Strategy 1: Press Escape
+  // Strategy 1: Press Escape (then let the digest run before the JS fallback)
   await page.keyboard.press('Escape');
-  await page.waitForTimeout(500);
+  await waitForAngular(page);
 
   // Strategy 2: Remove overlay via JS
   await page.evaluate(() => {

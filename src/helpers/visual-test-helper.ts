@@ -45,8 +45,8 @@ export class VisualTestHelper {
       `,
     });
 
-    // Let the browser settle after CSS injection
-    await this.page.waitForTimeout(500);
+    // Let the browser settle after CSS injection (AngularJS digest may re-run).
+    await waitForAngular(this.page);
   }
 
   /**
