@@ -33,9 +33,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Click "Projects" sidebar link
     const projectsLink = page.locator(
@@ -91,9 +90,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Look for "Make Project Charter" button specifically, then fallback to generic "New" / "Add"
     const charterBtn = page.locator(
@@ -145,9 +143,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Open the form
     const charterBtn = page.locator(
@@ -273,9 +270,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Navigate to Projects list
     const projectsLink = page.locator(
@@ -321,9 +317,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Try to find and click the project row
     const projectLink = page.locator('table tbody tr a, [role="grid"] a').filter({ hasText: projectTitle }).first();
@@ -372,9 +367,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigated = await tryNavigateToSidebar(page, /action items/i);
     test.skip(!navigated, 'Action Items not in qa-auto sidebar — env config');
@@ -398,9 +392,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigated = await tryNavigateToSidebar(page, /initiatives/i);
     test.skip(!navigated, 'Initiatives not in qa-auto sidebar — env config');
@@ -422,9 +415,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigated = await tryNavigateToSidebar(page, /templates/i);
     test.skip(!navigated, 'Templates not in qa-auto sidebar — env config');
@@ -446,9 +438,8 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // System Controls
     const scLink = page.locator(
@@ -488,7 +479,6 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const settingsLink = page.locator(
       '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
@@ -537,7 +527,6 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
       await page.waitForLoadState('domcontentloaded');
       await waitForAngular(page);
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(500);
 
       // Try to find the project
       const projectsLink = page.locator('a').filter({ hasText: /projects/i }).first();

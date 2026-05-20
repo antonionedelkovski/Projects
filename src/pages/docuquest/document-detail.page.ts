@@ -270,9 +270,9 @@ export class DocumentDetailPage extends BasePage {
   async clickRequestChanges(reason: string) {
     const page = this.page;
     await this.requestChangesButton.first().click();
-    await page.waitForTimeout(1_000);
 
-    // Wait for the reason input to appear in the modal/dialog
+    // Wait for the reason input to appear in the modal/dialog.
+    // safeIsVisible's 5s poll covers the modal-open transition.
     const reasonInput = page.locator(
       'textarea, input[name*="reason"], input[name*="comment"]',
     ).first();
@@ -282,10 +282,9 @@ export class DocumentDetailPage extends BasePage {
     }
 
     await this.handleConfirmDialog();
-    await page.waitForTimeout(1_000);
 
     // After the initial dialog, a wizard form may appear (e.g. Impact Analysis).
-    // Try to complete any wizard steps that follow.
+    // safeIsVisible's 3s poll below covers the dialog→wizard transition.
     const wizardProgress = page.locator('text=/Wizard progress/i, text=/Step \\d/i, .wizard-progress').first();
     const hasWizard = await safeIsVisible(wizardProgress, 3_000);
 
@@ -302,7 +301,7 @@ export class DocumentDetailPage extends BasePage {
         const nextVisible = await safeIsVisible(nextBtn, 3_000);
         if (!nextVisible) break;
         await nextBtn.click();
-        await page.waitForTimeout(1_000);
+        // networkidle below covers wizard-step AJAX; no extra pad needed.
         await page.waitForLoadState('networkidle').catch(() => {});
 
         // Check if wizard is done (no more wizard progress indicator)
@@ -552,7 +551,7 @@ export class DocumentDetailPage extends BasePage {
     }
 
     // Wait for the Confirm modal to appear (AngularJS needs digest time)
-    await page.waitForTimeout(2_000);
+    await waitForAngular(page);
 
     // Step 2: Click "Confirm" via page.evaluate()
     await page.evaluate(() => {
@@ -657,7 +656,7 @@ export class DocumentDetailPage extends BasePage {
 
     // Wait for AngularJS to process the click
     await page.waitForLoadState('domcontentloaded').catch(() => {});
-    await page.waitForTimeout(2_000);
+    await waitForAngular(page);
 
     // Check if URL changed (SPA navigation)
     const urlAfter = page.url();
@@ -1053,7 +1052,7 @@ export class DocumentDetailPage extends BasePage {
   async openStickyNotesTab() {
     await this.stickyNoteTab.click();
     await this.page.waitForLoadState('networkidle');
-    await this.page.waitForTimeout(1_000);
+    await waitForAngular(this.page);
   }
 
   /**
@@ -1268,7 +1267,7 @@ export class DocumentDetailPage extends BasePage {
       const sectionVisible = await safeIsVisible(revisionSection, 3_000);
       if (sectionVisible) {
         await revisionSection.click();
-        await this.page.waitForTimeout(1_000);
+        // safeIsVisible(list, 5_000) below covers the expand animation.
       }
     } catch { /* section may not exist */ }
 
@@ -1330,7 +1329,7 @@ export class DocumentDetailPage extends BasePage {
     }
 
     await impactTab.click();
-    await page.waitForTimeout(3_000);
+    // networkidle covers the tab's AJAX load; no extra pad needed.
     await page.waitForLoadState('networkidle').catch(() => {});
 
     // Screenshot the impact analysis tab content
@@ -1386,10 +1385,10 @@ export class DocumentDetailPage extends BasePage {
         if (!(await editLink.isVisible().catch(() => false))) continue;
 
         await editLink.click().catch(() => {});
-        await page.waitForTimeout(2_000);
 
-        // Check if a modal opened
+        // Check if a modal opened (poll up to 5s for the open transition).
         const modal = page.locator('.modal.in:visible, .modal.show:visible').first();
+        await modal.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
         const modalOpen = await modal.isVisible().catch(() => false);
 
         if (modalOpen) {
@@ -1437,12 +1436,11 @@ export class DocumentDetailPage extends BasePage {
           // Screenshot the modal
           await page.screenshot({ path: `.test-data/impact-edit-modal-${i}.png`, fullPage: false }).catch(() => {});
 
-          // Click Save/Submit/OK
+          // Click Save/Submit/OK — modal.waitFor({hidden}) below is the real signal.
           for (const label of ['Save', 'Submit', 'OK', 'Confirm']) {
             const saveBtn = modal.locator(`button:has-text("${label}")`).first();
             if (await saveBtn.isVisible().catch(() => false)) {
               await saveBtn.click().catch(() => {});
-              await page.waitForTimeout(2_000);
               break;
             }
           }
@@ -1453,11 +1451,11 @@ export class DocumentDetailPage extends BasePage {
       }
     }
 
-    // Go back to Document details tab
+    // Go back to Document details tab — isActionAvailable's poll below covers
+    // the tab-switch transition.
     const detailsTab = page.locator('a').filter({ hasText: /Document details/i }).first();
     if (await detailsTab.isVisible().catch(() => false)) {
       await detailsTab.click();
-      await page.waitForTimeout(2_000);
     }
 
     // Check if Issue/Submit buttons are now available

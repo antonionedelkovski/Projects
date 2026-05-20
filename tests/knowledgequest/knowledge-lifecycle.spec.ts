@@ -29,9 +29,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // KnowledgeQuest uses "Board" as main heading
     let heading = page.locator('.page-content h3, .page-content h4').filter({ hasText: /board|dashboard/i }).first();
@@ -70,9 +69,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Get all sidebar links
     const sidebarLinks = page.locator(
@@ -122,9 +120,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Look for creation button
     const newBtn = page.locator(
@@ -170,9 +167,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Try to find the create button
     const newBtn = page.locator(
@@ -285,9 +281,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Check for the article in the board/feed or navigate to articles list
     const articlesLink = page.locator('a').filter({ hasText: /articles|knowledge/i }).first();
@@ -327,9 +322,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
     expect(navigatedSC, 'System Controls link should be reachable in KnowledgeQuest sidebar').toBe(true);
@@ -348,9 +342,8 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
-    // Dismiss overlay
+    // Dismiss overlay — downstream actions poll their targets so no pad needed.
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
     expect(navigatedSettings, 'Settings link should be reachable in KnowledgeQuest sidebar').toBe(true);
@@ -373,7 +366,6 @@ test.describe('@critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Cre
       await page.waitForLoadState('domcontentloaded');
       await waitForAngular(page);
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(500);
 
       // Navigate to articles
       const articlesLink = page.locator('a').filter({ hasText: /articles|knowledge/i }).first();

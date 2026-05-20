@@ -26,7 +26,6 @@ export async function grantPQMembership(
   const addBtn = pqPeoplePage.addButton;
   if (!await safeIsVisible(addBtn, 5_000)) return false;
   await addBtn.click().catch(() => {});
-  await page.waitForTimeout(800);
   // Wait for the membership-add dialog.
   const dialog = page.locator('h4:has-text("Add new Personnel"), .modal.in:has(input[ng-model="model.searchUser"])').first();
   if (!await safeIsVisible(dialog, 5_000)) return false;
@@ -34,7 +33,8 @@ export async function grantPQMembership(
   const searchInput = page.locator('input[ng-model="model.searchUser"]').first();
   if (!await safeIsVisible(searchInput, 3_000)) return false;
   await searchInput.fill(username);
-  await page.waitForTimeout(1_500);
+  // Let the typeahead AJAX settle before reading the result row.
+  await waitForAngular(page);
   // Click the first user-result row (table inside the dialog).
   const userRow = page.locator('.modal.in tbody tr, .modal.in tr').filter({ hasText: username }).first();
   if (!await safeIsVisible(userRow, 5_000)) {
@@ -45,7 +45,9 @@ export async function grantPQMembership(
   } else {
     await userRow.click();
   }
-  await page.waitForTimeout(500);
+  // After picking a user, required fields (Citizenship + Primary facility)
+  // appear via a digest cycle — wait before probing them.
+  await waitForAngular(page);
   // Required fields appear: Citizenship + Primary facility (ui-selects).
   // Use first-option for both.
   for (const labelText of ['Citizenship', 'Primary facility']) {
@@ -54,7 +56,6 @@ export async function grantPQMembership(
       .locator('.ui-select-container').first();
     if (await safeIsVisible(picker, 2_000)) {
       await picker.click();
-      await page.waitForTimeout(400);
       const firstChoice = page.locator('.ui-select-choices-row:visible').first();
       if (await safeIsVisible(firstChoice, 2_000)) {
         await firstChoice.click();
@@ -178,7 +179,9 @@ export async function createPersonViaSS(page: Page, name: string): Promise<boole
       }, [...attemptedSelectorIds]);
       if (!targetData) break;
       attemptedSelectorIds.add(targetData.id);
-      await page.waitForTimeout(500);
+      // The evaluate() above opened a ui-select via DOM mutation; let the
+      // digest propagate before reading the rendered choice list.
+      await waitForAngular(page);
       // Try multiple choice locators.
       let picked = false;
       for (const sel of [
@@ -197,15 +200,14 @@ export async function createPersonViaSS(page: Page, name: string): Promise<boole
       if (!picked) {
         await page.keyboard.press('Escape').catch(() => {});
       }
-      await page.waitForTimeout(300);
     }
 
     // Submit.
     const submitBtn = modal.locator('button.btn-primary:has-text("Submit")').first();
     if (!await safeIsVisible(submitBtn, 3_000)) return false;
     await submitBtn.click();
-    await page.waitForTimeout(3_000);
-    // Success indicator: modal closes within 10s.
+    // Success indicator: modal closes within 10s — the waitFor below is the
+    // real signal; no need for a pre-emptive pad.
     const closed = await modal.waitFor({ state: 'hidden', timeout: 10_000 }).then(() => true).catch(() => false);
     return closed;
   } catch {
@@ -429,8 +431,8 @@ export async function ensurePerson(
   let routeToSS = !addVisible;
   if (addVisible) {
     await pqPeoplePage.clickAdd().catch(() => {});
-    await page.waitForTimeout(800);
     // Heuristic: membership-add form on qa-auto has either of these markers.
+    // isVisible's 2s poll covers the modal-open animation.
     const isMembershipForm = await page.locator(
       'h4:has-text("Add new Personnel"), label:has-text("Search by Username"), input[ng-model="model.searchUser"]',
     ).first().isVisible({ timeout: 2_000 }).catch(() => false);
@@ -440,7 +442,6 @@ export async function ensurePerson(
       await page.keyboard.press('Escape').catch(() => {});
       await page.locator('button.close, [data-dismiss="modal"]').first()
         .click({ timeout: 2_000 }).catch(() => {});
-      await page.waitForTimeout(500);
     }
   }
   if (routeToSS) {
@@ -770,7 +771,7 @@ export class PeopleFactory {
     let routeToSS = !addVisible;
     if (addVisible) {
       await this.pqPeoplePage.clickAdd().catch(() => {});
-      await this.page.waitForTimeout(800);
+      // isVisible's 2s poll covers the modal-open animation; no fixed pad needed.
       const isMembershipForm = await this.page.locator(
         'h4:has-text("Add new Personnel"), label:has-text("Search by Username"), input[ng-model="model.searchUser"]',
       ).first().isVisible({ timeout: 2_000 }).catch(() => false);
@@ -779,7 +780,6 @@ export class PeopleFactory {
         await this.page.keyboard.press('Escape').catch(() => {});
         await this.page.locator('button.close, [data-dismiss="modal"]').first()
           .click({ timeout: 2_000 }).catch(() => {});
-        await this.page.waitForTimeout(500);
       }
     }
     if (routeToSS) {

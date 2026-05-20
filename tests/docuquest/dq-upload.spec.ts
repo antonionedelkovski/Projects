@@ -881,7 +881,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     expect(selectedProfile.length, 'Profile should be selected').toBeGreaterThan(0);
 
     // Wait for Document Type dropdown to load options (async AngularJS)
-    await page.waitForTimeout(2_000);
+    await waitForAngular(page);
 
     // Open Document Type dropdown and verify it has options
     await docTypePicker.locator('span.btn.form-control.ui-select-toggle').first()
@@ -927,12 +927,12 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     const profilePicker = profileRow.locator('[class*="col-"]').first().locator('.ui-select-container').first();
     await dashboardPage.uploadModal.pickFromModal(profilePicker);
 
-    await page.waitForTimeout(1_500);
+    await waitForAngular(page);
 
     const docTypePicker = profileRow.locator('[class*="col-"]').nth(1).locator('.ui-select-container').first();
     await dashboardPage.uploadModal.pickFromModal(docTypePicker);
 
-    await page.waitForTimeout(1_500);
+    await waitForAngular(page);
 
     // Reference number should now be enabled
     const enabledAfter = await refInput.isEnabled().catch(() => false);
@@ -969,7 +969,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     // Select profile index 0
     const profilePicker = profileRow.locator('[class*="col-"]').first().locator('.ui-select-container').first();
     await dashboardPage.uploadModal.pickFromModal(profilePicker, undefined, 0);
-    await page.waitForTimeout(1_500);
+    await waitForAngular(page);
 
     // Select a document type
     const docTypePicker = profileRow.locator('[class*="col-"]').nth(1).locator('.ui-select-container').first();
@@ -980,7 +980,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     const pickedSecond = await dashboardPage.uploadModal.pickFromModal(profilePicker, undefined, 1);
     test.skip(!pickedSecond, 'Only one profile available on this env — cannot test profile switch');
 
-    await page.waitForTimeout(2_000);
+    await waitForAngular(page);
 
     // Document Type should be cleared or changed after profile switch
     const docTypeAfterSwitch = (await docTypePicker.locator('.ui-select-match').textContent())?.trim() ?? '';
@@ -1025,9 +1025,9 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     // Open the owner picker
     const toggle = ownerPicker.locator('span.btn.form-control.ui-select-toggle, .ui-select-toggle, .select2-choice').first();
     await toggle.click({ force: true });
-    await page.waitForTimeout(500);
 
     const searchInput = page.locator('input.ui-select-search:visible').first();
+    await searchInput.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
     const searchVisible = await searchInput.isVisible().catch(() => false);
     expect(searchVisible, 'Owner search input not visible after opening picker').toBeTruthy();
 
@@ -1045,9 +1045,8 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
 
     // Search for a more specific term to verify filtering narrows results
     await searchInput.clear();
-    await page.waitForTimeout(300);
     await searchInput.pressSequentially('zzzzzznotauser', { delay: 50 });
-    await page.waitForTimeout(2_000);
+    await waitForAngular(page);
 
     const countNone = await page.locator('.ui-select-choices-row:visible').count();
     expect(
@@ -1057,7 +1056,6 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
 
     // Go back to "a" and select a real user
     await searchInput.clear();
-    await page.waitForTimeout(300);
     await searchInput.pressSequentially('a', { delay: 50 });
     await choices.first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {});
     await choices.first().click();
@@ -1105,7 +1103,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     await dashboardPage.uploadModal.pickFromModal(profilePicker);
     selectedProfile = (await profilePicker.locator('.ui-select-match').textContent())?.trim() ?? '';
 
-    await page.waitForTimeout(1_500);
+    await waitForAngular(page);
 
     // Document Type
     const docTypePicker = profileRow.locator('[class*="col-"]').nth(1).locator('.ui-select-container').first();
@@ -1266,7 +1264,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     // Select profile index 0 and collect its document types
     await dashboardPage.uploadModal.pickFromModal(profilePicker, undefined, 0);
     const profile0 = (await profilePicker.locator('.ui-select-match').textContent())?.trim() ?? '';
-    await page.waitForTimeout(2_000);
+    await waitForAngular(page);
 
     // Open doc type dropdown and collect available options
     await docTypePicker.locator('span.btn.form-control.ui-select-toggle').first()
@@ -1291,7 +1289,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     test.skip(!pickedSecond, 'Only one profile available on this env — cannot compare document types across profiles');
     const profile1 = (await profilePicker.locator('.ui-select-match').textContent())?.trim() ?? '';
     expect(profile0 !== profile1, 'Both profile indices resolved to same profile').toBeTruthy();
-    await page.waitForTimeout(2_000);
+    await waitForAngular(page);
 
     // Collect doc types for second profile
     await docTypePicker.locator('span.btn.form-control.ui-select-toggle').first()
