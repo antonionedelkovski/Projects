@@ -157,9 +157,8 @@ setup('clean leftover E2E entities from previous runs', async ({ page }) => {
               const classes = await dateHeader.getAttribute('class') ?? '';
               if (classes.includes('sort-desc')) break;
               await dateHeader.click();
-              await page.waitForTimeout(500);
+              await waitForAngular(page);
             }
-            await waitForAngular(page);
           }
 
           let deleted = 0;

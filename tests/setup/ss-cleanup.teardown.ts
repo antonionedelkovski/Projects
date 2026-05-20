@@ -287,9 +287,8 @@ async function deleteAllE2ERows(
       const classes = await dateHeader.getAttribute('class') ?? '';
       if (classes.includes('sort-desc')) break;
       await dateHeader.click();
-      await page.waitForTimeout(500);
+      await waitForAngular(page);
     }
-    await waitForAngular(page);
   }
 
   const initialCount = await table.locator('tbody tr').filter({ hasText: /E2E-/ }).count();

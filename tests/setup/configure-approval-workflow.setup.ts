@@ -104,7 +104,6 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
     const removeBtn = stageEl0.locator('button, a').filter({ hasText: /Remove|Delete/i }).first();
     if (await safeIsVisible(removeBtn, 3_000)) {
       await removeBtn.click();
-      await page.waitForTimeout(1000);
       await waitForAngular(page);
     }
     // Verify removal succeeded — if stage is still there, save and bail
@@ -123,7 +122,6 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
   const addStageBtn = page.locator('button').filter({ hasText: /Add Stage/i }).first();
   await addStageBtn.scrollIntoViewIfNeeded();
   await addStageBtn.click();
-  await page.waitForTimeout(1500);
   await waitForAngular(page);
 
   // Verify stage appeared
@@ -152,14 +150,13 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
     const toggle = typePickerContainer.locator('span.ui-select-toggle, .btn-default, .ui-select-match').first();
     await toggle.scrollIntoViewIfNeeded();
     await toggle.click();
-    await page.waitForTimeout(500);
+    // safeIsVisible(searchInput, 3_000) below polls; no fixed pad needed.
 
     // Type "Parallel" in the search
     const searchInput = typePickerContainer.locator('input.ui-select-search[type="search"]').first();
     if (await safeIsVisible(searchInput, 3_000)) {
       await searchInput.fill('');
       await searchInput.pressSequentially('Parallel', { delay: 50 });
-      await page.waitForTimeout(1000);
       await waitForAngular(page);
 
       // Click the first matching choice row
@@ -213,7 +210,6 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
 
   // ── Step 4b: Select approvers (required field that appears after approval type) ──
   console.log('  Selecting approvers...');
-  await page.waitForTimeout(1000);
   await waitForAngular(page);
 
   // The "Approvers" field is a ui-select inside the stage portlet
@@ -242,14 +238,13 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
       } else {
         await container.click();
       }
-      await page.waitForTimeout(500);
+      // safeIsVisible(searchInput, 3_000) below polls; no fixed pad needed.
 
       // Type to search for an approver (try "Admin" first — common test user)
       const searchInput = container.locator('input.ui-select-search[type="search"]').first();
       if (await safeIsVisible(searchInput, 3_000)) {
         await searchInput.fill('');
         await searchInput.pressSequentially(APPROVER_SEARCH_TERM, { delay: 50 });
-        await page.waitForTimeout(1500);
         await waitForAngular(page);
 
         // Click the first matching choice
@@ -286,7 +281,7 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
           .first().locator('.ui-select-container').first();
         if (await safeIsVisible(gpContainer, 2_000)) {
           await gpContainer.click();
-          await page.waitForTimeout(500);
+          // safeIsVisible(searchInput, 3_000) below polls; no fixed pad needed.
           const searchInput = gpContainer.locator('input.ui-select-search[type="search"]').first();
           if (await safeIsVisible(searchInput, 3_000)) {
             // CRITICAL: clear before typing — earlier attempts may have left
@@ -294,7 +289,6 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
             // "isoadminisoadmin" (or worse) and no row matches.
             await searchInput.fill('');
             await searchInput.pressSequentially(APPROVER_SEARCH_TERM, { delay: 50 });
-            await page.waitForTimeout(1500);
             await waitForAngular(page);
             const choice = page.locator('.ui-select-choices-row').first();
             if (await safeIsVisible(choice, 3_000)) {
@@ -307,13 +301,12 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
         }
       } else {
         await nearbyContainer.click();
-        await page.waitForTimeout(500);
+        // safeIsVisible(searchInput, 3_000) below polls; no fixed pad needed.
         const searchInput = nearbyContainer.locator('input.ui-select-search[type="search"]').first();
         if (await safeIsVisible(searchInput, 3_000)) {
           // CRITICAL: clear before typing — see comment in gpContainer branch.
           await searchInput.fill('');
           await searchInput.pressSequentially(APPROVER_SEARCH_TERM, { delay: 50 });
-          await page.waitForTimeout(1500);
           await waitForAngular(page);
           const choice = page.locator('.ui-select-choices-row').first();
           if (await safeIsVisible(choice, 3_000)) {
@@ -417,7 +410,6 @@ setup('configure approval workflow on Test document profile', async ({ page }) =
   console.log(`  Save button clicked: ${saved}`);
 
   await page.waitForLoadState('domcontentloaded');
-  await page.waitForTimeout(3000);
   await waitForAngular(page);
 
   // Check for success toast or error

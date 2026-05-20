@@ -500,7 +500,6 @@ setup('ensure AuditQuest has data', async ({ page }) => {
         if (!hasNext) break;
         await nextBtn.click();
         await waitForNetworkIdle(page, 3_000);
-        await page.waitForTimeout(1_000);
         await fillStepFields();
       }
 
@@ -629,7 +628,6 @@ setup('ensure PPAPQuest has data', async ({ page }) => {
       if (await safeIsVisible(nextBtn, 3_000)) {
         await nextBtn.click();
         await waitForAngular(page);
-        await page.waitForTimeout(1_000);
         // Fill dropdowns on new step
         await autoFillDropdowns(page, modal);
       } else {
