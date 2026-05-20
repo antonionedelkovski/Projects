@@ -1,7 +1,6 @@
 import { type Page, type Locator, expect } from '@playwright/test';
 import { SEL } from '@helpers/selectors';
 import { getTextContents } from '@helpers/locator-utils';
-import { waitForAngular } from '@helpers/waits';
 
 export class SidebarComponent {
   readonly root: Locator;
@@ -57,17 +56,17 @@ export class SidebarComponent {
   async navigateToSubMenu(parentText: string, childText: string) {
     // Click the parent item (top-level only) to expand its sub-menu
     await this.navigateTo(parentText);
-    // Wait for AngularJS to apply the .open/.slide-in class that drives the
-    // sub-menu reveal — the subsequent isVisible() probes have no timeout.
-    await waitForAngular(this.page);
-
-    // Wait for the sub-menu to become visible.
-    // The expanded class may be "slide-in", "open", or "active" depending on app version.
+    // Sub-menu reveal is a CSS slide-in animation (not AngularJS-bound):
+    // wait for ONE of the reveal-class candidates to actually become visible.
+    // The probes below have no timeout, so we need this explicit wait.
     const subMenuSelectors = [
       'ul.sub-menu.slide-in',
       'li.open > ul.sub-menu',
       'li.active > ul.sub-menu',
     ];
+    await this.root.locator(subMenuSelectors.join(', ')).first()
+      .waitFor({ state: 'visible', timeout: 1_500 }).catch(() => {});
+
     let visibleSubMenu: Locator | null = null;
     for (const sel of subMenuSelectors) {
       const candidate = this.root.locator(sel).first();
@@ -90,9 +89,11 @@ export class SidebarComponent {
     }
 
     if (!visibleSubMenu) {
-      // Last resort: click parent again (toggle) and retry
+      // Last resort: click parent again (toggle) and retry — same CSS-animation
+      // consideration as above; wait for any sub-menu to become visible.
       await this.navigateTo(parentText);
-      await waitForAngular(this.page);
+      await this.root.locator('ul.sub-menu').first()
+        .waitFor({ state: 'visible', timeout: 1_500 }).catch(() => {});
       const retrySubMenu = this.root.locator('ul.sub-menu');
       const count = await retrySubMenu.count();
       for (let i = 0; i < count; i++) {
