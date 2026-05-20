@@ -603,8 +603,7 @@ test.describe('@e2e AuditQuest — Full Audit Execution Workflow', () => {
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    // Wait for table data to render
-    await page.waitForTimeout(2_000);
+    // Wait for table data to render (AngularJS digest)
     await waitForAngular(page);
 
     // Check if table has data — try broader selectors

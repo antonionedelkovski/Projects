@@ -253,7 +253,7 @@ test.describe('@regression AuditQuest — System Controls CRUD', () => {
       await page.keyboard.press('Escape');
     }
     // Handle "Discard changes?" confirmation if it appears
-    await page.waitForTimeout(500);
+    // (isVisible({timeout:2_000}) below polls; no fixed pad needed)
     const confirmDiscard = page
       .locator('.modal.in, ngb-modal-window, .modal.show')
       .locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK"), button:has-text("Leave")')

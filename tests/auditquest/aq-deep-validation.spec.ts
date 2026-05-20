@@ -37,9 +37,9 @@ async function closeAQModal(page: import('@playwright/test').Page) {
   } else {
     await page.keyboard.press('Escape');
   }
-  await page.waitForTimeout(500);
 
   // Handle "Discard changes?" confirmation
+  // (isVisible({timeout:…}) on discardBtn below polls; no fixed pad needed)
   const discardBtn = page.locator('.modal.in, ngb-modal-window, .modal.show')
     .locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK"), button:has-text("Leave")')
     .first();
@@ -232,7 +232,6 @@ test.describe('@e2e AQ Logic — System Controls Entity CRUD Lifecycle', () => {
     if (await safeIsVisible(searchTarget, 3_000)) {
       await searchTarget.fill(ENTITY_NAME);
       await page.waitForLoadState('networkidle').catch(() => {});
-      await page.waitForTimeout(2_000);
     }
 
     // Entity should be visible
@@ -385,7 +384,6 @@ test.describe('@e2e AQ Logic — Findings Search & Detail Workflow', () => {
       return;
     }
 
-    await page.waitForTimeout(2_000);
     await page.waitForLoadState('networkidle').catch(() => {});
 
     // Verify search returned results
@@ -547,7 +545,6 @@ test.describe('@e2e AQ Logic — Audit Detail Tab & Action Workflow', () => {
       const tab = tabs.nth(i);
       const tabName = (await tab.textContent())?.trim() ?? `Tab ${i}`;
       await tab.click();
-      await page.waitForTimeout(1_000);
       await page.waitForLoadState('networkidle').catch(() => {});
 
       const content = await page.evaluate(() => {
@@ -760,7 +757,6 @@ test.describe('@e2e AQ Logic — Calendar Navigation Workflow', () => {
     // Click "next" to advance
     const nextBtn = navButtons.last();
     await nextBtn.click();
-    await page.waitForTimeout(2_000);
     await page.waitForLoadState('networkidle').catch(() => {});
 
     // Calendar should still be functional (not crashed)

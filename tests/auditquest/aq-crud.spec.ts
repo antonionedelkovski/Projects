@@ -539,8 +539,8 @@ test.describe('@regression AQ — Schedule Plan CRUD', () => {
 
       if (!hasSave) {
         // Try scrolling within the modal to find the Save button
+        // (saveBtn.isVisible({timeout:3_000}) below polls; no fixed pad needed)
         await dialog.evaluate((el) => el.scrollTo(0, el.scrollHeight));
-        await pg.waitForTimeout(500);
       }
 
       const saveVisible = await saveBtn.isVisible({ timeout: 3_000 }).catch(() => false);
@@ -548,7 +548,9 @@ test.describe('@regression AQ — Schedule Plan CRUD', () => {
         await saveBtn.scrollIntoViewIfNeeded().catch(() => {});
         await saveBtn.click();
         await pg.waitForLoadState('networkidle').catch(() => {});
-        await pg.waitForTimeout(2_000);
+        // Wait for the modal to actually close before checking — the isVisible()
+        // below has no timeout, so we need to give the close animation time.
+        await dialog.waitFor({ state: 'hidden', timeout: 5_000 }).catch(() => {});
       }
 
       // Check if the modal closed (meaning creation succeeded)
@@ -566,7 +568,7 @@ test.describe('@regression AQ — Schedule Plan CRUD', () => {
         } else {
           await pg.keyboard.press('Escape');
         }
-        await pg.waitForTimeout(500);
+        // isVisible({timeout:2_000}) below polls; no fixed pad needed
         const confirmDiscard = pg
           .locator('.modal.in, ngb-modal-window, .modal.show')
           .locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK"), button:has-text("Leave")')
@@ -588,7 +590,7 @@ test.describe('@regression AQ — Schedule Plan CRUD', () => {
         } else {
           await pg.keyboard.press('Escape');
         }
-        await pg.waitForTimeout(500);
+        // isVisible({timeout:2_000}) below polls; no fixed pad needed
         const confirmDiscard = pg
           .locator('.modal.in, ngb-modal-window, .modal.show')
           .locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK"), button:has-text("Leave")')

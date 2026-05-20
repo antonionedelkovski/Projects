@@ -86,7 +86,7 @@ test.describe('@e2e AuditQuest — Schedule Plan CRUD', () => {
       await pg.keyboard.press('Escape');
     }
     // Handle "Discard changes?" confirmation if it appears
-    await pg.waitForTimeout(500);
+    // (isVisible({timeout:2_000}) below polls; no fixed pad needed)
     const confirmDiscard = pg
       .locator('.modal.in, ngb-modal-window, .modal.show')
       .locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK"), button:has-text("Leave")')

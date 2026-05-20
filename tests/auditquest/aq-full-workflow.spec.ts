@@ -22,9 +22,9 @@ async function closeAQModal(page: import('@playwright/test').Page) {
   } else {
     await page.keyboard.press('Escape');
   }
-  await page.waitForTimeout(500);
 
   // Handle "Discard changes?" confirmation
+  // (isVisible({timeout:…}) on discardBtn below polls; no fixed pad needed)
   const discardBtn = page.locator('.modal.in, ngb-modal-window, .modal.show')
     .locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK"), button:has-text("Leave")')
     .first();
