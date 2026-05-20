@@ -743,9 +743,6 @@ test.describe('System Setup Search & Filter Flow @e2e', () => {
     await ssWorkflowsPage.search('ZZZNONEXISTENT999XYZ');
     await ssWorkflowsPage.page.waitForLoadState('networkidle').catch(() => {});
     await waitForAngular(ssWorkflowsPage.page);
-    // Allow extra time for the AngularJS filter to re-render the table
-    await ssWorkflowsPage.page.waitForTimeout(2_000);
-    await waitForAngular(ssWorkflowsPage.page);
 
     const filteredData = await ssWorkflowsPage.dataTable.hasData();
     // Some SS tables use server-side search that may still show results for non-matching terms
@@ -766,8 +763,6 @@ test.describe('System Setup Search & Filter Flow @e2e', () => {
       await ssWorkflowsPage.searchInput.press('Enter');
     }
     await ssWorkflowsPage.page.waitForLoadState('networkidle').catch(() => {});
-    await waitForAngular(ssWorkflowsPage.page);
-    await ssWorkflowsPage.page.waitForTimeout(2_000);
     await waitForAngular(ssWorkflowsPage.page);
 
     let restoredData = await ssWorkflowsPage.dataTable.hasData();

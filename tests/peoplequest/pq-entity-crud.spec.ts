@@ -275,8 +275,8 @@ test.describe('@regression PeopleQuest -- Organization Chart', () => {
     const contentVisible = await safeIsVisible(content, 15_000);
     test.skip(!contentVisible, 'Organization Chart page not available in QA');
 
-    // Wait for chart content to render (org chart may load asynchronously)
-    await page.waitForTimeout(2_000);
+    // Wait for chart content to render (org chart loads asynchronously)
+    await waitForAngular(page);
     const hasContent = await pqOrganizationChartPage.hasChartContent();
     test.skip(!hasContent, 'Organization Chart has no visible content — chart may not be configured in QA');
   });

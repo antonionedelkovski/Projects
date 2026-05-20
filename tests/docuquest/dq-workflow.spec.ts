@@ -406,8 +406,8 @@ test.describe('@e2e Batch Review Workflow — Multi-Document Review', () => {
       await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
 
       // Allow handler re-registration to settle between iterations
+      // (networkidle below covers the inter-iteration AJAX settling)
       if (i < titles.length - 1) {
-        await page.waitForTimeout(1_000);
         await page.waitForLoadState('networkidle').catch(() => {});
       }
     }

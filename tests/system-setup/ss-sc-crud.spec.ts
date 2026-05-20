@@ -41,7 +41,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
         const classes = await dateHeader.getAttribute('class') ?? '';
         if (classes.includes('sort-desc')) break;
         await dateHeader.click();
-        await page.waitForTimeout(500);
+        await waitForAngular(page);
       }
       await waitForAngular(page);
     }
@@ -74,7 +74,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
         const classes = await dateHeader.getAttribute('class') ?? '';
         if (classes.includes('sort-desc')) break;
         await dateHeader.click();
-        await page.waitForTimeout(500);
+        await waitForAngular(page);
       }
       await waitForAngular(page);
     }

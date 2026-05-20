@@ -197,9 +197,6 @@ test.describe('@e2e DocuQuest ↔ PeopleQuest: Document-Training Integration', (
     await dismissWhatsNewModal(page);
     await page.waitForLoadState('networkidle').catch(() => {});
     await waitForAngular(page);
-    // Extra wait for PQ table to render (AJAX-loaded data)
-    await page.waitForTimeout(2_000);
-    await waitForAngular(page);
 
     const content = pqJobsPage.page.locator('.page-content');
     await expect(content).toBeVisible({ timeout: 15_000 });
