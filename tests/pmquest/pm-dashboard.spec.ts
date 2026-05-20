@@ -25,7 +25,6 @@ test.describe('@smoke PMQuest — Dashboard Load & Layout', () => {
 
     // Dismiss "All Apps" overlay if it accidentally opened (blue blur backdrop)
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Heading is h3 "Dashboard", accept h4 or broader selectors as fallback
     let heading = page.locator('.page-content h3, .page-content h4').filter({ hasText: /dashboard/i }).first();
@@ -51,7 +50,6 @@ test.describe('@smoke PMQuest — Dashboard Load & Layout', () => {
 
     // Dismiss "All Apps" overlay if it accidentally opened (blue blur backdrop)
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Use the canonical page-sidebar selector to avoid matching global nav/language links
     const sidebarLinks = page.locator(

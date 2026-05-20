@@ -32,7 +32,6 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Try sidebar "Surveys" link
     const surveysLink = page.locator(
@@ -84,7 +83,6 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Look for survey creation button
     const newBtn = page
@@ -124,7 +122,6 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const newBtn = page
       .locator('button, a')
@@ -168,7 +165,6 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Open create form
     const newBtn = page
@@ -256,7 +252,6 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Navigate to Surveys list
     const surveysLink = page.locator(
@@ -300,7 +295,6 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigatedSC = await tryNavigateToSidebar(page, /system controls/i);
     expect(navigatedSC, 'System Controls link should be reachable in SurveyQuest sidebar').toBe(true);
@@ -331,7 +325,6 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigatedSettings = await tryNavigateToSidebar(page, /settings/i);
     expect(navigatedSettings, 'Settings link should be reachable in SurveyQuest sidebar').toBe(true);
@@ -354,7 +347,6 @@ test.describe('@critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verif
       await page.waitForLoadState('domcontentloaded');
       await waitForAngular(page);
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(500);
 
       // Navigate to Surveys list
       const surveysLink = page.locator('a').filter({ hasText: /surveys/i }).first();

@@ -29,7 +29,6 @@ test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navig
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Verify dashboard heading
     let heading = page.locator('.page-content h3, .page-content h4').filter({ hasText: /dashboard/i }).first();
@@ -78,7 +77,6 @@ test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navig
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const equipmentLink = page.locator(
       '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
@@ -118,7 +116,6 @@ test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navig
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Navigate to Equipment list
     const equipmentLink = page.locator(
@@ -155,7 +152,6 @@ test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navig
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Navigate to Equipment and click first entry
     const equipmentLink = page.locator(
@@ -200,7 +196,6 @@ test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navig
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigated = await tryNavigateToSidebar(page, /system controls/i, 15_000);
     expect(navigated, 'System Controls link should be reachable in PMQuest sidebar').toBe(true);
@@ -221,7 +216,6 @@ test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navig
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const navigated = await tryNavigateToSidebar(page, /settings/i);
     expect(navigated, 'Settings link should be reachable in PMQuest sidebar').toBe(true);
@@ -244,7 +238,6 @@ test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navig
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     // Find tabs
     const tabs = page.locator(
@@ -284,7 +277,6 @@ test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navig
 
     // Dismiss overlay
     await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
 
     const table = page.locator('table, [role="grid"], .ng-table').first();
     const hasTable = await safeIsVisible(table, 10_000);

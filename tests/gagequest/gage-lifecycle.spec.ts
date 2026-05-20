@@ -165,7 +165,6 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
     } else {
       console.log('[gage-lifecycle] Form still open after save — additional required fields may exist');
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(500);
       const discardBtn = page.locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK")').first();
       if (await safeIsVisible(discardBtn, 2_000)) {
         await discardBtn.click();
@@ -473,7 +472,6 @@ test.describe('@critical @e2e GageQuest — Full Lifecycle', () => {
     // Dismiss if modal
     if (modalVisible) {
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(500);
       const discardBtn = page.locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("Cancel")').first();
       if (await safeIsVisible(discardBtn, 2_000)) {
         await discardBtn.click();

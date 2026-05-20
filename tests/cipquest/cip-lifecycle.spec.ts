@@ -138,7 +138,6 @@ test.describe('@critical @e2e CIPQuest — Full Lifecycle', () => {
       console.log('[cip-lifecycle] Form still open after save — additional required fields may exist');
       // Dismiss modal
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(500);
       const discardBtn = page.locator('button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK")').first();
       if (await safeIsVisible(discardBtn, 2_000)) {
         await discardBtn.click();
