@@ -19,7 +19,7 @@ import path from 'path';
  *  - Icon classes used (fa-* / svg)
  */
 test.describe('@probe-toolbar Document Detail Toolbar Probe', () => {
-  test('dump action-toolbar HTML on an Issued document', async ({
+  test('[01] dump action-toolbar HTML on an Issued document', async ({
     dashboardPage,
     documentDetailPage,
     page,
@@ -124,7 +124,7 @@ test.describe('@probe-toolbar Document Detail Toolbar Probe', () => {
     const downloadToggle = page.locator('button.dropdown-toggle:has-text("Download")').first();
     if (await downloadToggle.isVisible({ timeout: 3_000 }).catch(() => false)) {
       await downloadToggle.click();
-      await page.waitForTimeout(500);
+      await waitForAngular(page);
       const menuDump = await page.evaluate(() => {
         function vis(el: Element): boolean {
           const e = el as HTMLElement;
@@ -155,7 +155,7 @@ test.describe('@probe-toolbar Document Detail Toolbar Probe', () => {
     }
   });
 
-  test('dump dashboard search dropdown for common terms', async ({
+  test('[02] dump dashboard search dropdown for common terms', async ({
     dashboardPage,
     page,
   }) => {
@@ -169,7 +169,7 @@ test.describe('@probe-toolbar Document Detail Toolbar Probe', () => {
 
     for (const term of terms) {
       await dashboardPage.search(term);
-      await page.waitForTimeout(800);
+      await waitForAngular(page);
       const choices = page.locator('.ui-select-choices-row');
       const count = await choices.count().catch(() => 0);
       const sample: string[] = [];
@@ -179,7 +179,7 @@ test.describe('@probe-toolbar Document Detail Toolbar Probe', () => {
       }
       searchResults[term] = { count, sample };
       await page.keyboard.press('Escape').catch(() => {});
-      await page.waitForTimeout(300);
+      await waitForAngular(page);
     }
 
     const outPath = path.resolve('.test-data/search-probe.json');

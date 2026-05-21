@@ -30,7 +30,7 @@ import { waitForAngular, safeIsVisible } from '@helpers/waits';
  *   block in pq-training.spec.ts (Section 1) and re-tag this file.
  */
 test.describe('@migrated Basic Training Lifecycle', () => {
-  test('create Job + Course + Person; dashboard reflects them', async ({
+  test('[01] create Job + Course + Person; dashboard reflects them', async ({
     pqDashboardPage,
     pqPeoplePage,
     peopleFactory,

@@ -28,7 +28,7 @@ import { waitForAngular, safeIsVisible } from '@helpers/waits';
  *   exposes no `site()` method for the same reason.
  */
 test.describe('@migrated SS Admin Lifecycle', () => {
-  test('department -> profile -> site -> process', async ({
+  test('[01] department -> profile -> site -> process', async ({
     ssDashboardPage,
     ssDepartmentsPage,
     ssRolesPage,

@@ -33,7 +33,7 @@ import { waitForAngular } from '@helpers/waits';
  *   exercises the simpler, common path.
  */
 test.describe('@migrated Basic Document Lifecycle', () => {
-  test('upload → draft → issue → issued', async ({
+  test('[01] upload → draft → issue → issued', async ({
     dashboardPage,
     documentDetailPage,
     documentFactory,

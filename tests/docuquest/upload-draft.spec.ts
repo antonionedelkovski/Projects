@@ -26,7 +26,7 @@ import { waitForAngular } from '@helpers/waits';
  *   file `@critical @regression`.
  */
 test.describe('@migrated Upload — Draft Verification', () => {
-  test('upload, verify in Drafts, search, second upload, dashboard remains intact', async ({
+  test('[01] upload, verify in Drafts, search, second upload, dashboard remains intact', async ({
     dashboardPage,
     documentFactory,
     testFiles,
