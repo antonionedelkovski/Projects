@@ -13,7 +13,14 @@
   "rules": {
     "@typescript-eslint/no-non-null-assertion": "off",
     "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
-    "no-console": "off"
+    "no-console": "off",
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "CallExpression[callee.property.name='waitForTimeout']",
+        "message": "AP-19: page.waitForTimeout(ms) is a fixed pad and masks flake. Prefer waitForAngular(page) for AngularJS digest, locator.waitFor({state, timeout}) for visibility transitions, expect(locator).toBeVisible({timeout}) for assertions, or page.waitForLoadState('networkidle') for AJAX settling. If you genuinely need a fixed wait (retry backoff, OIDC redirect-chain timing, TinyMCE iframe init), suppress with: // eslint-disable-next-line no-restricted-syntax -- AP-OK: <reason>"
+      }
+    ]
   },
   "ignorePatterns": ["node_modules/", "dist/", "playwright-report/", "test-results/", "allure-results/", "allure-report/"]
 }

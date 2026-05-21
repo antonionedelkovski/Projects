@@ -97,3 +97,19 @@ The list `/audit-spec` checks against. Each entry: detection pattern → why it'
 - **Detect:** Lint failures.
 - **Why:** Code style consistency.
 - **Fix:** `npm run lint -- --fix`.
+
+### AP-19 — `page.waitForTimeout(ms)` fixed pad
+- **Detect:** `CallExpression[callee.property.name='waitForTimeout']` — enforced via ESLint rule `no-restricted-syntax` in `.eslintrc.json`.
+- **Why:** Fixed-millisecond waits mask flake and waste runtime. AngularJS digest, modal transitions, network settling, and animation completion are all observable signals that should be waited on deterministically.
+- **Fix (decision tree):**
+  - AngularJS digest after `page.evaluate()` scope mutation, ui-select pick, tab click, sort, pagination, expand/collapse → `await waitForAngular(page)`
+  - Modal/element visibility transition where downstream code has no timeout → `await locator.waitFor({ state, timeout })`
+  - Assertion that the element should appear → `await expect(locator).toBeVisible({ timeout })`
+  - AJAX settling after navigation/action → `await page.waitForLoadState('networkidle').catch(() => {})`
+  - Existing `safeIsVisible(locator, timeoutMs)` poll already covers the wait → REMOVE the pad
+- **Legitimate KEEPs** (still need `// eslint-disable-next-line no-restricted-syntax -- AP-OK: <reason>`):
+  - Retry backoff inside catch / poll-loop intervals
+  - OIDC redirect-chain settling timing
+  - WAF-trigger test conditions (the wait IS the test)
+  - TinyMCE iframe initialization (~3s, not Angular-bound)
+  - CSS slide-in/transition padding where digest fires before animation
