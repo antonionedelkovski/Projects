@@ -1,6 +1,6 @@
 import { type Page, type Locator, expect } from '@playwright/test';
 import { SEL } from '@helpers/selectors';
-import { safeIsVisible } from '@helpers/waits';
+import { safeIsVisible, waitForAngular } from '@helpers/waits';
 
 /**
  * Upload Modal Component — encapsulates the Upload Document modal form.
@@ -132,8 +132,7 @@ export class UploadModalComponent {
       if (await search.isVisible().catch(() => false)) {
         await search.clear();
         await search.pressSequentially(searchTerm, { delay: 20 });
-        // Wait a bit longer for typeahead to filter
-        await page.waitForTimeout(500);
+        // waitFor({state:'visible', timeout:5_000}) below covers the typeahead delay.
         await page.locator('.ui-select-choices-row:visible').first()
           .waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
       }
@@ -255,7 +254,7 @@ export class UploadModalComponent {
         return false;
       });
       if (picked) filled++;
-      await page.waitForTimeout(500);
+      await waitForAngular(page);
     }
     return filled;
   }
@@ -313,7 +312,8 @@ export class UploadModalComponent {
     // Use page.evaluate() to find the label's parent column and its ui-select directly.
     if (skip !== 'docType') {
       // Brief wait for Document Type options to load after Profile selection
-      await page.waitForTimeout(1_000);
+      // (AngularJS AJAX dependent on profile change)
+      await waitForAngular(page);
 
       // DOM-based: find the "Document Type" label, navigate to parent, open its ui-select
       const docTypeOpened = await page.evaluate(() => {
@@ -359,7 +359,7 @@ export class UploadModalComponent {
             }
           }
         });
-        await page.waitForTimeout(500);
+        await waitForAngular(page);
       } else {
         // Fallback: find first visible ui-select with a placeholder
         const fallbackPicked = await page.evaluate(() => {
@@ -393,7 +393,7 @@ export class UploadModalComponent {
               }
             }
           });
-          await page.waitForTimeout(500);
+          await waitForAngular(page);
         }
       }
     }
@@ -505,14 +505,15 @@ export class UploadModalComponent {
         return (el as HTMLInputElement).files?.length ?? 0;
       });
       // Wait for the upload to register in the widget (file row should appear).
-      await page.waitForTimeout(1_500);
+      // The file-upload service updates Angular state; waitForAngular catches it.
+      await waitForAngular(page);
     }
 
     // Close any open dropdowns by clicking the modal header area
+    // (next code is the wizard Save click; Playwright auto-waits for actionability)
     const modalHeader = this.activeModal.locator('.modal-header').first();
     if (await modalHeader.isVisible().catch(() => false)) {
       await modalHeader.click({ position: { x: 10, y: 10 } }).catch(() => {});
-      await page.waitForTimeout(300);
     }
 
     // Submit — wizard step 1 uses "Save" button
@@ -573,7 +574,7 @@ export class UploadModalComponent {
             `${new Date().toISOString()} modalAfterContinue=${modalNow}\n`);
           if (modalNow) {
             quickClosed = false;
-            await page.waitForTimeout(1_500);
+            // Previous 3s wait already covered the modal-reopen transition.
           }
         }
       }
@@ -761,7 +762,7 @@ export class UploadModalComponent {
                 if (el) (window as any).angular?.element(el).injector().get('$rootScope').$apply();
               } catch { /* ignore */ }
             });
-            await page.waitForTimeout(500);
+            await waitForAngular(page);
           }
 
           // Fill empty multi-select ui-selects (single-selects handled above).
@@ -782,7 +783,7 @@ export class UploadModalComponent {
               return false;
             });
             if (!msOpened) break;
-            await page.waitForTimeout(1_000);
+            await waitForAngular(page);
             await page.evaluate(() => {
               const rows = document.querySelectorAll('.ui-select-choices-row');
               for (const row of rows) {
@@ -794,7 +795,7 @@ export class UploadModalComponent {
                 }
               }
             });
-            await page.waitForTimeout(500);
+            await waitForAngular(page);
           }
 
           // Handle "Select Document/s" buttons on Impact analysis steps.
@@ -828,7 +829,7 @@ export class UploadModalComponent {
                     .filter(cb => (cb as HTMLElement).offsetParent && !(cb as HTMLInputElement).checked);
                   if (cbs.length > 0) (cbs[0] as HTMLInputElement).click();
                 });
-                await page.waitForTimeout(1_000);
+                await waitForAngular(page);
                 // Close picker with its "Submit" button (NOT per-row "Select" buttons).
                 // The picker's Submit appears first in DOM, before the wizard's buttons.
                 await page.evaluate(() => {
@@ -911,7 +912,7 @@ export class UploadModalComponent {
                 .filter({ hasText: new RegExp(adminUser, 'i') }).first();
               if (await matchRow.isVisible({ timeout: 2_000 }).catch(() => false)) {
                 await matchRow.click({ force: true }).catch(() => {});
-                await page.waitForTimeout(800);
+                await waitForAngular(page);
                 rowClickCommitted = !(await emptyApproverPicker.evaluate(
                   (el) => el.classList.contains('ng-empty'),
                 ).catch(() => true));
@@ -1456,10 +1457,9 @@ export class UploadModalComponent {
                   }
                   const modalBody = this.activeModal.locator('.modal-body').first();
                   await modalBody.click({ position: { x: 5, y: 5 }, force: true }).catch(() => {});
-                  await page.waitForTimeout(500);
                 }
               }
-              await page.waitForTimeout(800);
+              await waitForAngular(page);
 
               // Diagnostic check + AngularJS-scope rescue:
               // Multi-select ui-select widgets often refuse to commit a selection from a
@@ -1562,7 +1562,7 @@ export class UploadModalComponent {
 
                 fs2.appendFileSync('.test-data/wizard-debug.log',
                   `${new Date().toISOString()} step=${step} approver-rescue: ${JSON.stringify(rescueResult)}\n`);
-                await page.waitForTimeout(500);
+                await waitForAngular(page);
               }
 
               // Verify by inspecting the actual AngularJS model — NOT the ng-not-empty class.
@@ -1619,7 +1619,7 @@ export class UploadModalComponent {
           const hdr = this.activeModal.locator('.modal-header').first();
           if (await hdr.isVisible().catch(() => false)) {
             await hdr.click({ position: { x: 10, y: 10 } }).catch(() => {});
-            await page.waitForTimeout(300);
+            // Next code is the wizard button click; Playwright auto-waits for actionability.
           }
 
           // Click wizard progression button.
@@ -1686,10 +1686,7 @@ export class UploadModalComponent {
           // Wait for step transition: modal may briefly fade out then reappear with next step.
           // Don't use waitFor(hidden) — it catches the brief fade between steps.
           await page.waitForTimeout(3_000);
-          // Double-check: if modal is gone, wait a bit more to confirm it's truly done
-          if (!(await this.activeModal.isVisible().catch(() => false))) {
-            await page.waitForTimeout(2_000);
-          }
+          // Previous 3s already covers the transition; no secondary pad needed.
         }
 
         const finalModal = await this.activeModal.isVisible().catch(() => false);
@@ -1697,8 +1694,8 @@ export class UploadModalComponent {
           `${new Date().toISOString()} WIZARD DONE — modal still visible: ${finalModal}\n`);
 
         // After wizard completes, check for "Continue wizard form" and re-enter if needed.
+        // networkidle below covers the post-wizard navigation.
         if (!finalModal) {
-          await page.waitForTimeout(1_500);
           await page.waitForLoadState('networkidle').catch(() => {});
           fs2.appendFileSync('.test-data/wizard-debug.log',
             `${new Date().toISOString()} Post-wizard URL: ${page.url()}\n`);
@@ -1709,8 +1706,8 @@ export class UploadModalComponent {
       // If it does, the wizard couldn't be completed (known issue with impact analysis).
       // Log it and move on — the document IS created in Draft state.
       // Callers (lifecycle tests) handle this via tryCompleteImpactAnalysis() or profile fallback.
+      // networkidle below covers the post-wizard navigation.
       if (!skip) {
-        await page.waitForTimeout(1_500);
         await page.waitForLoadState('networkidle').catch(() => {});
         const continueBtn = page.locator('a:has-text("Continue wizard form"), button:has-text("Continue wizard form")').first();
         const hasContinue = await continueBtn.isVisible().catch(() => false);
