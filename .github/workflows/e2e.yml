@@ -168,10 +168,11 @@ jobs:
       - name: Run flakiness detection (repeat-each=3)
         run: >
           npx playwright test
-          --project=docuquest-smoke --project=docuquest-e2e --project=docuquest-regression
-          --project=peoplequest-smoke --project=peoplequest-e2e --project=peoplequest-regression
-          --project=system-setup-smoke --project=system-setup-e2e --project=system-setup-regression
-          --project=auditquest-smoke --project=auditquest-e2e --project=auditquest-regression
+          --project=docuquest-workflow --project=docuquest-isolated --project=docuquest-shared
+          --project=peoplequest
+          --project=system-setup
+          --project=auditquest
+          --project=ppapquest
           --project=integration
           --repeat-each=3 --reporter=json
         env:
