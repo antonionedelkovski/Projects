@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 import { ENV } from './config/env';
+import { TIMEOUTS } from './config/timeouts';
 
 dotenv.config();
 
@@ -327,6 +328,9 @@ export default defineConfig({
       name: 'docuquest-workflow',
       testMatch: /docuquest\/(dq-lifecycle|dq-workflow|lifecycle)\.spec\.ts/,
       workers: 1,
+      // Lifecycle tests can run 5-10min each; floor the project to TIMEOUTS.lifecycle (600s)
+      // so a test that forgets `test.setTimeout()` doesn't silently die at the global 60s.
+      timeout: TIMEOUTS.lifecycle,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],
     },
@@ -334,6 +338,7 @@ export default defineConfig({
       name: 'docuquest-isolated',
       testMatch: /docuquest\/(dq-upload|dq-negative-validation|dq-security|dq-role-boundaries|upload-draft)\.spec\.ts/,
       workers: 1,
+      timeout: TIMEOUTS.lifecycle,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],
     },
@@ -341,6 +346,7 @@ export default defineConfig({
       name: 'docuquest-shared',
       testMatch: /docuquest\/(dq-detail|dq-sticky-notes|dq-search|dq-frontpage|dq-auth)\.spec\.ts/,
       workers: 1,
+      timeout: TIMEOUTS.lifecycle,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],
     },
@@ -401,6 +407,7 @@ export default defineConfig({
       name: 'peoplequest',
       testMatch: /peoplequest\//,
       workers: 1,
+      timeout: TIMEOUTS.lifecycle,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],
     },
@@ -498,6 +505,7 @@ export default defineConfig({
       name: 'integration',
       testMatch: /integration\//,
       workers: 1,
+      timeout: TIMEOUTS.lifecycle,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],
     },

@@ -57,9 +57,8 @@ export class PQDashboardPage extends BasePage {
 
   /** Get a DataTableComponent scoped by a section heading. */
   sectionTable(heading: string): DataTableComponent {
-    const table = this.page.locator(SEL.pqPageContent)
-      .getByText(heading, { exact: false }).first()
-      .locator('xpath=ancestor::div[.//table[contains(@class, "ng-table")]][1]')
+    const table = this.page.locator(`${SEL.pqPageContent} div:has(table.ng-table)`)
+      .filter({ has: this.page.getByText(heading, { exact: false }) })
       .locator(SEL.pqDataTable)
       .first();
     return new DataTableComponent(this.page, table);

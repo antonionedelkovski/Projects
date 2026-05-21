@@ -108,18 +108,23 @@ export class PQPeoplePage extends CrudBasePage {
 
   /** Get a sub-table within a named section on the person detail page. */
   getSubTableByHeading(heading: string): DataTableComponent {
-    const section = this.page.locator(`xpath=//h3[contains(., "${heading}")] | //h4[contains(., "${heading}")] | //*[contains(@class,"portlet-title")]//*[contains(., "${heading}")]`)
-      .first()
-      .locator('xpath=ancestor::*[contains(@class,"portlet") or contains(@class,"panel") or contains(@class,"section")][1]');
-    const table = section.locator(SEL.pqDataTable).first();
+    const table = this.sectionByHeading(heading).locator(SEL.pqDataTable).first();
     return new DataTableComponent(this.page, table);
   }
 
   /** Get the Add button within a named sub-section on the detail page. */
   getSubSectionAddButton(heading: string) {
-    const section = this.page.locator(`xpath=//h3[contains(., "${heading}")] | //h4[contains(., "${heading}")] | //*[contains(@class,"portlet-title")]//*[contains(., "${heading}")]`)
-      .first()
-      .locator('xpath=ancestor::*[contains(@class,"portlet") or contains(@class,"panel") or contains(@class,"section")][1]');
-    return section.locator('button:has-text("Add"), a:has-text("Add"), button:has-text("New"), a:has-text("+")').first();
+    return this.sectionByHeading(heading)
+      .locator('button:has-text("Add"), a:has-text("Add"), button:has-text("New"), a:has-text("+")')
+      .first();
+  }
+
+  /** CSS-only resolution of a portlet/panel/section container by heading text. */
+  private sectionByHeading(heading: string): Locator {
+    return this.page.locator('.portlet, .panel, [class*="section"]')
+      .filter({
+        has: this.page.locator('h3, h4, .portlet-title *').filter({ hasText: heading }),
+      })
+      .first();
   }
 }

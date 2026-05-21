@@ -368,8 +368,8 @@ export class DashboardPage extends BasePage {
    * Avoids fragile nth()-based indexing by scoping each table to its section.
    */
   private static sectionTable(page: Page, heading: string): Locator {
-    return page.locator('div.page-content').getByText(heading, { exact: false }).first()
-      .locator('xpath=ancestor::div[.//table[contains(@class, "ng-table")]][1]')
+    return page.locator('div.page-content div:has(table.ng-table)')
+      .filter({ has: page.getByText(heading, { exact: false }) })
       .locator(SEL.documentTable)
       .first();
   }

@@ -132,9 +132,11 @@ export class PQCoursesPage extends CrudBasePage {
 
   /** Get a sub-table within a named section on the detail page. */
   getSubTableByHeading(heading: string): DataTableComponent {
-    const section = this.page.locator(`xpath=//h3[contains(., "${heading}")] | //h4[contains(., "${heading}")] | //*[contains(@class,"portlet-title")]//*[contains(., "${heading}")]`)
-      .first()
-      .locator('xpath=ancestor::*[contains(@class,"portlet") or contains(@class,"panel") or contains(@class,"section")][1]');
+    const section = this.page.locator('.portlet, .panel, [class*="section"]')
+      .filter({
+        has: this.page.locator('h3, h4, .portlet-title *').filter({ hasText: heading }),
+      })
+      .first();
     const table = section.locator(SEL.pqDataTable).first();
     return new DataTableComponent(this.page, table);
   }
