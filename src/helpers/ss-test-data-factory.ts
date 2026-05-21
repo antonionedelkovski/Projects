@@ -4,6 +4,7 @@ import type { SSRolesPage } from '@pages/system-setup/ss-roles.page';
 import type { SSWorkflowsPage } from '@pages/system-setup/ss-workflows.page';
 import type { DataTableComponent } from '@pages/components/data-table.component';
 import { waitForAngular, safeIsVisible, confirmDialog } from '@helpers/waits';
+import { BaseFactory } from '@helpers/base-factory';
 
 /**
  * System Setup test data factory — idempotent ensure-or-create helpers.
@@ -122,19 +123,14 @@ export interface ProcessOptions {
  * single leak doesn't mask the test result; `tests/setup/ss-cleanup.teardown.ts`
  * will sweep any leftover `E2E-*` rows after the suite finishes.
  */
-export class SSFactory {
-  private readonly created: CreatedSSEntity[] = [];
-
+export class SSFactory extends BaseFactory<CreatedSSEntity> {
   constructor(
     private readonly page: Page,
     private readonly ssDepartmentsPage: SSDepartmentsPage,
     private readonly ssRolesPage: SSRolesPage,
     private readonly ssWorkflowsPage: SSWorkflowsPage,
-  ) {}
-
-  /** Track an entity created outside the factory so cleanup also handles it. */
-  register(entity: CreatedSSEntity): void {
-    this.created.push(entity);
+  ) {
+    super();
   }
 
   /** Create a Department via the UI and track it for cleanup. */
@@ -212,23 +208,16 @@ export class SSFactory {
     return entity;
   }
 
-  /** Returns the entities tracked so far -- mainly for assertions. */
-  list(): readonly CreatedSSEntity[] {
-    return this.created;
-  }
-
   /**
-   * Delete every tracked entity via the UI. Called automatically by the
-   * fixture teardown -- tests should not invoke this directly.
+   * Override BaseFactory.cleanup to add per-entity warn logging.
    *
-   * Cleanup runs in reverse insertion order so dependent entities are removed
-   * before their references (Process -> Profile -> Department mirrors the
-   * lifecycle test's manual reverse-order block). Errors are swallowed
-   * per-entity so one failed delete doesn't mask the test result; failures
-   * are logged so the leak is visible and `ss-cleanup.teardown.ts` will sweep
-   * any remaining `E2E-*` rows after the suite finishes.
+   * Iteration order (reverse insertion) matches the base: Process → Profile →
+   * Department, mirroring the lifecycle test's manual reverse-order block so
+   * dependent entities are removed before their references. The
+   * `ss-cleanup.teardown.ts` global sweeps any remaining `E2E-*` rows after
+   * the suite finishes if individual deletes leak.
    */
-  async cleanup(): Promise<void> {
+  override async cleanup(): Promise<void> {
     for (let i = this.created.length - 1; i >= 0; i--) {
       const entity = this.created[i];
       await this.deleteEntity(entity).catch((err: Error) => {
@@ -237,7 +226,7 @@ export class SSFactory {
     }
   }
 
-  private async deleteEntity(entity: CreatedSSEntity): Promise<void> {
+  protected async deleteEntity(entity: CreatedSSEntity): Promise<void> {
     if (entity.type === 'process') {
       await this.ssWorkflowsPage.goto();
       await waitForAngular(this.page);

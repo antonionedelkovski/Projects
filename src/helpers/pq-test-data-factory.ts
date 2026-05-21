@@ -7,6 +7,7 @@ import type { PQTestsPage } from '@pages/peoplequest/pq-tests.page';
 import { SSUsersPage } from '@pages/system-setup/ss-users.page';
 import { waitForAngular, dismissWhatsNewModal, safeIsVisible } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
+import { BaseFactory } from '@helpers/base-factory';
 
 /**
  * Grant the named user site membership via PQ's "Add Personnel" membership-
@@ -694,19 +695,14 @@ void expect;
  * assert on each create step), call `register({ type, id, name })` to opt
  * into the same cleanup.
  */
-export class PeopleFactory {
-  private readonly created: CreatedPeopleEntity[] = [];
-
+export class PeopleFactory extends BaseFactory<CreatedPeopleEntity> {
   constructor(
     private readonly page: Page,
     private readonly pqJobsPage: PQJobsPage,
     private readonly pqCoursesPage: PQCoursesPage,
     private readonly pqPeoplePage: PQPeoplePage,
-  ) {}
-
-  /** Track an entity that was created outside the factory so cleanup also handles it. */
-  register(entity: CreatedPeopleEntity): void {
-    this.created.push(entity);
+  ) {
+    super();
   }
 
   /** Create a Course via the UI and track it for cleanup. */
@@ -821,27 +817,22 @@ export class PeopleFactory {
     return entity;
   }
 
-  /** Returns the entities tracked so far -- mainly for assertions. */
-  list(): readonly CreatedPeopleEntity[] {
-    return this.created;
-  }
-
   /**
-   * Delete every tracked entity via the UI. Called automatically by the
-   * fixture teardown -- tests should not invoke this directly.
+   * Override BaseFactory.cleanup to pause the whatsNewDismisser auto-handler
+   * for the duration of the delete loop.
    *
-   * Cleanup runs in reverse insertion order so dependent entities (e.g.
-   * People assigned to Jobs) are removed before their references. Errors
-   * are swallowed per-entity so one failed delete doesn't mask the test
-   * result; failures are logged so the leak is visible.
-   *
-   * Pauses the `whatsNewDismisser` auto-handler for the duration of the loop.
    * The handler's locator (`.modal[modal-dialog-dragable]` without form inputs)
-   * also matches PQ delete-confirm modals, and the handler clicks the X (cancel)
-   * before the test code can click OK — silently leaking entities. Same pattern
-   * as `ensureJobCourseLinkage` (training-link modal). Re-register on the way out.
+   * also matches PQ delete-confirm modals, and the handler clicks the X
+   * (cancel) before the test code can click OK — silently leaking entities.
+   * Same pattern as `ensureJobCourseLinkage` (training-link modal).
+   * Re-register on the way out.
+   *
+   * Iteration order matches the base: reverse insertion (most-recent first)
+   * so dependent entities (e.g. People assigned to Jobs) are removed before
+   * their references. Per-entity failures are caught and logged via
+   * warnUncleanable so a single bad delete doesn't mask the test result.
    */
-  async cleanup(): Promise<void> {
+  override async cleanup(): Promise<void> {
     if (this.created.length === 0) return;
 
     const whatsNewLocator = this.page.locator('.modal[modal-dialog-dragable]').filter({
@@ -865,7 +856,7 @@ export class PeopleFactory {
     }
   }
 
-  private async deleteEntity(entity: CreatedPeopleEntity): Promise<void> {
+  protected async deleteEntity(entity: CreatedPeopleEntity): Promise<void> {
     if (entity.type === 'person') {
       await this.pqPeoplePage.goto();
       await this.pqPeoplePage.search(entity.name);

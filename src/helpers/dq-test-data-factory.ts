@@ -1,7 +1,8 @@
 import { type Page, expect } from '@playwright/test';
 import type { DashboardPage } from '@pages/docuquest/dashboard.page';
 import type { ApiClient } from '@helpers/api-client';
-import { expectToast, softLogExpectToast } from '@helpers/waits';
+import { softLogExpectToast } from '@helpers/waits';
+import { BaseFactory } from '@helpers/base-factory';
 
 export interface CreatedDoc {
   /** Document ID parsed from the dashboard row href; empty if upload failed mid-flow. */
@@ -31,18 +32,13 @@ export interface DraftOptions {
  * gold-standard lifecycle test that needs to assert on each upload step),
  * call `register({ id, title })` to opt in to the same cleanup.
  */
-export class DocumentFactory {
-  private readonly created: CreatedDoc[] = [];
-
+export class DocumentFactory extends BaseFactory<CreatedDoc> {
   constructor(
     private readonly page: Page,
     private readonly dashboardPage: DashboardPage,
     private readonly apiClient: ApiClient,
-  ) {}
-
-  /** Track a doc that was created outside the factory so cleanup also handles it. */
-  register(doc: CreatedDoc): void {
-    this.created.push(doc);
+  ) {
+    super();
   }
 
   /**
@@ -67,26 +63,14 @@ export class DocumentFactory {
 
     const id = await this.captureDraftIdByTitle(title);
     const doc: CreatedDoc = { id, title };
-    this.created.push(doc);
+    this.register(doc);
     return doc;
   }
 
-  /** Returns the docs created or registered so far -- mainly for assertions. */
-  list(): readonly CreatedDoc[] {
-    return this.created;
-  }
-
-  /**
-   * Delete every tracked doc via the API. Called automatically by the
-   * fixture teardown -- tests should not invoke this directly.
-   * Best-effort: errors are swallowed so one failed delete doesn't mask
-   * the test result.
-   */
-  async cleanup(): Promise<void> {
-    for (const doc of this.created) {
-      if (!doc.id) continue;
-      await this.apiClient.deleteDocument(doc.id).catch(() => {});
-    }
+  /** API-based delete for tracked documents. Empty ID means no-op (orphan sweeper picks up later). */
+  protected async deleteEntity(doc: CreatedDoc): Promise<void> {
+    if (!doc.id) return;
+    await this.apiClient.deleteDocument(doc.id);
   }
 
   /**
