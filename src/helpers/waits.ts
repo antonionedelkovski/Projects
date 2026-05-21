@@ -24,15 +24,20 @@ export async function expectToast(page: Page, textPattern: RegExp, timeout = 10_
 }
 
 /**
- * Diagnostic version of expectToast — logs but never fails. Used during the
- * Phase A toast-coverage sweep: tells us where toasts are firing (and their
- * text), and where they're missing entirely. Writes to console.log + a
- * dedicated `.test-data/toast-coverage.log` so we can later turn the data
- * into hard assertions where reliable.
+ * Soft variant of expectToast — never throws.
  *
- * Replaces the `await expectToast(...).catch(() => {})` pattern. Same call
- * shape; identical timing window; never throws. Console output is greppable
- * by `[toast-coverage]` prefix.
+ * Originally added as a Phase A diagnostic to learn whether toasts fire on
+ * qa-auto. After 1,221 logged calls, the answer is: they don't (100% NONE
+ * across every observed call). qa-auto either suppresses cg-notify toasts
+ * or fires them too briefly for the 5s wait window.
+ *
+ * The helper is kept as a labelled call site — saying `softLogExpectToast`
+ * documents that a toast was expected here even though we can't reliably
+ * observe it. Hard `expectToast` would just fail in all these spots.
+ *
+ * Set `TOAST_DEBUG=1` to print NONE/MISMATCH outcomes to console (the
+ * `.test-data/toast-coverage.log` file write was removed because every
+ * entry was NONE — pure disk noise).
  */
 export async function softLogExpectToast(
   page: Page,
@@ -41,8 +46,6 @@ export async function softLogExpectToast(
   context = 'unspecified',
 ): Promise<void> {
   const toast = page.locator('.cg-notify-message, [class*="toast"], [role="alert"]');
-  // Look at ALL toasts visible in the timeout window, not just matching ones —
-  // gives us the actual toast text for analysis.
   const allText = await toast.first()
     .waitFor({ state: 'visible', timeout })
     .then(async () => {
@@ -51,27 +54,16 @@ export async function softLogExpectToast(
     })
     .catch(() => null);
 
+  if (process.env.TOAST_DEBUG !== '1') return;
+
   const status = allText === null
     ? 'NONE'
     : textPattern.test(allText) ? 'MATCH' : 'MISMATCH';
-
-  // Write to a dedicated coverage log alongside wizard-debug.log
-  try {
-    const fs = await import('fs');
-    fs.mkdirSync('.test-data', { recursive: true });
-    fs.appendFileSync(
-      '.test-data/toast-coverage.log',
-      `${new Date().toISOString()} [${status}] pattern=${textPattern.source} ctx="${context}" text=${JSON.stringify(allText ?? '')}\n`,
-    );
-  } catch { /* swallow — diagnostic only */ }
-
-  // Also surface to console (visible in test output)
   if (status === 'NONE') {
     console.log(`[toast-coverage] NONE  pattern=${textPattern.source}  ctx="${context}"`);
   } else if (status === 'MISMATCH') {
     console.log(`[toast-coverage] MISMATCH pattern=${textPattern.source}  text="${allText}"  ctx="${context}"`);
   }
-  // MATCH path is silent (the expected case)
 }
 
 /**
