@@ -128,31 +128,48 @@ export async function installSessionGuard(
 
   const originalGoto = page.goto.bind(page);
 
-  // qa-auto sporadically returns HTTP 5xx / aborts the frame during navigation.
-  // One blip on a serial-describe's first test cascades into 10+ skipped
-  // siblings (mode: 'serial', retries: 0). Retry once on these transient
-  // network classes — backed off enough for the WAF/server to recover.
+  // qa-auto sporadically returns HTTP 5xx / aborts the frame / times out during
+  // navigation. One blip on a serial-describe's first test cascades into 10+
+  // skipped siblings (mode: 'serial', retries: 0). Retry up to 2 times on these
+  // transient classes — backoff lets the WAF/server recover.
+  //
+  // Includes Playwright's own "Timeout Nms exceeded" — observed 4x in a single
+  // B15 verification run as `page.originalGoto: Timeout 60000ms exceeded` and
+  // 0x in the following run. Classic env transient.
   const isTransientNavError = (msg: string): boolean =>
     msg.includes('ERR_HTTP_RESPONSE_CODE_FAILURE') ||
     msg.includes('ERR_ABORTED') ||
     msg.includes('ERR_TIMED_OUT') ||
     msg.includes('ERR_NETWORK_CHANGED') ||
     msg.includes('ERR_CONNECTION_RESET') ||
-    msg.includes('frame was detached');
+    msg.includes('ERR_EMPTY_RESPONSE') ||
+    msg.includes('frame was detached') ||
+    /page\.(original)?[Gg]oto: Timeout \d+ms exceeded/.test(msg) ||
+    /net::ERR_/.test(msg);
 
+  const MAX_TRANSIENT_RETRIES = 2;
   const gotoWithTransientRetry = async (
     url: string,
     options?: Parameters<Page['goto']>[1],
   ) => {
-    try {
-      return await originalGoto(url, options);
-    } catch (err) {
-      const msg = String(err);
-      if (!isTransientNavError(msg)) throw err;
-      console.warn(`[session-guard] Transient nav error for ${url} — retrying once. (${msg.split('\n')[0]})`);
-      await page.waitForTimeout(1_500);
-      return await originalGoto(url, options);
+    let lastErr: unknown;
+    for (let attempt = 0; attempt <= MAX_TRANSIENT_RETRIES; attempt++) {
+      try {
+        return await originalGoto(url, options);
+      } catch (err) {
+        const msg = String(err);
+        if (!isTransientNavError(msg)) throw err;
+        lastErr = err;
+        if (attempt < MAX_TRANSIENT_RETRIES) {
+          const backoffMs = 1_500 * (attempt + 1); // 1.5s, 3s
+          console.warn(
+            `[session-guard] Transient nav error for ${url} — retry ${attempt + 1}/${MAX_TRANSIENT_RETRIES} after ${backoffMs}ms. (${msg.split('\n')[0]})`,
+          );
+          await page.waitForTimeout(backoffMs);
+        }
+      }
     }
+    throw lastErr;
   };
 
   /**
