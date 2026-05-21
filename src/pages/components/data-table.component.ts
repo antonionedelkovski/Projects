@@ -240,8 +240,12 @@ export class DataTableComponent {
   /**
    * Assert that a row containing the given text exists in this table.
    * Polls current page first, then tries pagination (up to 3 pages).
+   *
+   * Default timeout is 30s to tolerate qa-auto server-side indexing lag
+   * (uploads succeed but the Draft table can take 15-25s to reflect the new
+   * row). Tests that need a tighter assertion can pass an explicit timeoutMs.
    */
-  async expectRowWithText(text: string, message?: string, timeoutMs = 15_000) {
+  async expectRowWithText(text: string, message?: string, timeoutMs = 30_000) {
     await expect(async () => {
       let found = await this.containsText(text);
       if (!found) {
@@ -250,7 +254,7 @@ export class DataTableComponent {
         found = idx >= 0;
       }
       expect(found, message ?? `Expected table to contain row with "${text}"`).toBe(true);
-    }).toPass({ timeout: timeoutMs, intervals: [500, 1_000, 2_000] });
+    }).toPass({ timeout: timeoutMs, intervals: [500, 1_000, 2_000, 5_000] });
   }
 
   /**
