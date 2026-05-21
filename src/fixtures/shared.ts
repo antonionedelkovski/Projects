@@ -1,4 +1,4 @@
-import { test as base, type APIRequestContext, type Page } from '@playwright/test';
+import { test as base, type APIRequestContext, type Page, type PlaywrightWorkerArgs } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { DashboardPage } from '@pages/docuquest/dashboard.page';
 import { DocumentDetailPage } from '@pages/docuquest/document-detail.page';
@@ -63,6 +63,22 @@ function getContributorStorageState(): string {
   return resolveRoleStorage('contributor', '.auth/contributor.json');
 }
 
+/**
+ * Build an ApiClient bound to a specific storage-state file.
+ *
+ * Returns the client plus the underlying APIRequestContext so the caller can
+ * dispose it on fixture teardown. The 4 ApiClient fixtures (standard / admin
+ * / reader / contributor) collapse to one-line wrappers around this builder.
+ */
+async function buildApiClient(
+  playwright: PlaywrightWorkerArgs['playwright'],
+  storageState: string,
+): Promise<{ client: ApiClient; ctx: APIRequestContext }> {
+  const baseUrl = process.env.BASE_URL || ENV.baseUrl;
+  const ctx = await playwright.request.newContext({ baseURL: baseUrl, storageState });
+  return { client: new ApiClient(ctx, baseUrl), ctx };
+}
+
 export type SharedFixtures = {
   apiClient: ApiClient;
   adminApiClient: ApiClient;
@@ -94,47 +110,27 @@ export type SharedFixtures = {
 
 export const sharedTest = base.extend<SharedFixtures>({
   apiClient: async ({ playwright }, use) => {
-    const baseUrl = process.env.BASE_URL || ENV.baseUrl;
-    const context: APIRequestContext = await playwright.request.newContext({
-      baseURL: baseUrl,
-      storageState: '.auth/user.json',
-    });
-    const client = new ApiClient(context, baseUrl);
+    const { client, ctx } = await buildApiClient(playwright, '.auth/user.json');
     await use(client);
-    await context.dispose();
+    await ctx.dispose();
   },
 
   adminApiClient: async ({ playwright }, use) => {
-    const baseUrl = process.env.BASE_URL || ENV.baseUrl;
-    const context: APIRequestContext = await playwright.request.newContext({
-      baseURL: baseUrl,
-      storageState: getAdminStorageState(),
-    });
-    const client = new ApiClient(context, baseUrl);
+    const { client, ctx } = await buildApiClient(playwright, getAdminStorageState());
     await use(client);
-    await context.dispose();
+    await ctx.dispose();
   },
 
   readerApiClient: async ({ playwright }, use) => {
-    const baseUrl = process.env.BASE_URL || ENV.baseUrl;
-    const context: APIRequestContext = await playwright.request.newContext({
-      baseURL: baseUrl,
-      storageState: getReaderStorageState(),
-    });
-    const client = new ApiClient(context, baseUrl);
+    const { client, ctx } = await buildApiClient(playwright, getReaderStorageState());
     await use(client);
-    await context.dispose();
+    await ctx.dispose();
   },
 
   contributorApiClient: async ({ playwright }, use) => {
-    const baseUrl = process.env.BASE_URL || ENV.baseUrl;
-    const context: APIRequestContext = await playwright.request.newContext({
-      baseURL: baseUrl,
-      storageState: getContributorStorageState(),
-    });
-    const client = new ApiClient(context, baseUrl);
+    const { client, ctx } = await buildApiClient(playwright, getContributorStorageState());
     await use(client);
-    await context.dispose();
+    await ctx.dispose();
   },
 
   // eslint-disable-next-line no-empty-pattern
@@ -226,6 +222,10 @@ export const sharedTest = base.extend<SharedFixtures>({
       hasNot: page.locator('button:has-text("Cancel")'),
     }).first();
     await page.addLocatorHandler(whatsNewModal, async (overlay) => {
+      // Allow tests to temporarily disable the dismisser (e.g., during delete confirmation)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const skip = await page.evaluate(() => !!(window as any).__e2eSkipWhatsNewDismisser).catch(() => false);
+      if (skip) return;
       const closeBtn = overlay.locator(
         'button.close, [data-dismiss="modal"], button:has-text("Close"), button:has-text("OK"), button:has-text("Got it")',
       ).first();
