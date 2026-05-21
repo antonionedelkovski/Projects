@@ -127,9 +127,44 @@ export async function safeIsVisible(locator: Locator, timeout?: number): Promise
 }
 
 /**
+ * Try to dismiss a modal by iterating a list of close-button selectors and
+ * clicking the first one that's visible. Returns `true` if dismissal completed
+ * (modal became hidden), `false` otherwise — callers can chain a fallback.
+ *
+ * @param afterClick optional follow-up handler. Used by dismissModalIfPresent
+ *                   to dismiss "Discard changes?" confirmation modals that may
+ *                   appear when closing a modal with unsaved data.
+ */
+async function tryCloseModalViaButton(
+  modal: Locator,
+  closeSelectors: readonly string[],
+  options: {
+    afterClick?: () => Promise<void>;
+    clickTimeout?: number;
+    hideTimeout?: number;
+  } = {},
+): Promise<boolean> {
+  const { afterClick, clickTimeout = 2_000, hideTimeout = 3_000 } = options;
+  for (const sel of closeSelectors) {
+    const btn = modal.locator(sel).first();
+    if (!(await btn.isVisible().catch(() => false))) continue;
+    try {
+      await btn.click({ timeout: clickTimeout });
+      if (afterClick) await afterClick();
+      await modal.waitFor({ state: 'hidden', timeout: hideTimeout });
+      return true;
+    } catch { /* try next selector */ }
+  }
+  return false;
+}
+
+/**
  * Dismiss the "What's new" modal that may appear on AngularJS page navigation.
- * Tries three strategies: close button click, Escape key, force-hide via JS.
+ * Tries three strategies in order: close button click, Escape key, JS force-hide.
  * No-op if no modal is present.
+ *
+ * Safe to use JS force-hide here because What's-New modals carry no user data.
+ * For modals that may have unsaved input, use `dismissModalIfPresent` instead.
  */
 export async function dismissWhatsNewModal(page: Page) {
   const modal = page.locator('.modal.in, .modal.show, [role="dialog"]').first();
@@ -138,20 +173,24 @@ export async function dismissWhatsNewModal(page: Page) {
   } catch {
     return; // No modal appeared — nothing to dismiss
   }
-  // Strategy 1: click close / dismiss button
-  const closeBtn = modal.locator('button.close, [data-dismiss="modal"], button:has-text("Close"), button:has-text("OK"), button:has-text("Got it")').first();
-  try {
-    await closeBtn.click({ timeout: 2_000 });
-    await modal.waitFor({ state: 'hidden', timeout: 3_000 });
-    return;
-  } catch { /* fall through */ }
-  // Strategy 2: press Escape
+
+  const closed = await tryCloseModalViaButton(modal, [
+    'button.close',
+    '[data-dismiss="modal"]',
+    'button:has-text("Close")',
+    'button:has-text("OK")',
+    'button:has-text("Got it")',
+  ]);
+  if (closed) return;
+
+  // Strategy 2: Escape
   try {
     await page.keyboard.press('Escape');
     await modal.waitFor({ state: 'hidden', timeout: 2_000 });
     return;
   } catch { /* fall through */ }
-  // Strategy 3: force-hide via JS
+
+  // Strategy 3: force-hide via JS (safe for What's-New — no user data)
   await page.evaluate(() => {
     document.querySelectorAll('.modal.in, .modal.show, .modal-backdrop').forEach(el => {
       (el as HTMLElement).style.display = 'none';
@@ -164,15 +203,24 @@ export async function dismissWhatsNewModal(page: Page) {
  * Quick, non-blocking dismiss of any currently visible Bootstrap modal.
  * Unlike dismissWhatsNewModal, this does NOT wait for a modal to appear —
  * it only dismisses one that is already visible right now (0ms overhead if none).
- * Safe to call before button clicks to clear stale "What's new" dialogs.
+ *
+ * Includes a "Discard changes?" follow-up handler because this is called from
+ * spots where the modal may have unsaved input (wizards, CRUD forms).
  */
 export async function dismissModalIfPresent(page: Page) {
   const modal = page.locator('.modal.in, .modal.show').first();
-  const isVisible = await modal.isVisible().catch(() => false);
-  if (!isVisible) return;
+  if (!(await modal.isVisible().catch(() => false))) return;
 
-  // Try close/dismiss buttons (includes wizard "Save and close", "Cancel", and standard close buttons)
-  const closeBtnSelectors = [
+  const dismissDiscardPrompt = async () => {
+    const discard = page.locator(
+      'button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK")',
+    ).first();
+    if (await safeIsVisible(discard, 1_500)) {
+      await discard.click({ timeout: 2_000 }).catch(() => {});
+    }
+  };
+
+  const closed = await tryCloseModalViaButton(modal, [
     'button.close',
     '[data-dismiss="modal"]',
     'button:has-text("Close")',
@@ -183,33 +231,12 @@ export async function dismissModalIfPresent(page: Page) {
     'button:has-text("Got it")',
     '[aria-label="Close"]',
     '.btn-close',
-  ];
+  ], { afterClick: dismissDiscardPrompt, clickTimeout: 3_000 });
+  if (closed) return;
 
-  for (const sel of closeBtnSelectors) {
-    const btn = modal.locator(sel).first();
-    const btnVisible = await btn.isVisible().catch(() => false);
-    if (btnVisible) {
-      await btn.click({ timeout: 3_000 }).catch(() => {});
-      // Handle "Discard changes?" confirmation that may appear.
-      // Wait for it to appear (up to 1.5s) instead of a fixed 500ms pad.
-      const confirmBtn = page.locator(
-        'button:has-text("Discard"), button:has-text("Yes"), button:has-text("OK")',
-      ).first();
-      if (await safeIsVisible(confirmBtn, 1_500)) {
-        await confirmBtn.click({ timeout: 2_000 }).catch(() => {});
-      }
-      await modal.waitFor({ state: 'hidden', timeout: 3_000 }).catch(() => {});
-      return;
-    }
-  }
-
-  // Fallback: press Escape
+  // Fallback: Escape + discard handling
   await page.keyboard.press('Escape');
-  // Handle discard confirmation after Escape (poll up to 1.5s for it to appear)
-  const discardBtn = page.locator('button:has-text("Discard"), button:has-text("Yes")').first();
-  if (await safeIsVisible(discardBtn, 1_500)) {
-    await discardBtn.click({ timeout: 2_000 }).catch(() => {});
-  }
+  await dismissDiscardPrompt();
   await modal.waitFor({ state: 'hidden', timeout: 3_000 }).catch(() => {});
 }
 
