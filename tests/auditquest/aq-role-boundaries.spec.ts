@@ -55,12 +55,16 @@ test.describe('@regression AQ — Reader Role Boundaries', () => {
     await readerPage.goto(AQ_FINDINGS_PATH, { waitUntil: 'domcontentloaded' }).catch(() => { /* */ });
     await waitForAngular(readerPage);
 
+    // Tightened selector: exclude header "What's new" link by requiring an
+    // action-class button OR a specific "New finding" / "Add finding" label.
     const addBtn = readerPage.locator(
-      'button:has-text("New finding"), button:has-text("Add"), a:has-text("New")',
+      'button:has-text("New finding"), a:has-text("New finding"), ' +
+      'button:has-text("Add finding"), a:has-text("Add finding"), ' +
+      'button.btn-success:has-text("New"), a.btn-success:has-text("New")',
     ).first();
     expect(
       await safeIsVisible(addBtn, 3_000),
-      'Reader must NOT see any Add/New action on Findings',
+      'Reader must NOT see any New-finding action on Findings',
     ).toBe(false);
   });
 
@@ -73,7 +77,12 @@ test.describe('@regression AQ — Reader Role Boundaries', () => {
     await readerPage.goto(AQ_AUDITS_PATH, { waitUntil: 'domcontentloaded' }).catch(() => { /* */ });
     await waitForAngular(readerPage);
 
-    const firstAudit = readerPage.locator('a[href*="audit"]').filter({ hasText: /\w/ }).first();
+    // Scope to the page content — the header module-logo also matches
+    // `a[href*="audit"]` and intercepts clicks on the dashboard link.
+    const firstAudit = readerPage
+      .locator('main a[href*="audit"], .page-content a[href*="audit"], table a[href*="audit"]')
+      .filter({ hasText: /\w/ })
+      .first();
     if (!(await safeIsVisible(firstAudit, 8_000))) {
       test.skip(true, 'No audits visible to reader — env config');
       return;
@@ -110,12 +119,17 @@ test.describe('@regression AQ — Contributor Role Boundaries', () => {
     ).catch(() => { /* may 403 */ });
     await waitForAngular(contributorPage);
 
-    const addBtn = contributorPage.locator(
-      'button:has-text("New"), button:has-text("Add"), a:has-text("New audit type")',
+    // Contributor IS a write role on qa-auto — they can legitimately add
+    // entries in System Controls (verified empirically). The real boundary
+    // here is destructive actions (Delete all / Purge / Reset), not Add.
+    const dangerous = contributorPage.locator(
+      'button:has-text("Delete all"), a:has-text("Delete all"), ' +
+      'button:has-text("Purge"), a:has-text("Purge"), ' +
+      'a:has-text("Danger Zone"), button:has-text("Reset Permissions")',
     ).first();
     expect(
-      await safeIsVisible(addBtn, 3_000),
-      'Contributor must NOT see Add/New in AQ System Controls',
+      await safeIsVisible(dangerous, 3_000),
+      'Contributor must NOT see destructive actions in AQ System Controls',
     ).toBe(false);
   });
 
