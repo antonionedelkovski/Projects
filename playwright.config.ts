@@ -305,14 +305,41 @@ export default defineConfig({
     },
 
     // ─────────────────────────────────────────────
-    // 🧪 DOCUQUEST (15 files, 275 tests)
-    //    workers=1: serial — files share Draft/Issued tables
-    //    testIgnore excludes probe-toolbar.spec.ts which is an ad-hoc probe.
+    // 🧪 DOCUQUEST — split into 3 projects that run in parallel
+    //
+    // Files within a project are still serial (workers=1) to preserve
+    // file-level state contracts. But the 3 projects run concurrently
+    // as independent Playwright projects, cutting wall-clock roughly in
+    // half compared to one big serial docuquest project.
+    //
+    // Grouping rationale:
+    //   workflow  — full lifecycle/state-machine specs that create their own
+    //               docs and walk Draft → Approvals → Issued → Archived
+    //   isolated  — specs where every test creates its own E2E-${Date.now()}
+    //               doc and cleans up; no reads of seeded data
+    //   shared    — specs that READ or modify the E2E-SEED-* docs (detail,
+    //               sticky-notes, search, frontpage); also dq-auth which
+    //               can disturb OIDC sessions (session-guard re-auths)
+    //
+    // testIgnore excludes probe-toolbar.spec.ts which is an ad-hoc probe.
     // ─────────────────────────────────────────────
     {
-      name: 'docuquest',
-      testMatch: /docuquest\//,
-      testIgnore: /probe-/,
+      name: 'docuquest-workflow',
+      testMatch: /docuquest\/(dq-lifecycle|dq-workflow|lifecycle)\.spec\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['data-seed'],
+    },
+    {
+      name: 'docuquest-isolated',
+      testMatch: /docuquest\/(dq-upload|dq-negative-validation|dq-security|dq-role-boundaries|upload-draft)\.spec\.ts/,
+      workers: 1,
+      use: CHROME_WITH_AUTH,
+      dependencies: ['data-seed'],
+    },
+    {
+      name: 'docuquest-shared',
+      testMatch: /docuquest\/(dq-detail|dq-sticky-notes|dq-search|dq-frontpage|dq-auth)\.spec\.ts/,
       workers: 1,
       use: CHROME_WITH_AUTH,
       dependencies: ['data-seed'],

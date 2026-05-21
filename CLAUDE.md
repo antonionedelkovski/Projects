@@ -29,8 +29,10 @@ SKIP_CLEANUP=1 npx playwright test
 # Smoke only (~5 min)
 npx playwright test --grep @critical
 
-# Run by module (1 project per module)
-npx playwright test --project=docuquest
+# Run by module
+# DocuQuest is split into 3 parallel projects (workflow / isolated / shared).
+# Pass all three to run the full DQ suite.
+npx playwright test --project=docuquest-workflow --project=docuquest-isolated --project=docuquest-shared
 npx playwright test --project=peoplequest
 npx playwright test --project=system-setup
 npx playwright test --project=auditquest
@@ -42,11 +44,14 @@ npx playwright test --grep @critical
 npx playwright test --grep @smoke
 npx playwright test --grep @regression
 
-# Run a single file
-npx playwright test tests/docuquest/dq-lifecycle.spec.ts --project=docuquest
+# Run a single file — pick the project that contains it
+# (dq-lifecycle, dq-workflow → workflow; dq-upload, dq-negative-validation,
+#  dq-security, dq-role-boundaries → isolated; dq-detail, dq-sticky-notes,
+#  dq-search, dq-frontpage, dq-auth → shared)
+npx playwright test tests/docuquest/dq-lifecycle.spec.ts --project=docuquest-workflow
 
 # Run with dependencies (auto-resolved — setup projects run automatically)
-npx playwright test --project=docuquest
+npx playwright test --project=docuquest-workflow
 
 # Debug / headed
 npx playwright test --debug
