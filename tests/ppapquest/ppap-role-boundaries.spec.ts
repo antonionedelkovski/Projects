@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import * as fs from 'fs';
 
@@ -21,8 +22,9 @@ function contributorAuthAvailable(): boolean {
   return fs.existsSync('.auth/contributor.json');
 }
 
-const PPAP_DASHBOARD_PATH = '/ppapquest/sites/lawrence-qa/dashboard';
-const PPAP_ALL_PATH = '/ppapquest/sites/lawrence-qa/all';
+const PPAP_DASHBOARD_PATH = ENV.ppapDashboardPath;
+const PPAP_ALL_PATH = `${ENV.ppapSitePath}/all`;
+const PPAP_REJECT_REASONS_PATH = `${ENV.ppapSitePath}/system-controls/reject-reasons`;
 
 // ════════════════════════════════════════════════════════════════════════════
 // Reader role
@@ -76,7 +78,7 @@ test.describe('@regression PPAP — Reader Role Boundaries', () => {
     test.skip(!readerAuthAvailable(), 'reader.json missing');
 
     await readerPage.goto(
-      '/ppapquest/sites/lawrence-qa/system-controls/reject-reasons',
+      PPAP_REJECT_REASONS_PATH,
       { waitUntil: 'domcontentloaded' },
     ).catch(() => { /* may 403 */ });
     await waitForAngular(readerPage);

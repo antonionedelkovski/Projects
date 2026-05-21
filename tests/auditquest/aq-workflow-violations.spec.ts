@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import {
   XSS_PAYLOADS,
@@ -25,8 +26,9 @@ import {
  * crash". Env-skips when actions aren't exposed to the current account.
  */
 
-const AQ_AUDITS_PATH = '/auditquest/sites/lawrence-qa/audits';
-const AQ_FINDINGS_PATH = '/auditquest/sites/lawrence-qa/findings';
+const AQ_AUDITS_PATH = `${ENV.aqSitePath}/audits`;
+const AQ_FINDINGS_PATH = `${ENV.aqSitePath}/findings`;
+const AQ_AUDITS_BOGUS_GUID = `${AQ_AUDITS_PATH}/00000000-0000-0000-0000-000000000000`;
 
 async function openNewAuditWizard(p: import('@playwright/test').Page): Promise<boolean> {
   const newBtn = p.locator('button:has-text("New audit"), a:has-text("New audit"), button:has-text("New Audit")').first();
@@ -100,7 +102,7 @@ test.describe('@regression AQ — Audit State-Machine Violations', () => {
     page,
   }) => {
     test.setTimeout(TIMEOUTS.e2e);
-    await page.goto('/auditquest/sites/lawrence-qa/audits/00000000-0000-0000-0000-000000000000', {
+    await page.goto(AQ_AUDITS_BOGUS_GUID, {
       waitUntil: 'domcontentloaded',
     }).catch(() => { /* may 404 */ });
     await waitForAngular(page);

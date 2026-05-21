@@ -1,6 +1,10 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
+
+const PPAP_ALL_PATH = `${ENV.ppapSitePath}/all`;
+const PPAP_REJECT_REASONS_PATH = `${ENV.ppapSitePath}/system-controls/reject-reasons`;
 import {
   XSS_PAYLOADS,
   ENCODING_PAYLOADS,
@@ -97,7 +101,7 @@ test.describe('@regression PPAP — Wizard Required-Field Validation', () => {
 
     // Navigate to All PPAP and assert tag is absent
     await ppapNavigationPage.navigateToAllPpap?.().catch(() => { /* nav may differ */ });
-    await page.goto('/ppapquest/sites/lawrence-qa/all', { waitUntil: 'domcontentloaded' }).catch(() => { /* */ });
+    await page.goto(PPAP_ALL_PATH, { waitUntil: 'domcontentloaded' }).catch(() => { /* */ });
     await waitForAngular(page);
 
     const bodyText = await page.locator('body').textContent({ timeout: 5_000 });
@@ -243,7 +247,7 @@ test.describe('@regression PPAP — Double-Submit on Wizard', () => {
     }
 
     // Navigate to All PPAP and count rows matching the unique tag
-    await page.goto('/ppapquest/sites/lawrence-qa/all', { waitUntil: 'domcontentloaded' }).catch(() => { /* */ });
+    await page.goto(PPAP_ALL_PATH, { waitUntil: 'domcontentloaded' }).catch(() => { /* */ });
     await waitForAngular(page);
 
     const rows = await page.locator('table tbody tr, [role="row"]').filter({ hasText: tag }).count();
@@ -285,7 +289,7 @@ test.describe('@regression PPAP — System Controls Input Validation', () => {
     const tag = `E2E-PPAPSpecial-${Date.now()}-100%_&_retry?!`;
 
     await ppapNavigationPage.navigateToDashboard?.().catch(() => { /* */ });
-    await page.goto('/ppapquest/sites/lawrence-qa/system-controls/reject-reasons', {
+    await page.goto(PPAP_REJECT_REASONS_PATH, {
       waitUntil: 'domcontentloaded',
     }).catch(() => { /* */ });
     await waitForAngular(page);

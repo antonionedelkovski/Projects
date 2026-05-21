@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import * as fs from 'fs';
 
@@ -18,9 +19,10 @@ function contributorAuthAvailable(): boolean {
   return fs.existsSync('.auth/contributor.json');
 }
 
-const AQ_DASHBOARD_PATH = '/auditquest/sites/lawrence-qa/dashboard';
-const AQ_AUDITS_PATH = '/auditquest/sites/lawrence-qa/audits';
-const AQ_FINDINGS_PATH = '/auditquest/sites/lawrence-qa/findings';
+const AQ_DASHBOARD_PATH = ENV.aqDashboardPath;
+const AQ_AUDITS_PATH = `${ENV.aqSitePath}/audits`;
+const AQ_FINDINGS_PATH = `${ENV.aqSitePath}/findings`;
+const AQ_AUDIT_TYPES_PATH = `${ENV.aqSitePath}/system-controls/audit-types`;
 
 // ════════════════════════════════════════════════════════════════════════════
 // Reader role
@@ -103,7 +105,7 @@ test.describe('@regression AQ — Contributor Role Boundaries', () => {
 
     // System Controls add buttons should be hidden
     await contributorPage.goto(
-      '/auditquest/sites/lawrence-qa/system-controls/audit-types',
+      AQ_AUDIT_TYPES_PATH,
       { waitUntil: 'domcontentloaded' },
     ).catch(() => { /* may 403 */ });
     await waitForAngular(contributorPage);

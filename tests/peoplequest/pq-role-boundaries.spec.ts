@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible, dismissWhatsNewModal } from '@helpers/waits';
 import * as fs from 'fs';
 
@@ -21,9 +22,11 @@ function contributorAuthAvailable(): boolean {
   return fs.existsSync('.auth/contributor.json');
 }
 
-const PQ_DASHBOARD_PATH = '/peoplequest/sites/lawrence-qa/dashboard';
-const PQ_JOBS_PATH = '/peoplequest/sites/lawrence-qa/jobs';
-const PQ_PEOPLE_PATH = '/peoplequest/sites/lawrence-qa/people';
+const PQ_DASHBOARD_PATH = ENV.pqDashboardPath;
+const PQ_JOBS_PATH = `${ENV.pqSitePath}/jobs`;
+const PQ_PEOPLE_PATH = `${ENV.pqSitePath}/people`;
+const PQ_COURSE_CATEGORIES_PATH = `${ENV.pqSitePath}/system-controls/course-categories`;
+const PQ_REPORTS_PATH = `${ENV.pqSitePath}/reports`;
 
 // ════════════════════════════════════════════════════════════════════════════
 // Reader role — read-only on PQ
@@ -88,7 +91,7 @@ test.describe('@regression PQ — Reader Role Boundaries', () => {
     // Direct URL probe — landing on this path should either redirect or render
     // a read-only listing with no Add action.
     await readerPage.goto(
-      '/peoplequest/sites/lawrence-qa/system-controls/course-categories',
+      PQ_COURSE_CATEGORIES_PATH,
       { waitUntil: 'domcontentloaded' },
     ).catch(() => { /* may 403 */ });
     await waitForAngular(readerPage);
@@ -159,7 +162,7 @@ test.describe('@regression PQ — Contributor Role Boundaries', () => {
     test.setTimeout(TIMEOUTS.e2e);
     test.skip(!contributorAuthAvailable(), 'contributor.json missing');
 
-    await contributorPage.goto('/peoplequest/sites/lawrence-qa/reports', { waitUntil: 'domcontentloaded' }).catch(() => { /* may 403 */ });
+    await contributorPage.goto(PQ_REPORTS_PATH, { waitUntil: 'domcontentloaded' }).catch(() => { /* may 403 */ });
     await dismissWhatsNewModal(contributorPage);
     await waitForAngular(contributorPage);
 

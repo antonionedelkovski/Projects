@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible, dismissWhatsNewModal } from '@helpers/waits';
 
 /**
@@ -14,8 +15,8 @@ import { waitForAngular, safeIsVisible, dismissWhatsNewModal } from '@helpers/wa
  * The `adminPage` fixture lives in src/fixtures/index.ts.
  */
 
-const PQ_JOBS_PATH = '/peoplequest/sites/lawrence-qa/jobs';
-const PQ_COURSES_PATH = '/peoplequest/sites/lawrence-qa/courses';
+const PQ_JOBS_PATH = `${ENV.pqSitePath}/jobs`;
+const PQ_COURSES_PATH = `${ENV.pqSitePath}/courses`;
 
 async function gotoPQ(p: import('@playwright/test').Page, path: string) {
   await p.goto(path, { waitUntil: 'domcontentloaded' });
@@ -90,10 +91,17 @@ test.describe('@regression PQ — Two-Admin Concurrent Create', () => {
       const saveOnUser = page.locator('.modal.in button:has-text("Save"), .modal.in button[type="submit"]').first();
       const saveOnAdmin = adminPage.locator('.modal.in button:has-text("Save"), .modal.in button[type="submit"]').first();
 
-      await Promise.all([
-        saveOnUser.click().catch(() => { /* may fail if other won */ }),
-        saveOnAdmin.click().catch(() => { /* may fail */ }),
+      // Both contexts must actually dispatch their click — if either silently
+      // no-ops (button inert, modal closed early) the concurrency premise
+      // collapses and the row-count assertion below is vacuously satisfied.
+      const [userResult, adminResult] = await Promise.allSettled([
+        saveOnUser.click(),
+        saveOnAdmin.click(),
       ]);
+      expect(
+        userResult.status === 'fulfilled' && adminResult.status === 'fulfilled',
+        `Both Save clicks must dispatch for the race to be meaningful — user=${userResult.status} admin=${adminResult.status}`,
+      ).toBe(true);
       await waitForAngular(page);
       await waitForAngular(adminPage);
     });
