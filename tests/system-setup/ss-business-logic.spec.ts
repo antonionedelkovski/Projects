@@ -336,7 +336,7 @@ test.describe('@regression System Setup — Workflows Business Logic', () => {
     test.skip(!editVisible, 'No Edit action links in workflow table');
 
     // Get the workflow name from the same row
-    const row = firstEditLink.locator('xpath=ancestor::tr');
+    const row = page.locator(`${SEL.ssDataTable} tbody tr`).filter({ has: firstEditLink }).first();
     const rowText = await row.textContent().catch(() => '');
     test.skip(!rowText?.trim(), 'Cannot read workflow row text');
 

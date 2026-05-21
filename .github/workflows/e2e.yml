@@ -56,22 +56,28 @@ jobs:
       matrix:
         include:
           - suite: smoke
-            projects: 'docuquest-smoke peoplequest-smoke system-setup-smoke auditquest-smoke'
+            projects: 'docuquest-workflow docuquest-isolated docuquest-shared peoplequest system-setup auditquest ppapquest'
+            grep: '@smoke'
             shard: ''
           - suite: e2e
-            projects: 'docuquest-e2e peoplequest-e2e system-setup-e2e auditquest-e2e integration'
+            projects: 'docuquest-workflow docuquest-isolated docuquest-shared peoplequest system-setup auditquest ppapquest integration'
+            grep: '@e2e'
             shard: '1/2'
           - suite: e2e
-            projects: 'docuquest-e2e peoplequest-e2e system-setup-e2e auditquest-e2e integration'
+            projects: 'docuquest-workflow docuquest-isolated docuquest-shared peoplequest system-setup auditquest ppapquest integration'
+            grep: '@e2e'
             shard: '2/2'
           - suite: regression
-            projects: 'docuquest-regression peoplequest-regression system-setup-regression auditquest-regression'
+            projects: 'docuquest-workflow docuquest-isolated docuquest-shared peoplequest system-setup auditquest ppapquest'
+            grep: '@regression'
             shard: '1/3'
           - suite: regression
-            projects: 'docuquest-regression peoplequest-regression system-setup-regression auditquest-regression'
+            projects: 'docuquest-workflow docuquest-isolated docuquest-shared peoplequest system-setup auditquest ppapquest'
+            grep: '@regression'
             shard: '2/3'
           - suite: regression
-            projects: 'docuquest-regression peoplequest-regression system-setup-regression auditquest-regression'
+            projects: 'docuquest-workflow docuquest-isolated docuquest-shared peoplequest system-setup auditquest ppapquest'
+            grep: '@regression'
             shard: '3/3'
     steps:
       - uses: actions/checkout@v4
@@ -96,12 +102,15 @@ jobs:
         id: resolve
         run: |
           SUITE="${{ github.event.inputs.suite || '' }}"
+          ALL_PROJECTS="docuquest-workflow docuquest-isolated docuquest-shared peoplequest system-setup auditquest ppapquest integration"
           if [ "$SUITE" = "all" ]; then
-            echo "projects=docuquest-smoke peoplequest-smoke system-setup-smoke auditquest-smoke docuquest-e2e peoplequest-e2e system-setup-e2e auditquest-e2e integration docuquest-regression peoplequest-regression system-setup-regression auditquest-regression" >> "$GITHUB_OUTPUT"
+            echo "projects=$ALL_PROJECTS" >> "$GITHUB_OUTPUT"
+            echo "grep=" >> "$GITHUB_OUTPUT"
           elif [ -n "$SUITE" ] && [ "$SUITE" != "${{ matrix.suite }}" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "projects=${{ matrix.projects }}" >> "$GITHUB_OUTPUT"
+            echo "grep=${{ matrix.grep }}" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run E2E tests — ${{ matrix.suite }}${{ matrix.shard && format(' shard {0}', matrix.shard) || '' }}
@@ -115,7 +124,11 @@ jobs:
           if [ -n "${{ matrix.shard }}" ]; then
             SHARD_FLAG="--shard=${{ matrix.shard }}"
           fi
-          npx playwright test $PROJECT_FLAGS $SHARD_FLAG
+          GREP_FLAG=""
+          if [ -n "${{ steps.resolve.outputs.grep }}" ]; then
+            GREP_FLAG="--grep=${{ steps.resolve.outputs.grep }}"
+          fi
+          npx playwright test $PROJECT_FLAGS $SHARD_FLAG $GREP_FLAG
         env:
           CI: true
 
