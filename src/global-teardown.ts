@@ -30,9 +30,16 @@ async function globalTeardown() {
     const documents = await client.listDocuments(ENV.sitePath);
 
     if (!Array.isArray(documents)) {
-      console.warn(
-        `[global-teardown] listDocuments did not return an array -- got: ${JSON.stringify(documents).substring(0, 200)}`,
-      );
+      // 404 is expected when the tenant has no documents for this site path —
+      // log at info level so it doesn't appear as a failure in CI logs.
+      const status = (documents as { _status?: number })._status;
+      if (status === 404) {
+        console.log('[global-teardown] listDocuments returned 404 — no documents to clean.');
+      } else {
+        console.warn(
+          `[global-teardown] listDocuments did not return an array -- got: ${JSON.stringify(documents).substring(0, 200)}`,
+        );
+      }
       return;
     }
 

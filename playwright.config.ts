@@ -62,6 +62,7 @@ export default defineConfig({
     // stdout is redirected to a file and read with Windows PowerShell's
     // Get-Content (ANSI default). TestLogReporter covers verbose output in ASCII.
     ['./src/reporters/test-log-reporter.ts'],
+    ['./src/reporters/history-reporter.ts'],
     ['html', { open: 'never' }],
     ...(process.env.FULL_REPORT ? [
       ['json', { outputFile: 'results/results.json' }] as ['json', { outputFile: string }],
