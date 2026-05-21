@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures/index';
 import { TIMEOUTS } from '@config/timeouts';
+import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible, dismissWhatsNewModal } from '@helpers/waits';
 
 /**
@@ -10,8 +11,8 @@ import { waitForAngular, safeIsVisible, dismissWhatsNewModal } from '@helpers/wa
  * silently lose data and never leaves >1 row for a single name.
  */
 
-const SS_DEPARTMENTS_PATH = '/isoquest/sites/lawrence-qa/system-controls/departments';
-const SS_PROFILES_PATH = '/isoquest/sites/lawrence-qa/system-controls/profiles';
+const SS_DEPARTMENTS_PATH = `${ENV.ssSitePath}/system-controls/departments`;
+const SS_PROFILES_PATH = `${ENV.ssSitePath}/system-controls/profiles`;
 
 async function gotoSS(p: import('@playwright/test').Page, path: string) {
   await p.goto(path, { waitUntil: 'domcontentloaded' });
