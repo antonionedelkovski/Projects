@@ -100,10 +100,14 @@ test.describe('@critical @regression Full Document Lifecycle -- Upload to Archiv
 
     const draftTable = dashboardPage.draftDataTable;
 
-    // Assert the SPECIFIC document is in the draft table
+    // Assert the SPECIFIC document is in the draft table.
+    // reloadFn refetches the dashboard between polls — qa-auto server-side
+    // indexing can take 15-30s to surface a fresh upload.
     await draftTable.expectRowWithText(
       docTitle,
       `Draft Documents table should contain "${docTitle}"`,
+      30_000,
+      async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
     );
 
     // Verify the row has multiple populated columns (not empty placeholders)

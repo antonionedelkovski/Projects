@@ -102,11 +102,17 @@ test.describe('@critical @regression Quality Manager Daily Workflow — Four-App
     await softLogExpectToast(page, /success/i);
     await expect(page.locator('.modal.in')).toBeHidden({ timeout: 5_000 }).catch(() => {});
 
-    // Verify document in Draft table
+    // Verify document in Draft table — reload between polls because qa-auto
+    // server-side indexing can take 15-30s to surface a fresh upload.
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
     const draftTable = dashboardPage.draftDataTable;
-    await draftTable.expectRowWithText(docTitle, `"${docTitle}" should be in Draft Documents`);
+    await draftTable.expectRowWithText(
+      docTitle,
+      `"${docTitle}" should be in Draft Documents`,
+      30_000,
+      async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
+    );
   });
 
   // ======= STEP 3: SUBMIT FOR APPROVAL =======

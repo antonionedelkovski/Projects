@@ -75,6 +75,10 @@ test.describe('@critical @regression Upload — Draft Verification', () => {
     await draftTable.expectRowWithText(
       uploadedDocTitle,
       `Draft Documents table should contain row with title "${uploadedDocTitle}"`,
+      30_000,
+      // Server-side indexing lag: reload between attempts so the dashboard
+      // refetches latest data instead of polling stale in-page DOM.
+      async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
     );
   });
 

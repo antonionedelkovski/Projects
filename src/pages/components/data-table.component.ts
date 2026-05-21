@@ -241,12 +241,28 @@ export class DataTableComponent {
    * Assert that a row containing the given text exists in this table.
    * Polls current page first, then tries pagination (up to 3 pages).
    *
-   * Default timeout is 30s to tolerate qa-auto server-side indexing lag
-   * (uploads succeed but the Draft table can take 15-25s to reflect the new
-   * row). Tests that need a tighter assertion can pass an explicit timeoutMs.
+   * Default timeout is 30s to tolerate qa-auto server-side indexing lag.
+   * Tests that need a tighter assertion can pass an explicit timeoutMs.
+   *
+   * @param reloadFn   optional callback invoked between polling attempts when
+   *                   the row hasn't appeared. Use this for upload→Draft flows
+   *                   where the dashboard's data fetch happened BEFORE the
+   *                   server finished indexing the new row — repeated in-page
+   *                   polling won't help, but a fresh `dashboardPage.goto()`
+   *                   refetches and surfaces the row.
    */
-  async expectRowWithText(text: string, message?: string, timeoutMs = 30_000) {
+  async expectRowWithText(
+    text: string,
+    message?: string,
+    timeoutMs = 30_000,
+    reloadFn?: () => Promise<void>,
+  ) {
+    let firstAttempt = true;
     await expect(async () => {
+      if (!firstAttempt && reloadFn) {
+        await reloadFn().catch(() => {});
+      }
+      firstAttempt = false;
       let found = await this.containsText(text);
       if (!found) {
         // Try pagination before failing
