@@ -98,6 +98,28 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
+      # ── .test-data cache (R13) ─────────────────────────────────────────────
+      # The ensure-data setup writes per-module JSON markers (24h TTL) and
+      # data-seed writes seeded.json after uploading the E2E-SEED-* docs.
+      # Caching these across nightly runs saves ~2-3min/run on the warm path
+      # (ensure-data sees the markers and skips seed creation).
+      #
+      # Key invalidates when any seed/setup script changes — so a code change
+      # to ensure-data or data-seed forces a fresh seed cycle as intended.
+      # restore-keys provides graceful fallback to the most recent prior cache
+      # if the exact hash misses (e.g. shard B writes the cache before shard A
+      # starts).
+      - name: Cache test-data seed markers
+        uses: actions/cache@v4
+        with:
+          path: |
+            .test-data/ensure-data
+            .test-data/seeded.json
+            .test-data/test-profile.json
+          key: test-data-${{ runner.os }}-${{ hashFiles('tests/setup/ensure-test-data.setup.ts', 'tests/setup/data-seed.setup.ts', 'tests/setup/ensure-test-profile.setup.ts', 'tests/setup/configure-approval-workflow.setup.ts') }}
+          restore-keys: |
+            test-data-${{ runner.os }}-
+
       - name: Resolve projects to run
         id: resolve
         run: |
@@ -200,8 +222,24 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
+      # Reuse seed markers from the main e2e-tests job's cache (R13).
+      - name: Cache test-data seed markers
+        uses: actions/cache@v4
+        with:
+          path: |
+            .test-data/ensure-data
+            .test-data/seeded.json
+            .test-data/test-profile.json
+          key: test-data-${{ runner.os }}-${{ hashFiles('tests/setup/ensure-test-data.setup.ts', 'tests/setup/data-seed.setup.ts', 'tests/setup/ensure-test-profile.setup.ts', 'tests/setup/configure-approval-workflow.setup.ts') }}
+          restore-keys: |
+            test-data-${{ runner.os }}-
       - name: Run flakiness detection (repeat-each=3)
         run: >
           npx playwright test
