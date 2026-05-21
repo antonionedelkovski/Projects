@@ -132,6 +132,30 @@ jobs:
         env:
           CI: true
 
+      - name: Surface failure breakdown to job summary
+        if: always()
+        shell: bash
+        run: |
+          # R1 reporter (src/reporters/test-log-reporter.ts) writes a
+          # "=== Failure breakdown by category ===" section to results/test-log.txt
+          # when at least one failure is classified. Surface that section directly
+          # in the GitHub Actions run page so triagers see env-vs-code immediately
+          # without downloading the artifact.
+          if [ -f results/test-log.txt ]; then
+            BREAKDOWN=$(sed -n '/=== Failure breakdown by category ===/,$p' results/test-log.txt 2>/dev/null || true)
+            if [ -n "$BREAKDOWN" ]; then
+              {
+                echo "## E2E failure categorization (${{ matrix.suite }}${{ matrix.shard && format(' shard {0}', matrix.shard) || '' }})"
+                echo ''
+                echo '```'
+                echo "$BREAKDOWN"
+                echo '```'
+                echo ''
+                echo '_Categories: `env-network` and `env-data` are typically qa-auto noise (rerun isolated to confirm). `assertion` is likely a real regression. `timeout-action` is ambiguous — check the trace._'
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+
       - name: Generate flakiness report
         if: always()
         run: npx ts-node scripts/flakiness-report.ts
