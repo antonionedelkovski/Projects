@@ -108,6 +108,10 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
       grep: /authenticate via OIDC login/,
       workers: 1,
+      // OIDC redirect-chain (login → /callback → app) on cold start exceeds the
+      // global 60s nav cap. Bumped to 90s to absorb redirect settling without
+      // burning a CI retry. Retry cost ~30s saved per cold run.
+      use: { navigationTimeout: 90_000 },
     },
     {
       name: 'auth-setup-admin',
@@ -115,6 +119,7 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
       grep: /authenticate admin via OIDC login/,
       workers: 1,
+      use: { navigationTimeout: 90_000 },
       // When DQ_ADMIN_USERNAME == DQ_USERNAME (single-user setup), this block
       // copies user.json → admin.json instead of doing a fresh OIDC login.
       // user.json must exist for the copy to land — so depend on auth-setup.
@@ -126,6 +131,7 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
       grep: /authenticate reader via OIDC login/,
       workers: 1,
+      use: { navigationTimeout: 90_000 },
       // Reader auth currently never falls back to user.json (it skips silently
       // if env vars are missing), but keeping standard auth as a dep is cheap
       // and makes the chain consistent with admin/contributor.
@@ -137,6 +143,7 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
       grep: /authenticate contributor via OIDC login/,
       workers: 1,
+      use: { navigationTimeout: 90_000 },
       dependencies: ['auth-setup'],
     },
 
@@ -344,7 +351,7 @@ export default defineConfig({
     },
     {
       name: 'docuquest-shared',
-      testMatch: /docuquest\/(dq-detail|dq-sticky-notes|dq-search|dq-frontpage|dq-auth)\.spec\.ts/,
+      testMatch: /docuquest\/(dq-detail|dq-sticky-notes|dq-search|dq-frontpage|dq-auth|dq-notifications)\.spec\.ts/,
       workers: 1,
       timeout: TIMEOUTS.lifecycle,
       use: CHROME_WITH_AUTH,
