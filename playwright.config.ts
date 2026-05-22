@@ -55,7 +55,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   // Aggressive parallelism (2026-05-11). Up from 2 workers. qa-auto may rate-limit
   // at this level — back down to 2 if you see widespread 502/503 or session loss.
-  workers: process.env.CI ? '50%' : Number(process.env.PLAYWRIGHT_WORKERS ?? 4),
+  workers: process.env.CI ? '50%' : Number(process.env.PLAYWRIGHT_WORKERS ?? 16),
 
   reporter: [
     // No `list` reporter: it emits Unicode glyphs (› ✓ ✘) that mojibake when
@@ -111,7 +111,12 @@ export default defineConfig({
       workers: 1,
       // OIDC redirect-chain (login → /callback → app) on cold start exceeds the
       // global 60s nav cap. Bumped to 90s to absorb redirect settling without
-      // burning a CI retry. Retry cost ~30s saved per cold run.
+      // burning a CI retry.
+      // retries:1 at the project level gives a third attempt with a fresh browser
+      // context when qa-auto is unreachable for the full 2-attempt internal window
+      // (~130s). The internal MAX_RETRIES=2 handles transient redirects; this
+      // handles genuine multi-minute outages.
+      retries: 1,
       use: { navigationTimeout: 90_000 },
     },
     {
@@ -120,6 +125,7 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
       grep: /authenticate admin via OIDC login/,
       workers: 1,
+      retries: 1,
       use: { navigationTimeout: 90_000 },
       // When DQ_ADMIN_USERNAME == DQ_USERNAME (single-user setup), this block
       // copies user.json → admin.json instead of doing a fresh OIDC login.
@@ -132,6 +138,7 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
       grep: /authenticate reader via OIDC login/,
       workers: 1,
+      retries: 1,
       use: { navigationTimeout: 90_000 },
       // Reader auth currently never falls back to user.json (it skips silently
       // if env vars are missing), but keeping standard auth as a dep is cheap
@@ -144,6 +151,7 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
       grep: /authenticate contributor via OIDC login/,
       workers: 1,
+      retries: 1,
       use: { navigationTimeout: 90_000 },
       dependencies: ['auth-setup'],
     },
@@ -189,6 +197,15 @@ export default defineConfig({
         name: 'probe-personnel-form',
         testDir: './tests/setup',
         testMatch: /probe-personnel-form\.setup\.ts/,
+        workers: 1,
+        use: CHROME_WITH_AUTH,
+        dependencies: ['auth-setup'],
+      },
+      // Live-app discovery probes
+      {
+        name: 'probe-gage-discovery',
+        testDir: './tests/setup',
+        testMatch: /gage-discovery\.probe\.ts/,
         workers: 1,
         use: CHROME_WITH_AUTH,
         dependencies: ['auth-setup'],
@@ -352,7 +369,7 @@ export default defineConfig({
     },
     {
       name: 'docuquest-shared',
-      testMatch: /docuquest\/(dq-detail|dq-sticky-notes|dq-search|dq-frontpage|dq-auth|dq-notifications)\.spec\.ts/,
+      testMatch: /docuquest\/(dq-detail|dq-sticky-notes|dq-search|dq-frontpage|dq-auth|dq-notifications|dq-dashboard-interactions)\.spec\.ts/,
       workers: 1,
       timeout: TIMEOUTS.lifecycle,
       use: CHROME_WITH_AUTH,
