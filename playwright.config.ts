@@ -53,9 +53,10 @@ export default defineConfig({
   // Local: 0 — new flake surfaces immediately during authoring instead of being
   // masked by an auto-retry. CI keeps 2 to absorb qa-auto's transient 5xx.
   retries: process.env.CI ? 2 : 0,
-  // Aggressive parallelism (2026-05-11). Up from 2 workers. qa-auto may rate-limit
-  // at this level — back down to 2 if you see widespread 502/503 or session loss.
-  workers: process.env.CI ? '50%' : Number(process.env.PLAYWRIGHT_WORKERS ?? 16),
+  // CI: 50% of vCPUs (typically 1-2 on ubuntu-latest). Local: 8 workers default
+  // (16 caused OOM with 22 worker exits on a 16GB dev machine — full-20260518 run).
+  // Override locally: PLAYWRIGHT_WORKERS=12 npx playwright test
+  workers: process.env.CI ? '50%' : Number(process.env.PLAYWRIGHT_WORKERS ?? 8),
 
   reporter: [
     // No `list` reporter: it emits Unicode glyphs (› ✓ ✘) that mojibake when

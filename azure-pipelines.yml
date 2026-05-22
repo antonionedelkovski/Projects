@@ -169,6 +169,7 @@ stages:
               SS_ADMIN_PASSWORD: $(SS_ADMIN_PASSWORD)
               PROJECT_FILTER: ${{ parameters.projectFilter }}
               GREP_TAG: ${{ parameters.grepTag }}
+              NODE_OPTIONS: '--max-old-space-size=4096'
 
           - task: PublishTestResults@2
             condition: always()
