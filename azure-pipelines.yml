@@ -3,7 +3,7 @@
 # Runs the full Playwright suite against the QA environment.
 # Setup → seed → all module projects are auto-resolved by Playwright's
 # project `dependencies`, so a single `npx playwright test` invocation
-# walks the full chain. Expect ~4–5h on the QA backend.
+# walks the full chain. Expect ~2–3h with sharding (was ~5–6h monolithic).
 #
 # Required pipeline variables (or variable group "DocuQuest-E2E"):
 #   BASE_URL, DQ_USERNAME, DQ_PASSWORD, DQ_ADMIN_USERNAME, DQ_ADMIN_PASSWORD
@@ -41,7 +41,7 @@ parameters:
       - qa
       - qa-auto
   - name: projectFilter
-    displayName: Project filter (space-separated, blank = all)
+    displayName: Project filter (space-separated, blank = sharded full run)
     type: string
     default: ''
   - name: grepTag
@@ -100,8 +100,13 @@ stages:
     dependsOn: Validate
     condition: succeeded()
     jobs:
-      - job: playwright
-        displayName: Run full Playwright suite
+
+      # ── Targeted run (projectFilter specified by user) ───────────────────────
+      # Runs as a single job when the caller specifies exactly which projects to run.
+      # Use this for debugging a specific module without spinning up 3 agents.
+      - job: playwright_targeted
+        displayName: 'Playwright — targeted (${{ parameters.projectFilter }})'
+        condition: ne('${{ parameters.projectFilter }}', '')
         timeoutInMinutes: 360
         pool:
           vmImage: ubuntu-latest
@@ -146,17 +151,15 @@ stages:
           - script: |
               set -e
               FLAGS=""
-              if [ -n "${PROJECT_FILTER}" ]; then
-                for proj in ${PROJECT_FILTER}; do
-                  FLAGS="$FLAGS --project=$proj"
-                done
-              fi
+              for proj in ${PROJECT_FILTER}; do
+                FLAGS="$FLAGS --project=$proj"
+              done
               if [ -n "${GREP_TAG}" ]; then
                 FLAGS="$FLAGS --grep=${GREP_TAG}"
               fi
               echo "Running: npx playwright test $FLAGS"
               npx playwright test $FLAGS
-            displayName: Run Playwright suite
+            displayName: Run Playwright suite (targeted)
             env:
               BASE_URL: $(BASE_URL)
               DQ_USERNAME: $(DQ_USERNAME)
@@ -176,7 +179,7 @@ stages:
             inputs:
               testResultsFormat: JUnit
               testResultsFiles: results/junit.xml
-              testRunTitle: 'Playwright — ${{ parameters.testEnv }} ($(Build.SourceBranchName))'
+              testRunTitle: 'Playwright — targeted — ${{ parameters.testEnv }} ($(Build.SourceBranchName))'
               mergeTestResults: true
               failTaskOnFailedTests: false
             displayName: Publish JUnit results
@@ -185,7 +188,7 @@ stages:
             condition: always()
             inputs:
               targetPath: playwright-report
-              artifact: playwright-report
+              artifact: playwright-report-targeted
               publishLocation: pipeline
             displayName: Publish HTML report
 
@@ -193,7 +196,7 @@ stages:
             condition: always()
             inputs:
               targetPath: results
-              artifact: results-json-junit
+              artifact: results-targeted
               publishLocation: pipeline
             displayName: Publish JSON + JUnit
             continueOnError: true
@@ -202,7 +205,134 @@ stages:
             condition: failed()
             inputs:
               targetPath: test-results
-              artifact: traces-and-screenshots
+              artifact: traces-targeted
+              publishLocation: pipeline
+            displayName: Publish traces (on failure)
+            continueOnError: true
+
+      # ── Sharded full run (no projectFilter = scheduled / branch default) ─────
+      # 3 parallel agents cut total wall-clock from ~6h to ~2–3h.
+      # Each shard runs its own auth-setup + ensure-data (idempotent — safe to
+      # run concurrently; at worst creates one extra seed entity that teardown cleans).
+      #
+      # Shard sizing rationale (approximate test counts):
+      #   DocuQuest  : dq-workflow(56) + dq-lifecycle(86) + dq-detail(69) + etc + perms  ≈ 450 tests, ~2.5h
+      #   PQ + SS    : pq(238) + ss(185)                                                  ≈ 423 tests, ~1.5h
+      #   Secondary  : aq(125) + ppap(90) + ppr + 12 newer modules                       ≈ 500 tests, ~1.5h
+      - job: playwright_sharded
+        displayName: 'Playwright — $(SHARD_LABEL)'
+        condition: eq('${{ parameters.projectFilter }}', '')
+        timeoutInMinutes: 240
+        strategy:
+          matrix:
+            DocuQuest_Integration:
+              SHARD_PROJECTS: 'docuquest-workflow docuquest-isolated docuquest-shared permissions-reader permissions-contributor permissions-admin integration'
+              SHARD_LABEL: 'DQ + Permissions + Integration'
+            PeopleQuest_SystemSetup:
+              SHARD_PROJECTS: 'peoplequest system-setup'
+              SHARD_LABEL: 'PQ + SS'
+            Secondary_Modules:
+              SHARD_PROJECTS: 'auditquest ppapquest pprquest cipquest ehsquest gagequest inspectionquest knowledgequest mocquest pmquest projectquest recordquest surveyquest supplierquest'
+              SHARD_LABEL: 'AQ + PPAP + Secondary'
+        pool:
+          vmImage: ubuntu-latest
+        variables:
+          CI: 'true'
+          FULL_REPORT: '1'
+          TEST_ENV: ${{ parameters.testEnv }}
+          ${{ if eq(parameters.skipCleanup, true) }}:
+            SKIP_CLEANUP: '1'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+            displayName: Use Node $(NODE_VERSION)
+
+          - task: Cache@2
+            inputs:
+              key: 'npm | "$(Agent.OS)" | package-lock.json'
+              restoreKeys: |
+                npm | "$(Agent.OS)"
+              path: $(npm_config_cache)
+            displayName: Cache npm
+
+          - script: npm ci
+            displayName: npm ci
+
+          - task: Cache@2
+            inputs:
+              key: 'playwright | "$(Agent.OS)" | package-lock.json'
+              path: $(PLAYWRIGHT_BROWSERS_PATH)
+              cacheHitVar: PW_CACHE_HIT
+            displayName: Cache Playwright browsers
+
+          - script: npx playwright install --with-deps chromium
+            displayName: Install Playwright (Chromium + deps)
+            condition: ne(variables.PW_CACHE_HIT, 'true')
+
+          - script: npx playwright install-deps chromium
+            displayName: Install Playwright system deps (cache hit)
+            condition: eq(variables.PW_CACHE_HIT, 'true')
+
+          - script: |
+              set -e
+              FLAGS=""
+              for proj in ${SHARD_PROJECTS}; do
+                FLAGS="$FLAGS --project=$proj"
+              done
+              if [ -n "${GREP_TAG}" ]; then
+                FLAGS="$FLAGS --grep=${GREP_TAG}"
+              fi
+              echo "Running shard [${SHARD_LABEL}]: npx playwright test $FLAGS"
+              npx playwright test $FLAGS
+            displayName: Run Playwright shard
+            env:
+              BASE_URL: $(BASE_URL)
+              DQ_USERNAME: $(DQ_USERNAME)
+              DQ_PASSWORD: $(DQ_PASSWORD)
+              DQ_ADMIN_USERNAME: $(DQ_ADMIN_USERNAME)
+              DQ_ADMIN_PASSWORD: $(DQ_ADMIN_PASSWORD)
+              PQ_USERNAME: $(PQ_USERNAME)
+              PQ_PASSWORD: $(PQ_PASSWORD)
+              SS_ADMIN_USERNAME: $(SS_ADMIN_USERNAME)
+              SS_ADMIN_PASSWORD: $(SS_ADMIN_PASSWORD)
+              SHARD_PROJECTS: $(SHARD_PROJECTS)
+              SHARD_LABEL: $(SHARD_LABEL)
+              GREP_TAG: ${{ parameters.grepTag }}
+              NODE_OPTIONS: '--max-old-space-size=4096'
+
+          - task: PublishTestResults@2
+            condition: always()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: results/junit.xml
+              testRunTitle: 'Playwright — $(SHARD_LABEL) — ${{ parameters.testEnv }} ($(Build.SourceBranchName))'
+              mergeTestResults: true
+              failTaskOnFailedTests: false
+            displayName: Publish JUnit results
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: playwright-report
+              artifact: 'playwright-report-$(System.JobAttempt)-$(System.JobPositionInPhase)'
+              publishLocation: pipeline
+            displayName: Publish HTML report
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: results
+              artifact: 'results-$(System.JobAttempt)-$(System.JobPositionInPhase)'
+              publishLocation: pipeline
+            displayName: Publish JSON + JUnit
+            continueOnError: true
+
+          - task: PublishPipelineArtifact@1
+            condition: failed()
+            inputs:
+              targetPath: test-results
+              artifact: 'traces-$(System.JobAttempt)-$(System.JobPositionInPhase)'
               publishLocation: pipeline
             displayName: Publish traces (on failure)
             continueOnError: true
@@ -211,7 +341,7 @@ stages:
             condition: always()
             inputs:
               targetPath: allure-results
-              artifact: allure-results
+              artifact: 'allure-$(System.JobAttempt)-$(System.JobPositionInPhase)'
               publishLocation: pipeline
             displayName: Publish Allure raw results
             continueOnError: true
