@@ -53,7 +53,9 @@ export class VisualTestHelper {
    * Return locators for dynamic content that should be masked in full-page screenshots.
    * Covers timestamps, user names, badges, and module-specific table columns.
    */
-  getDynamicContentMasks(module: 'dq' | 'pq' | 'ss' | 'aq'): Locator[] {
+  getDynamicContentMasks(
+    module: 'dq' | 'pq' | 'ss' | 'aq' | 'generic',
+  ): Locator[] {
     const page = this.page;
     const masks: Locator[] = [
       // Global dynamic elements
@@ -87,6 +89,19 @@ export class VisualTestHelper {
           page.locator('table td:nth-child(4)'),
           page.locator('[role="grid"] [role="cell"]:nth-child(3)'),
           page.locator('[role="grid"] [role="cell"]:nth-child(4)'),
+        );
+        break;
+      case 'generic':
+        // Smaller modules (CIP/EHS/MOC/PM/Gage/Inspection/Knowledge/Project/
+        // Record/Supplier/Survey/PPAP/PPR): mask common date / modified-by /
+        // ID columns across ng-table and standard <table> renderings.
+        masks.push(
+          page.locator('table.ng-table td:nth-child(2)'),
+          page.locator('table.ng-table td:nth-child(3)'),
+          page.locator('table.ng-table td:nth-child(4)'),
+          page.locator('table td:nth-child(2)'),
+          page.locator('table td:nth-child(3)'),
+          page.locator('table td:nth-child(4)'),
         );
         break;
     }
