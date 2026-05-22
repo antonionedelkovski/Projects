@@ -94,10 +94,16 @@ test.describe('@regression PQ — Reader Role Boundaries', () => {
       PQ_COURSE_CATEGORIES_PATH,
       { waitUntil: 'domcontentloaded' },
     ).catch(() => { /* may 403 */ });
+    await dismissWhatsNewModal(readerPage);
     await waitForAngular(readerPage);
 
+    // Scope to .btn-class anchor elements only — avoids false-positive on the
+    // PQ "What's New" nav link (a:has-text("New") is too broad).
     const addBtn = readerPage.locator(
-      'button:has-text("Add"), button:has-text("New"), a:has-text("Add"), a:has-text("New")',
+      'button:has-text("Add"), button:has-text("New"), ' +
+      'a.btn:has-text("Add"), a.btn:has-text("New"), ' +
+      'a.btn-success:has-text("Add"), a.btn-success:has-text("New"), ' +
+      'a.btn-primary:has-text("Add"), a.btn-primary:has-text("New")',
     ).first();
     const visible = await safeIsVisible(addBtn, 3_000);
     expect(visible, 'Reader must NOT see Add/New on PQ System Controls').toBe(false);
