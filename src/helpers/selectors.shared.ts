@@ -24,6 +24,9 @@ export const SHARED_SEL = {
   // ── Notifications ──
   notificationBell: 'div.notification-icon',
   notificationBellIcon: '.notification-icon i.fa-bell',
+  notificationBellBadge: '.notification-icon .badge, .notification-icon .notif-count, .notification-icon span.label',
+  notificationPanel: '.notification-icon .dropdown-menu, .notification-list, [class*="notification-panel"], ul.notif-dropdown',
+  notificationItem: '.notification-icon .dropdown-menu li, .notification-list li, .notif-item',
 
   // ── Dashboard (DocuQuest shell, also used by other AngularJS modules) ──
   dashboardTabs: 'span.links-as-tabs',

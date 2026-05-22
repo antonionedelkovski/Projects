@@ -60,6 +60,47 @@ export class HeaderComponent {
     await this.notificationBell.click();
   }
 
+  get notificationBadge(): Locator {
+    return this.page.locator(SEL.notificationBellBadge);
+  }
+
+  get notificationPanel(): Locator {
+    return this.page.locator(SEL.notificationPanel).first();
+  }
+
+  get notificationItems(): Locator {
+    return this.page.locator(SEL.notificationItem);
+  }
+
+  /**
+   * Parse the badge text into a number. Returns 0 when no badge or non-numeric.
+   * AngularJS sometimes renders an empty badge node — treat as 0.
+   */
+  async getNotificationCount(): Promise<number> {
+    const badge = this.notificationBadge.first();
+    const count = await badge.count();
+    if (count === 0) return 0;
+    const text = (await badge.textContent())?.trim() ?? '';
+    if (!text) return 0;
+    const n = Number(text.replace(/\D/g, ''));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  /**
+   * Open the notification panel and return the count of rendered items.
+   * Returns null when the panel never opens (env doesn't render one).
+   */
+  async getOpenNotificationItemCount(timeoutMs = 5_000): Promise<number | null> {
+    const alreadyOpen = await this.notificationPanel.isVisible();
+    if (!alreadyOpen) await this.notificationBell.click();
+    const opened = await this.notificationPanel
+      .waitFor({ state: 'visible', timeout: timeoutMs })
+      .then(() => true)
+      .catch(() => false);
+    if (!opened) return null;
+    return this.notificationItems.count();
+  }
+
   /** Language dropdown locator. */
   get languageDropdown(): Locator {
     return this.page.locator(
