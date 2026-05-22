@@ -37,6 +37,8 @@
     "test:ui": "npx playwright test --ui",
     "test:flaky-detect": "npx playwright test --repeat-each=5 --reporter=json",
     "test:flaky-report": "npx ts-node scripts/flakiness-report.ts",
+    "report:reliability": "npx ts-node scripts/reliability-report.ts",
+    "report:reliability:json": "npx ts-node scripts/reliability-report.ts --json",
     "test:skip-monitor": "npx ts-node scripts/skip-monitor.ts",
     "report": "npx playwright show-report",
     "codegen": "npx playwright codegen",

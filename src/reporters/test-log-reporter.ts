@@ -9,6 +9,7 @@ import type {
 } from '@playwright/test/reporter';
 import * as fs from 'fs';
 import * as path from 'path';
+import { classifyFailure, stripAnsi, type FailureCategory } from './classify-failure';
 
 /**
  * TestLogReporter -- verbose per-test start/end + step logging.
@@ -24,19 +25,6 @@ import * as path from 'path';
  * Writes the same lines to `results/test-log.txt` (truncated per run).
  * Tail live with:  Get-Content results/test-log.txt -Wait
  */
-/**
- * Failure category taxonomy — emit at end-of-run so triage shows env noise
- * separated from real regressions.
- *
- *   env-network    qa-auto navigation/HTTP transient (ERR_*, 60s goto, frame detached)
- *   env-data       upload succeeded but row not visible / "should exist after seed"
- *                  / predicate timeout on dashboard refresh
- *   timeout-action Playwright auto-wait timeout (toBeVisible, locator.click)
- *   assertion      expect(...).toBe / toEqual / toMatch failed
- *   other          fallback
- */
-type FailureCategory = 'env-network' | 'env-data' | 'timeout-action' | 'assertion' | 'other';
-
 class TestLogReporter implements Reporter {
   private logFile = path.resolve(process.cwd(), 'results', 'test-log.txt');
   private logStream?: fs.WriteStream;
@@ -148,67 +136,6 @@ class TestLogReporter implements Reporter {
     console.log(clean);
     this.logStream?.write(clean + '\n');
   }
-}
-
-/**
- * Classify a failure's error message + stack into one of the FailureCategory
- * buckets. Order matters — more specific patterns first.
- *
- * Patterns derived from actual failures observed during the 2026-05 hard-wait
- * cleanup engagement (see commit history: refactor(waits) slices).
- */
-function classifyFailure(errorBlob: string): FailureCategory {
-  // env-network: qa-auto transient navigation/HTTP errors
-  if (/ERR_(CONNECTION_RESET|HTTP_RESPONSE_CODE_FAILURE|ABORTED|TIMED_OUT|NETWORK_CHANGED|EMPTY_RESPONSE)/i.test(errorBlob)) {
-    return 'env-network';
-  }
-  if (/page\.(original)?[Gg]oto: Timeout \d+ms exceeded/.test(errorBlob)) {
-    return 'env-network';
-  }
-  if (/frame was detached|net::ERR/i.test(errorBlob)) {
-    return 'env-network';
-  }
-
-  // env-data: test data missing / not indexed (qa-auto data state issues)
-  if (/should exist after ensureProblem|should exist after seed/i.test(errorBlob)) {
-    return 'env-data';
-  }
-  if (/should be in Draft Documents|should appear in Draft Documents/i.test(errorBlob)) {
-    return 'env-data';
-  }
-  if (/No row found containing/i.test(errorBlob)) {
-    return 'env-data';
-  }
-  if (/Timeout \d+ms exceeded while waiting on the predicate/i.test(errorBlob)) {
-    return 'env-data';
-  }
-
-  // timeout-action: Playwright auto-wait timeout (toBeVisible, click, etc.)
-  if (/Timeout \d+ms exceeded\s*\n\s*Call log/i.test(errorBlob)) {
-    return 'timeout-action';
-  }
-  if (/locator\.\w+: Timeout \d+ms exceeded/i.test(errorBlob)) {
-    return 'timeout-action';
-  }
-  if (/Expect "to(Be|Have)\w+" with timeout \d+ms/i.test(errorBlob)) {
-    return 'timeout-action';
-  }
-
-  // assertion: explicit expect mismatches (real test failures)
-  if (/Expected:.*Received:/s.test(errorBlob)) {
-    return 'assertion';
-  }
-  if (/expect\([^)]*\)\.(toBe|toEqual|toMatch|toContain|toHaveText|toHaveURL)/.test(errorBlob)) {
-    return 'assertion';
-  }
-
-  return 'other';
-}
-
-/** Strip ANSI color/style escape sequences so logs are readable in plain tail/cat. */
-function stripAnsi(s: string): string {
-  // eslint-disable-next-line no-control-regex
-  return s.replace(/\x1B\[[0-9;]*m/g, '');
 }
 
 // Map common typographic glyphs (em dash, smart quotes, etc.) that appear in

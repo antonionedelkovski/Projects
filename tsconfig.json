@@ -15,6 +15,7 @@
       "@pages/*": ["src/pages/*"],
       "@fixtures/*": ["src/fixtures/*"],
       "@helpers/*": ["src/helpers/*"],
+      "@flows/*": ["src/flows/*"],
       "@config/*": ["config/*"],
       "@mcp/*": ["src/mcp/*"],
       "@src-types/*": ["src/types/*"],
