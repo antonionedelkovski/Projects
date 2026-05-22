@@ -8,6 +8,7 @@ import { ModalComponent } from '@pages/components/modal.component';
 import { DocumentDetailPage } from '@pages/docuquest/document-detail.page';
 import { FrontpagePage } from '@pages/docuquest/frontpage.page';
 import { DocumentFactory } from '@helpers/dq-test-data-factory';
+import { DqDocumentFlow } from '@flows/dq-document.flow';
 
 /**
  * DocuQuest fixtures: page objects + DocumentFactory.
@@ -25,6 +26,7 @@ export type DqFixtures = {
   documentDetailPage: DocumentDetailPage;
   frontpagePage: FrontpagePage;
   documentFactory: DocumentFactory;
+  dqDocumentFlow: DqDocumentFlow;
 };
 
 export const dqTest = sharedTest.extend<DqFixtures>({
@@ -64,5 +66,12 @@ export const dqTest = sharedTest.extend<DqFixtures>({
     const factory = new DocumentFactory(page, dashboardPage, apiClient);
     await use(factory);
     await factory.cleanup();
+  },
+
+  dqDocumentFlow: async (
+    { page, dashboardPage, documentDetailPage, documentFactory },
+    use,
+  ) => {
+    await use(new DqDocumentFlow(page, dashboardPage, documentDetailPage, documentFactory));
   },
 });
