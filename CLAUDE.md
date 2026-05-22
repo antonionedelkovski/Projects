@@ -1,6 +1,6 @@
 # DocuQuest E2E Test Suite
 
-Playwright E2E tests for the IntellaQuest portal (DocuQuest, PeopleQuest, System Setup, AuditQuest, PPAPQuest).
+Playwright E2E tests for the IntellaQuest portal — **1,768 tests across 173 spec files** covering DocuQuest, PeopleQuest, System Setup, AuditQuest, PPAPQuest, PPRQuest, CIPQuest, EHSQuest, GageQuest, InspectionQuest, KnowledgeQuest, MOCQuest, PMQuest, ProjectQuest, RecordQuest, SupplierQuest, SurveyQuest, Permissions, Integration, and Visual Regression.
 AngularJS frontend with .NET backend. QA environment at `https://qa-auto.intellaquest.com` (active as of 2026-04-30; `portalqa.isoquestonline.com` is decommissioned for testing).
 
 ## Project rules (read these for any test work)
@@ -77,6 +77,7 @@ system-setup, auditquest, ppapquest
 - `@pages/*` → `src/pages/*`
 - `@fixtures/*` → `src/fixtures/*`
 - `@helpers/*` → `src/helpers/*`
+- `@flows/*` → `src/flows/*`
 - `@config/*` → `config/*`
 - `@src-types/*` → `src/types/*`
 
@@ -90,8 +91,12 @@ system-setup, auditquest, ppapquest
 | `src/helpers/api-client.ts` | API client for seeding/cleanup |
 | `src/helpers/test-data-factory.ts` | Creates documents in specific workflow states |
 | `src/helpers/ui-select.ts` | AngularJS ui-select dropdown interaction |
+| `src/flows/dq-document.flow.ts` | DocuQuest business flows: upload, submit, approve, poll-out-of-draft |
 | `src/types/index.ts` | Shared types: `WorkflowStatus`, `WORKFLOW_TABS`, etc. |
 | `src/pages/base.page.ts` | Abstract base with `goto()`, `expectLoaded()` |
+| `src/reporters/history-reporter.ts` | Append-only JSONL run history for flake/reliability analysis |
+| `src/reporters/classify-failure.ts` | Shared failure-category classifier (env-network / env-data / timeout-action / assertion / other) |
+| `scripts/reliability-report.ts` | Aggregate `results/test-history.jsonl` → flake scores, p95 durations, retry counts |
 | `config/env.qa.ts` | QA environment URLs and paths |
 | `config/timeouts.ts` | Named timeout constants |
 | `config/test-users.ts` | Role-based user profiles from env vars |
@@ -100,44 +105,109 @@ system-setup, auditquest, ppapquest
 
 Flat by feature — no smoke/e2e/regression subdirectories. Test level is indicated by tags in describe blocks.
 
+**1,768 tests · 173 spec files** (run `grep -r "^\s*test(" tests/ --include="*.spec.ts" -l | xargs grep -c "^\s*test(" | awk -F: '{s+=$2} END {print s}'` to recount).
+
 ```
 tests/
 ├── setup/                              # Auth + data seed (3 files)
 ├── fixtures/files/                     # test-document.pdf, etc.
-├── docuquest/                          # 7 flat files (~295 tests)
+│
+├── docuquest/                          # 16 files · 363 tests
 │   ├── dq-auth.spec.ts                 # Login, session, user profile (10)
 │   ├── dq-security.spec.ts             # XSS, SQL injection, perms, double-submit (9)
 │   ├── dq-upload.spec.ts               # Upload, drag-drop, file types, validation (38)
 │   ├── dq-search.spec.ts               # Search, advanced search, edge cases (27)
 │   ├── dq-detail.spec.ts               # Detail page: control center, metadata, licensing, QR, share, preview, download (69)
 │   ├── dq-workflow.spec.ts             # State machine, batch ops, tabs, multi-user, double-rejection (56)
-│   └── dq-lifecycle.spec.ts            # Full lifecycle, revision, periodic review, feedback, archive, follow, roles (86)
-├── peoplequest/                        # 6 flat files (~238 tests)
+│   ├── dq-lifecycle.spec.ts            # Full lifecycle, revision, periodic review, feedback, archive, follow, roles (86)
+│   ├── dq-frontpage.spec.ts            # FrontPage / public document landing (17)
+│   ├── dq-dashboard-interactions.spec.ts  # Dashboard tab/filter interactions (13)
+│   ├── dq-sticky-notes.spec.ts         # Sticky notes CRUD (8)
+│   ├── dq-notifications.spec.ts        # Notification bell + panel (7)
+│   ├── dq-negative-validation.spec.ts  # Negative/boundary validation (12)
+│   └── dq-role-boundaries.spec.ts      # Role-based action gating (7)
+│
+├── peoplequest/                        # 12 files · 283 tests
 │   ├── pq-dashboard.spec.ts            # Dashboard, navigation, views, accessibility (46)
 │   ├── pq-training.spec.ts             # Training lifecycle, competence, effectiveness (70)
 │   ├── pq-requirements.spec.ts         # Job-Course linkage, person-job training, compliance (55)
 │   ├── pq-reports.spec.ts              # Reports page structure, drill-down, export, validation (35)
-│   ├── pq-entity-crud.spec.ts          # Generated CRUD for Jobs/Courses/People/Tests + persistent + round-trip (25)
-│   └── pq-document-tab.spec.ts         # DQ↔PQ document linkage (cross-module integration) (7)
-├── system-setup/                       # 4 flat files (~185 tests)
-│   ├── ss-admin-lifecycle.spec.ts      # Gold standard: Dept → Profile → Site → Process
-│   ├── ss-entity-crud.spec.ts
-│   ├── ss-system-controls.spec.ts
-│   └── ss-roles-settings.spec.ts
-├── auditquest/                         # 5 flat files (~125 tests)
-│   ├── aq-dashboard.spec.ts
-│   ├── aq-audit-lifecycle.spec.ts
-│   ├── aq-schedule-findings.spec.ts
-│   ├── aq-crud.spec.ts
-│   └── aq-system-controls.spec.ts
-├── ppapquest/                          # 4 flat files (~90 tests)
-│   ├── ppap-dashboard.spec.ts          # Dashboard layout, search, navigation
-│   ├── ppap-lifecycle.spec.ts          # Gold standard: create → detail → edit → delete
-│   ├── ppap-detail-features.spec.ts    # Tabs, timeline, actions, field values
-│   └── ppap-system-controls.spec.ts    # System Controls CRUD, Settings, Color Part Number
-└── integration/                        # 2 flat files (~37 tests)
-    ├── cross-module.spec.ts
-    └── quality-manager-daily-workflow.spec.ts
+│   ├── pq-entity-crud.spec.ts          # CRUD for Jobs/Courses/People/Tests + persistent + round-trip (25)
+│   ├── pq-document-tab.spec.ts         # DQ↔PQ document linkage (7)
+│   ├── pq-system-controls.spec.ts      # PQ system controls (13)
+│   ├── pq-person-compliance.spec.ts    # Person-level compliance indicators (9)
+│   ├── pq-negative-validation.spec.ts  # Negative validation (11)
+│   └── pq-role-boundaries.spec.ts      # Role-based action gating (7)
+│
+├── system-setup/                       # 11 files · 132 tests
+│   ├── ss-admin-lifecycle.spec.ts      # Gold standard: Dept → Profile → Site → Process (13)
+│   ├── ss-entity-crud.spec.ts          # Entity CRUD (20)
+│   ├── ss-sc-crud.spec.ts              # System Controls CRUD (28)
+│   ├── ss-sc-tables.spec.ts            # System Controls table structure (4)
+│   ├── ss-roles-settings.spec.ts       # Roles & settings (11)
+│   ├── ss-business-logic.spec.ts       # Business logic validations (13)
+│   ├── ss-personnel-membership.spec.ts # Personnel membership flow (18)
+│   ├── ss-user-profile-assignment.spec.ts  # User-profile assignment (10)
+│   ├── ss-negative-validation.spec.ts  # Negative validation (10)
+│   └── ss-concurrency.spec.ts          # Concurrent-edit safety (4)
+│
+├── auditquest/                         # 13 files · 182 tests
+│   ├── aq-dashboard.spec.ts (13)
+│   ├── aq-audit-lifecycle.spec.ts (25)
+│   ├── aq-schedule-findings.spec.ts (19)
+│   ├── aq-crud.spec.ts (24)
+│   ├── aq-system-controls.spec.ts (17)
+│   ├── aq-findings-crud.spec.ts (16)
+│   ├── aq-corrective-actions.spec.ts (8)
+│   ├── aq-certifications-reports.spec.ts (15)
+│   ├── aq-full-workflow.spec.ts (7)
+│   ├── aq-deep-validation.spec.ts (14)
+│   ├── aq-negative-validation.spec.ts (11)
+│   ├── aq-role-boundaries.spec.ts (6)
+│   └── aq-workflow-violations.spec.ts (7)
+│
+├── ppapquest/                          # 8 files · 66 tests
+│   ├── ppap-01-lifecycle.spec.ts (12)
+│   ├── ppap-02-dashboard.spec.ts (10)
+│   ├── ppap-03-detail-features.spec.ts (8)
+│   ├── ppap-04-edge-cases.spec.ts (4)
+│   ├── ppap-05-system-controls.spec.ts (15)
+│   ├── ppap-06-attachments.spec.ts (4)
+│   ├── ppap-negative-validation.spec.ts (7)
+│   └── ppap-role-boundaries.spec.ts (6)
+│
+├── pprquest/                           # 6 files · 64 tests
+│   ├── ppr-01-lifecycle.spec.ts (13)
+│   ├── ppr-02-dashboard.spec.ts (10)
+│   ├── ppr-03-detail-features.spec.ts (10)
+│   ├── ppr-04-business-logic.spec.ts (6)
+│   ├── ppr-05-system-controls.spec.ts (15)
+│   └── ppr-06-corrective-actions.spec.ts (10)
+│
+├── cipquest/                           # 5 files · 38 tests
+├── ehsquest/                           # 6 files · 47 tests
+├── gagequest/                          # 7 files · 53 tests
+├── inspectionquest/                    # 6 files · 34 tests
+├── knowledgequest/                     # 6 files · 47 tests
+├── mocquest/                           # 6 files · 44 tests
+├── pmquest/                            # 6 files · 41 tests
+├── projectquest/                       # 6 files · 41 tests
+├── recordquest/                        # 6 files · 45 tests
+├── supplierquest/                      # 6 files · 51 tests
+├── surveyquest/                        # 6 files · 41 tests
+│
+├── permissions/                        # 17 files · 112 tests
+│   # One file per module: <module>-permissions.spec.ts
+│
+├── integration/                        # 7 files · 55 tests
+│   ├── cross-module.spec.ts (11)
+│   ├── deep-integration.spec.ts (12)
+│   ├── quality-manager-daily-workflow.spec.ts (10)
+│   ├── safety-operations-workflow.spec.ts (8)
+│   └── newer-modules-session.spec.ts (12)
+│
+└── visual-regression/                  # 17 files · 29 tests
+    # One vr-<module>.spec.ts per module (4 snapshot assertions each)
 ```
 
 Tags: `@critical`, `@regression`, `@smoke`, `@e2e` in describe block names. Serial suites use `test.describe.configure({ mode: 'serial' })`.
