@@ -201,26 +201,14 @@ test.describe('@critical @regression Full Document Lifecycle -- Upload to Archiv
   // ======= STEP 4: SUBMIT FOR APPROVAL =======
 
   test('Step 4: Submit document for approval -- state transition from Draft to Approvals', async ({
-    dashboardPage,
-    documentDetailPage,
+    dqDocumentFlow,
     page,
   }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
 
-    await dashboardPage.goto();
-    await dashboardPage.expectLoaded();
-    await waitForAngular(page);
-
-    // Navigate to the document detail
-    const draftTable = dashboardPage.draftDataTable;
-    await draftTable.expectRowWithText(docTitle);
-    await draftTable.clickRowByText(docTitle);
-    await page.waitForLoadState('networkidle');
-    await documentDetailPage.expectLoaded();
-    await waitForAngular(page);
-
-    // Submit for approval or issue directly (fallback for no approval workflow)
-    const path = await documentDetailPage.submitOrIssue();
+    // Open the draft by title and submit (or issue directly when the QA profile
+    // has no approval workflow). Replaces the inline open-detail + submitOrIssue dance.
+    const path = await dqDocumentFlow.submitDraftByTitle(docTitle);
     workflowPath = path === 'submitted' ? 'approval' : 'direct';
 
     if (workflowPath === 'approval') {
@@ -242,23 +230,13 @@ test.describe('@critical @regression Full Document Lifecycle -- Upload to Archiv
 
   test('Step 5: Verify document left Drafts and appeared in Approvals or Issued', async ({
     dashboardPage,
-    page,
+    dqDocumentFlow,
   }) => {
 
-    // The server may take time to process the state transition.
-    // Retry the dashboard reload + check to allow for server-side processing.
-    await expect(async () => {
-      await dashboardPage.goto();
-      await dashboardPage.expectLoaded();
-      await waitForAngular(page);
-
-      const draftTable = dashboardPage.draftDataTable;
-      const stillInDrafts = await draftTable.containsText(docTitle);
-      expect(
-        stillInDrafts,
-        `Document "${docTitle}" should no longer be in Draft Documents table after submit`,
-      ).toBe(false);
-    }).toPass({ timeout: 30_000, intervals: [5_000, 10_000] });
+    // Poll until the document has left the Draft table (qa-auto ng-table
+    // re-render lags the workflow mutation by a few seconds). Leaves the
+    // browser on the dashboard — the tab/issued checks below rely on that.
+    await dqDocumentFlow.expectLeftDraftTable(docTitle);
 
     if (workflowPath === 'approval') {
       // Document SHOULD be in the Approvals workflow tab
