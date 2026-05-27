@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "asOf": "2026-05-27",
+  "note": "Per-project failure budget. 'envBound' = known unfixable-from-repo failures (qa-auto gaps); 'max' = hard ceiling the gate enforces. Seeded from the 2026-05-18 baseline + MEMORY env floor (~28-29). CALIBRATE over the first ~5 warn-mode runs, then flip FLAKE_BUDGET_ENFORCE=1 in CI. Update max in the SAME PR that legitimately adds an env-bound failure.",
+  "defaultMax": 3,
+  "modules": {
+    "docuquest-workflow": { "envBound": 2, "max": 4 },
+    "docuquest-isolated": { "envBound": 2, "max": 4 },
+    "docuquest-shared": { "envBound": 3, "max": 6 },
+    "peoplequest": { "envBound": 14, "max": 18 },
+    "system-setup": { "envBound": 4, "max": 6, "knownBugs": ["KNOWN-BUG-ACTIVE-DEPT-DELETE"] },
+    "auditquest": { "envBound": 2, "max": 5 },
+    "ppapquest": { "envBound": 1, "max": 3 },
+    "pprquest": { "envBound": 8, "max": 10, "knownBugs": ["KNOWN-BUG-PPR-ENSURE-PROBLEM"] },
+    "integration": { "envBound": 2, "max": 5 },
+    "cipquest": { "envBound": 0, "max": 3 },
+    "ehsquest": { "envBound": 0, "max": 3 },
+    "gagequest": { "envBound": 0, "max": 3 },
+    "inspectionquest": { "envBound": 1, "max": 3 },
+    "knowledgequest": { "envBound": 0, "max": 3 },
+    "mocquest": { "envBound": 0, "max": 3 },
+    "pmquest": { "envBound": 0, "max": 3 },
+    "projectquest": { "envBound": 0, "max": 3 },
+    "recordquest": { "envBound": 0, "max": 3 },
+    "supplierquest": { "envBound": 1, "max": 3 },
+    "surveyquest": { "envBound": 0, "max": 3 }
+  }
+}

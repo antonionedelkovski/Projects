@@ -39,6 +39,8 @@
     "test:flaky-report": "npx ts-node scripts/flakiness-report.ts",
     "report:reliability": "npx ts-node scripts/reliability-report.ts",
     "report:reliability:json": "npx ts-node scripts/reliability-report.ts --json",
+    "check:flake-budget": "npx ts-node scripts/check-flake-budget.ts",
+    "check:flake-budget:enforce": "npx ts-node scripts/check-flake-budget.ts --enforce",
     "test:skip-monitor": "npx ts-node scripts/skip-monitor.ts",
     "report": "npx playwright show-report",
     "codegen": "npx playwright codegen",
