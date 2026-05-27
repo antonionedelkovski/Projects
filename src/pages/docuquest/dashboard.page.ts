@@ -365,10 +365,14 @@ export class DashboardPage extends BasePage {
 
   /**
    * Find the ng-table within the dashboard section identified by heading text.
-   * Avoids fragile nth()-based indexing by scoping each table to its section.
+   *
+   * Scoped to `div.portlet` (each section lives in its own Bootstrap portlet
+   * widget) rather than the broad `div.page-content` ancestor, which caused
+   * `.first()` to always return the Approvals table after qa-auto reordered
+   * dashboard sections to put Approvals at the top.
    */
   private static sectionTable(page: Page, heading: string): Locator {
-    return page.locator('div.page-content div:has(table.ng-table)')
+    return page.locator('div.portlet')
       .filter({ has: page.getByText(heading, { exact: false }) })
       .locator(SEL.documentTable)
       .first();

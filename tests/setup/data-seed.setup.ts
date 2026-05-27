@@ -200,39 +200,67 @@ async function approveAsSameUser(
   }
 }
 
-/** Single-doc seed: upload + advance to target state. Runs in its own context. */
+/** Single-doc seed: upload + advance to target state. Runs in its own context.
+ *
+ * Idempotent: checks whether the doc already exists in a Dashboard table before
+ * uploading, so repeated cold-seed runs don't accumulate duplicate drafts.
+ * Post-upload Draft check uses waitForRowWithText (120s + reload) to handle the
+ * server-side indexing lag (30-90s) that caused immediate containsText to miss. */
 async function seedOne(browser: Browser, plan: SeedPlan): Promise<{ key: string; title: string; status: string }> {
   const context: BrowserContext = await browser.newContext({ storageState: USER_STORAGE });
   const page = await context.newPage();
   try {
     const dashboard = new DashboardPage(page);
 
-    // ── Upload ──
     if (!(await loadDashboardWithRetry(dashboard, page))) {
       return { key: plan.key, title: plan.title, status: 'Missing' };
     }
-    console.log(`  [seed] Uploading "${plan.title}" (target: ${plan.target})...`);
-    if (!(await uploadWithRetry(page, dashboard, plan.title))) {
-      console.error(`  [seed] Upload abandoned for "${plan.title}"`);
-      return { key: plan.key, title: plan.title, status: 'Missing' };
-    }
-    console.log(`  [seed] Uploaded "${plan.title}"`);
 
-    if (plan.target === 'Draft') {
-      return { key: plan.key, title: plan.title, status: 'Draft' };
+    // ── Idempotency: skip upload if the doc already exists ──────────────────
+    const alreadyInDraft = await dashboard.draftDataTable
+      .containsTextAcrossPages(plan.title, 5)
+      .catch(() => false);
+
+    if (alreadyInDraft) {
+      if (plan.target === 'Draft') {
+        console.log(`  [seed] "${plan.title}" already in Draft -- reusing`);
+        return { key: plan.key, title: plan.title, status: 'Draft' };
+      }
+      console.log(`  [seed] "${plan.title}" already in Draft -- skipping upload, advancing directly`);
+    } else {
+      // ── Upload ──────────────────────────────────────────────────────────────
+      console.log(`  [seed] Uploading "${plan.title}" (target: ${plan.target})...`);
+      if (!(await uploadWithRetry(page, dashboard, plan.title))) {
+        console.error(`  [seed] Upload abandoned for "${plan.title}"`);
+        return { key: plan.key, title: plan.title, status: 'Missing' };
+      }
+      console.log(`  [seed] Uploaded "${plan.title}"`);
+
+      if (plan.target === 'Draft') {
+        return { key: plan.key, title: plan.title, status: 'Draft' };
+      }
     }
 
-    // ── Advance ──
+    // ── Wait for doc in Draft (handles server-side indexing lag after upload) ─
     if (!(await loadDashboardWithRetry(dashboard, page))) {
       return { key: plan.key, title: plan.title, status: 'Draft' };
     }
     await waitForAngular(page);
 
-    if (!(await dashboard.draftDataTable.containsText(plan.title).catch(() => false))) {
-      console.log(`  [seed] WARNING: "${plan.title}" not in Draft after upload -- skipping advance`);
+    const inDraft = await dashboard.draftDataTable.waitForRowWithText(plan.title, {
+      timeoutMs: 120_000,
+      maxPages: 5,
+      reloadFn: async () => {
+        await loadDashboardWithRetry(dashboard, page);
+        await waitForAngular(page);
+      },
+    });
+    if (!inDraft) {
+      console.log(`  [seed] WARNING: "${plan.title}" not in Draft after 120s -- skipping advance`);
       return { key: plan.key, title: plan.title, status: 'Draft' };
     }
 
+    // ── Advance ──────────────────────────────────────────────────────────────
     await dashboard.draftDataTable.clickRowByText(plan.title);
     await page.waitForLoadState('domcontentloaded');
     const detail = new DocumentDetailPage(page);
@@ -274,12 +302,20 @@ async function seedOne(browser: Browser, plan: SeedPlan): Promise<{ key: string;
       return { key: plan.key, title: plan.title, status: 'Issued' };
     }
 
-    // Archived: re-open detail (admin context closed if it ran) and archive.
+    // ── Archived: re-open detail and archive ──────────────────────────────────
     if (plan.target === 'Archived') {
       if (!(await loadDashboardWithRetry(dashboard, page))) {
         return { key: plan.key, title: plan.title, status: 'Issued' };
       }
-      if (!(await dashboard.issuedDataTable.containsText(plan.title).catch(() => false))) {
+      const issuedForArchive = await dashboard.issuedDataTable.waitForRowWithText(plan.title, {
+        timeoutMs: 60_000,
+        maxPages: 5,
+        reloadFn: async () => {
+          await loadDashboardWithRetry(dashboard, page);
+          await waitForAngular(page);
+        },
+      });
+      if (!issuedForArchive) {
         return { key: plan.key, title: plan.title, status: 'Issued' };
       }
       await dashboard.issuedDataTable.clickRowByText(plan.title);
@@ -296,12 +332,20 @@ async function seedOne(browser: Browser, plan: SeedPlan): Promise<{ key: string;
       return { key: plan.key, title: plan.title, status: 'Issued' };
     }
 
-    // IssuedWithComments: re-open detail and add 2 comments.
+    // ── IssuedWithComments: re-open detail and add 2 comments ────────────────
     if (plan.target === 'IssuedWithComments') {
       if (!(await loadDashboardWithRetry(dashboard, page))) {
         return { key: plan.key, title: plan.title, status: 'Issued' };
       }
-      if (await dashboard.issuedDataTable.containsText(plan.title).catch(() => false)) {
+      const issuedForComment = await dashboard.issuedDataTable.waitForRowWithText(plan.title, {
+        timeoutMs: 60_000,
+        maxPages: 5,
+        reloadFn: async () => {
+          await loadDashboardWithRetry(dashboard, page);
+          await waitForAngular(page);
+        },
+      });
+      if (issuedForComment) {
         await dashboard.issuedDataTable.clickRowByText(plan.title);
         await page.waitForLoadState('domcontentloaded');
         const detailF = new DocumentDetailPage(page);
