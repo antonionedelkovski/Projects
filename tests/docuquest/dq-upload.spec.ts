@@ -75,7 +75,7 @@ test.describe('@critical @regression Upload — Draft Verification', () => {
     await draftTable.expectRowWithText(
       uploadedDocTitle,
       `Draft Documents table should contain row with title "${uploadedDocTitle}"`,
-      30_000,
+      120_000,
       // Server-side indexing lag: reload between attempts so the dashboard
       // refetches latest data instead of polling stale in-page DOM.
       async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
@@ -119,6 +119,8 @@ test.describe('@critical @regression Upload — Draft Verification', () => {
     await draftTable.expectRowWithText(
       uploadedDocTitle,
       `Draft Documents table should contain row with title "${uploadedDocTitle}"`,
+      120_000,
+      async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
     );
 
     const rowIndex = await draftTable.findRowIndexByText(uploadedDocTitle);
@@ -295,6 +297,8 @@ test.describe('@regression Upload — Drag & Drop', () => {
     await draftTable.expectRowWithText(
       dragDropTitle,
       `Drag-drop uploaded document "${dragDropTitle}" should appear in Draft Documents`,
+      120_000,
+      async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
     );
   });
 });
@@ -1169,7 +1173,12 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     await dashboardPage.expectLoaded();
 
     const draftTable = dashboardPage.draftDataTable;
-    await draftTable.expectRowWithText(wizardDocTitle);
+    await draftTable.expectRowWithText(
+      wizardDocTitle,
+      `Wizard document "${wizardDocTitle}" should appear in Draft Documents`,
+      120_000,
+      async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
+    );
     await draftTable.clickRowByText(wizardDocTitle);
 
     await page.waitForLoadState('networkidle');
@@ -1363,7 +1372,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     // Navigate to the created document — poll across pages with reload.
     const draftTable = dashboardPage.draftDataTable;
     const found = await draftTable.waitForRowWithText(testProfileTitle, {
-      timeoutMs: 30_000,
+      timeoutMs: 120_000,
       maxPages: 5,
       reloadFn: async () => {
         await dashboardPage.goto();
@@ -1490,7 +1499,7 @@ test.describe('@regression @file-types Upload — File Types', () => {
         return draftTable.containsText(docTitle);
       }, {
         message: `.${ext} upload "${docTitle}" should appear in Draft Documents after success`,
-        timeout: 45_000,
+        timeout: 120_000,
         intervals: [3_000, 5_000, 10_000],
       }).toBe(true);
 

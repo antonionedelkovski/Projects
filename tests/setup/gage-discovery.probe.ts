@@ -91,14 +91,15 @@ test('01 — dashboard: heading, tabs, table columns, buttons', async ({ page })
     return;
   }
 
-  // Click each dashboard tab and record content — use broader selector + safe click
-  const dashTabs = page.locator('.nav-tabs li a, [ng-click][class*="tab"], a[ng-click]').filter({ hasText: /equipment/i });
+  // Click each dashboard tab — scope strictly to page content area to avoid sidebar matches
+  const dashTabs = page.locator('.page-content .nav-tabs a, .content-wrapper .nav-tabs a, .main-content .nav-tabs a, section .nav-tabs a').filter({ hasText: /equipment/i });
   const tabCount = await dashTabs.count();
+  console.log(`  Dashboard tabs found: ${tabCount}`);
   for (let i = 0; i < tabCount; i++) {
     const lbl = (await dashTabs.nth(i).innerText().catch(() => '')).trim();
     if (!lbl) continue;
     await dashTabs.nth(i).click({ timeout: 5_000 }).catch(() => {});
-    await settle(page, 3_000);
+    await settle(page, 5_000);
     const headers = await page.locator('table thead th').allInnerTexts().catch(() => []);
     const rows = await page.locator('table tbody tr:not(.ng-hide)').count().catch(() => 0);
     console.log(`  TAB "${lbl}": cols=[${headers.filter(h => h.trim()).join(', ')}] rows=${rows}`);
@@ -152,8 +153,8 @@ test('03 — equipment list: columns, row count, actions', async ({ page }) => {
       const tabEl = page.locator('.nav-tabs li a').nth(i);
       const tabText = (await tabEl.innerText().catch(() => '')).trim();
       if (!tabText) continue;
-      await tabEl.click();
-      await settle(page, 8_000);
+      await tabEl.click({ timeout: 5_000 }).catch(() => {});
+      await settle(page, 5_000);
       await snap(page, `03c-detail-${tabText.replace(/\W+/g, '_').slice(0, 20)}`);
       const tabBtns = await page.locator('.tab-pane.active button, .tab-pane.active a.btn').allInnerTexts().catch(() => []);
       const tabCols = await page.locator('.tab-pane.active table thead th').allInnerTexts().catch(() => []);
@@ -268,6 +269,120 @@ test('07 — System Controls sub-pages: structure and CRUD buttons', async ({ pa
     console.log(`\nSC "${name}": heading="${heading.trim()}" | cols=[${cols.filter(c=>c.trim()).join(', ')}] | btns=[${btns.filter(b=>b.trim()).join(', ')}]`);
   }
   await snap(page, '07-sc-last');
+});
+
+test('09 — sidebar navigation: GRR, Reports sub-items, Cal Records, Equipment list', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto(DASH, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+  await settle(page);
+
+  const sidebar = page.locator('.page-sidebar-menu, .sidebar-menu, nav.sidebar ul, .sidebar ul.nav');
+
+  async function clickSidebarLink(pattern: RegExp): Promise<boolean> {
+    const link = sidebar.locator('a').filter({ hasText: pattern }).first();
+    if (!await link.isVisible({ timeout: 3_000 }).catch(() => false)) {
+      // try expanding parent items first
+      const parents = sidebar.locator('li.has-sub > a, li.nav-item > a.dropdown-toggle');
+      const pc = await parents.count();
+      for (let i = 0; i < pc; i++) {
+        await parents.nth(i).click().catch(() => {});
+        await page.waitForTimeout(400);
+        if (await link.isVisible({ timeout: 1_000 }).catch(() => false)) break;
+      }
+    }
+    if (!await link.isVisible({ timeout: 3_000 }).catch(() => false)) return false;
+    await link.click({ timeout: 5_000 }).catch(() => {});
+    await settle(page, 15_000);
+    return true;
+  }
+
+  // ── GRR page ──────────────────────────────────────────────────────────────
+  const grrReached = await clickSidebarLink(/\bgrr\b/i);
+  if (grrReached) {
+    await snap(page, '09a-grr');
+    await dump(page, 'GRR PAGE');
+  } else {
+    console.log('GRR sidebar link not found');
+  }
+  await page.goto(DASH, { waitUntil: 'domcontentloaded', timeout: 20_000 });
+  await settle(page);
+
+  // ── Reports (expand + capture sub-items) ─────────────────────────────────
+  const reportsToggle = sidebar.locator('a').filter({ hasText: /^reports$/i }).first();
+  if (await reportsToggle.isVisible({ timeout: 3_000 }).catch(() => false)) {
+    await reportsToggle.click({ timeout: 5_000 }).catch(() => {});
+    await page.waitForTimeout(600);
+    await snap(page, '09b-reports-expanded');
+    const subLinks = await sidebar.locator('li ul a, li.sub-menu a, li.open a').allInnerTexts().catch(() => []);
+    console.log('REPORTS SUB-LINKS:', subLinks.filter(l => l.trim()));
+
+    // Click first visible sub-link
+    const firstSub = sidebar.locator('li ul a, li.sub-menu a').first();
+    if (await firstSub.isVisible({ timeout: 2_000 }).catch(() => false)) {
+      const subLabel = (await firstSub.innerText().catch(() => '')).trim();
+      await firstSub.click({ timeout: 5_000 }).catch(() => {});
+      await settle(page, 12_000);
+      await snap(page, '09c-report-sub');
+      await dump(page, `REPORT: ${subLabel}`);
+    }
+  } else {
+    console.log('Reports sidebar link not found');
+  }
+  await page.goto(DASH, { waitUntil: 'domcontentloaded', timeout: 20_000 });
+  await settle(page);
+
+  // ── Calibration Records (list view) ──────────────────────────────────────
+  const calReached = await clickSidebarLink(/calibration records/i);
+  if (calReached) {
+    await snap(page, '09d-cal-records-sidebar');
+    const calInfo = await dump(page, 'CALIBRATION RECORDS (sidebar nav)');
+    // Click first row if any
+    if (calInfo.rowCount > 0) {
+      await page.locator('table tbody tr').first().locator('a').first().click({ timeout: 5_000 }).catch(() => {});
+      await settle(page, 10_000);
+      await snap(page, '09e-cal-record-detail');
+      await dump(page, 'CAL RECORD DETAIL (sidebar nav)');
+      await page.goBack().catch(() => {});
+      await settle(page, 5_000);
+    }
+    // Also check sub-links within Cal Records
+    const calSubs = await sidebar.locator('a').filter({ hasText: /calibration/i }).allInnerTexts().catch(() => []);
+    console.log('CALIBRATION sidebar sub-links:', calSubs.filter(l => l.trim()));
+  } else {
+    console.log('Calibration Records sidebar link not found');
+  }
+  await page.goto(DASH, { waitUntil: 'domcontentloaded', timeout: 20_000 });
+  await settle(page);
+
+  // ── Equipment list (sidebar expand → All equipment or similar) ────────────
+  const equipToggle = sidebar.locator('a').filter({ hasText: /^equipment$/i }).first();
+  if (await equipToggle.isVisible({ timeout: 3_000 }).catch(() => false)) {
+    await equipToggle.click({ timeout: 5_000 }).catch(() => {});
+    await page.waitForTimeout(600);
+    await snap(page, '09f-equipment-expanded');
+    const equipSubs = await sidebar.locator('li ul a, li.sub-menu a').allInnerTexts().catch(() => []);
+    console.log('EQUIPMENT SUB-LINKS:', equipSubs.filter(l => l.trim()));
+
+    // Click the first sub-link (likely "All equipment" or similar)
+    const firstEquipSub = sidebar.locator('li ul a, li.sub-menu a').filter({ hasText: /equipment/i }).first();
+    if (await firstEquipSub.isVisible({ timeout: 2_000 }).catch(() => false)) {
+      const label = (await firstEquipSub.innerText().catch(() => '')).trim();
+      await firstEquipSub.click({ timeout: 5_000 }).catch(() => {});
+      await settle(page, 12_000);
+      await snap(page, '09g-equipment-list');
+      await dump(page, `EQUIPMENT LIST: ${label}`);
+    }
+  } else {
+    console.log('Equipment sidebar link not found or is a direct link');
+    // Equipment might be a direct link on this sidebar
+    const equipLink = sidebar.locator('a').filter({ hasText: /equipment/i }).first();
+    if (await equipLink.isVisible({ timeout: 3_000 }).catch(() => false)) {
+      await equipLink.click({ timeout: 5_000 }).catch(() => {});
+      await settle(page, 12_000);
+      await snap(page, '09g-equipment-list');
+      await dump(page, 'EQUIPMENT LIST (direct)');
+    }
+  }
 });
 
 test('08 — Settings page fields', async ({ page }) => {

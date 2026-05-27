@@ -106,7 +106,7 @@ test.describe('@critical @regression Full Document Lifecycle -- Upload to Archiv
     await draftTable.expectRowWithText(
       docTitle,
       `Draft Documents table should contain "${docTitle}"`,
-      30_000,
+      120_000,
       async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
     );
 
@@ -430,6 +430,8 @@ test.describe('@critical @regression Full Document Lifecycle -- Upload to Archiv
     await draftTable.expectRowWithText(
       secondDocTitle,
       `Second document "${secondDocTitle}" should appear in Draft Documents after upload`,
+      120_000,
+      async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
     );
   });
 
@@ -1197,7 +1199,7 @@ test.describe('@e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue R
     // lag (upload returns 200 before the table refresh propagates).
     const draftTable = dashboardPage.draftDataTable;
     const found = await draftTable.waitForRowWithText(docTitle, {
-      timeoutMs: 30_000,
+      timeoutMs: 120_000,
       maxPages: 5,
       reloadFn: async () => {
         await dashboardPage.goto();
@@ -1511,7 +1513,7 @@ test.describe('@e2e Comments Persist Through Workflow', () => {
     const draftTable = dashboardPage.draftDataTable;
     // Poll across pages with reload — handles qa-auto indexing lag.
     const found = await draftTable.waitForRowWithText(docTitle, {
-      timeoutMs: 30_000,
+      timeoutMs: 120_000,
       maxPages: 5,
       reloadFn: async () => {
         await dashboardPage.goto();

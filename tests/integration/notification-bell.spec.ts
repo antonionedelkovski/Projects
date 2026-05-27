@@ -25,6 +25,17 @@ test.describe('@regression Notification bell — cross-module', () => {
     { label: 'System Setup', path: ENV.ssDashboardPath },
     { label: 'AuditQuest', path: ENV.aqDashboardPath },
     { label: 'PPAPQuest', path: ENV.ppapDashboardPath },
+    { label: 'EHSQuest', path: ENV.ehsDashboardPath },
+    { label: 'GageQuest', path: ENV.gageDashboardPath },
+    { label: 'MOCQuest', path: ENV.mocDashboardPath },
+    { label: 'PMQuest', path: ENV.pmDashboardPath },
+    { label: 'ProjectQuest', path: ENV.projectDashboardPath },
+    { label: 'SupplierQuest', path: ENV.supplierDashboardPath },
+    { label: 'RecordQuest', path: ENV.recordDashboardPath },
+    { label: 'SurveyQuest', path: ENV.surveyDashboardPath },
+    { label: 'KnowledgeQuest', path: ENV.knowledgeDashboardPath },
+    { label: 'CIPQuest', path: ENV.cipDashboardPath },
+    { label: 'InspectionQuest', path: ENV.inspectionDashboardPath },
   ];
 
   for (const m of modules) {

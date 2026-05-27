@@ -418,7 +418,12 @@ test.describe('@e2e Batch Review Workflow — Multi-Document Review', () => {
 
     const draftTable = dashboardPage.draftDataTable;
     for (const title of titles) {
-      await draftTable.expectRowWithText(title, `"${title}" should appear in Draft Documents`);
+      await draftTable.expectRowWithText(
+        title,
+        `"${title}" should appear in Draft Documents`,
+        120_000,
+        async () => { await dashboardPage.goto(); await dashboardPage.expectLoaded(); },
+      );
     }
   });
 
