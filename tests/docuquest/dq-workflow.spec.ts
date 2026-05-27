@@ -470,7 +470,7 @@ test.describe('@e2e Batch Review Workflow — Multi-Document Review', () => {
         const stillInDrafts = await dashboardPage.draftDataTable.containsText(title);
         expect(stillInDrafts, `"${title}" should have left Draft table`).toBe(false);
       }
-    }).toPass({ timeout: 30_000, intervals: [5_000, 10_000] });
+    }).toPass({ timeout: 120_000, intervals: [5_000, 10_000] });
   });
 
   test('[12] Verify all 3 documents appear in Approvals or Issued', async ({
