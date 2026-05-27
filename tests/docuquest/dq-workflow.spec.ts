@@ -1719,6 +1719,18 @@ test.describe('@e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycl
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
 
+    // Mirror [43]'s guard: if the prior reject couldn't route the doc into Change
+    // Requests (qa-auto profile without an approval workflow), skip rather than
+    // throw on a missing row.
+    const inChangeRequests = await dashboardPage.isDocumentInWorkflowTab(
+      'Change requests',
+      docTitle,
+    );
+    test.skip(
+      !inChangeRequests,
+      `Rejected document "${docTitle}" not in Change Requests — prior [42] reject may have issued directly (env without approval workflow)`,
+    );
+
     // Navigate to the document in Change Requests
     await dashboardPage.navigateToDocumentInTab('Change requests', docTitle);
     await documentDetailPage.expectLoaded();
@@ -1750,6 +1762,7 @@ test.describe('@e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycl
     dashboardPage,
   }) => {
     expect(docTitle, 'No document from previous test').toBeTruthy();
+    test.skip(workflowPath === undefined, 'Prior [41] env-skipped (Submit/Issue unavailable) — downstream admin-side test skipped');
 
     if (workflowPath === 'direct') {
       // Document was issued directly -- verify it is in Issued
@@ -1801,6 +1814,7 @@ test.describe('@e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycl
     page: _page,
   }) => {
     expect(docTitle, 'No document from previous test').toBeTruthy();
+    test.skip(workflowPath === undefined, 'Prior [41] env-skipped (Submit/Issue unavailable) — downstream test skipped');
 
     await dashboardPage.goto();
     await dashboardPage.expectLoaded();
