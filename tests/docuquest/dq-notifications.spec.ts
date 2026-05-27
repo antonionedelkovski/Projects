@@ -60,11 +60,14 @@ test.describe('@regression DQ — Notification Bell & Panel', () => {
     const countAfter = await anyOpenDropdown.count();
 
     if (!visibleAfter && countAfter === openedBefore) {
+      // Probe finding (notification-panel-discovery.probe.ts, 2026-05-27): the
+      // bell is an "Announcements" feature (title="Announcements") whose panel
+      // is behind an ng-if gated on having announcement data. qa-auto has zero
+      // announcements, so the ng-if placeholder (`<!---->`) never expands and no
+      // panel DOM renders. This is env-data, NOT a selector gap — don't widen SEL.
       test.skip(
         true,
-        `Bell click did not surface a recognisable panel on qa-auto — ` +
-        `widen SEL.notificationPanel once the actual DOM is known. ` +
-        `Annotated rather than failed because this is a UI-shape unknown.`,
+        `No announcements on qa-auto — bell panel ng-if stays collapsed (env-data, not a selector gap)`,
       );
       return;
     }

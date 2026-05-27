@@ -21,7 +21,10 @@ export const SHARED_SEL = {
   userMenuName: 'span.username.selected-title',
   userMenuIcon: '.dropdown-user i.fa-user',
 
-  // ── Notifications ──
+  // ── Notifications / Announcements ──
+  // qa-auto: bell is title="Announcements"; panel is an ng-if gated on having
+  // announcement data (empty → `<!---->` placeholder, no panel DOM). See
+  // tests/setup/notification-panel-discovery.probe.ts.
   notificationBell: 'div.notification-icon',
   notificationBellIcon: '.notification-icon i.fa-bell',
   notificationBellBadge: '.notification-icon .badge, .notification-icon .notif-count, .notification-icon span.label',

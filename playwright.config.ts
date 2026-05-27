@@ -211,6 +211,15 @@ export default defineConfig({
         use: CHROME_WITH_AUTH,
         dependencies: ['auth-setup'],
       },
+      // Probe DQ header notification panel DOM
+      {
+        name: 'probe-notification-panel',
+        testDir: './tests/setup',
+        testMatch: /notification-panel-discovery\.probe\.ts/,
+        workers: 1,
+        use: CHROME_WITH_AUTH,
+        dependencies: ['auth-setup'],
+      },
       // Probe Supplier Add form
       {
         name: 'probe-supplier-form',
