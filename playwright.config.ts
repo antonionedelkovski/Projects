@@ -44,6 +44,26 @@ function ensureDataModule(
   };
 }
 
+/**
+ * Same shape as `ensureDataModule` but depends on `auth-setup` only — for
+ * standalone modules that create their own data and never read the
+ * DQ/PQ/AQ/PPAP/PPR seed that `ensure-data` produces. Skipping `ensure-data`
+ * drops its 7-module check (~30-90s) from single-module runs.
+ */
+function authOnlyModule(
+  name: string,
+  { workers = 1, fullyParallel = false }: { workers?: number; fullyParallel?: boolean } = {},
+) {
+  return {
+    name,
+    testMatch: new RegExp(`${name}/`),
+    workers,
+    ...(fullyParallel ? { fullyParallel: true } : {}),
+    use: CHROME_WITH_AUTH,
+    dependencies: ['auth-setup'],
+  };
+}
+
 export default defineConfig({
   testDir: './tests',
   globalTeardown: './src/global-teardown.ts',
@@ -512,25 +532,28 @@ export default defineConfig({
 
     // ─────────────────────────────────────────────
     // 🧩 SIMPLE MODULE PROJECTS (12)
-    //    All share the same shape: ensure-data dep + standard auth.
     //    workers=1  → lifecycle modules (data creation must complete before
     //                  subsequent tests in the same module read it)
     //    workers=4 + fullyParallel=true → dashboard-only modules (read-only,
     //                  safe to parallelize across files)
-    //    Defined via ensureDataModule(name, opts) at the top of this file.
+    //
+    //    pprquest reads PPR seed data → ensureDataModule (depends on ensure-data).
+    //    The other 11 create their own data and never read the DQ/PQ/AQ/PPAP/PPR
+    //    seed → authOnlyModule (depends on auth-setup only, skips the ensure-data
+    //    7-module check). Both helpers are defined at the top of this file.
     // ─────────────────────────────────────────────
     ensureDataModule('pprquest'),
-    ensureDataModule('cipquest'),
-    ensureDataModule('gagequest'),
-    ensureDataModule('recordquest'),
-    ensureDataModule('projectquest', { workers: 4, fullyParallel: true }),
-    ensureDataModule('inspectionquest', { workers: 4, fullyParallel: true }),
-    ensureDataModule('pmquest', { workers: 4, fullyParallel: true }),
-    ensureDataModule('surveyquest', { workers: 4, fullyParallel: true }),
-    ensureDataModule('knowledgequest', { workers: 4, fullyParallel: true }),
-    ensureDataModule('mocquest', { workers: 4, fullyParallel: true }),
-    ensureDataModule('ehsquest', { workers: 4, fullyParallel: true }),
-    ensureDataModule('supplierquest', { workers: 4, fullyParallel: true }),
+    authOnlyModule('cipquest'),
+    authOnlyModule('gagequest'),
+    authOnlyModule('recordquest'),
+    authOnlyModule('projectquest', { workers: 4, fullyParallel: true }),
+    authOnlyModule('inspectionquest', { workers: 4, fullyParallel: true }),
+    authOnlyModule('pmquest', { workers: 4, fullyParallel: true }),
+    authOnlyModule('surveyquest', { workers: 4, fullyParallel: true }),
+    authOnlyModule('knowledgequest', { workers: 4, fullyParallel: true }),
+    authOnlyModule('mocquest', { workers: 4, fullyParallel: true }),
+    authOnlyModule('ehsquest', { workers: 4, fullyParallel: true }),
+    authOnlyModule('supplierquest', { workers: 4, fullyParallel: true }),
 
     // ─────────────────────────────────────────────
     // 🔗 INTEGRATION (3 files, 33 tests)
