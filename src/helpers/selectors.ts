@@ -16,6 +16,7 @@ import { SS_SEL } from './selectors.ss';
 import { AQ_SEL } from './selectors.aq';
 import { PPAP_SEL } from './selectors.ppap';
 import { PPR_SEL } from './selectors.ppr';
+import { MOC_SEL } from './selectors.moc';
 
 export const SEL = {
   ...SHARED_SEL,
@@ -25,4 +26,5 @@ export const SEL = {
   ...AQ_SEL,
   ...PPAP_SEL,
   ...PPR_SEL,
+  ...MOC_SEL,
 } as const;

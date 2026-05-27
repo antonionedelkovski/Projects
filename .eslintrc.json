@@ -22,5 +22,23 @@
       }
     ]
   },
+  "overrides": [
+    {
+      "files": ["tests/**/*.spec.ts"],
+      "rules": {
+        "no-restricted-syntax": [
+          "warn",
+          {
+            "selector": "CallExpression[callee.property.name='waitForTimeout']",
+            "message": "AP-19: page.waitForTimeout(ms) is a fixed pad and masks flake. Prefer waitForAngular(page) for AngularJS digest, locator.waitFor({state, timeout}) for visibility transitions, expect(locator).toBeVisible({timeout}) for assertions, or page.waitForLoadState('networkidle') for AJAX settling. If you genuinely need a fixed wait (retry backoff, OIDC redirect-chain timing, TinyMCE iframe init), suppress with: // eslint-disable-next-line no-restricted-syntax -- AP-OK: <reason>"
+          },
+          {
+            "selector": "CallExpression[callee.property.name='locator'] > Literal.arguments[value=/^[.#\\[]/]",
+            "message": "AP-15: inline CSS/ID/attribute selector in a spec. Centralize it in SEL (src/helpers/selectors.*.ts) and use page.locator(SEL.x), or prefer a semantic locator (getByRole/getByLabel). If this is a genuinely one-off exploratory selector, suppress with: // eslint-disable-next-line no-restricted-syntax -- AP-15-OK: <reason>"
+          }
+        ]
+      }
+    }
+  ],
   "ignorePatterns": ["node_modules/", "dist/", "playwright-report/", "test-results/", "allure-results/", "allure-report/"]
 }

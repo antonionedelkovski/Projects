@@ -4,6 +4,7 @@ import { ENV } from '@config/env';
 import { waitForAngular, safeIsVisible } from '@helpers/waits';
 import { selectFromUiSelect } from '@helpers/ui-select';
 import { findSidebarLink, tryNavigateToSidebar } from '@helpers/sidebar-nav';
+import { SEL } from '@helpers/selectors';
 
 /**
  * MOCQuest Full Change Request Lifecycle — business logic E2E tests.
@@ -36,9 +37,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await waitForAngular(page);
     await page.keyboard.press('Escape');
 
-    const newBtn = page.locator(
-      'button:has-text("New change request"), a:has-text("New change request")',
-    ).first();
+    const newBtn = page.locator(SEL.mocNewButton).first();
     const isVisible = await safeIsVisible(newBtn, 10_000);
     test.skip(!isVisible, '"New change request" button not visible — MOCQuest env config');
 
@@ -54,9 +53,9 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await waitForAngular(page);
 
     // Detect if we got a modal or navigated to a new page
-    const modal = page.locator('.modal.show, .modal.in, [role="dialog"]').first();
+    const modal = page.locator(SEL.mocModal).first();
     const isModalOpen = await safeIsVisible(modal, 5_000);
-    const formScope = isModalOpen ? modal : page.locator('.page-content').first();
+    const formScope = isModalOpen ? modal : page.locator(SEL.mocPageContent).first();
 
     // Allow form to fully render (AngularJS digest)
     await waitForAngular(page);
@@ -102,7 +101,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     }
 
     // Fill required ui-select dropdowns
-    const uiSelectContainers = formScope.locator('.ui-select-container.ng-invalid-required, .ui-select-container.ng-invalid');
+    const uiSelectContainers = formScope.locator(SEL.mocInvalidUiSelect);
     const uiSelectCount = await uiSelectContainers.count();
     for (let i = 0; i < uiSelectCount; i++) {
       const container = uiSelectContainers.nth(i);
@@ -113,13 +112,13 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
         if (await safeIsVisible(searchInput, 2_000)) {
           await searchInput.fill('');
           await waitForAngular(page);
-          const firstChoice = container.locator('.ui-select-choices-row').first();
+          const firstChoice = container.locator(SEL.mocUiSelectChoice).first();
           if (await safeIsVisible(firstChoice, 5_000)) {
             await firstChoice.click();
             await waitForAngular(page);
           } else {
             // Try page-level choices
-            const bodyChoice = page.locator('.ui-select-choices-row').first();
+            const bodyChoice = page.locator(SEL.mocUiSelectChoice).first();
             if (await safeIsVisible(bodyChoice, 3_000)) {
               await bodyChoice.click();
               await waitForAngular(page);
@@ -152,7 +151,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
         changeRequestCreated = true;
       } else {
         // Check for validation errors
-        const errors = formScope.locator('.text-danger, .invalid-feedback, .help-block, .error-message');
+        const errors = formScope.locator(SEL.mocFormErrors);
         const errorCount = await errors.count();
         if (errorCount > 0) {
           const errorTexts: string[] = [];
@@ -175,7 +174,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
         changeRequestCreated = true;
       } else {
         // Check for toast success
-        const toast = page.locator('.cg-notify-message, [class*="toast"], [role="alert"]').first();
+        const toast = page.locator(SEL.mocToast).first();
         const hasToast = await safeIsVisible(toast, 5_000);
         if (hasToast) {
           changeRequestCreated = true;
@@ -250,7 +249,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await waitForAngular(page);
 
     // Verify detail page loaded with heading
-    const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
+    const heading = page.locator(SEL.mocHeading).first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
 
     // BUSINESS LOGIC: Title should appear on detail page
@@ -293,7 +292,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await waitForAngular(page);
 
     // Check for tabs on detail page
-    const tabs = page.locator('.nav-tabs a, .nav-tabs li, [role="tab"], .page-content li > a[data-toggle="tab"]');
+    const tabs = page.locator(SEL.mocDetailTabs);
     const tabCount = await tabs.count();
 
     if (tabCount > 0) {
@@ -309,13 +308,13 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
       if (tabCount > 1) {
         await tabs.nth(1).click();
         await waitForAngular(page);
-        const pageContent = page.locator('.page-content, .tab-content, .tab-pane').first();
+        const pageContent = page.locator(SEL.mocTabPane).first();
         await expect(pageContent).toBeVisible({ timeout: TIMEOUTS.expect });
         console.log(`[moc-lifecycle] Switched to tab: "${tabNames[1]}"`);
       }
     } else {
       // Detail page may not use tabs — verify page sections instead
-      const sections = page.locator('.page-content h3, .page-content h4, .portlet, .panel, .card');
+      const sections = page.locator(SEL.mocDetailSections);
       const sectionCount = await sections.count();
       console.log(`[moc-lifecycle] Detail page sections: ${sectionCount} (no tabs found)`);
       expect(sectionCount, 'Detail page should have sections or tabs').toBeGreaterThan(0);
@@ -385,7 +384,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await page.keyboard.press('Escape');
 
     // Click Tasks in sidebar
-    const tasksLink = page.locator('.page-sidebar-menu a, .page-sidebar a').filter({ hasText: /^tasks$/i }).first();
+    const tasksLink = page.locator(SEL.mocSidebarLinks).filter({ hasText: /^tasks$/i }).first();
     const hasTasksLink = await safeIsVisible(tasksLink, 10_000);
     test.skip(!hasTasksLink, 'Tasks link not found in sidebar');
 
@@ -394,11 +393,11 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await waitForAngular(page);
 
     // Verify Tasks page loaded
-    const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
+    const heading = page.locator(SEL.mocHeading).first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
 
     // Page should have a table or content area for tasks
-    const pageContent = page.locator('.page-content table, .page-content .portlet, .page-content .panel, .page-content .card');
+    const pageContent = page.locator(SEL.mocPageContentSections);
     const contentCount = await pageContent.count();
     const headingText = await heading.textContent().catch(() => '') ?? '';
     console.log(`[moc-lifecycle] Tasks page heading: "${headingText.trim()}", content sections: ${contentCount}`);
@@ -438,10 +437,10 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     }
 
     // Verify a page loaded
-    const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
+    const heading = page.locator(SEL.mocHeading).first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
 
-    const pageContent = page.locator('.page-content').first();
+    const pageContent = page.locator(SEL.mocPageContent).first();
     await expect(pageContent).toBeVisible({ timeout: TIMEOUTS.expect });
     const headingText = await heading.textContent().catch(() => '') ?? '';
     console.log(`[moc-lifecycle] System Controls page: "${headingText.trim()}"`);
@@ -458,7 +457,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     test.skip(!navigated, 'Settings not in qa-auto sidebar — env config');
 
     // Verify Settings page loaded with structural elements
-    const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
+    const heading = page.locator(SEL.mocHeading).first();
     await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
 
     // Settings pages typically have form elements, toggles, or configuration sections
@@ -492,7 +491,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     const cardCount = await cards.count();
 
     // Also check for status text anywhere in the dashboard content
-    const bodyText = await page.locator('.page-content').first().textContent().catch(() => '') ?? '';
+    const bodyText = await page.locator(SEL.mocPageContent).first().textContent().catch(() => '') ?? '';
     const bodyLower = bodyText.toLowerCase();
 
     const foundStatuses = expectedStatuses.filter(s => bodyLower.includes(s));
@@ -555,7 +554,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await waitForAngular(page);
 
     // Verify filter results
-    const bodyText = await page.locator('.page-content').first().textContent().catch(() => '') ?? '';
+    const bodyText = await page.locator(SEL.mocPageContent).first().textContent().catch(() => '') ?? '';
     const hasResult = bodyText.toLowerCase().includes(changeRequestTitle.toLowerCase());
     if (hasResult) {
       console.log('[moc-lifecycle] Search/filter returned the created change request');
@@ -581,7 +580,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
 
     if (headerCount === 0) {
       // Try any clickable table headers
-      const anyHeaders = page.locator('.page-content table thead th');
+      const anyHeaders = page.locator(SEL.mocTableHeaders);
       const anyCount = await anyHeaders.count();
       test.skip(anyCount === 0, 'No table headers found on dashboard');
 
@@ -596,7 +595,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     }
 
     // Get rows before sort
-    const rowsBefore = page.locator('.page-content table tbody tr');
+    const rowsBefore = page.locator(SEL.mocTableRows);
     const rowCountBefore = await rowsBefore.count();
 
     const firstRowTextBefore = rowCountBefore > 0
@@ -609,7 +608,7 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await waitForAngular(page);
 
     const firstRowTextAfter = rowCountBefore > 0
-      ? await page.locator('.page-content table tbody tr').first().textContent().catch(() => '') ?? ''
+      ? await page.locator(SEL.mocTableRows).first().textContent().catch(() => '') ?? ''
       : '';
 
     console.log(`[moc-lifecycle] Sorted by "${headerText.trim()}" — row changed: ${firstRowTextBefore !== firstRowTextAfter}`);
