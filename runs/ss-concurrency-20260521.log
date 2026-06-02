@@ -1,0 +1,245 @@
+
+Running 7 tests using 1 worker
+
+[1A[2K[1/7] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/7] [ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[1A[2K[ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[ss-seed] Starting SS seed setup at 2026-05-21T11:11:14.795Z
+
+[1A[2K[ss-seed] Cache found — 110m old (TTL: 240m). Verifying cached entities...
+
+[1A[2K[ss-seed] Verifying cached Department: "E2E-Shared-Dept-1779355279062"...
+
+[1A[2K[ss-seed]   Department "E2E-Shared-Dept-1779355279062" in table: false
+
+[1A[2K[ss-seed]   Department not found — will re-seed
+
+[1A[2K[ss-seed] === Creating shared Department ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Dept-1779361874795"
+
+[1A[2K[ss-seed] Navigating to Departments page...
+
+[1A[2K[ss-seed] Departments page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with name...
+
+[1A[2K[ss-seed] Form filled. Saving...
+
+[1A[2K[ss-seed] Save succeeded (toast received).
+
+[1A[2K[ss-seed] Navigating back to Departments to verify creation...
+
+[1A[2K[ss-seed] Department "E2E-Shared-Dept-1779361874795" found in table: true
+
+[1A[2K[SS] Created Department: "E2E-Shared-Dept-1779361874795"
+
+[1A[2K[ss-seed] ✓ Department "E2E-Shared-Dept-1779361874795" created and verified successfully
+
+[1A[2K[ss-seed] === Creating shared Permission Profile ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Profile-1779361874795"
+
+[1A[2K[ss-seed] Navigating to Permission Profiles page...
+
+[1A[2K[ss-seed] Permission Profiles page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with Title...
+
+[1A[2K[ss-seed] Form filled. Clicking Save (no toast expected in QA)...
+
+[1A[2K[ss-seed] Save clicked.
+
+[1A[2K[ss-seed] Navigating back to Permission Profiles to verify creation...
+
+[1A[2K[ss-seed] Profile "E2E-Shared-Profile-1779361874795" found in table: true
+
+[1A[2K[SS] Created Permission Profile: "E2E-Shared-Profile-1779361874795"
+
+[1A[2K[ss-seed] ✓ Profile "E2E-Shared-Profile-1779361874795" created and verified successfully
+
+[1A[2K[ss-seed] === Creating shared Process ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Process-1779361874795"
+
+[1A[2K[ss-seed] Navigating to Processes page...
+
+[1A[2K[ss-seed] Processes page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with title...
+
+[1A[2K[ss-seed] Form filled. Saving...
+
+[1A[2K[ss-seed] Save succeeded (toast received).
+
+[1A[2K[ss-seed] Navigating back to Processes to verify creation...
+
+[1A[2K[ss-seed] Process "E2E-Shared-Process-1779361874795" found in table: true
+
+[1A[2K[SS] Created Workflow (Process): "E2E-Shared-Process-1779361874795"
+
+[1A[2K[ss-seed] ✓ Process "E2E-Shared-Process-1779361874795" created and verified successfully
+
+[1A[2K[ss-seed] === Seed Summary ===
+
+[1A[2K[ss-seed]   Department: E2E-Shared-Dept-1779361874795
+
+[1A[2K[ss-seed]   Profile:    E2E-Shared-Profile-1779361874795
+
+[1A[2K[ss-seed]   Process:    E2E-Shared-Process-1779361874795
+
+[1A[2K[ss-seed]   Timestamp:  1779361874795
+
+[1A[2K[ss-seed] Registry written to .ss-entities/shared.json
+
+[1A[2K[3/7] [system-setup] › tests\system-setup\ss-concurrency.spec.ts:53:7 › @regression SS — Concurrent Department Create › [01] both contexts submit the same Department name — list contains at most one row
+[1A[2K[4/7] [system-setup] › tests\system-setup\ss-concurrency.spec.ts:89:7 › @regression SS — Concurrent Department Create › [02] cleanup the shared row from [01]
+[1A[2K[5/7] [system-setup] › tests\system-setup\ss-concurrency.spec.ts:119:7 › @regression SS — Concurrent Profile Permission Toggle › [03] both contexts toggle DIFFERENT permission checkboxes on the same profile — both persist after reload
+[1A[2K[6/7] [system-setup] › tests\system-setup\ss-concurrency.spec.ts:201:7 › @regression SS — Double-Submit on Department Add › [04] clicking Save twice in rapid succession creates exactly one Department
+[1A[2K[7/7] [ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[1A[2K[ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[ss-cleanup] Starting SS cleanup teardown...
+
+[1A[2K[ss-cleanup] === Phase A: Deleting known shared entities ===
+
+[1A[2K[ss-cleanup] Registry contents: department="E2E-Shared-Dept-1779361874795", profile="E2E-Shared-Profile-1779361874795", process="E2E-Shared-Process-1779361874795"
+
+[1A[2K[ss-cleanup] Deleting shared Process: "E2E-Shared-Process-1779361874795"...
+
+[1A[2K[ss-cleanup]   Navigating to Processes page...
+
+[1A[2K[ss-cleanup]   Process "E2E-Shared-Process-1779361874795" found in table: true
+
+[1A[2K[SS] Deleted Workflow (Process): "E2E-Shared-Process-1779361874795"
+
+[1A[2K[ss-cleanup]   ✓ Deleted shared Process: "E2E-Shared-Process-1779361874795"
+
+[1A[2K[ss-cleanup] Deleting shared Profile: "E2E-Shared-Profile-1779361874795"...
+
+[1A[2K[ss-cleanup]   Navigating to Permission Profiles page...
+
+[1A[2K[ss-cleanup]   Profile "E2E-Shared-Profile-1779361874795" found in table: true
+
+[1A[2K[ss-cleanup]   Clicking Delete row action...
+
+[1A[2K[ss-cleanup]   Confirm dialog visible: true
+
+[1A[2K[SS] Deleted Permission Profile: "E2E-Shared-Profile-1779361874795"
+
+[1A[2K[ss-cleanup]   ✓ Deleted shared Profile: "E2E-Shared-Profile-1779361874795"
+
+[1A[2K[ss-cleanup] Deleting shared Department: "E2E-Shared-Dept-1779361874795"...
+
+[1A[2K[ss-cleanup]     Navigating to Departments to delete "E2E-Shared-Dept-1779361874795"...
+
+[1A[2K[ss-cleanup]     Department "E2E-Shared-Dept-1779361874795" found in table: true
+
+[1A[2K[ss-cleanup]     Deactivating Department "E2E-Shared-Dept-1779361874795" before deletion...
+
+[1A[2K[ss-cleanup]     Edit modal opened
+
+[1A[2K[ss-cleanup]     Active checkbox visible: false
+
+[1A[2K[ss-cleanup]     No Active checkbox found — closing modal
+
+[1A[2K[ss-cleanup]     Deleting Department "E2E-Shared-Dept-1779361874795"...
+
+[1A[2K[SS] Deleted Department: "E2E-Shared-Dept-1779361874795"
+
+[1A[2K[ss-cleanup]     ✓ Deleted Department: "E2E-Shared-Dept-1779361874795"
+
+[1A[2K[ss-cleanup] === Phase B: Sweeping ALL leftover E2E-* entities ===
+
+[1A[2K[ss-cleanup] Sweeping Models (System Controls > Models)...
+
+[1A[2K[ss-cleanup]   Models page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Models
+
+[1A[2K[ss-cleanup]   Models: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Locations (System Controls > Locations)...
+
+[1A[2K[ss-cleanup]   Locations page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Locations
+
+[1A[2K[ss-cleanup]   Locations: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Programs (System Controls > Programs)...
+
+[1A[2K[ss-cleanup]   Programs page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Programs
+
+[1A[2K[ss-cleanup]   Programs: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Currencies (System Controls > Currencies)...
+
+[1A[2K[ss-cleanup]   Currencies page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Currencies
+
+[1A[2K[ss-cleanup]   Currencies: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Contacts (System Controls > Contacts)...
+
+[1A[2K[ss-cleanup]   Contacts page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Contacts
+
+[1A[2K[ss-cleanup]   Contacts: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Customers (System Controls > Customers > Customers)...
+
+[1A[2K[ss-cleanup]   Customers page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Customers
+
+[1A[2K[ss-cleanup]   Customers: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Suppliers (System Controls > Suppliers > Suppliers)...
+
+[1A[2K[ss-cleanup]   Suppliers page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Suppliers
+
+[1A[2K[ss-cleanup]   Suppliers: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Processes...
+
+[1A[2K[ss-cleanup]   Processes page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Processes
+
+[1A[2K[ss-cleanup]   Processes: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Permission Profiles...
+
+[1A[2K[ss-cleanup]   Permission Profiles page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Permission Profiles
+
+[1A[2K[ss-cleanup]   Permission Profiles: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Sites...
+
+[1A[2K[ss-cleanup]   Sites page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Sites
+
+[1A[2K[ss-cleanup]   Sites: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Departments (deactivate + delete)...
+
+[1A[2K[ss-cleanup]   Departments page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Departments
+
+[1A[2K[ss-cleanup]   Swept 0/0 E2E Departments
+
+[1A[2K[ss-cleanup] === SS cleanup teardown complete ===
+
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  3 skipped
+  4 passed (6.3m)

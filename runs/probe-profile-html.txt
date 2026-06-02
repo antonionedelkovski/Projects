@@ -1,0 +1,564 @@
+
+        <div class="panel-body">
+            <table class="table table-light table-hover" style="width: 100%;">
+                <thead>
+                    <tr>
+                        <th style="width: 50%;" translate="[ISOQuest].[Localization].Common.Module">Module</th>
+                        <th style="width: 50%;" translate="[ISOQuest].[Personnel].Common.Role">Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!----><!----><tr ng-repeat="module in availableModules" ng-if="module.Name != 'Frontpage'">
+                        <td colspan="3">
+                            <table style="width: 100%">
+                                <tbody><tr>
+                                    <td style="width: 50%;">
+                                        System Setup
+                                    </td>
+                                    <td style="width: 50%;">
+                                        <div>
+                                            <label class="uniform-inline">
+                                                <div class="radio"><span class="checked"><input type="radio" name="access_ISOQuest_1" value="true" ng-model="selectedModules[module.Id]" ng-change="onSelectModule(module.Id,true)" apply-uniform="" class="ng-pristine ng-untouched ng-valid ng-not-empty" style=""></span></div>
+                                                <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                            </label>
+                                            <label class="uniform-inline">
+                                                <div class="radio"><span class=""><input type="radio" name="access_ISOQuest_1" value="false" ng-model="selectedModules[module.Id]" ng-change="onSelectModule(module.Id,false)" apply-uniform="" class="ng-pristine ng-untouched ng-valid ng-not-empty" style=""></span></div>
+                                                <span translate="[ISOQuest].[Common].Choices.No">No</span>
+                                            </label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">System Setup Administrator</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="ISOQuestAdministrator" id="ISOQuestAdministrator" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="ISOQuestAdministrator" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="ISOQuestAdministrator">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">System Setup Contributor</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="ISOQuestContributor" id="ISOQuestContributor" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="ISOQuestContributor" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="ISOQuestContributor">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">System Setup HR Assistant</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="ISOQuestHRAssistant" id="ISOQuestHRAssistant" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="ISOQuestHRAssistant" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="ISOQuestHRAssistant">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">System Setup Reader</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="ISOQuestReader" id="ISOQuestReader" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="ISOQuestReader" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="ISOQuestReader">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">System Setup Part Number Manager</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="ISOQuestPartNumberManager" id="ISOQuestPartNumberManager" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="ISOQuestPartNumberManager" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="ISOQuestPartNumberManager">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!---->
+                                <tr>
+                                    <td colspan="2">
+                                        <div class="help-block ng-hide" ng-show="!isModuleValid(module.Id)">
+                                            <p>
+                                                <span style="color: red;" translate="[ISOQuest].[Personnel].Personnels.MinOneRoleRequired">Please select at least one security role!</span>.
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody></table>
+                        </td>
+                    </tr><!----><!----><!----><tr ng-repeat="module in availableModules" ng-if="module.Name != 'Frontpage'">
+                        <td colspan="3">
+                            <table style="width: 100%">
+                                <tbody><tr>
+                                    <td style="width: 50%;">
+                                        DocuQuest
+                                    </td>
+                                    <td style="width: 50%;">
+                                        <div>
+                                            <label class="uniform-inline">
+                                                <div class="radio"><span class="checked"><input type="radio" name="access_DocuQuest_2" value="true" ng-model="selectedModules[module.Id]" ng-change="onSelectModule(module.Id,true)" apply-uniform="" class="ng-pristine ng-untouched ng-valid ng-not-empty" style=""></span></div>
+                                                <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                            </label>
+                                            <label class="uniform-inline">
+                                                <div class="radio"><span class=""><input type="radio" name="access_DocuQuest_2" value="false" ng-model="selectedModules[module.Id]" ng-change="onSelectModule(module.Id,false)" apply-uniform="" class="ng-pristine ng-untouched ng-valid ng-not-empty" style=""></span></div>
+                                                <span translate="[ISOQuest].[Common].Choices.No">No</span>
+                                            </label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">DocuQuest Administrator</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="DocuQuestAdministrator" id="DocuQuestAdministrator" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="DocuQuestAdministrator" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="DocuQuestAdministrator">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">DocuQuest Contributor</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="DocuQuestContributor" id="DocuQuestContributor" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="DocuQuestContributor" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="DocuQuestContributor">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">DocuQuest Reader</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="DocuQuestReader" id="DocuQuestReader" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="DocuQuestReader" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="DocuQuestReader">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">DocuQuest Participant</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="DocuQuestParticipant" id="DocuQuestParticipant" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="DocuQuestParticipant" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="DocuQuestParticipant">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">DocuQuest Approver</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="DocuQuestApprover" id="DocuQuestApprover" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="DocuQuestApprover" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="DocuQuestApprover">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">DocuQuest Job Requirements Editor</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="DocuQuestJobRequirementsEditor" id="DocuQuestJobRequirementsEditor" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="DocuQuestJobRequirementsEditor" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="DocuQuestJobRequirementsEditor">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!---->
+                                <tr>
+                                    <td colspan="2">
+                                        <div class="help-block ng-hide" ng-show="!isModuleValid(module.Id)">
+                                            <p>
+                                                <span style="color: red;" translate="[ISOQuest].[Personnel].Personnels.MinOneRoleRequired">Please select at least one security role!</span>.
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody></table>
+                        </td>
+                    </tr><!----><!----><!----><!----><!----><tr ng-repeat="module in availableModules" ng-if="module.Name != 'Frontpage'">
+                        <td colspan="3">
+                            <table style="width: 100%">
+                                <tbody><tr>
+                                    <td style="width: 50%;">
+                                        RecordQuest
+                                    </td>
+                                    <td style="width: 50%;">
+                                        <div>
+                                            <label class="uniform-inline">
+                                                <div class="radio"><span class="checked"><input type="radio" name="access_RecordQuest_4" value="true" ng-model="selectedModules[module.Id]" ng-change="onSelectModule(module.Id,true)" apply-uniform="" class="ng-pristine ng-untouched ng-valid ng-not-empty" style=""></span></div>
+                                                <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                            </label>
+                                            <label class="uniform-inline">
+                                                <div class="radio"><span class=""><input type="radio" name="access_RecordQuest_4" value="false" ng-model="selectedModules[module.Id]" ng-change="onSelectModule(module.Id,false)" apply-uniform="" class="ng-pristine ng-untouched ng-valid ng-not-empty" style=""></span></div>
+                                                <span translate="[ISOQuest].[Common].Choices.No">No</span>
+                                            </label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">RecordQuest Administrator</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="RecordQuestAdministrator" id="RecordQuestAdministrator" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="RecordQuestAdministrator" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="RecordQuestAdministrator">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">RecordQuest Key Record Administrator</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="RecordQuestKeyRecordAdministrator" id="RecordQuestKeyRecordAdministrator" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="RecordQuestKeyRecordAdministrator" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="RecordQuestKeyRecordAdministrator">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">RecordQuest Contributor</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="RecordQuestContributor" id="RecordQuestContributor" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="RecordQuestContributor" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="RecordQuestContributor">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">RecordQuest Reader</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="RecordQuestReader" id="RecordQuestReader" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="RecordQuestReader" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="RecordQuestReader">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">RecordQuest Approver</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="RecordQuestApprover" id="RecordQuestApprover" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="RecordQuestApprover" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="RecordQuestApprover">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!---->
+                                <tr>
+                                    <td colspan="2">
+                                        <div class="help-block ng-hide" ng-show="!isModuleValid(module.Id)">
+                                            <p>
+                                                <span style="color: red;" translate="[ISOQuest].[Personnel].Personnels.MinOneRoleRequired">Please select at least one security role!</span>.
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody></table>
+                        </td>
+                    </tr><!----><!----><!----><tr ng-repeat="module in availableModules" ng-if="module.Name != 'Frontpage'">
+                        <td colspan="3">
+                            <table style="width: 100%">
+                                <tbody><tr>
+                                    <td style="width: 50%;">
+                                        PeopleQuest
+                                    </td>
+                                    <td style="width: 50%;">
+                                        <div>
+                                            <label class="uniform-inline">
+                                                <div class="radio"><span class="checked"><input type="radio" name="access_PeopleQuest_5" value="true" ng-model="selectedModules[module.Id]" ng-change="onSelectModule(module.Id,true)" apply-uniform="" class="ng-pristine ng-untouched ng-valid ng-not-empty" style=""></span></div>
+                                                <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                            </label>
+                                            <label class="uniform-inline">
+                                                <div class="radio"><span class=""><input type="radio" name="access_PeopleQuest_5" value="false" ng-model="selectedModules[module.Id]" ng-change="onSelectModule(module.Id,false)" apply-uniform="" class="ng-pristine ng-untouched ng-valid ng-not-empty" style=""></span></div>
+                                                <span translate="[ISOQuest].[Common].Choices.No">No</span>
+                                            </label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">PeopleQuest Administrator</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="PeopleQuestAdministrator" id="PeopleQuestAdministrator" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="PeopleQuestAdministrator" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="PeopleQuestAdministrator">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">PeopleQuest HR Contributor</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="PeopleQuestHrContributor" id="PeopleQuestHrContributor" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="PeopleQuestHrContributor" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="PeopleQuestHrContributor">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">PeopleQuest HR Reader</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="PeopleQuestHrReader" id="PeopleQuestHrReader" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="PeopleQuestHrReader" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="PeopleQuestHrReader">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">PeopleQuest Contributor</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="PeopleQuestContributor" id="PeopleQuestContributor" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="PeopleQuestContributor" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="PeopleQuestContributor">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">PeopleQuest Reader</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker disabled" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}">
+                                                <label>
+                                                    <input type="checkbox" name="PeopleQuestReader" id="PeopleQuestReader" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="PeopleQuestReader" disabled="disabled" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="PeopleQuestReader">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">PeopleQuest Test Administrator</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="PeopleQuestTestAdministrator" id="PeopleQuestTestAdministrator" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="PeopleQuestTestAdministrator" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="PeopleQuestTestAdministrator">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">PeopleQuest Course Administrator</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="PeopleQuestCourseAdministrator" id="PeopleQuestCourseAdministrator" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="PeopleQuestCourseAdministrator" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="PeopleQuestCourseAdministrator">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!----><tr ng-repeat="role in module.ModuleRoles">
+                                    <td style="width: 50%;">
+                                        <!----><span ng-if="isRoleVisible(role)">
+                                            <label class="margin-left-20">PeopleQuest Job Requirements Editor</label>
+                                        </span><!---->
+                                    </td>
+                                    <td ng-hide="!isRoleVisible(role)" style="width: 50%;">
+                                        <div class="checker" ng-class="{'disabled':!isRoleAllowed(role)}">
+                                            <span ng-class="{'checked' : isRoleSelected(role)}" class="checked">
+                                                <label>
+                                                    <input type="checkbox" name="PeopleQuestJobRequirementsEditor" id="PeopleQuestJobRequirementsEditor" ng-value="role" ng-model="selectedRoles[role]" ng-checked="isRoleSelected(role)" ng-click="onSelectModuleRole(module.Id, role);" ng-disabled="!isRoleAllowed(role)" class="ng-pristine ng-untouched ng-valid ng-empty" value="PeopleQuestJobRequirementsEditor" checked="checked" style="">
+                                                </label>
+                                            </span>
+                                        </div>
+                                        <label class="uniform-inline" for="PeopleQuestJobRequirementsEditor">
+                                            <span translate="[ISOQuest].[Common].Choices.Yes">Yes</span>
+                                        </label>
+                                    </td>
+                                </tr><!---->
+                                <tr>
+                                    <td colspan="2">
+                                        <div class="help-block ng-hide" ng-show="!isModuleValid(module.Id)">
+                                            <p>
+                                                <span style="color: red;" translate="[ISOQuest].[Personnel].Personnels.MinOneRoleRequired">

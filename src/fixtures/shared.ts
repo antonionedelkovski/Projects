@@ -32,12 +32,17 @@ function getAdminStorageState(): string {
 const ROLE_AUTH_FALLBACK_WARNED = new Set<string>();
 
 function resolveRoleStorage(
-  role: 'reader' | 'contributor',
+  role: 'reader' | 'contributor' | 'external',
   preferredPath: string,
 ): string {
   if (fs.existsSync(preferredPath)) return preferredPath;
 
-  const envVar = role === 'reader' ? 'DQ_READER_USERNAME' : 'DQ_CONTRIBUTOR_USERNAME';
+  const envVarByRole: Record<'reader' | 'contributor' | 'external', string> = {
+    reader: 'DQ_READER_USERNAME',
+    contributor: 'DQ_CONTRIBUTOR_USERNAME',
+    external: 'DQ_EXTERNAL_USERNAME',
+  };
+  const envVar = envVarByRole[role];
   const message =
     `[fixtures] ${preferredPath} not found — ${role}Page will fall back to .auth/user.json. ` +
     `Permission tests against the ${role} role will run as the standard user and may give ` +
@@ -61,6 +66,10 @@ function getReaderStorageState(): string {
 
 function getContributorStorageState(): string {
   return resolveRoleStorage('contributor', '.auth/contributor.json');
+}
+
+function getExternalStorageState(): string {
+  return resolveRoleStorage('external', '.auth/external.json');
 }
 
 /**
@@ -102,6 +111,8 @@ export type SharedFixtures = {
   readerDashboard: DashboardPage;
   contributorPage: Page;
   contributorDashboard: DashboardPage;
+  externalPage: Page;
+  externalDashboard: DashboardPage;
 
   ensureAuthenticated: void;
   angularReady: void;
@@ -195,6 +206,19 @@ export const sharedTest = base.extend<SharedFixtures>({
 
   contributorDashboard: async ({ contributorPage }, use) => {
     await use(new DashboardPage(contributorPage));
+  },
+
+  externalPage: async ({ browser }, use) => {
+    const storage = getExternalStorageState();
+    const context = await browser.newContext({ storageState: storage });
+    const page = await context.newPage();
+    await installSessionGuard(page, { role: 'external', storageStatePath: storage });
+    await use(page);
+    await context.close();
+  },
+
+  externalDashboard: async ({ externalPage }, use) => {
+    await use(new DashboardPage(externalPage));
   },
 
   ensureAuthenticated: [async ({ page }, use) => {

@@ -1,0 +1,41 @@
+
+Running 14 tests using 3 workers
+
+[1A[2K[1/14] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[3/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[4/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[5/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[6/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[7/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[8/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[9/14] [ppapquest] › tests\ppapquest\ppap-role-boundaries.spec.ts:33:7 › @regression PPAP — Reader Role Boundaries › [01] reader on PPAP Dashboard sees NO "New PPAP" button
+[1A[2K[10/14] [ppapquest] › tests\ppapquest\ppap-role-boundaries.spec.ts:52:7 › @regression PPAP — Reader Role Boundaries › [02] reader on All PPAP page — rows are read-only (no Delete, no Edit)
+[1A[2K[11/14] [ppapquest] › tests\ppapquest\ppap-role-boundaries.spec.ts:72:7 › @regression PPAP — Reader Role Boundaries › [03] reader cannot reach PPAP System Controls Add forms
+[1A[2K[12/14] [ppapquest] › tests\ppapquest\ppap-role-boundaries.spec.ts:98:7 › @regression PPAP — Contributor Role Boundaries › [04] contributor on Dashboard CAN see New PPAP (write role) but NOT destructive System Controls
+[1A[2K[13/14] [ppapquest] › tests\ppapquest\ppap-role-boundaries.spec.ts:122:7 › @regression PPAP — Contributor Role Boundaries › [05] contributor cannot delete a PPAP — Delete button hidden on detail page
+[1A[2K[14/14] [ppapquest] › tests\ppapquest\ppap-role-boundaries.spec.ts:158:7 › @regression PPAP — Standard User Baseline › [06] standard user DOES see New PPAP button (anchors the reader negative test above)
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  3 skipped
+  11 passed (1.1m)

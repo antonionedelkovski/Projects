@@ -28,6 +28,9 @@ function readerAuthAvailable(): boolean {
 function contributorAuthAvailable(): boolean {
   return fs.existsSync('.auth/contributor.json');
 }
+function externalAuthAvailable(): boolean {
+  return fs.existsSync('.auth/external.json');
+}
 
 // ════════════════════════════════════════════════════════════════════════════
 // Reader role — read-only
@@ -199,5 +202,90 @@ test.describe('@regression DQ — System-Setup Access Boundary', () => {
     ).first();
     const visible = await safeIsVisible(addBtn, 3_000);
     expect(visible, 'Reader must NOT see SS-table Add/New actions on SS dashboard').toBe(false);
+  });
+});
+
+// ════════════════════════════════════════════════════════════════════════════
+// External Approver — Restricted Readership boundary (GEN6-20707)
+//
+// External users with DocuQuest Participant + Approver only could browse the
+// full plant document list AND access the DocuQuest Reports module. The fix
+// restricts them to documents listing them in Restricted Readership and
+// removes Reports from their navigation surface.
+//
+// Phase-1 tests (here): verify Reports navigation is gone + direct /reports
+// navigation is rejected. Both are pure permission checks — no seed data.
+//
+// Phase-2 (TBD): factory seeds two docs, adds external user to RR on one
+// only, asserts dashboard shows only that one. Blocked on a Restricted-
+// Readership add capability in DocumentDetailPage.
+// ════════════════════════════════════════════════════════════════════════════
+
+test.describe('@regression DQ — External Approver Role Boundaries (GEN6-20707)', () => {
+
+  test('[08] [NN] GEN6-20707: external approver does NOT see Reports navigation', async ({
+    externalPage,
+    externalDashboard,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+    test.skip(
+      !externalAuthAvailable(),
+      'external.json missing — set DQ_EXTERNAL_USERNAME / _PASSWORD and provision the user on qa-auto',
+    );
+
+    await externalDashboard.goto();
+    await waitForAngular(externalPage);
+
+    // Match the Reports navigation surface broadly: sidebar links, top-nav
+    // entries, and any anchor pointing at the reports route. Any match means
+    // the bug regressed.
+    const reportsLink = externalPage.locator(
+      'a:has-text("Reports"), a[href*="/reports"]',
+    ).first();
+    const visible = await safeIsVisible(reportsLink, 3_000);
+    expect(visible, 'External approver must NOT see Reports navigation').toBe(false);
+  });
+
+  test('[09] [NN] GEN6-20707: external approver direct /reports navigation is blocked', async ({
+    externalPage,
+  }) => {
+    test.setTimeout(TIMEOUTS.e2e);
+    test.skip(!externalAuthAvailable(), 'external.json missing');
+
+    await externalPage
+      .goto(`${ENV.sitePath}/reports`, { waitUntil: 'domcontentloaded' })
+      .catch(() => { /* server may 403 the navigation itself */ });
+    await waitForAngular(externalPage);
+
+    // Acceptable outcomes: (a) redirected away from /reports, or (b) the URL
+    // still contains /reports but the page renders a forbidden/denied notice
+    // OR is missing the typical report-page controls.
+    const stillOnReports = /\/reports/i.test(externalPage.url());
+    if (!stillOnReports) {
+      return; // redirected away — pass
+    }
+
+    const forbidden = externalPage
+      .getByText(/forbidden|not authori[sz]ed|access denied|permission/i)
+      .first();
+    const forbiddenVisible = await safeIsVisible(forbidden, 5_000);
+
+    if (forbiddenVisible) {
+      // Server rendered an explicit denial — pass.
+      expect(forbiddenVisible).toBe(true);
+      return;
+    }
+
+    // Fallback: no explicit denial, but report-specific controls must NOT be
+    // present (no export, no run-report buttons, no report-table headers).
+    const reportControls = externalPage.locator(
+      'button:has-text("Run Report"), button:has-text("Export"), ' +
+      'a:has-text("Export"), table th:has-text("Report")',
+    ).first();
+    const controlsVisible = await safeIsVisible(reportControls, 3_000);
+    expect(
+      controlsVisible,
+      'External approver landed on /reports with usable report controls — permission bug',
+    ).toBe(false);
   });
 });

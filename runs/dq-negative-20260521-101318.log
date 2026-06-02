@@ -1,0 +1,145 @@
+
+Running 24 tests using 4 workers
+
+[1A[2K[1/24] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/24] [auth-setup-admin] › tests\setup\auth.setup.ts:130:6 › authenticate admin via OIDC login
+[1A[2K[3/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[4/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[5/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] Checking PeopleQuest Courses...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] Checking DocuQuest dashboard...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] Checking PeopleQuest Jobs...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest has data in table index 1 -- skipping creation
+
+[1A[2K[6/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] Checking PeopleQuest People...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs already has data -- skipping creation
+
+[1A[2K[7/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] Checking AuditQuest...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People already has data -- skipping creation
+
+[1A[2K[8/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] Checking PPAPQuest...
+
+[1A[2K[ensure-data] PPAPQuest already has data -- skipping creation
+
+[1A[2K[9/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] Checking PPRQuest...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest has no data -- creating seed Audit...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest already has data -- skipping creation
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses empty -- creating seed Course...
+
+[1A[2K[ensure-data] PQ Courses seed failed: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.page-content button:has-text("Add"):not([disabled]), .page-content a:has-text("Add"):not(:has-text("What")), .page-content button:has-text("New"):not([disabled]), .page-content a:has-text("New"):not(:has-text("What"))').first()[22m
+
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AQ Audit wizard did not close -- creation may have failed
+
+[1A[2K[10/24] [ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+[1A[2K[ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+  [1/4] Loading Document Profiles list at /docuquest/sites/qa-auto/system-controls/document-profiles...
+
+[1A[2K  [2/4] Searching list for profile "Test"...
+
+[1A[2K  [findProfileGuidByName] No GUID in row HTML; clicking Edit on row 6...
+
+[1A[2K  Profile "Test" already exists (b698b535-e238-4fe9-959a-b44000a5662a). Reusing.
+
+[1A[2K[11/24] [approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+[1A[2K[approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+  [1/5] Navigating to Test profile edit page...
+
+[1A[2K  URL: https://qa-auto.intellaquest.com/docuquest/sites/qa-auto/system-controls/document-profiles/edit-document-profile/b698b535-e238-4fe9-959a-b44000a5662a
+
+[1A[2K  [2/5] Checking for existing approval stages...
+
+[1A[2K  ✅ Stage already configured with approver "× 
+            Automation Admin <automation_admin>" — keeping existing configuration.
+
+[1A[2K[12/24] [data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+[1A[2K[data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+  [seed] Cache is 1063m old -- verifying...
+
+[1A[2K  [seed] 1/6 missing -- re-seeding only those: Seed-Draft-2
+
+[1A[2K  [seed] Running 1 mission(s) at concurrency 3...
+
+[1A[2K  [seed] Uploading "E2E-SEED-D-Draft2" (target: Draft)...
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K  [seed] Uploaded "E2E-SEED-D-Draft2"
+
+[1A[2K  [seed] Missions complete in 100s
+
+[1A[2K  [seed] Wrote C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\.test-data\seeded.json
+
+[1A[2K  [seed] Final: Seed-Draft=Draft, Seed-Approval=Issued, Seed-Issued=Issued, Seed-Draft-2=Draft, Seed-Archived=Archived, Seed-Commented=Issued
+
+[1A[2K[13/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:36:7 › @regression DQ — Workflow Violations › [01] rejecting a document without a reason keeps the reject modal open
+[1A[2K[docuquest] › tests\docuquest\dq-negative-validation.spec.ts:36:7 › @regression DQ — Workflow Violations › [01] rejecting a document without a reason keeps the reject modal open
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[14/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:90:7 › @regression DQ — Workflow Violations › [02] archive button is unavailable on an already-archived document
+[1A[2K[docuquest] › tests\docuquest\dq-negative-validation.spec.ts:90:7 › @regression DQ — Workflow Violations › [02] archive button is unavailable on an already-archived document
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[15/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:140:7 › @regression DQ — Workflow Violations › [03] approve/reject actions are hidden on a doc the current user already issued
+[1A[2K[docuquest] › tests\docuquest\dq-negative-validation.spec.ts:140:7 › @regression DQ — Workflow Violations › [03] approve/reject actions are hidden on a doc the current user already issued
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[16/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:182:7 › @regression DQ — Input Validation › [04] stored-XSS round-trip — script tag in title escapes on dashboard render
+[1A[2K[17/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:216:7 › @regression DQ — Input Validation › [05] stored-XSS round-trip — img-onerror payload escapes on detail page
+[1A[2K[18/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:247:7 › @regression DQ — Input Validation › [06] emoji + CJK in title persists and renders intact on detail page
+[1A[2K[docuquest] › tests\docuquest\dq-negative-validation.spec.ts:247:7 › @regression DQ — Input Validation › [06] emoji + CJK in title persists and renders intact on detail page
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[19/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:276:7 › @regression DQ — Input Validation › [07] 500-character title — either truncated server-side OR rejected, never 500
+[1A[2K[20/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:302:7 › @regression DQ — Input Validation › [08] control characters (CRLF + tab) in title — sanitized or rejected
+[1A[2K[docuquest] › tests\docuquest\dq-negative-validation.spec.ts:302:7 › @regression DQ — Input Validation › [08] control characters (CRLF + tab) in title — sanitized or rejected
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[21/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:337:7 › @regression DQ — Double-Submit Idempotency › [09] submitting a draft twice in rapid succession produces exactly one Approvals row
+[1A[2K[docuquest] › tests\docuquest\dq-negative-validation.spec.ts:337:7 › @regression DQ — Double-Submit Idempotency › [09] submitting a draft twice in rapid succession produces exactly one Approvals row
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[22/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:371:7 › @regression DQ — Double-Submit Idempotency › [10] uploading the same title twice does NOT create two documents (or shows a duplicate-title error)
+[1A[2K[docuquest] › tests\docuquest\dq-negative-validation.spec.ts:371:7 › @regression DQ — Double-Submit Idempotency › [10] uploading the same title twice does NOT create two documents (or shows a duplicate-title error)
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[23/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:411:7 › @regression DQ — Cancel / Discard › [11] cancelling the upload modal leaves NO draft row
+[1A[2K[24/24] [docuquest] › tests\docuquest\dq-negative-validation.spec.ts:447:7 › @regression DQ — Cancel / Discard › [12] toast confirms successful upload — message contains "success"
+[1A[2K[docuquest] › tests\docuquest\dq-negative-validation.spec.ts:447:7 › @regression DQ — Cancel / Discard › [12] toast confirms successful upload — message contains "success"
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  Slow test file: [docuquest] › tests\docuquest\dq-negative-validation.spec.ts (40.1m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  6 skipped
+  18 passed (44.3m)

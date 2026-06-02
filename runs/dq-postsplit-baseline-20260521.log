@@ -1,0 +1,148 @@
+
+Running 50 tests using 4 workers
+
+[1A[2K[1/50] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/50] [auth-setup-admin] › tests\setup\auth.setup.ts:130:6 › authenticate admin via OIDC login
+[1A[2K[3/50] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[4/50] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[5/50] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[6/50] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[7/50] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[8/50] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[9/50] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[10/50] [ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+[1A[2K[ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+  [1/4] Loading Document Profiles list at /docuquest/sites/qa-auto/system-controls/document-profiles...
+
+[1A[2K  [2/4] Searching list for profile "Test"...
+
+[1A[2K  [findProfileGuidByName] No GUID in row HTML; clicking Edit on row 6...
+
+[1A[2K  Profile "Test" already exists (b698b535-e238-4fe9-959a-b44000a5662a). Reusing.
+
+[1A[2K[11/50] [approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+[1A[2K[approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+  [1/5] Navigating to Test profile edit page...
+
+[1A[2K  URL: https://qa-auto.intellaquest.com/docuquest/sites/qa-auto/system-controls/document-profiles/edit-document-profile/b698b535-e238-4fe9-959a-b44000a5662a
+
+[1A[2K  [2/5] Checking for existing approval stages...
+
+[1A[2K  ✅ Stage already configured with approver "× 
+            Automation Admin <automation_admin>" — keeping existing configuration.
+
+[1A[2K[12/50] [data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+[1A[2K[data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+  [seed] Cache is 33m old (<1h) -- skipping table scan.
+
+[1A[2K[13/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:43:7 › @critical @security XSS Prevention — Document Title Escaping › [01] XSS payload in document title is escaped on render
+[1A[2K[14/50] [docuquest-shared] › tests\docuquest\dq-auth.spec.ts:13:7 › @critical @smoke Authentication -- User Login › [01] Unauthenticated user is redirected to the login page with correct OIDC URL
+[1A[2K[15/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:65:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 1: Upload a new document with a unique lifecycle title
+[1A[2K[16/50] [docuquest-shared] › tests\docuquest\dq-auth.spec.ts:25:7 › @critical @smoke Authentication -- User Login › [02] Valid credentials log the user in and produce correct dashboard state
+[1A[2K[17/50] [docuquest-shared] › tests\docuquest\dq-auth.spec.ts:81:7 › @critical @smoke Authentication -- User Login › [03] Invalid credentials show a specific error message on the login page
+[1A[2K[18/50] [docuquest-shared] › tests\docuquest\dq-auth.spec.ts:110:7 › @critical @smoke Authentication -- User Login › [04] Forgot password link navigates to the account recovery page
+[1A[2K[19/50] [docuquest-shared] › tests\docuquest\dq-auth.spec.ts:241:7 › @critical @regression Authentication -- User Logout › [06] Logging out redirects the user to the login page with correct auth URL
+[1A[2K[20/50] [docuquest-shared] › tests\docuquest\dq-auth.spec.ts:270:7 › @critical @regression Authentication -- User Logout › [07] Accessing the dashboard after logout requires re-authentication
+[1A[2K[docuquest-shared] › tests\docuquest\dq-auth.spec.ts:270:7 › @critical @regression Authentication -- User Logout › [07] Accessing the dashboard after logout requires re-authentication
+[session-guard] Session expired — re-authenticating as user...
+
+[1A[2K[session-guard] Re-authentication complete — cookies saved to .auth/user.json
+
+[1A[2K[docuquest-isolated] › tests\docuquest\dq-security.spec.ts:43:7 › @critical @security XSS Prevention — Document Title Escaping › [01] XSS payload in document title is escaped on render
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[security] XSS title rendered as escaped text — SAFE
+
+[1A[2K[21/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:100:7 › @critical @security XSS Prevention — Document Title Escaping › [02] HTML entities in search do not execute
+[1A[2K[22/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:157:7 › @critical @security File Upload Validation — Edge Cases › [03] Zero-byte file upload is rejected or handled gracefully
+[1A[2K[docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:65:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 1: Upload a new document with a unique lifecycle title
+[DQ] Created document: "E2E-FullLifecycle-1779363695513"
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[23/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:93:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 2: Verify the document appears in the Draft Documents table by title
+[1A[2K[24/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:199:7 › @critical @security File Upload Validation — Edge Cases › [04] File with special characters in name uploads without error
+[1A[2K[25/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:120:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 3: Navigate to document detail and verify Draft state actions
+[1A[2K[26/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:199:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 4: Submit document for approval -- state transition from Draft to Approvals
+[1A[2K[docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:199:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 4: Submit document for approval -- state transition from Draft to Approvals
+[DQ] Issued document: "E2E-FullLifecycle-1779363695513"
+
+[1A[2K[27/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:239:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 5: Verify document left Drafts and appeared in Approvals or Issued
+[1A[2K[28/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:271:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 6: Navigate to document in Approvals (or Issued) and verify state actions
+[1A[2K[29/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:330:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 7: Approve document -- state transition from Approvals to Issued
+[1A[2K[30/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:366:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 8: Verify document left Approvals and appeared in Issued Documents
+[1A[2K[docuquest-isolated] › tests\docuquest\dq-security.spec.ts:199:7 › @critical @security File Upload Validation — Edge Cases › [04] File with special characters in name uploads without error
+[security] Special-char filename accepted — verifying rendering
+
+[1A[2K[31/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:398:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 9: Upload a second document to verify system handles multiple uploads
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[32/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:252:7 › @critical @security SQL Injection Prevention — Search Fields › [05] SQL injection payloads in search do not cause errors
+[1A[2K[docuquest-isolated] › tests\docuquest\dq-security.spec.ts:252:7 › @critical @security SQL Injection Prevention — Search Fields › [05] SQL injection payloads in search do not cause errors
+[security] 4 SQL injection payloads tested — page remained stable
+
+[1A[2K[33/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:281:7 › @critical @security SQL Injection Prevention — Search Fields › [06] SQL injection in advanced search does not cause server errors
+[1A[2K[34/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:329:7 › @critical @security Permission Boundaries — Standard User Restrictions › [07] standard user cannot see admin-only System Setup sidebar items
+[1A[2K[docuquest-isolated] › tests\docuquest\dq-security.spec.ts:329:7 › @critical @security Permission Boundaries — Standard User Restrictions › [07] standard user cannot see admin-only System Setup sidebar items
+[security] Standard user redirected away from System Setup — access denied correctly
+
+[1A[2K[35/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:360:7 › @critical @security Permission Boundaries — Standard User Restrictions › [08] standard user cannot approve documents via direct URL manipulation
+[1A[2K[36/50] [docuquest-isolated] › tests\docuquest\dq-security.spec.ts:399:7 › @critical @security Double-Submit Prevention › [09] upload creates exactly one document — no duplicates
+[1A[2K[docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:398:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 9: Upload a second document to verify system handles multiple uploads
+[DQ] Created document: "E2E-FullLifecycle-B-1779364046532"
+
+[1A[2K[37/50] [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts:434:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 10: Final verification -- both documents trackable, dashboard intact
+[1A[2K[docuquest-isolated] › tests\docuquest\dq-security.spec.ts:399:7 › @critical @security Double-Submit Prevention › [09] upload creates exactly one document — no duplicates
+[security] Upload created exactly 1 document — no duplicates
+
+[1A[2K[38/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:38:7 › @critical @regression Upload — Draft Verification › [01] Upload a new document with a unique title
+[1A[2K[docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:38:7 › @critical @regression Upload — Draft Verification › [01] Upload a new document with a unique title
+[DQ] Created document: "E2E-UploadDraft-1779364189172"
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[39/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:64:7 › @critical @regression Upload — Draft Verification › [02] Newly uploaded document appears in the Draft Documents table by its exact title
+[1A[2K[40/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:81:7 › @critical @regression Upload — Draft Verification › [03] Newly uploaded document is findable via search
+[1A[2K[41/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:103:7 › @critical @regression Upload — Draft Verification › [04] Draft document row contains the uploaded title and has populated metadata columns
+[1A[2K[42/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:154:7 › @critical @regression Upload — Draft Verification › [05] Uploading a second document: both documents appear in the Draft table
+[1A[2K[docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:154:7 › @critical @regression Upload — Draft Verification › [05] Uploading a second document: both documents appear in the Draft table
+[DQ] Created document: "E2E-UploadDraft-Second-1779364317690"
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[43/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:196:7 › @critical @regression Upload — Draft Verification › [06] Draft Documents table maintains correct column structure after uploads
+[1A[2K[44/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:221:7 › @critical @regression Upload — Draft Verification › [07] Dashboard remains fully functional after multiple uploads
+[1A[2K[45/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:651:7 › @critical @regression Upload — Form Validation › [16] Submitting without any fields filled shows AngularJS validation indicators
+[1A[2K[46/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:680:7 › @critical @regression Upload — Form Validation › [17] Skipping the title field: form blocks submission or shows title validation error
+[1A[2K[47/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:712:7 › @critical @regression Upload — Form Validation › [18] Skipping the file attachment: form blocks submission or shows file validation error
+[1A[2K[48/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:740:7 › @critical @regression Upload — Form Validation › [19] Skipping the document profile: form blocks submission or shows profile validation error
+[1A[2K[49/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:769:7 › @critical @regression Upload — Form Validation › [20] Skipping the department: form blocks submission or shows department validation error
+[1A[2K[50/50] [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts:798:7 › @critical @regression Upload — Form Validation › [21] Cancelling the upload modal does not create a document in drafts
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  Slow test file: [docuquest-isolated] › tests\docuquest\dq-security.spec.ts (8.2m)
+  Slow test file: [docuquest-workflow] › tests\docuquest\dq-lifecycle.spec.ts (8.1m)
+  Slow test file: [docuquest-isolated] › tests\docuquest\dq-upload.spec.ts (6.5m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 skipped
+  47 passed (15.4m)

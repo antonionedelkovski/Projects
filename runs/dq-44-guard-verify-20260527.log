@@ -1,0 +1,48 @@
+=== Test run started 2026-05-27T16:20:24.694Z -- 18 tests ===
+>  START   [auth-setup] authenticate via OIDC login
+OK PASS    [auth-setup] authenticate via OIDC login (7.5s)
+>  START   [ensure-data] ensure PeopleQuest Jobs have data
+>  START   [auth-setup-admin] authenticate admin via OIDC login
+>  START   [ensure-data] ensure DocuQuest has data
+>  START   [ensure-data] ensure PeopleQuest Courses have data
+OK PASS    [auth-setup-admin] authenticate admin via OIDC login (1.0s)
+OK PASS    [ensure-data] ensure DocuQuest has data (0.9s)
+>  START   [ensure-data] ensure PeopleQuest People have data
+OK PASS    [ensure-data] ensure PeopleQuest Courses have data (1.0s)
+OK PASS    [ensure-data] ensure PeopleQuest Jobs have data (1.0s)
+>  START   [ensure-data] ensure AuditQuest has data
+>  START   [ensure-data] ensure PPAPQuest has data
+OK PASS    [ensure-data] ensure PPAPQuest has data (0.5s)
+OK PASS    [ensure-data] ensure PeopleQuest People have data (0.6s)
+>  START   [ensure-data] ensure PPRQuest has data
+OK PASS    [ensure-data] ensure AuditQuest has data (0.5s)
+OK PASS    [ensure-data] ensure PPRQuest has data (0.4s)
+>  START   [ensure-test-profile] ensure "Test" document profile exists
+OK PASS    [ensure-test-profile] ensure "Test" document profile exists (7.4s)
+>  START   [approval-setup] configure approval workflow on Test document profile
+OK PASS    [approval-setup] configure approval workflow on Test document profile (5.9s)
+>  START   [data-seed] seed workflow data via browser
+OK PASS    [data-seed] seed workflow data via browser (19.2s)
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [41] Standard user uploads and submits a document for approval
+-  SKIP    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [41] Standard user uploads and submits a document for approval (Profile lacks Submit/Issue actions on QA env -- workflow not configured (Neither "Submit for Approval" nor "Issue" action is available))
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [42] Admin user rejects the submitted document with a reason (or verify already Issued)
+-  SKIP    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [42] Admin user rejects the submitted document with a reason (or verify already Issued) (Prior [41] env-skipped (Submit/Issue unavailable) -- downstream admin-side test skipped)
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [43] Standard user sees the rejected document in Change Requests (or verify Issued)
+-  SKIP    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [43] Standard user sees the rejected document in Change Requests (or verify Issued) (Rejected document "E2E-RejectCycle-1779898884415" not in Change Requests -- prior [42] reject may have issued directly (env without approval workflow))
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [44] Standard user revises the rejected document (or verify Issued)
+-  SKIP    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [44] Standard user revises the rejected document (or verify Issued) (Rejected document "E2E-RejectCycle-1779898884415" not in Change Requests -- prior [42] reject may have issued directly (env without approval workflow))
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued)
+X  FAIL    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued) (6.8s) -- Error: No documents in Approvals after revision -- prior serial step may have failed
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [46] Approved revised document appears in Issued Documents
+-  SKIP    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [46] Approved revised document appears in Issued Documents
+[global-teardown] listDocuments returned 404 — no documents to clean.
+=== Test run finished status=failed ===
+
+=== Failure breakdown by category ===
+  assertion       1
+    - [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued)
+
+  Triage hint: env-network/env-data failures are typically qa-auto
+  noise (rerun isolated to confirm). assertion failures are likely
+  real regressions. timeout-action is ambiguous -- check the trace.
+=== HistoryReporter: appended to results\test-history.jsonl (runId=2026-05-27T16:20:24.800Z|fd12597, endedAt=2026-05-27T16:23:49.742Z) ===

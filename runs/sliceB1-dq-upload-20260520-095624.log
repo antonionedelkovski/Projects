@@ -1,0 +1,38 @@
+
+Running 50 tests using 4 workers
+
+[1A[2K[1/50] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[auth-setup] Attempt 1 failed, retrying...
+
+[1A[2K  1) [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login ───────────────────
+
+    TimeoutError: page.goto: Timeout 60000ms exceeded.
+    Call log:
+    [2m  - navigating to "https://qa-auto.intellaquest.com/docuquest/sites/qa-auto/dashboard", waiting until "domcontentloaded"[22m
+
+
+      86 |   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+      87 |     try {
+    > 88 |       await page.goto(ENV.dashboardPath, { waitUntil: 'domcontentloaded', timeout: 60_000 });
+         |                  ^
+      89 |       // Avoid networkidle — OIDC servers often have long-polling/analytics that
+      90 |       // prevent idle from resolving. Instead, wait for the URL to settle.
+      91 |       await page.waitForLoadState('load', { timeout: 30_000 }).catch(() => {});
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\setup\auth.setup.ts:88:18
+
+    Error Context: test-results\auth.setup.ts-authenticate-via-OIDC-login-auth-setup\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\auth.setup.ts-authenticate-via-OIDC-login-auth-setup\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\auth.setup.ts-authenticate-via-OIDC-login-auth-setup\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  1 failed
+    [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login ────────────────────
+  49 did not run

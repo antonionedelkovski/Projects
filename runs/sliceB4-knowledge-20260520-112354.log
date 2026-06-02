@@ -1,0 +1,80 @@
+
+Running 24 tests using 4 workers
+
+[1A[2K[1/24] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[3/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[4/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[5/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[6/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:554:6 › ensure PPAPQuest has data
+[1A[2K[7/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:554:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[8/24] [ensure-data] › tests\setup\ensure-test-data.setup.ts:681:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:681:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[9/24] [knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:20:7 › @smoke KnowledgeQuest — Dashboard Load & Layout › [01] dashboard loads with heading
+[1A[2K[10/24] [knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:76:7 › @smoke KnowledgeQuest — Dashboard Load & Layout › [03] dashboard sections/widgets visible
+[1A[2K[11/24] [knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:42:7 › @smoke KnowledgeQuest — Dashboard Load & Layout › [02] sidebar has navigation links
+[1A[2K[12/24] [knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:96:7 › @smoke KnowledgeQuest — Dashboard Load & Layout › [04] click first row navigates to detail (or skip if empty)
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:20:7 › @smoke KnowledgeQuest — Dashboard Load & Layout › [01] dashboard loads with heading
+[knowledge-dashboard] Heading: "Board"
+
+[1A[2K[13/24] [knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:127:7 › @e2e KnowledgeQuest — Dashboard Actions & Navigation › [05] "New" button opens form (or skip if not available)
+[1A[2K[14/24] [knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:157:7 › @e2e KnowledgeQuest — Dashboard Actions & Navigation › [06] navigation to Settings
+[1A[2K[15/24] [knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:171:7 › @e2e KnowledgeQuest — Dashboard Actions & Navigation › [07] navigation to System Controls (if available)
+[1A[2K[16/24] [knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:192:7 › @regression KnowledgeQuest — Dashboard Data › [08] table columns and data verification
+[1A[2K[17/24] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:26:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [01] Board page loads (heading "Board" not "Dashboard")
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:157:7 › @e2e KnowledgeQuest — Dashboard Actions & Navigation › [06] navigation to Settings
+[knowledge-dashboard] Settings page heading: " Board "
+
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-dashboard.spec.ts:171:7 › @e2e KnowledgeQuest — Dashboard Actions & Navigation › [07] navigation to System Controls (if available)
+[knowledge-dashboard] System Controls page heading: " Board "
+
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:26:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [01] Board page loads (heading "Board" not "Dashboard")
+[knowledge-lifecycle] Heading: "Board"
+
+[1A[2K[knowledge-lifecycle] Board has 0 content sections
+
+[1A[2K[18/24] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:66:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [02] navigate through sidebar items
+[1A[2K[19/24] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:117:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [03] look for "New" or "Add" button for knowledge articles
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:117:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [03] look for "New" or "Add" button for knowledge articles
+[knowledge-lifecycle] Found create button: "What's new"
+
+[1A[2K[20/24] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:164:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [04] if available, create article with title
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:164:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [04] if available, create article with title
+[knowledge-lifecycle] No title input found
+
+[1A[2K[21/24] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:276:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [05] verify article appears in board/list
+[1A[2K[22/24] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:319:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [06] System Controls navigation
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:319:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [06] System Controls navigation
+[knowledge-lifecycle] System Controls navigation successful
+
+[1A[2K[23/24] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:339:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [07] Settings navigation
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:339:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [07] Settings navigation
+[knowledge-lifecycle] Settings page heading: "Board"
+
+[1A[2K[24/24] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:357:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [08] cleanup — delete created article if applicable
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:357:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [08] cleanup — delete created article if applicable
+[knowledge-lifecycle] No article to clean up
+
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  7 skipped
+  17 passed (1.4m)

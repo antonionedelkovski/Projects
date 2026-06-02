@@ -1,0 +1,42 @@
+
+Running 15 tests using 3 workers
+
+[1A[2K[1/15] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[3/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[4/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[5/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[6/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[7/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[8/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[9/15] [auditquest] › tests\auditquest\aq-workflow-violations.spec.ts:57:7 › @regression AQ — Audit State-Machine Violations › [01] attempting to close an audit with open findings keeps it open (or shows a confirm)
+[1A[2K[10/15] [auditquest] › tests\auditquest\aq-workflow-violations.spec.ts:99:7 › @regression AQ — Audit State-Machine Violations › [02] non-admin direct URL hit on /audits/<bogus-id> returns to a safe page (no 5xx)
+[1A[2K[11/15] [auditquest] › tests\auditquest\aq-workflow-violations.spec.ts:110:7 › @regression AQ — Audit State-Machine Violations › [03] cancelling the New Audit wizard discards data — no audit appears in listing
+[1A[2K[12/15] [auditquest] › tests\auditquest\aq-workflow-violations.spec.ts:141:7 › @regression AQ — Stored XSS › [04] XSS payload in audit title is rendered escaped — sentinel never fires
+[1A[2K[13/15] [auditquest] › tests\auditquest\aq-workflow-violations.spec.ts:172:7 › @regression AQ — Stored XSS › [05] XSS payload in a finding description renders escaped on the finding list
+[1A[2K[14/15] [auditquest] › tests\auditquest\aq-workflow-violations.spec.ts:220:7 › @regression AQ — Stored XSS › [06] oversized finding description (2000 chars) is accepted-with-truncation or rejected, never 5xx
+[1A[2K[15/15] [auditquest] › tests\auditquest\aq-workflow-violations.spec.ts:255:7 › @regression AQ — Role-Bound Action Visibility › [07] standard user navigating to System Controls > Audit types sees NO destructive admin actions
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  5 skipped
+  10 passed (4.9m)

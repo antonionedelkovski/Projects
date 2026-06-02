@@ -1,0 +1,128 @@
+
+Running 19 tests using 4 workers
+
+[1A[2K[1/19] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[3/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[4/19] [auth-setup-admin] › tests\setup\auth.setup.ts:130:6 › authenticate admin via OIDC login
+[1A[2K[5/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[6/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[7/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[8/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[9/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[10/19] [ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+[1A[2K[ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+  [1/4] Loading Document Profiles list at /docuquest/sites/qa-auto/system-controls/document-profiles...
+
+[1A[2K  [2/4] Searching list for profile "Test"...
+
+[1A[2K  [findProfileGuidByName] No GUID in row HTML; clicking Edit on row 6...
+
+[1A[2K  Profile "Test" already exists (b698b535-e238-4fe9-959a-b44000a5662a). Reusing.
+
+[1A[2K[11/19] [approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+[1A[2K[approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+  [1/5] Navigating to Test profile edit page...
+
+[1A[2K  URL: https://qa-auto.intellaquest.com/docuquest/sites/qa-auto/system-controls/document-profiles/edit-document-profile/b698b535-e238-4fe9-959a-b44000a5662a
+
+[1A[2K  [2/5] Checking for existing approval stages...
+
+[1A[2K  ✅ Stage already configured with approver "× 
+            Automation Admin <automation_admin>" — keeping existing configuration.
+
+[1A[2K[12/19] [data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+[1A[2K[data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+  [seed] Cache is 82m old -- verifying...
+
+[1A[2K  [seed] 1/6 missing -- re-seeding only those: Seed-Draft
+
+[1A[2K  [seed] Running 1 mission(s) at concurrency 3...
+
+[1A[2K  [seed] Uploading "E2E-SEED-A-Draft" (target: Draft)...
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K  [seed] Uploaded "E2E-SEED-A-Draft"
+
+[1A[2K  [seed] Missions complete in 106s
+
+[1A[2K  [seed] Wrote C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\.test-data\seeded.json
+
+[1A[2K  [seed] Final: Seed-Draft=Draft, Seed-Approval=Issued, Seed-Issued=Issued, Seed-Draft-2=Draft, Seed-Archived=Archived, Seed-Commented=Issued
+
+[1A[2K[13/19] [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:34:7 › @regression PQ — Reader Role Boundaries › [01] reader on PQ Dashboard sees NO action buttons (New Job / New Course / New Person)
+[1A[2K[14/19] [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:56:7 › @regression PQ — Reader Role Boundaries › [02] reader on Jobs page cannot reach an editable Job form
+[1A[2K[15/19] [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:82:7 › @regression PQ — Reader Role Boundaries › [03] reader cannot reach PQ System Controls (Course Categories / Test Groups)
+[1A[2K[16/19] [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:110:7 › @regression PQ — Contributor Role Boundaries › [04] contributor sees Jobs/Courses/People listing but not System Controls admin entries
+[1A[2K  1) [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:110:7 › @regression PQ — Contributor Role Boundaries › [04] contributor sees Jobs/Courses/People listing but not System Controls admin entries 
+
+    Error: Contributor should reach the PQ dashboard
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: locator('h3.page-title, h1, .theme-page-heading').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Contributor should reach the PQ dashboard with timeout 15000ms[22m
+    [2m  - waiting for locator('h3.page-title, h1, .theme-page-heading').first()[22m
+
+
+      120 |     // Dashboard heading must load (signals a successful PQ session)
+      121 |     const heading = contributorPage.locator('h3.page-title, h1, .theme-page-heading').first();
+    > 122 |     await expect(heading, 'Contributor should reach the PQ dashboard').toBeVisible({ timeout: 15_000 });
+          |                                                                        ^
+      123 |
+      124 |     // System Controls sub-menu must NOT contain "Delete All" / "Purge" type actions
+      125 |     const dangerousLink = contributorPage.locator(
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\peoplequest\pq-role-boundaries.spec.ts:122:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-role-bounda-bb581-stem-Controls-admin-entries-peoplequest\test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-role-bounda-bb581-stem-Controls-admin-entries-peoplequest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\peoplequest-pq-role-bounda-bb581-stem-Controls-admin-entries-peoplequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\peoplequest-pq-role-bounda-bb581-stem-Controls-admin-entries-peoplequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[17/19] [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:132:7 › @regression PQ — Contributor Role Boundaries › [05] contributor cannot delete a Person record
+[1A[2K[18/19] [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:153:7 › @regression PQ — Contributor Role Boundaries › [06] contributor reaching the PQ Reports page sees read-only export only
+[1A[2K[19/19] [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:178:7 › @regression PQ — Standard User Baseline (anchors role tests) › [07] standard user DOES see New Job action on Jobs page (baseline)
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  1 failed
+    [peoplequest] › tests\peoplequest\pq-role-boundaries.spec.ts:110:7 › @regression PQ — Contributor Role Boundaries › [04] contributor sees Jobs/Courses/People listing but not System Controls admin entries 
+  2 skipped
+  16 passed (4.1m)

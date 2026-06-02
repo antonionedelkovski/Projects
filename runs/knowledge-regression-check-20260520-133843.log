@@ -1,0 +1,63 @@
+
+Running 16 tests using 3 workers
+
+[1A[2K[1/16] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[3/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[4/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[5/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[6/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[7/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:554:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:554:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[8/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:681:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:681:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[9/16] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:26:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [01] Board page loads (heading "Board" not "Dashboard")
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:26:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [01] Board page loads (heading "Board" not "Dashboard")
+[knowledge-lifecycle] Heading: "Board"
+
+[1A[2K[knowledge-lifecycle] Board has 0 content sections
+
+[1A[2K[10/16] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:66:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [02] navigate through sidebar items
+[1A[2K[11/16] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:117:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [03] look for "New" or "Add" button for knowledge articles
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:117:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [03] look for "New" or "Add" button for knowledge articles
+[knowledge-lifecycle] Found create button: "What's new"
+
+[1A[2K[12/16] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:164:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [04] if available, create article with title
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:164:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [04] if available, create article with title
+[knowledge-lifecycle] No title input found
+
+[1A[2K[13/16] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:276:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [05] verify article appears in board/list
+[1A[2K[14/16] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:319:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [06] System Controls navigation
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:319:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [06] System Controls navigation
+[knowledge-lifecycle] System Controls navigation successful
+
+[1A[2K[15/16] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:339:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [07] Settings navigation
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:339:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [07] Settings navigation
+[knowledge-lifecycle] Settings page heading: "Board"
+
+[1A[2K[16/16] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:357:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [08] cleanup — delete created article if applicable
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:357:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [08] cleanup — delete created article if applicable
+[knowledge-lifecycle] No article to clean up
+
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  3 skipped
+  13 passed (59.4s)

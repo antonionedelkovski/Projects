@@ -1,0 +1,67 @@
+
+Running 15 tests using 3 workers
+
+[1A[2K[1/15] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[3/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[4/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] Checking DocuQuest dashboard...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] Checking PeopleQuest Jobs...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] Checking PeopleQuest Courses...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest has data in table index 1 -- skipping creation
+
+[1A[2K[5/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] Checking PeopleQuest People...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs already has data -- skipping creation
+
+[1A[2K[6/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] Checking AuditQuest...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People already has data -- skipping creation
+
+[1A[2K[7/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[8/15] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] Checking PPRQuest...
+
+[1A[2K[ensure-data] PPRQuest already has data -- skipping creation
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest has no data -- creating seed Audit...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses empty -- creating seed Course...
+
+[1A[2K[ensure-data] PQ Courses seed failed: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.page-content button:has-text("Add"):not([disabled]), .page-content a:has-text("Add"):not(:has-text("What")), .page-content button:has-text("New"):not([disabled]), .page-content a:has-text("New"):not(:has-text("What"))').first()[22m
+
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AQ Audit wizard did not close -- creation may have failed
+
+[1A[2K[9/15] [ppapquest] › tests\ppapquest\ppap-negative-validation.spec.ts:33:7 › @regression PPAP — Wizard Required-Field Validation › [01] submitting the wizard with NO title shown — Save is disabled OR validation error appears
+[1A[2K[10/15] [ppapquest] › tests\ppapquest\ppap-negative-validation.spec.ts:72:7 › @regression PPAP — Wizard Required-Field Validation › [02] cancelling the wizard discards data — title does NOT appear in All PPAP
+[1A[2K[11/15] [ppapquest] › tests\ppapquest\ppap-negative-validation.spec.ts:114:7 › @regression PPAP — Stored XSS in Title › [03] XSS in PPAP title — sentinel never fires; payload escaped in DOM
+[1A[2K[12/15] [ppapquest] › tests\ppapquest\ppap-negative-validation.spec.ts:150:7 › @regression PPAP — Stored XSS in Title › [04] unicode + emoji in PPAP title — round-trip preserves at least one glyph
+[1A[2K[13/15] [ppapquest] › tests\ppapquest\ppap-negative-validation.spec.ts:181:7 › @regression PPAP — Stored XSS in Title › [05] oversized (500-char) PPAP title — server truncates or rejects, never 5xx
+[1A[2K[14/15] [ppapquest] › tests\ppapquest\ppap-negative-validation.spec.ts:218:7 › @regression PPAP — Double-Submit on Wizard › [06] clicking Save twice in rapid succession — exactly one PPAP appears in All PPAP
+[1A[2K[15/15] [ppapquest] › tests\ppapquest\ppap-negative-validation.spec.ts:280:7 › @regression PPAP — System Controls Input Validation › [07] special characters in Reject Reason name persist round-trip OR fail cleanly
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  1 skipped
+  14 passed (2.9m)

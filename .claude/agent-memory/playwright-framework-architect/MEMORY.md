@@ -1,0 +1,2 @@
+- [Concurrency Self-Race Anti-Pattern](feedback_concurrency_self_race.md) — Two-context races must not swallow click errors on both arms; use Promise.allSettled + explicit fulfilled check.
+- [CI Workflow State](project_ci_workflow_state.md) — CI1 fixed stale e2e matrix project names (2026-05-21); reporter-artifact + Pages-config gaps remain.

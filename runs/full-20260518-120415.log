@@ -1739,3 +1739,1101 @@ OK PASS    [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecy
 >  START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > DELETE -- remove test person
 OK PASS    [docuquest] @e2e Upload ? Preview ? Download -- Fresh Document Lifecycle > [63] [E05] page remains functional after preview and download on same document (29.6s)
 >  START   [docuquest] @regression @download @issued Document Download -- Issued > [64] stage an Issued document for Download tests
+-  SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > DELETE -- remove test person (Test person not found for delete -- update may have failed)
+>  START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > READ -- verify person deleted from list
+OK PASS    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > READ -- verify person deleted from list (17.3s)
+>  START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > sort person table by column header
+OK PASS    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > sort person table by column header (18.9s)
+>  START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > search filters person table
+-  SKIP    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > search filters person table (Search input not available on this page)
+>  START   [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > compliance indicators visible
+OK PASS    [peoplequest] @regression PeopleQuest -- People/Personnel CRUD > compliance indicators visible (12.8s)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > test list loads with data
+OK PASS    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > test list loads with data (11.2s)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > CREATE -- add new test via form
+OK PASS    [docuquest] @regression @download @issued Document Download -- Issued > [64] stage an Issued document for Download tests (162.1s)
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [65] Download dropdown exposes both Download and Download native
+-  SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > CREATE -- add new test via form (Test "E2E-TestExam-1779104464463" not found in table after creation -- form may have additional required fields)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > READ -- verify created test appears in list
+OK PASS    [docuquest] @regression @download @issued Document Download -- Issued > [65] Download dropdown exposes both Download and Download native (5.9s)
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [66] Download URL returns a file (rendered PDF)
+OK PASS    [docuquest] @regression @download @issued Document Download -- Issued > [66] Download URL returns a file (rendered PDF) (6.6s)
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [67] Download native URL returns a file (original upload)
+OK PASS    [docuquest] @regression @download @issued Document Download -- Issued > [67] Download native URL returns a file (original upload) (6.2s)
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [68] Clicking Download triggers a browser download event
+OK PASS    [docuquest] @regression @download @issued Document Download -- Issued > [68] Clicking Download triggers a browser download event (11.1s)
+>  START   [docuquest] @regression @download @issued Document Download -- Issued > [69] Clicking Download native triggers a browser download event
+OK PASS    [docuquest] @regression @download @issued Document Download -- Issued > [69] Clicking Download native triggers a browser download event (12.7s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 1: Upload a new document with a unique lifecycle title
+-  SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > READ -- verify created test appears in list (Created test "E2E-TestExam-1779104464463" not found in table -- entity may be on a later page or creation failed)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > READ -- open test detail and verify fields
+-  SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > READ -- open test detail and verify fields (Test test not found in list -- creation may have failed)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > UPDATE -- edit test name and save changes
+-  SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > UPDATE -- edit test name and save changes (Test test not found in list -- creation may have failed)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > READ -- verify test update persisted
+-  SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > READ -- verify test update persisted (Updated test "E2E-TestExam-1779104464463-Updated" not found -- prior CREATE/UPDATE step was skipped or entity moved off visible page)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > DELETE -- remove test test
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 1: Upload a new document with a unique lifecycle title (145.0s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 2: Verify the document appears in the Draft Documents table by title
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 2: Verify the document appears in the Draft Documents table by title (6.6s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 3: Navigate to document detail and verify Draft state actions
+-  SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > DELETE -- remove test test (Test test not found for delete -- update may have failed)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > READ -- verify test deleted from list
+OK PASS    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > READ -- verify test deleted from list (17.6s)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > sort test table by column header
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 3: Navigate to document detail and verify Draft state actions (34.4s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 4: Submit document for approval -- state transition from Draft to Approvals
+OK PASS    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > sort test table by column header (17.1s)
+>  START   [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > search filters test table
+-  SKIP    [peoplequest] @regression PeopleQuest -- Tests/Exams CRUD > search filters test table (Search input not available on this page)
+>  START   [peoplequest] @regression PeopleQuest -- Training Records CRUD > training record list loads with data
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 4: Submit document for approval -- state transition from Draft to Approvals (35.9s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 5: Verify document left Drafts and appeared in Approvals or Issued
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 5: Verify document left Drafts and appeared in Approvals or Issued (9.1s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 6: Navigate to document in Approvals (or Issued) and verify state actions
+OK PASS    [peoplequest] @regression PeopleQuest -- Training Records CRUD > training record list loads with data (14.6s)
+>  START   [peoplequest] @regression PeopleQuest -- Training Records CRUD > sort training record table by column header
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 6: Navigate to document in Approvals (or Issued) and verify state actions (4.5s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 7: Approve document -- state transition from Approvals to Issued
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 7: Approve document -- state transition from Approvals to Issued (4.4s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 8: Verify document left Approvals and appeared in Issued Documents
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 8: Verify document left Approvals and appeared in Issued Documents (7.2s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 9: Upload a second document to verify system handles multiple uploads
+OK PASS    [peoplequest] @regression PeopleQuest -- Training Records CRUD > sort training record table by column header (25.7s)
+>  START   [peoplequest] @regression PeopleQuest -- Training Records CRUD > search filters training record table
+-  SKIP    [peoplequest] @regression PeopleQuest -- Training Records CRUD > search filters training record table (Search input not available on this page)
+>  START   [peoplequest] @regression PeopleQuest -- Training Records CRUD > filter by status if dropdown available
+OK PASS    [peoplequest] @regression PeopleQuest -- Training Records CRUD > filter by status if dropdown available (16.4s)
+>  START   [peoplequest] @regression PeopleQuest -- Training Records CRUD > status indicators render correctly
+OK PASS    [peoplequest] @regression PeopleQuest -- Training Records CRUD > status indicators render correctly (12.8s)
+>  START   [peoplequest] @regression PeopleQuest -- Course Schedules > course schedule list loads with data
+OK PASS    [peoplequest] @regression PeopleQuest -- Course Schedules > course schedule list loads with data (24.5s)
+>  START   [peoplequest] @regression PeopleQuest -- Course Schedules > sort course schedule table by column header
+-  SKIP    [peoplequest] @regression PeopleQuest -- Course Schedules > sort course schedule table by column header (Table has no data for sort test -- entity may not have been created yet)
+>  START   [peoplequest] @regression PeopleQuest -- Course Categories > course category list loads with data
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 9: Upload a second document to verify system handles multiple uploads (137.3s)
+>  START   [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 10: Final verification -- both documents trackable, dashboard intact
+OK PASS    [docuquest] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 10: Final verification -- both documents trackable, dashboard intact (17.2s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [01] upload places new document in Drafts
+   .  STEP   upload draft via wizard
+OK PASS    [peoplequest] @regression PeopleQuest -- Course Categories > course category list loads with data (85.7s)
+>  START   [peoplequest] @regression PeopleQuest -- Course Categories > sort course category table by column header
+OK PASS    [peoplequest] @regression PeopleQuest -- Course Categories > sort course category table by column header (91.8s)
+>  START   [peoplequest] @regression PeopleQuest -- Test Groups > test group list loads with data
+   .  DONE   upload draft via wizard (140.9s)
+   .  STEP   document appears in Drafts after reload
+   .  DONE   document appears in Drafts after reload (6.8s)
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [01] upload places new document in Drafts (148.0s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [02] submit-or-issue moves document out of Drafts
+   .  STEP   capture pre-submit tab counts
+   .  DONE   capture pre-submit tab counts (5.6s)
+   .  STEP   open draft and submit (or issue)
+   .  DONE   open draft and submit (or issue) (25.2s)
+   .  STEP   document no longer in Drafts (with retry for server processing)
+   .  DONE   document no longer in Drafts (with retry for server processing) (13.1s)
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [02] submit-or-issue moves document out of Drafts (44.5s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [03] document landed in Approvals (or directly Issued)
+   .  STEP   Drafts no longer contains the document
+   .  DONE   Drafts no longer contains the document (7.5s)
+   .  STEP   document is in Issued (direct-issue path)
+   .  DONE   document is in Issued (direct-issue path) (1.6s)
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [03] document landed in Approvals (or directly Issued) (13.2s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [04] requesting changes from Approvals moves document to Change Requests
+   .  STEP   verify Issued (skip request-changes path)
+OK PASS    [peoplequest] @regression PeopleQuest -- Test Groups > test group list loads with data (81.5s)
+>  START   [peoplequest] @regression PeopleQuest -- Test Groups > sort test group table by column header
+   .  DONE   verify Issued (skip request-changes path) (5.2s)
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [04] requesting changes from Approvals moves document to Change Requests (5.7s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [05] document appears in Change Requests tab
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [05] document appears in Change Requests tab (5.1s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [06] revising from Change Requests sends document back to Approvals
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [06] revising from Change Requests sends document back to Approvals (7.0s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [07] revised document returns to Approvals
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [07] revised document returns to Approvals (7.2s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [08] approving the revised document issues it
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [08] approving the revised document issues it (5.1s)
+>  START   [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [09] document is Issued and cleared from Approvals/Change Requests
+   .  STEP   document is in Issued
+   .  DONE   document is in Issued (1.5s)
+   .  STEP   document not in Approvals
+   .  DONE   document not in Approvals (0.4s)
+   .  STEP   document not in Change Requests
+   .  DONE   document not in Change Requests (0.5s)
+OK PASS    [docuquest] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [09] document is Issued and cleared from Approvals/Change Requests (6.0s)
+>  START   [docuquest] @e2e Revision Cycle with Version History > [10] Upload and issue document -- version 1
+OK PASS    [peoplequest] @regression PeopleQuest -- Test Groups > sort test group table by column header (89.7s)
+>  START   [peoplequest] @regression PeopleQuest -- Organization Chart > [01] Organization Chart page loads
+-  SKIP    [peoplequest] @regression PeopleQuest -- Organization Chart > [01] Organization Chart page loads (Organization Chart has no visible content -- chart may not be configured in QA)
+>  START   [peoplequest] @regression PeopleQuest -- Organization Chart > [02] Organization Chart has heading
+OK PASS    [peoplequest] @regression PeopleQuest -- Organization Chart > [02] Organization Chart has heading (10.2s)
+>  START   [peoplequest] @e2e PeopleQuest Table Structure & Navigation > [03] Training Records table has proper column structure with data
+OK PASS    [peoplequest] @e2e PeopleQuest Table Structure & Navigation > [03] Training Records table has proper column structure with data (22.5s)
+>  START   [peoplequest] @e2e PeopleQuest Table Structure & Navigation > [04] Tests table has proper structure
+OK PASS    [peoplequest] @e2e PeopleQuest Table Structure & Navigation > [04] Tests table has proper structure (15.6s)
+>  START   [peoplequest] @e2e PeopleQuest Table Structure & Navigation > [05] Jobs table headers consistent after navigation cycle
+OK PASS    [peoplequest] @e2e PeopleQuest Table Structure & Navigation > [05] Jobs table headers consistent after navigation cycle (32.2s)
+>  START   [peoplequest] @e2e PeopleQuest Search & Filter Flow > [06] Search for non-existent entity returns no results
+OK PASS    [peoplequest] @e2e PeopleQuest Search & Filter Flow > [06] Search for non-existent entity returns no results (14.6s)
+>  START   [peoplequest] @e2e PeopleQuest Search & Filter Flow > [07] Clear search restores full list
+OK PASS    [docuquest] @e2e Revision Cycle with Version History > [10] Upload and issue document -- version 1 (185.7s)
+>  START   [docuquest] @e2e Revision Cycle with Version History > [11] Request change on issued document
+OK PASS    [peoplequest] @e2e PeopleQuest Search & Filter Flow > [07] Clear search restores full list (20.9s)
+>  START   [peoplequest] @e2e PeopleQuest Search & Filter Flow > [08] Filter Training Records by status
+-  SKIP    [peoplequest] @e2e PeopleQuest Search & Filter Flow > [08] Filter Training Records by status (Status filter not available on Training Records page)
+>  START   [peoplequest] @e2e PeopleQuest Search & Filter Flow > [09] Search Courses by partial name
+-  SKIP    [docuquest] @e2e Revision Cycle with Version History > [11] Request change on issued document (Document still in Issued table after Request Changes -- wizard may not have completed fully in QA)
+>  START   [docuquest] @e2e Revision Cycle with Version History > [12] Revise the document from Change Requests
+OK PASS    [peoplequest] @e2e PeopleQuest Search & Filter Flow > [09] Search Courses by partial name (16.2s)
+>  START   [peoplequest] @persist @regression PQ Persistent Entities > [10] Create a Job
+-  SKIP    [docuquest] @e2e Revision Cycle with Version History > [12] Revise the document from Change Requests (Document "E2E-RevisionHistory-1779106090959" not in Change Requests -- prior Request Changes step did not complete on this env)
+>  START   [docuquest] @e2e Revision Cycle with Version History > [13] Re-issue revised document
+-  SKIP    [docuquest] @e2e Revision Cycle with Version History > [13] Re-issue revised document (Document "E2E-RevisionHistory-1779106090959" already in Issued -- Revise issued directly (no approval workflow on this env))
+>  START   [docuquest] @e2e Revision Cycle with Version History > [14] Revision History tab shows both versions
+-  SKIP    [peoplequest] @persist @regression PQ Persistent Entities > [10] Create a Job (Job "E2E-PersistJob-1779104464464" not found after save -- modal-flake or env required-field gap)
+>  START   [peoplequest] @persist @regression PQ Persistent Entities > [11] Verify Job detail fields
+-  SKIP    [peoplequest] @persist @regression PQ Persistent Entities > [11] Verify Job detail fields (Job was not created in [01] (modal-flake or env required-field gap))
+>  START   [peoplequest] @persist @regression PQ Persistent Entities > [12] Create a Course
+X  FAIL    [docuquest] @e2e Revision Cycle with Version History > [14] Revision History tab shows both versions (29.0s) -- Error: Revision history list not visible after opening Revisions tab
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [15] Upload a new document
+OK PASS    [peoplequest] @persist @regression PQ Persistent Entities > [12] Create a Course (41.1s)
+>  START   [peoplequest] @persist @regression PQ Persistent Entities > [13] Update Course with description
+OK PASS    [peoplequest] @persist @regression PQ Persistent Entities > [13] Update Course with description (70.8s)
+>  START   [peoplequest] @persist @regression PQ Persistent Entities > [14] Create a Person
+OK PASS    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [15] Upload a new document (143.9s)
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [16] Issue rev #0 -- it becomes the active Issued version
+OK PASS    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [16] Issue rev #0 -- it becomes the active Issued version (26.6s)
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [17] Click Revise on Issued rev #0 -- creates a new Draft (rev #1)
+-  SKIP    [peoplequest] @persist @regression PQ Persistent Entities > [14] Create a Person (SS Personnel create path failed on qa-auto -- current user lacks SS Personnel create permission (env regression))
+>  START   [peoplequest] @persist @regression PQ Persistent Entities > [15] Person detail page loads with correct data
+-  SKIP    [peoplequest] @persist @regression PQ Persistent Entities > [15] Person detail page loads with correct data (Person not created in [14] -- SS Personnel create path env-blocked)
+>  START   [peoplequest] @persist @regression PQ Persistent Entities > [16] Create a Training Record
+OK PASS    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [17] Click Revise on Issued rev #0 -- creates a new Draft (rev #1) (25.2s)
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [18] Issue rev #1 -- system should auto-archive rev #0
+X  FAIL    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [18] Issue rev #1 -- system should auto-archive rev #0 (44.4s) -- Error: Rev #1 "E2E-AutoArchive-1779106352106" should be in Issued after issuing
+>  START   [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [19] Draft documents do NOT have an "Archive" button
+-  SKIP    [docuquest] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [19] Draft documents do NOT have an "Archive" button
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [20] Upload document and add comment on Draft
+X  FAIL    [peoplequest] @persist @regression PQ Persistent Entities > [16] Create a Training Record (88.3s) -- Error: Training Record "E2E-PersistRecord-1779104464464" should appear in list after creation
+>  START   [peoplequest] @persist @regression PQ Persistent Entities > [17] Training Record detail fields are correct
+-  SKIP    [peoplequest] @persist @regression PQ Persistent Entities > [17] Training Record detail fields are correct
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [18] Create Competence Level
+OK PASS    [peoplequest] @e2e PQ System Controls CRUD > [18] Create Competence Level (22.6s)
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [18] Create Cost Center
+OK PASS    [peoplequest] @e2e PQ System Controls CRUD > [18] Create Cost Center (28.3s)
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [18] Create Education
+OK PASS    [peoplequest] @e2e PQ System Controls CRUD > [18] Create Education (34.4s)
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [18] Create Experience
+OK PASS    [peoplequest] @e2e PQ System Controls CRUD > [18] Create Experience (22.9s)
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [18] Create Skills
+-  SKIP    [docuquest] @e2e Comments Persist Through Workflow > [20] Upload document and add comment on Draft (Comment input not exposed on this document profile -- env config required)
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [21] Submit document for approval
+OK PASS    [peoplequest] @e2e PQ System Controls CRUD > [18] Create Skills (24.1s)
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [18] Create Effectiveness Review Method
+OK PASS    [peoplequest] @e2e PQ System Controls CRUD > [18] Create Effectiveness Review Method (24.5s)
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [19] Verify all created entities persist after navigation cycle
+OK PASS    [docuquest] @e2e Comments Persist Through Workflow > [21] Submit document for approval (38.7s)
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [22] Comment persists in next state and add second comment
+X  FAIL    [docuquest] @e2e Comments Persist Through Workflow > [22] Comment persists in next state and add second comment (15.9s) -- Error: Draft comment "Draft-comment-1779106593849" should persist after state transition
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [23] Approve document and verify comments persist on Issued document
+-  SKIP    [docuquest] @e2e Comments Persist Through Workflow > [23] Approve document and verify comments persist on Issued document
+>  START   [docuquest] @e2e Comments Persist Through Workflow > [24] Add comment on Issued document and verify persistence after reload
+-  SKIP    [docuquest] @e2e Comments Persist Through Workflow > [24] Add comment on Issued document and verify persistence after reload
+>  START   [docuquest] @e2e Approval History Audit Trail > [25] Upload and submit document for approval
+OK PASS    [peoplequest] @e2e PQ System Controls CRUD > [19] Verify all created entities persist after navigation cycle (54.7s)
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [20] Edit a System Control entry
+-  SKIP    [peoplequest] @e2e PQ System Controls CRUD > [20] Edit a System Control entry (Cannot find editable field on detail page -- edit form may not be available)
+>  START   [peoplequest] @e2e PQ System Controls CRUD > [21] Delete all created System Control entities
+OK PASS    [peoplequest] @e2e PQ System Controls CRUD > [21] Delete all created System Control entities (110.3s)
+>  START   [peoplequest] @e2e PeopleQuest Module Data Round-Trip > [22] Create a Job for round-trip testing
+OK PASS    [docuquest] @e2e Approval History Audit Trail > [25] Upload and submit document for approval (193.3s)
+>  START   [docuquest] @e2e Approval History Audit Trail > [26] Reject document with reason (or verify Issued)
+OK PASS    [docuquest] @e2e Approval History Audit Trail > [26] Reject document with reason (or verify Issued) (5.3s)
+>  START   [docuquest] @e2e Approval History Audit Trail > [27] Revise and re-submit document (or verify Issued)
+OK PASS    [docuquest] @e2e Approval History Audit Trail > [27] Revise and re-submit document (or verify Issued) (7.7s)
+>  START   [docuquest] @e2e Approval History Audit Trail > [28] Approve the revised document (or verify Issued)
+OK PASS    [docuquest] @e2e Approval History Audit Trail > [28] Approve the revised document (or verify Issued) (5.3s)
+>  START   [docuquest] @e2e Approval History Audit Trail > [29] Final history shows audit trail on Issued document
+OK PASS    [docuquest] @e2e Approval History Audit Trail > [29] Final history shows audit trail on Issued document (14.7s)
+>  START   [docuquest] @regression Full Revision Cycle -- Reject, Revise, Resubmit > [30] Upload a document that will go through the revision cycle
+OK PASS    [peoplequest] @e2e PeopleQuest Module Data Round-Trip > [22] Create a Job for round-trip testing (73.3s)
+>  START   [peoplequest] @e2e PeopleQuest Module Data Round-Trip > [23] Create a Course for round-trip testing
+OK PASS    [peoplequest] @e2e PeopleQuest Module Data Round-Trip > [23] Create a Course for round-trip testing (40.0s)
+>  START   [peoplequest] @e2e PeopleQuest Module Data Round-Trip > [24] Cleanup -- delete Course
+OK PASS    [peoplequest] @e2e PeopleQuest Module Data Round-Trip > [24] Cleanup -- delete Course (24.3s)
+>  START   [peoplequest] @e2e PeopleQuest Module Data Round-Trip > [25] Cleanup -- delete Job
+OK PASS    [peoplequest] @e2e PeopleQuest Module Data Round-Trip > [25] Cleanup -- delete Job (24.1s)
+>  START   [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [01] Reports page loads with report type selector
+OK PASS    [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [01] Reports page loads with report type selector (18.0s)
+>  START   [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [02] Job report renders with meaningful columns
+-  SKIP    [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [02] Job report renders with meaningful columns (Report type selector not available)
+>  START   [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [03] Personnel/People report renders with employee data
+OK PASS    [docuquest] @regression Full Revision Cycle -- Reject, Revise, Resubmit > [30] Upload a document that will go through the revision cycle (146.1s)
+>  START   [docuquest] @regression Document Comments -- CRUD > [31] CREATE -- submit a comment and verify it appears
+-  SKIP    [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [03] Personnel/People report renders with employee data (Report type selector not available -- page layout may differ in QA)
+>  START   [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [04] Training report renders with training status data
+-  SKIP    [docuquest] @regression Document Comments -- CRUD > [31] CREATE -- submit a comment and verify it appears (Comment input not exposed on this document profile -- env config required)
+>  START   [docuquest] @regression Document Comments -- CRUD > [32] CREATE -- submit a second comment to verify multiple comments
+X  FAIL    [docuquest] @regression Document Comments -- CRUD > [32] CREATE -- submit a second comment to verify multiple comments (5.9s) -- Error: Comment input should be available on document detail page
+>  START   [docuquest] @regression Document Comments -- CRUD > [33] Comment input clears after successful submission
+-  SKIP    [docuquest] @regression Document Comments -- CRUD > [33] Comment input clears after successful submission
+>  START   [docuquest] @regression Archive Workflow -- Document Archival Process > [34] Clicking an archived document row opens its details
+-  SKIP    [docuquest] @regression Archive Workflow -- Document Archival Process > [34] Clicking an archived document row opens its details (No archived documents available in Archive approvals tab)
+>  START   [docuquest] @regression Periodic Review -- Review Cycle & Actions > [35] Clicking a periodic review document navigates to detail
+OK PASS    [docuquest] @regression Periodic Review -- Review Cycle & Actions > [35] Clicking a periodic review document navigates to detail (5.8s)
+>  START   [docuquest] @regression Feedback Requests -- Request & Collection Flow > [36] Feedback Requests table displays data or proper empty state
+-  SKIP    [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [04] Training report renders with training status data (Training report type not available -- report types may not be configured in QA)
+>  START   [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [05] Course report renders with course catalog data
+OK PASS    [docuquest] @regression Feedback Requests -- Request & Collection Flow > [36] Feedback Requests table displays data or proper empty state (4.2s)
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [37] Upload a new Draft document for periodic review configuration
+-  SKIP    [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [05] Course report renders with course catalog data (Report type selector not available)
+>  START   [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [06] Test/Assessment report renders with competence data
+-  SKIP    [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [06] Test/Assessment report renders with competence data (Test/Assessment report type not available in this QA env -- admin config required)
+>  START   [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [07] Navigate between report types and verify data consistency
+-  SKIP    [peoplequest] @e2e PQ Reports -- Page Structure & Report Types > [07] Navigate between report types and verify data consistency (Report type selector not available)
+>  START   [peoplequest] @e2e PQ Reports -- Drill-Down & Export > [08] Report table rows are clickable for drill-down analysis
+-  SKIP    [peoplequest] @e2e PQ Reports -- Drill-Down & Export > [08] Report table rows are clickable for drill-down analysis (Report has no data rows on this env -- drill-down cannot be exercised)
+>  START   [peoplequest] @e2e PQ Reports -- Drill-Down & Export > [09] Report data rows have complete non-empty cell values
+-  SKIP    [peoplequest] @e2e PQ Reports -- Drill-Down & Export > [09] Report data rows have complete non-empty cell values (Report has no data rows on this env -- quality check cannot be exercised)
+>  START   [peoplequest] @e2e PQ Reports -- Drill-Down & Export > [10] Export report data to file
+-  SKIP    [peoplequest] @e2e PQ Reports -- Drill-Down & Export > [10] Export report data to file (Report has no data on this env -- factory data not yet propagated to reports)
+>  START   [peoplequest] @e2e PQ Reports -- Drill-Down & Export > [11] Test Usage tab shows associated documents and courses
+-  SKIP    [peoplequest] @e2e PQ Reports -- Drill-Down & Export > [11] Test Usage tab shows associated documents and courses (Usage/associations tab not found on Test detail -- tab may not exist on this test type)
+>  START   [peoplequest] @e2e PQ Reports -- Data Validation > [12] Create a Job for report validation
+OK PASS    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [37] Upload a new Draft document for periodic review configuration (146.0s)
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [38] Navigate to Draft detail -- Periodic Review section or tab exists
+OK PASS    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [38] Navigate to Draft detail -- Periodic Review section or tab exists (11.1s)
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [39] Edit Periodic Review section -- set 365 days, save, reload and verify persisted
+-  SKIP    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [39] Edit Periodic Review section -- set 365 days, save, reload and verify persisted (Review period input is disabled (depends on EnableExpirationArchivalScheduleSetting) -- env config required)
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [40] Issue the document -- verify it leaves Draft and appears in Issued
+OK PASS    [peoplequest] @e2e PQ Reports -- Data Validation > [12] Create a Job for report validation (78.1s)
+>  START   [peoplequest] @e2e PQ Reports -- Data Validation > [13] Create a Course for report validation
+OK PASS    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [40] Issue the document -- verify it leaves Draft and appears in Issued (42.2s)
+>  START   [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [41] Periodic Review section persists and is read-only on Issued documents
+X  FAIL    [docuquest] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [41] Periodic Review section persists and is read-only on Issued documents (9.0s) -- Error: Review period value should be found after issue. Snippet: "
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [42] Upload a new document and issue it
+OK PASS    [peoplequest] @e2e PQ Reports -- Data Validation > [13] Create a Course for report validation (38.3s)
+>  START   [peoplequest] @e2e PQ Reports -- Data Validation > [14] Reports page loads with selector
+OK PASS    [peoplequest] @e2e PQ Reports -- Data Validation > [14] Reports page loads with selector (28.0s)
+>  START   [peoplequest] @e2e PQ Reports -- Data Validation > [15] Job report contains the created Job
+-  SKIP    [peoplequest] @e2e PQ Reports -- Data Validation > [15] Job report contains the created Job (Job report type not selectable in QA)
+>  START   [peoplequest] @e2e PQ Reports -- Data Validation > [16] Course report contains the created Course
+-  SKIP    [peoplequest] @e2e PQ Reports -- Data Validation > [16] Course report contains the created Course (Course report type not selectable in QA)
+>  START   [peoplequest] @e2e PQ Reports -- Data Validation > [17] Cleanup -- delete Course
+OK PASS    [peoplequest] @e2e PQ Reports -- Data Validation > [17] Cleanup -- delete Course (24.9s)
+>  START   [peoplequest] @e2e PQ Reports -- Data Validation > [18] Cleanup -- delete Job
+OK PASS    [peoplequest] @e2e PQ Reports -- Data Validation > [18] Cleanup -- delete Job (23.9s)
+>  START   [peoplequest] @regression PQ Reports -- Page Basics > [19] Reports page loads via sidebar navigation
+OK PASS    [peoplequest] @regression PQ Reports -- Page Basics > [19] Reports page loads via sidebar navigation (9.1s)
+>  START   [peoplequest] @regression PQ Reports -- Page Basics > [20] Reports page loads via direct URL
+OK PASS    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [42] Upload a new document and issue it (157.9s)
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [43] Navigate to Issued document detail -- Follow flag icon is visible
+OK PASS    [peoplequest] @regression PQ Reports -- Page Basics > [20] Reports page loads via direct URL (9.7s)
+>  START   [peoplequest] @regression PQ Reports -- Page Basics > [21] Report type selector or report links are available
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [43] Navigate to Issued document detail -- Follow flag icon is visible (Follow flag icon not exposed on this document type -- env config)
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [44] Click Follow flag -- toast appears and state changes
+OK PASS    [peoplequest] @regression PQ Reports -- Page Basics > [21] Report type selector or report links are available (21.2s)
+>  START   [peoplequest] @regression PQ Reports -- Page Basics > [22] Report table has column headers
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [44] Click Follow flag -- toast appears and state changes (Follow button not visible on this document)
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [45] Reload page -- follow state persists
+OK PASS    [peoplequest] @regression PQ Reports -- Page Basics > [22] Report table has column headers (9.1s)
+>  START   [peoplequest] @regression PQ Reports -- Page Basics > [23] Export button is visible and enabled
+-  SKIP    [peoplequest] @regression PQ Reports -- Page Basics > [23] Export button is visible and enabled (Export button not present on Reports page in this env)
+>  START   [peoplequest] @regression PQ Reports -- Tests Page > [24] Tests page loads via sidebar navigation
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [45] Reload page -- follow state persists (Follow/Unfollow button not visible after reload -- feature may not be available on this document)
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [46] Click Unfollow -- toast appears and state reverts
+OK PASS    [peoplequest] @regression PQ Reports -- Tests Page > [24] Tests page loads via sidebar navigation (11.3s)
+>  START   [peoplequest] @regression PQ Reports -- Tests Page > [25] Tests page loads via direct URL
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [46] Click Unfollow -- toast appears and state reverts (Unfollow button not visible -- Follow feature not enabled on this document type -- env config required)
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [47] Reload page -- unfollow state persists
+OK PASS    [peoplequest] @regression PQ Reports -- Tests Page > [25] Tests page loads via direct URL (10.4s)
+>  START   [peoplequest] @regression PQ Reports -- Tests Page > [26] Tests search filters table
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [47] Reload page -- unfollow state persists (Follow button not exposed after reload -- matches [43][44][45] env skips)
+>  START   [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [48] FrontPage shows follow flag icons on document links
+-  SKIP    [docuquest] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [48] FrontPage shows follow flag icons on document links (FrontPage has no document links)
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [49] Upload a new Draft document for feedback testing
+OK PASS    [peoplequest] @regression PQ Reports -- Tests Page > [26] Tests search filters table (12.3s)
+>  START   [peoplequest] @regression PQ Reports -- Tests Page > [27] Test detail page loads on row click
+OK PASS    [peoplequest] @regression PQ Reports -- Tests Page > [27] Test detail page loads on row click (15.0s)
+>  START   [peoplequest] @regression PQ Reports -- Tests Page > [28] Test detail page has results table
+OK PASS    [peoplequest] @regression PQ Reports -- Tests Page > [28] Test detail page has results table (14.0s)
+>  START   [peoplequest] @regression PQ Reports -- Navigation Coverage > [29] Navigate to Training Effectiveness
+-  SKIP    [peoplequest] @regression PQ Reports -- Navigation Coverage > [29] Navigate to Training Effectiveness (Training Effectiveness page not enabled on this env -- admin config required)
+>  START   [peoplequest] @regression PQ Reports -- Navigation Coverage > [30] Navigate to Courses page
+OK PASS    [peoplequest] @regression PQ Reports -- Navigation Coverage > [30] Navigate to Courses page (10.2s)
+>  START   [peoplequest] @regression PQ Reports -- Navigation Coverage > [31] Navigate to System Controls sub-item
+-  SKIP    [peoplequest] @regression PQ Reports -- Navigation Coverage > [31] Navigate to System Controls sub-item (System Controls sub-menu navigation failed -- menu may not be expanded or available)
+>  START   [peoplequest] @regression PQ Reports -- Stability > [32] No console errors on reports page
+OK PASS    [peoplequest] @regression PQ Reports -- Stability > [32] No console errors on reports page (9.0s)
+>  START   [peoplequest] @regression PQ Reports -- Stability > [33] No console errors on tests page
+OK PASS    [peoplequest] @regression PQ Reports -- Stability > [33] No console errors on tests page (10.6s)
+>  START   [peoplequest] @regression PQ Reports -- Stability > [34] Report by Job renders with content via navigateToReportByType
+OK PASS    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [49] Upload a new Draft document for feedback testing (132.5s)
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [50] Navigate to Draft detail -- "Request Feedback" action is available
+OK PASS    [peoplequest] @regression PQ Reports -- Stability > [34] Report by Job renders with content via navigateToReportByType (13.7s)
+>  START   [peoplequest] @regression PQ Reports -- Stability > [35] Report by Personnel renders with content via navigateToReportByType
+OK PASS    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [50] Navigate to Draft detail -- "Request Feedback" action is available (6.7s)
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [51] Initiate feedback request -- fill recipient and message, submit
+OK PASS    [peoplequest] @regression PQ Reports -- Stability > [35] Report by Personnel renders with content via navigateToReportByType (12.7s)
+>  START   [peoplequest] @e2e PQ Job-Course Linkage > [01] Create a Course for linkage testing
+OK PASS    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [51] Initiate feedback request -- fill recipient and message, submit (25.1s)
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [52] Reload and verify feedback appears on its Feedbacks tab
+OK PASS    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [52] Reload and verify feedback appears on its Feedbacks tab (6.7s)
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [53] Navigate to Feedback section via sidebar left navigation
+OK PASS    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [53] Navigate to Feedback section via sidebar left navigation (3.8s)
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [54] Open feedback request from Feedbacks tab and post a reply
+OK PASS    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [54] Open feedback request from Feedbacks tab and post a reply (7.1s)
+>  START   [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [55] Verify "Request Feedback" is NOT available on Issued documents
+OK PASS    [peoplequest] @e2e PQ Job-Course Linkage > [01] Create a Course for linkage testing (37.0s)
+>  START   [peoplequest] @e2e PQ Job-Course Linkage > [02] Create a Job for linkage testing
+OK PASS    [docuquest] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [55] Verify "Request Feedback" is NOT available on Issued documents (5.0s)
+>  START   [docuquest] @e2e Role-Based Action Verification > [56] Upload document to Draft
+OK PASS    [peoplequest] @e2e PQ Job-Course Linkage > [02] Create a Job for linkage testing (70.4s)
+>  START   [peoplequest] @e2e PQ Job-Course Linkage > [03] Add Course as training requirement on Job detail
+-  SKIP    [peoplequest] @e2e PQ Job-Course Linkage > [03] Add Course as training requirement on Job detail (Training requirements section not rendered on this job -- QA env limitation)
+>  START   [peoplequest] @e2e PQ Job-Course Linkage > [04] Verify Course appears in Job training requirements table
+OK PASS    [docuquest] @e2e Role-Based Action Verification > [56] Upload document to Draft (136.3s)
+>  START   [docuquest] @e2e Role-Based Action Verification > [57] Standard user sees Submit but NOT Approve/Reject on own Draft
+X  TIMEOUT [docuquest] @e2e Role-Based Action Verification > [57] Standard user sees Submit but NOT Approve/Reject on own Draft (600.0s)
+>  START   [docuquest] @e2e Role-Based Action Verification > [58] Submit for approval and verify actions change
+-  SKIP    [docuquest] @e2e Role-Based Action Verification > [58] Submit for approval and verify actions change
+>  START   [docuquest] @e2e Role-Based Action Verification > [59] Admin user sees different action set on Approvals document (or verify Issued)
+-  SKIP    [docuquest] @e2e Role-Based Action Verification > [59] Admin user sees different action set on Approvals document (or verify Issued)
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [60] Upload document
+X  FAIL    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [60] Upload document (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [61] Submit for approval
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [61] Submit for approval
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [62] Approve document (or verify already Issued)
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [62] Approve document (or verify already Issued)
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [63] Archive issued document and verify it leaves Issued table
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [63] Archive issued document and verify it leaves Issued table
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [64] Document appears in Archive Approvals tab
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [64] Document appears in Archive Approvals tab
+>  START   [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [65] Dashboard fully functional after archive lifecycle
+-  SKIP    [docuquest] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [65] Dashboard fully functional after archive lifecycle
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents
+X  FAIL    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+>  START   [docuquest] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+-  SKIP    [docuquest] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+>  START   [docuquest] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+-  SKIP    [docuquest] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+>  START   [docuquest] @smoke @regression Search & Navigation > [01] @smoke Search for "Seed" returns dropdown results containing the search term
+X  FAIL    [docuquest] @smoke @regression Search & Navigation > [01] @smoke Search for "Seed" returns dropdown results containing the search term (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @smoke @regression Search & Navigation > [02] Search with partial match returns relevant results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [02] Search with partial match returns relevant results
+>  START   [docuquest] @smoke @regression Search & Navigation > [03] @smoke Clicking a search result navigates to a detail page with matching title
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [03] @smoke Clicking a search result navigates to a detail page with matching title
+>  START   [docuquest] @smoke @regression Search & Navigation > [04] @smoke Searching for a different term produces different results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [04] @smoke Searching for a different term produces different results
+>  START   [docuquest] @smoke @regression Search & Navigation > [05] @smoke Searching for a non-existent term returns zero results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [05] @smoke Searching for a non-existent term returns zero results
+>  START   [docuquest] @smoke @regression Search & Navigation > [06] @smoke Search with special characters does not break the page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [06] @smoke Search with special characters does not break the page
+>  START   [docuquest] @smoke @regression Search & Navigation > [07] Search works after navigating back from a document detail page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [07] Search works after navigating back from a document detail page
+>  START   [docuquest] @smoke @regression Search & Navigation > [08] Sidebar navigation to Dashboard loads the dashboard page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [08] Sidebar navigation to Dashboard loads the dashboard page
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [09] Clicking a row in the Approvals table navigates to a detail page with document ID in URL
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [09] Clicking a row in the Approvals table navigates to a detail page with document ID in URL
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [10] Clicking a row in the Draft Documents table navigates to detail with correct title
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [10] Clicking a row in the Draft Documents table navigates to detail with correct title
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [11] Clicking a row in the Issued Documents table navigates to detail with correct title
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [11] Clicking a row in the Issued Documents table navigates to detail with correct title
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [12] Create document with all required fields succeeds with HTTP 200
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [12] Create document with all required fields succeeds with HTTP 200
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [13] Create document with minimum fields (title + file) is handled by validation
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [13] Create document with minimum fields (title + file) is handled by validation
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [14] Document search finds an uploaded document by title
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [14] Document search finds an uploaded document by title
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [15] Search by document name returns matching results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [15] Search by document name returns matching results
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [16] Search by document type returns results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [16] Search by document type returns results
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [17] Multiple criteria narrows results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [17] Multiple criteria narrows results
+>  START   [docuquest] @regression Unicode & Special Character Handling > [18] document title with accented characters persists correctly
+-  SKIP    [docuquest] @regression Unicode & Special Character Handling > [18] document title with accented characters persists correctly
+>  START   [docuquest] @regression Unicode & Special Character Handling > [19] document title with numbers and hyphens persists
+-  SKIP    [docuquest] @regression Unicode & Special Character Handling > [19] document title with numbers and hyphens persists
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [20] search with single character returns results or empty
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [20] search with single character returns results or empty
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [21] search with long string (200+ chars) does not break page
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [21] search with long string (200+ chars) does not break page
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [22] rapid sequential searches do not cause errors
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [22] rapid sequential searches do not cause errors
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [23] browser back button from document detail returns to dashboard
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [23] browser back button from document detail returns to dashboard
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [24] page refresh on dashboard preserves content
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [24] page refresh on dashboard preserves content
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [25] double-click on sidebar link does not break navigation
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [25] double-click on sidebar link does not break navigation
+>  START   [docuquest] @regression Table State Edge Cases > [26] workflow tabs all load without errors
+-  SKIP    [docuquest] @regression Table State Edge Cases > [26] workflow tabs all load without errors
+>  START   [docuquest] @regression Table State Edge Cases > [27] empty table shows appropriate empty state
+-  SKIP    [docuquest] @regression Table State Edge Cases > [27] empty table shows appropriate empty state
+>  START   [docuquest] @smoke @regression Search & Navigation > [01] @smoke Search for "Seed" returns dropdown results containing the search term
+X  FAIL    [docuquest] @smoke @regression Search & Navigation > [01] @smoke Search for "Seed" returns dropdown results containing the search term [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @smoke @regression Search & Navigation > [02] Search with partial match returns relevant results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [02] Search with partial match returns relevant results
+>  START   [docuquest] @smoke @regression Search & Navigation > [03] @smoke Clicking a search result navigates to a detail page with matching title
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [03] @smoke Clicking a search result navigates to a detail page with matching title
+>  START   [docuquest] @smoke @regression Search & Navigation > [04] @smoke Searching for a different term produces different results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [04] @smoke Searching for a different term produces different results
+>  START   [docuquest] @smoke @regression Search & Navigation > [05] @smoke Searching for a non-existent term returns zero results
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [05] @smoke Searching for a non-existent term returns zero results
+>  START   [docuquest] @smoke @regression Search & Navigation > [06] @smoke Search with special characters does not break the page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [06] @smoke Search with special characters does not break the page
+>  START   [docuquest] @smoke @regression Search & Navigation > [07] Search works after navigating back from a document detail page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [07] Search works after navigating back from a document detail page
+>  START   [docuquest] @smoke @regression Search & Navigation > [08] Sidebar navigation to Dashboard loads the dashboard page
+-  SKIP    [docuquest] @smoke @regression Search & Navigation > [08] Sidebar navigation to Dashboard loads the dashboard page
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [09] Clicking a row in the Approvals table navigates to a detail page with document ID in URL
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [09] Clicking a row in the Approvals table navigates to a detail page with document ID in URL
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [10] Clicking a row in the Draft Documents table navigates to detail with correct title
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [10] Clicking a row in the Draft Documents table navigates to detail with correct title
+>  START   [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [11] Clicking a row in the Issued Documents table navigates to detail with correct title
+-  SKIP    [docuquest] @regression Document Detail View -- Metadata, Download & Navigation > [11] Clicking a row in the Issued Documents table navigates to detail with correct title
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [12] Create document with all required fields succeeds with HTTP 200
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [12] Create document with all required fields succeeds with HTTP 200
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [13] Create document with minimum fields (title + file) is handled by validation
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [13] Create document with minimum fields (title + file) is handled by validation
+>  START   [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [14] Document search finds an uploaded document by title
+-  SKIP    [docuquest] @regression Document CRUD -- Create, Read, Update, Delete Edge Cases > [14] Document search finds an uploaded document by title
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [15] Search by document name returns matching results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [15] Search by document name returns matching results
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [16] Search by document type returns results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [16] Search by document type returns results
+>  START   [docuquest] @regression Advanced Search -- Multi-Criteria Search > [17] Multiple criteria narrows results
+-  SKIP    [docuquest] @regression Advanced Search -- Multi-Criteria Search > [17] Multiple criteria narrows results
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [20] search with single character returns results or empty
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [20] search with single character returns results or empty
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [21] search with long string (200+ chars) does not break page
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [21] search with long string (200+ chars) does not break page
+>  START   [docuquest] @regression Search Edge Cases -- Boundary Conditions > [22] rapid sequential searches do not cause errors
+-  SKIP    [docuquest] @regression Search Edge Cases -- Boundary Conditions > [22] rapid sequential searches do not cause errors
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [23] browser back button from document detail returns to dashboard
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [23] browser back button from document detail returns to dashboard
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [24] page refresh on dashboard preserves content
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [24] page refresh on dashboard preserves content
+>  START   [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [25] double-click on sidebar link does not break navigation
+-  SKIP    [docuquest] @regression Navigation Edge Cases -- Browser Behavior > [25] double-click on sidebar link does not break navigation
+>  START   [docuquest] @regression Table State Edge Cases > [26] workflow tabs all load without errors
+-  SKIP    [docuquest] @regression Table State Edge Cases > [26] workflow tabs all load without errors
+>  START   [docuquest] @regression Table State Edge Cases > [27] empty table shows appropriate empty state
+-  SKIP    [docuquest] @regression Table State Edge Cases > [27] empty table shows appropriate empty state
+>  START   [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [01] XSS payload in document title is escaped on render
+X  FAIL    [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [01] XSS payload in document title is escaped on render (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [02] HTML entities in search do not execute
+-  SKIP    [docuquest] @critical @security XSS Prevention -- Document Title Escaping > [02] HTML entities in search do not execute
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully
+-  SKIP    [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+-  SKIP    [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+>  START   [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+-  SKIP    [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully
+X  FAIL    [docuquest] @critical @security File Upload Validation -- Edge Cases > [03] Zero-byte file upload is rejected or handled gracefully [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+-  SKIP    [docuquest] @critical @security File Upload Validation -- Edge Cases > [04] File with special characters in name uploads without error
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [05] SQL injection payloads in search do not cause errors
+>  START   [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+-  SKIP    [docuquest] @critical @security SQL Injection Prevention -- Search Fields > [06] SQL injection in advanced search does not cause server errors
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [07] standard user cannot see admin-only System Setup sidebar items
+>  START   [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+-  SKIP    [docuquest] @critical @security Permission Boundaries -- Standard User Restrictions > [08] standard user cannot approve documents via direct URL manipulation
+>  START   [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+-  SKIP    [docuquest] @critical @security Double-Submit Prevention > [09] upload creates exactly one document -- no duplicates
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [01] Upload a new document with a unique title
+X  FAIL    [docuquest] @critical @regression Upload -- Draft Verification > [01] Upload a new document with a unique title (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [02] Newly uploaded document appears in the Draft Documents table by its exact title
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [02] Newly uploaded document appears in the Draft Documents table by its exact title
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [03] Newly uploaded document is findable via search
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [03] Newly uploaded document is findable via search
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [04] Draft document row contains the uploaded title and has populated metadata columns
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [04] Draft document row contains the uploaded title and has populated metadata columns
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [05] Uploading a second document: both documents appear in the Draft table
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [05] Uploading a second document: both documents appear in the Draft table
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [06] Draft Documents table maintains correct column structure after uploads
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [06] Draft Documents table maintains correct column structure after uploads
+>  START   [docuquest] @critical @regression Upload -- Draft Verification > [07] Dashboard remains fully functional after multiple uploads
+-  SKIP    [docuquest] @critical @regression Upload -- Draft Verification > [07] Dashboard remains fully functional after multiple uploads
+>  START   [docuquest] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts
+-  SKIP    [docuquest] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts
+>  START   [docuquest] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+>  START   [docuquest] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+>  START   [docuquest] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+>  START   [docuquest] @regression Upload -- Post-Upload Integration > [15] Upload API call returns 200 and is captured by the API monitor
+-  SKIP    [docuquest] @regression Upload -- Post-Upload Integration > [15] Upload API call returns 200 and is captured by the API monitor
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [22] Profile selection populates dependent Document Type dropdown
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [22] Profile selection populates dependent Document Type dropdown
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [23] Reference Number field becomes enabled after Document Type selection
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [23] Reference Number field becomes enabled after Document Type selection
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [24] Switching profile clears dependent Document Type selection
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [24] Switching profile clears dependent Document Type selection
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [25] Document owner search returns filtered results
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [25] Document owner search returns filtered results
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [26] Full wizard upload ? navigate to detail ? verify all metadata persisted
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [26] Full wizard upload ? navigate to detail ? verify all metadata persisted
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [27] Metadata fields on detail page match what was entered in the wizard
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [27] Metadata fields on detail page match what was entered in the wizard
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [28] Second profile produces different document types than first profile
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [28] Second profile produces different document types than first profile
+>  START   [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [29] Upload with "Test" profile name verifies profile-specific behavior
+-  SKIP    [docuquest] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [29] Upload with "Test" profile name verifies profile-specific behavior
+>  START   [docuquest] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+>  START   [docuquest] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts
+X  FAIL    [docuquest] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+>  START   [docuquest] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+>  START   [docuquest] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+>  START   [docuquest] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+-  SKIP    [docuquest] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+>  START   [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+-  SKIP    [docuquest] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+>  START   [docuquest] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+>  START   [docuquest] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+-  SKIP    [docuquest] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+>  START   [docuquest] @e2e Workflow State Machine > [01] Upload document for approval flow
+X  FAIL    [docuquest] @e2e Workflow State Machine > [01] Upload document for approval flow (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @e2e Workflow State Machine > [02] Upload document for rejection flow
+-  SKIP    [docuquest] @e2e Workflow State Machine > [02] Upload document for rejection flow
+>  START   [docuquest] @e2e Workflow State Machine > [03] Both documents appear in Draft table
+-  SKIP    [docuquest] @e2e Workflow State Machine > [03] Both documents appear in Draft table
+>  START   [docuquest] @e2e Workflow State Machine > [04] Submit approval document for approval (or issue directly)
+-  SKIP    [docuquest] @e2e Workflow State Machine > [04] Submit approval document for approval (or issue directly)
+>  START   [docuquest] @e2e Workflow State Machine > [05] Submit rejection document for approval (or issue directly)
+-  SKIP    [docuquest] @e2e Workflow State Machine > [05] Submit rejection document for approval (or issue directly)
+>  START   [docuquest] @e2e Workflow State Machine > [06] Submitted documents no longer in Draft
+-  SKIP    [docuquest] @e2e Workflow State Machine > [06] Submitted documents no longer in Draft
+>  START   [docuquest] @e2e Workflow State Machine > [07] Quick Approval moves document from Approvals to Issued (or verify already Issued)
+-  SKIP    [docuquest] @e2e Workflow State Machine > [07] Quick Approval moves document from Approvals to Issued (or verify already Issued)
+>  START   [docuquest] @e2e Workflow State Machine > [08] Quick Rejection moves document from Approvals to Change Requests (or verify already Issued)
+-  SKIP    [docuquest] @e2e Workflow State Machine > [08] Quick Rejection moves document from Approvals to Change Requests (or verify already Issued)
+>  START   [docuquest] @e2e Workflow State Machine > [09] No document appears in both Approvals and Change Requests
+-  SKIP    [docuquest] @e2e Workflow State Machine > [09] No document appears in both Approvals and Change Requests
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [10] Upload 3 documents with unique batch titles
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [10] Upload 3 documents with unique batch titles
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [11] Submit all 3 documents for approval
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [11] Submit all 3 documents for approval
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [12] Verify all 3 documents appear in Approvals or Issued
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [12] Verify all 3 documents appear in Approvals or Issued
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [13] Approve document A from detail page (or verify already Issued)
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [13] Approve document A from detail page (or verify already Issued)
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [14] Reject document B with reason from detail page (or verify already Issued)
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [14] Reject document B with reason from detail page (or verify already Issued)
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [15] Approve document C from detail page (or verify already Issued)
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [15] Approve document C from detail page (or verify already Issued)
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [16] Verify A and C in Issued, B not in Approvals
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [16] Verify A and C in Issued, B not in Approvals
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [17] Approvals tab no longer contains any batch documents
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [17] Approvals tab no longer contains any batch documents
+>  START   [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [18] Final dashboard integrity after batch review session
+-  SKIP    [docuquest] @e2e Batch Review Workflow -- Multi-Document Review > [18] Final dashboard integrity after batch review session
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+>  START   [docuquest] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+-  SKIP    [docuquest] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+>  START   [docuquest] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+-  SKIP    [docuquest] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+>  START   [docuquest] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+-  SKIP    [docuquest] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [36] Standard user uploads a document and it appears in Drafts
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [36] Standard user uploads a document and it appears in Drafts
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [37] Standard user submits document for approval
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [37] Standard user submits document for approval
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [38] Admin user sees the document in Approvals and approves it (or verify already Issued)
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [38] Admin user sees the document in Approvals and approves it (or verify already Issued)
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [39] Approved document appears in Issued Documents for standard user
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [39] Approved document appears in Issued Documents for standard user
+>  START   [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [40] Admin user rejects a document and it moves to Change Requests (or verify direct issue)
+-  SKIP    [docuquest] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [40] Admin user rejects a document and it moves to Change Requests (or verify direct issue)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [41] Standard user uploads and submits a document for approval
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [41] Standard user uploads and submits a document for approval
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [42] Admin user rejects the submitted document with a reason (or verify already Issued)
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [42] Admin user rejects the submitted document with a reason (or verify already Issued)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [43] Standard user sees the rejected document in Change Requests (or verify Issued)
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [43] Standard user sees the rejected document in Change Requests (or verify Issued)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [44] Standard user revises the rejected document (or verify Issued)
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [44] Standard user revises the rejected document (or verify Issued)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued)
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued)
+>  START   [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [46] Approved revised document appears in Issued Documents
+-  SKIP    [docuquest] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [46] Approved revised document appears in Issued Documents
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [47] upload and submit document for approval
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [47] upload and submit document for approval
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [48] REJECTION #1 -- reject the submitted document (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [48] REJECTION #1 -- reject the submitted document (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [49] REVISE #1 -- revise from Change Requests (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [49] REVISE #1 -- revise from Change Requests (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [50] REJECTION #2 -- reject the revised document again (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [50] REJECTION #2 -- reject the revised document again (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [51] REVISE #2 -- revise from Change Requests again (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [51] REVISE #2 -- revise from Change Requests again (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [52] APPROVE -- approve after two rejection cycles (or verify Issued)
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [52] APPROVE -- approve after two rejection cycles (or verify Issued)
+>  START   [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [53] verify document is now Issued after double rejection cycle
+-  SKIP    [docuquest] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [53] verify document is now Issued after double rejection cycle
+>  START   [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [54] upload first document with a specific title
+-  SKIP    [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [54] upload first document with a specific title
+>  START   [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [55] upload second document with SAME file but different title
+-  SKIP    [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [55] upload second document with SAME file but different title
+>  START   [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [56] both documents exist independently in Draft table
+-  SKIP    [docuquest] @regression Duplicate Filename Upload -- System Handles Gracefully > [56] both documents exist independently in Draft table
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar
+X  FAIL    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+>  START   [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+-  SKIP    [docuquest] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+>  START   [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+-  SKIP    [docuquest] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+>  START   [docuquest] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+-  SKIP    [docuquest] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+>  START   [docuquest] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+-  SKIP    [docuquest] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+>  START   [docuquest] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+-  SKIP    [docuquest] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+>  START   [docuquest] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+-  SKIP    [docuquest] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+>  START   [docuquest] @migrated Basic Document Lifecycle > upload ? draft ? issue ? issued
+X  FAIL    [docuquest] @migrated Basic Document Lifecycle > upload ? draft ? issue ? issued (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @migrated Basic Document Lifecycle > upload ? draft ? issue ? issued
+X  FAIL    [docuquest] @migrated Basic Document Lifecycle > upload ? draft ? issue ? issued [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @migrated Upload -- Draft Verification > upload, verify in Drafts, search, second upload, dashboard remains intact
+X  FAIL    [docuquest] @migrated Upload -- Draft Verification > upload, verify in Drafts, search, second upload, dashboard remains intact (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [docuquest] @migrated Upload -- Draft Verification > upload, verify in Drafts, search, second upload, dashboard remains intact
+X  FAIL    [docuquest] @migrated Upload -- Draft Verification > upload, verify in Drafts, search, second upload, dashboard remains intact [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+X  TIMEOUT [peoplequest] @e2e PQ Job-Course Linkage > [04] Verify Course appears in Job training requirements table (600.0s)
+>  START   [peoplequest] @e2e PQ Job-Course Linkage > [05] Verify Job appears in Course linked jobs table (bidirectional)
+-  SKIP    [peoplequest] @e2e PQ Job-Course Linkage > [05] Verify Job appears in Course linked jobs table (bidirectional)
+>  START   [peoplequest] @e2e PQ Job-Course Linkage > [06] Remove Course from Job, verify removal propagates
+-  SKIP    [peoplequest] @e2e PQ Job-Course Linkage > [06] Remove Course from Job, verify removal propagates
+>  START   [peoplequest] @e2e PQ Job-Course Linkage > [07] Cleanup -- delete Job
+-  SKIP    [peoplequest] @e2e PQ Job-Course Linkage > [07] Cleanup -- delete Job
+>  START   [peoplequest] @e2e PQ Job-Course Linkage > [08] Cleanup -- delete Course
+-  SKIP    [peoplequest] @e2e PQ Job-Course Linkage > [08] Cleanup -- delete Course
+>  START   [peoplequest] @e2e PQ Person-Job Training Cascade > [09] Create a Course (training need)
+X  FAIL    [peoplequest] @e2e PQ Person-Job Training Cascade > [09] Create a Course (training need) (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [peoplequest] @e2e PQ Person-Job Training Cascade > [10] Create a Job and link Course as training requirement
+-  SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade > [10] Create a Job and link Course as training requirement
+>  START   [peoplequest] @e2e PQ Person-Job Training Cascade > [11] Create Person and assign to Job
+-  SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade > [11] Create Person and assign to Job
+>  START   [peoplequest] @e2e PQ Person-Job Training Cascade > [12] Verify Person training table shows required Course
+-  SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade > [12] Verify Person training table shows required Course
+>  START   [peoplequest] @e2e PQ Person-Job Training Cascade > [13] Verify Person appears in Job assigned people (if visible)
+-  SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade > [13] Verify Person appears in Job assigned people (if visible)
+>  START   [peoplequest] @e2e PQ Person-Job Training Cascade > [14] Cleanup -- delete Person
+-  SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade > [14] Cleanup -- delete Person
+>  START   [peoplequest] @e2e PQ Person-Job Training Cascade > [15] Cleanup -- delete Job
+-  SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade > [15] Cleanup -- delete Job
+>  START   [peoplequest] @e2e PQ Person-Job Training Cascade > [16] Cleanup -- delete Course
+-  SKIP    [peoplequest] @e2e PQ Person-Job Training Cascade > [16] Cleanup -- delete Course
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [17] Create Course A
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [17] Create Course A
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [18] Create Course B
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [18] Create Course B
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [19] Create Job A with Course A requirement
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [19] Create Job A with Course A requirement
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [20] Create Job B with Course B requirement
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [20] Create Job B with Course B requirement
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [21] Create Person with Primary Job A
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [21] Create Person with Primary Job A
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [22] Verify Person has Job A requirements
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [22] Verify Person has Job A requirements
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [23] Add Secondary Job B to Person
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [23] Add Secondary Job B to Person
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [24] Verify Person has requirements from both Jobs
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [24] Verify Person has requirements from both Jobs
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [25] Remove Secondary Job B from Person
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [25] Remove Secondary Job B from Person
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [26] Verify only Job A requirements remain after removing Job B
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [26] Verify only Job A requirements remain after removing Job B
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [27] Cleanup -- delete Person
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [27] Cleanup -- delete Person
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [28] Cleanup -- delete Jobs
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [28] Cleanup -- delete Jobs
+>  START   [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [29] Cleanup -- delete Courses
+-  SKIP    [peoplequest] @e2e PQ Multi-Job Assignment & Cascade > [29] Cleanup -- delete Courses
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [30] Setup -- create Course
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [30] Setup -- create Course
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [31] Setup -- create Job and link Course as requirement
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [31] Setup -- create Job and link Course as requirement
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [32] Setup -- create Person and assign to Job
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [32] Setup -- create Person and assign to Job
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [33] Verify Person training table shows required Course (pre-condition)
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [33] Verify Person training table shows required Course (pre-condition)
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [34] Create Training Record linking Person to Course
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [34] Create Training Record linking Person to Course
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [35] Verify Training Record detail shows Person and Course
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [35] Verify Training Record detail shows Person and Course
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [36] Verify Person training status updated
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [36] Verify Person training status updated
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [37] Cleanup -- delete Training Record
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [37] Cleanup -- delete Training Record
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [38] Cleanup -- delete Person
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [38] Cleanup -- delete Person
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [39] Cleanup -- delete Job
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [39] Cleanup -- delete Job
+>  START   [peoplequest] @e2e PQ Training Record Compliance > [40] Cleanup -- delete Course
+-  SKIP    [peoplequest] @e2e PQ Training Record Compliance > [40] Cleanup -- delete Course
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [41] Create Course (training requirement)
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [41] Create Course (training requirement)
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [42] Create Job and link Course as training requirement
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [42] Create Job and link Course as training requirement
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [43] Create Person and assign to Job
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [43] Create Person and assign to Job
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [44] Person detail shows compliance data before training
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [44] Person detail shows compliance data before training
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [45] People list shows compliance indicators per employee
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [45] People list shows compliance indicators per employee
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [46] Create Training Record for Person + Course
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [46] Create Training Record for Person + Course
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [47] Training Records table shows the new record
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [47] Training Records table shows the new record
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [48] Training Records support status-based filtering
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [48] Training Records support status-based filtering
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [49] Person compliance status reflects training completion
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [49] Person compliance status reflects training completion
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [50] Dashboard shows compliance data after training
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [50] Dashboard shows compliance data after training
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [51] Cross-module navigation without errors after compliance changes
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [51] Cross-module navigation without errors after compliance changes
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [52] Cleanup -- delete Training Record
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [52] Cleanup -- delete Training Record
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [53] Cleanup -- delete Person
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [53] Cleanup -- delete Person
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [54] Cleanup -- delete Job
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [54] Cleanup -- delete Job
+>  START   [peoplequest] @e2e PQ Compliance Data Flow > [55] Cleanup -- delete Course
+-  SKIP    [peoplequest] @e2e PQ Compliance Data Flow > [55] Cleanup -- delete Course
+>  START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [01] Create a new Job definition
+X  FAIL    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [01] Create a new Job definition (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [02] Job appears in Jobs table
+-  SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [02] Job appears in Jobs table
+>  START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [03] Create a Course for training
+-  SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [03] Create a Course for training
+>  START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [04] Course appears in Courses table
+-  SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [04] Course appears in Courses table
+>  START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [05] Create a Person (employee)
+-  SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [05] Create a Person (employee)
+>  START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [06] Person appears in People table
+-  SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [06] Person appears in People table
+>  START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [07] Dashboard reflects training data after entity creation
+-  SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [07] Dashboard reflects training data after entity creation
+>  START   [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [08] Cleanup -- delete created entities in reverse order
+-  SKIP    [peoplequest] @e2e Full Training Lifecycle: Job -> Course -> Person -> Training > [08] Cleanup -- delete created entities in reverse order
+>  START   [peoplequest] @e2e PeopleQuest Training Records Flow > [09] Create a Training Record via UI
+-  SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow > [09] Create a Training Record via UI
+>  START   [peoplequest] @e2e PeopleQuest Training Records Flow > [10] Training Record appears in table
+-  SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow > [10] Training Record appears in table
+>  START   [peoplequest] @e2e PeopleQuest Training Records Flow > [11] Training Record detail loads with correct fields
+-  SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow > [11] Training Record detail loads with correct fields
+>  START   [peoplequest] @e2e PeopleQuest Training Records Flow > [12] Status badges are visible on Training Records page
+-  SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow > [12] Status badges are visible on Training Records page
+>  START   [peoplequest] @e2e PeopleQuest Training Records Flow > [13] Filter by status shows relevant records
+-  SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow > [13] Filter by status shows relevant records
+>  START   [peoplequest] @e2e PeopleQuest Training Records Flow > [14] Update Training Record status/fields
+-  SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow > [14] Update Training Record status/fields
+>  START   [peoplequest] @e2e PeopleQuest Training Records Flow > [15] Verify update persisted after reload
+-  SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow > [15] Verify update persisted after reload
+>  START   [peoplequest] @e2e PeopleQuest Training Records Flow > [16] Delete Training Record and verify removed
+-  SKIP    [peoplequest] @e2e PeopleQuest Training Records Flow > [16] Delete Training Record and verify removed
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [17] Setup -- create Course
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [17] Setup -- create Course
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [18] Setup -- create Job with Course requirement
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [18] Setup -- create Job with Course requirement
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [19] Setup -- create Person with Job
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [19] Setup -- create Person with Job
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [20] Dashboard shows pending training after setup
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [20] Dashboard shows pending training after setup
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [21] Discovery -- find training completion actions
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [21] Discovery -- find training completion actions
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [22] Attempt Agreement training completion
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [22] Attempt Agreement training completion
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [23] Verify training status changed
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [23] Verify training status changed
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [24] Supervisor completes Course training
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [24] Supervisor completes Course training
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [25] Verify Course training completed on Person detail
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [25] Verify Course training completed on Person detail
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [26] Dashboard reflects training completion status
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [26] Dashboard reflects training completion status
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [27] Cleanup -- delete Person
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [27] Cleanup -- delete Person
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [28] Cleanup -- delete Job
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [28] Cleanup -- delete Job
+>  START   [peoplequest] @e2e PQ Training Completion Flow > [29] Cleanup -- delete Course
+-  SKIP    [peoplequest] @e2e PQ Training Completion Flow > [29] Cleanup -- delete Course
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [30] Phase 0: Setup -- create Competence Level in System Controls
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [30] Phase 0: Setup -- create Competence Level in System Controls
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [31] Phase 1: Create Course as competence domain
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [31] Phase 1: Create Course as competence domain
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [32] Phase 2a: Create Test for competence measurement
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [32] Phase 2a: Create Test for competence measurement
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [33] Phase 2b: Verify Test appears in Tests list
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [33] Phase 2b: Verify Test appears in Tests list
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [34] Phase 3a: Test detail page has results/scores section
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [34] Phase 3a: Test detail page has results/scores section
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [35] Phase 3b: Test field values persist correctly
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [35] Phase 3b: Test field values persist correctly
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [36] Phase 4: Update Test and verify changes persist
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [36] Phase 4: Update Test and verify changes persist
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [37] Phase 5: Tests table has structure for tracking assessments
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [37] Phase 5: Tests table has structure for tracking assessments
+>  START   [peoplequest] @e2e PQ Competence Assessment & Tracking > [38] Cleanup -- delete test entities
+-  SKIP    [peoplequest] @e2e PQ Competence Assessment & Tracking > [38] Cleanup -- delete test entities
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [39] Setup -- create Course
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [39] Setup -- create Course
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [40] Setup -- create Job with Course requirement
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [40] Setup -- create Job with Course requirement
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [41] Setup -- create Person with Job
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [41] Setup -- create Person with Job
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [42] Navigate to Training Effectiveness module
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [42] Navigate to Training Effectiveness module
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [43] Verify Training Effectiveness table has data
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [43] Verify Training Effectiveness table has data
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [44] Click record and open effectiveness review
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [44] Click record and open effectiveness review
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [45] Complete effectiveness review
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [45] Complete effectiveness review
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [46] Verify effectiveness status updated
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [46] Verify effectiveness status updated
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [47] Navigate to Competence Evaluation
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [47] Navigate to Competence Evaluation
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [48] Verify competence assessment reflected in Evaluation
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [48] Verify competence assessment reflected in Evaluation
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [49] Cleanup -- delete Person
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [49] Cleanup -- delete Person
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [50] Cleanup -- delete Job
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [50] Cleanup -- delete Job
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [51] Cleanup -- delete Course
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Competence Flow > [51] Cleanup -- delete Course
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [52] competence evaluation page loads
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [52] competence evaluation page loads
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [53] competence records table renders
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [53] competence records table renders
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [54] click record shows detail
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [54] click record shows detail
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [55] filter by status/person
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [55] filter by status/person
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [56] navigate back to list
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [56] navigate back to list
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [57] breadcrumbs contain evaluation context
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [57] breadcrumbs contain evaluation context
+>  START   [peoplequest] @regression PQ Training Effectiveness > [58] training effectiveness page loads
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [58] training effectiveness page loads
+>  START   [peoplequest] @regression PQ Training Effectiveness > [59] effectiveness table renders
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [59] effectiveness table renders
+>  START   [peoplequest] @regression PQ Training Effectiveness > [60] click evaluation shows detail
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [60] click evaluation shows detail
+>  START   [peoplequest] @regression PQ Training Effectiveness > [61] filter by status/period
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [61] filter by status/period
+>  START   [peoplequest] @regression PQ Training Effectiveness > [62] navigate back to list
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [62] navigate back to list
+>  START   [peoplequest] @regression PQ Training Effectiveness > [63] breadcrumbs contain training effectiveness context
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [63] breadcrumbs contain training effectiveness context
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Reporting > [64] navigate to Training Effectiveness page
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting > [64] navigate to Training Effectiveness page
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Reporting > [65] Training Effectiveness has report/chart content
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting > [65] Training Effectiveness has report/chart content
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Reporting > [66] navigate to Reports and select Job report type
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting > [66] navigate to Reports and select Job report type
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Reporting > [67] Job report renders with data columns
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting > [67] Job report renders with data columns
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Reporting > [68] navigate to Reports and select Training report type
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting > [68] navigate to Reports and select Training report type
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Reporting > [69] Training report renders with data
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting > [69] Training report renders with data
+>  START   [peoplequest] @e2e PQ Training Effectiveness & Reporting > [70] Reports page has export capability
+-  SKIP    [peoplequest] @e2e PQ Training Effectiveness & Reporting > [70] Reports page has export capability
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [52] competence evaluation page loads
+X  FAIL    [peoplequest] @regression PQ Evaluation of Competence > [52] competence evaluation page loads [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [53] competence records table renders
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [53] competence records table renders
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [54] click record shows detail
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [54] click record shows detail
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [55] filter by status/person
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [55] filter by status/person
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [56] navigate back to list
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [56] navigate back to list
+>  START   [peoplequest] @regression PQ Evaluation of Competence > [57] breadcrumbs contain evaluation context
+-  SKIP    [peoplequest] @regression PQ Evaluation of Competence > [57] breadcrumbs contain evaluation context
+>  START   [peoplequest] @regression PQ Training Effectiveness > [58] training effectiveness page loads
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [58] training effectiveness page loads
+>  START   [peoplequest] @regression PQ Training Effectiveness > [59] effectiveness table renders
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [59] effectiveness table renders
+>  START   [peoplequest] @regression PQ Training Effectiveness > [60] click evaluation shows detail
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [60] click evaluation shows detail
+>  START   [peoplequest] @regression PQ Training Effectiveness > [61] filter by status/period
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [61] filter by status/period
+>  START   [peoplequest] @regression PQ Training Effectiveness > [62] navigate back to list
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [62] navigate back to list
+>  START   [peoplequest] @regression PQ Training Effectiveness > [63] breadcrumbs contain training effectiveness context
+-  SKIP    [peoplequest] @regression PQ Training Effectiveness > [63] breadcrumbs contain training effectiveness context
+>  START   [peoplequest] @migrated Basic Training Lifecycle > create Job + Course + Person; dashboard reflects them
+X  FAIL    [peoplequest] @migrated Basic Training Lifecycle > create Job + Course + Person; dashboard reflects them (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+>  START   [peoplequest] @migrated Basic Training Lifecycle > create Job + Course + Person; dashboard reflects them
+X  FAIL    [peoplequest] @migrated Basic Training Lifecycle > create Job + Course + Person; dashboard reflects them [retry 1] (0.0s) -- Error: worker process exited unexpectedly (code=3221225794, signal=null)
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+=== Test run finished status=failed ===

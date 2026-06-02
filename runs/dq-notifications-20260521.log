@@ -1,0 +1,103 @@
+
+Running 19 tests using 4 workers
+
+[1A[2K[1/19] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/19] [auth-setup-admin] › tests\setup\auth.setup.ts:130:6 › authenticate admin via OIDC login
+[1A[2K[3/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[4/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[5/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[6/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[7/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[8/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[9/19] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[10/19] [ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+[1A[2K[ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+  [1/4] Loading Document Profiles list at /docuquest/sites/qa-auto/system-controls/document-profiles...
+
+[1A[2K  [2/4] Searching list for profile "Test"...
+
+[1A[2K  [findProfileGuidByName] No GUID in row HTML; clicking Edit on row 6...
+
+[1A[2K  Profile "Test" already exists (b698b535-e238-4fe9-959a-b44000a5662a). Reusing.
+
+[1A[2K[11/19] [approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+[1A[2K[approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+  [1/5] Navigating to Test profile edit page...
+
+[1A[2K  URL: https://qa-auto.intellaquest.com/docuquest/sites/qa-auto/system-controls/document-profiles/edit-document-profile/b698b535-e238-4fe9-959a-b44000a5662a
+
+[1A[2K  [2/5] Checking for existing approval stages...
+
+[1A[2K  ✅ Stage already configured with approver "× 
+            Automation Admin <automation_admin>" — keeping existing configuration.
+
+[1A[2K[12/19] [data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+[1A[2K[data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+  [seed] Cache is 53m old (<1h) -- skipping table scan.
+
+[1A[2K[13/19] [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:19:7 › @regression DQ — Notification Bell & Panel › [01] notification bell is visible in the page header
+[1A[2K[14/19] [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:34:7 › @regression DQ — Notification Bell & Panel › [02] clicking the bell opens the notification panel
+[1A[2K  1) [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:34:7 › @regression DQ — Notification Bell & Panel › [02] clicking the bell opens the notification panel 
+
+    Error: Panel must open after clicking the bell
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      55 |         ? 'Panel should remain open or toggle after bell click'
+      56 |         : 'Panel must open after clicking the bell',
+    > 57 |     ).toBe(true);
+         |       ^
+      58 |   });
+      59 |
+      60 |   test('[03] panel either lists items OR shows an empty state — never blank', async ({
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\docuquest\dq-notifications.spec.ts:57:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\docuquest-dq-notifications-b05fe-pens-the-notification-panel-docuquest-shared\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\docuquest-dq-notifications-b05fe-pens-the-notification-panel-docuquest-shared\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\docuquest-dq-notifications-b05fe-pens-the-notification-panel-docuquest-shared\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\docuquest-dq-notifications-b05fe-pens-the-notification-panel-docuquest-shared\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[15/19] [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:60:7 › @regression DQ — Notification Bell & Panel › [03] panel either lists items OR shows an empty state — never blank
+[1A[2K[16/19] [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:96:7 › @regression DQ — Notification Bell & Panel › [04] badge count (if shown) matches the number of visible panel items
+[1A[2K[17/19] [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:139:7 › @regression DQ — Notification Bell & Panel › [05] clicking a notification item navigates to a valid URL (or marks as read)
+[1A[2K[18/19] [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:181:7 › @regression DQ — Notification Bell & Panel › [06] pressing Escape closes the notification panel
+[1A[2K[19/19] [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:210:7 › @regression DQ — Notification Bell & Panel › [07] notification badge count persists across page reload
+[global-teardown] listDocuments returned 404 — no documents to clean.
+[1A[2K  1 failed
+    [docuquest-shared] › tests\docuquest\dq-notifications.spec.ts:34:7 › @regression DQ — Notification Bell & Panel › [02] clicking the bell opens the notification panel 
+  5 skipped
+  13 passed (1.5m)

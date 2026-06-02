@@ -1,0 +1,419 @@
+=== Test run started 2026-05-27T08:55:32.728Z -- 193 tests ===
+>  START   [auth-setup] authenticate via OIDC login
+OK PASS    [auth-setup] authenticate via OIDC login (14.6s)
+>  START   [ensure-data] ensure PeopleQuest Jobs have data
+>  START   [ensure-data] ensure DocuQuest has data
+>  START   [pre-cleanup] clean leftover E2E entities from previous runs
+>  START   [auth-setup-admin] authenticate admin via OIDC login
+>  START   [ensure-data] ensure PeopleQuest Courses have data
+OK PASS    [ensure-data] ensure PeopleQuest Jobs have data (1.8s)
+>  START   [ensure-data] ensure PeopleQuest People have data
+OK PASS    [ensure-data] ensure DocuQuest has data (1.5s)
+OK PASS    [auth-setup-admin] authenticate admin via OIDC login (1.4s)
+OK PASS    [ensure-data] ensure PeopleQuest Courses have data (1.4s)
+>  START   [ensure-data] ensure AuditQuest has data
+>  START   [ensure-data] ensure PPAPQuest has data
+OK PASS    [ensure-data] ensure PPAPQuest has data (1.1s)
+OK PASS    [ensure-data] ensure AuditQuest has data (1.1s)
+OK PASS    [ensure-data] ensure PeopleQuest People have data (1.1s)
+>  START   [ensure-data] ensure PPRQuest has data
+OK PASS    [ensure-data] ensure PPRQuest has data (0.9s)
+OK PASS    [pre-cleanup] clean leftover E2E entities from previous runs (102.1s)
+>  START   [ensure-test-profile] ensure "Test" document profile exists
+OK PASS    [ensure-test-profile] ensure "Test" document profile exists (10.4s)
+>  START   [approval-setup] configure approval workflow on Test document profile
+OK PASS    [approval-setup] configure approval workflow on Test document profile (5.9s)
+>  START   [data-seed] seed workflow data via browser
+OK PASS    [data-seed] seed workflow data via browser (14.2s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 1: Upload a new document with a unique lifecycle title
+>  START   [docuquest-isolated] @critical @regression Upload -- Draft Verification > [01] Upload a new document with a unique title
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Draft Verification > [01] Upload a new document with a unique title (135.7s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Draft Verification > [02] Newly uploaded document appears in the Draft Documents table by its exact title
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Draft Verification > [02] Newly uploaded document appears in the Draft Documents table by its exact title (5.1s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Draft Verification > [03] Newly uploaded document is findable via search
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Draft Verification > [03] Newly uploaded document is findable via search (6.5s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Draft Verification > [04] Draft document row contains the uploaded title and has populated metadata columns
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Draft Verification > [04] Draft document row contains the uploaded title and has populated metadata columns (12.9s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Draft Verification > [05] Uploading a second document: both documents appear in the Draft table
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Draft Verification > [05] Uploading a second document: both documents appear in the Draft table (138.7s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Draft Verification > [06] Draft Documents table maintains correct column structure after uploads
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 1: Upload a new document with a unique lifecycle title (303.6s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 2: Verify the document appears in the Draft Documents table by title
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Draft Verification > [06] Draft Documents table maintains correct column structure after uploads (7.3s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Draft Verification > [07] Dashboard remains fully functional after multiple uploads
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 2: Verify the document appears in the Draft Documents table by title (9.1s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 3: Navigate to document detail and verify Draft state actions
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Draft Verification > [07] Dashboard remains fully functional after multiple uploads (6.1s)
+>  START   [docuquest-isolated] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 3: Navigate to document detail and verify Draft state actions (38.8s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 4: Submit document for approval -- state transition from Draft to Approvals
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 4: Submit document for approval -- state transition from Draft to Approvals (34.3s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 5: Verify document left Drafts and appeared in Approvals or Issued
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 5: Verify document left Drafts and appeared in Approvals or Issued (14.6s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 6: Navigate to document in Approvals (or Issued) and verify state actions
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 6: Navigate to document in Approvals (or Issued) and verify state actions (5.0s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 7: Approve document -- state transition from Approvals to Issued
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 7: Approve document -- state transition from Approvals to Issued (4.9s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 8: Verify document left Approvals and appeared in Issued Documents
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 8: Verify document left Approvals and appeared in Issued Documents (9.1s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 9: Upload a second document to verify system handles multiple uploads
+OK PASS    [docuquest-isolated] @regression Upload -- Drag & Drop > [08] File set via drag-drop input completes upload and appears in Drafts (138.1s)
+>  START   [docuquest-isolated] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 9: Upload a second document to verify system handles multiple uploads (135.5s)
+>  START   [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 10: Final verification -- both documents trackable, dashboard intact
+OK PASS    [docuquest-workflow] @critical @regression Full Document Lifecycle -- Upload to Archive > Step 10: Final verification -- both documents trackable, dashboard intact (29.9s)
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [01] upload places new document in Drafts
+OK PASS    [docuquest-isolated] @regression Upload -- File Type Validation > [09] Upload DOCX file is accepted or gracefully handled (134.6s)
+>  START   [docuquest-isolated] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled
+   .  STEP   upload draft via wizard
+OK PASS    [docuquest-isolated] @regression Upload -- File Type Validation > [10] Upload XLSX file is accepted or gracefully handled (133.9s)
+>  START   [docuquest-isolated] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message
+OK PASS    [docuquest-isolated] @regression Upload -- File Type Validation > [11] Uploading an .exe file is rejected with an error message (153.4s)
+>  START   [docuquest-isolated] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled
+   .  DONE   upload draft via wizard (297.0s)
+   .  STEP   document appears in Drafts after reload
+   .  DONE   document appears in Drafts after reload (6.5s)
+OK PASS    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [01] upload places new document in Drafts (304.1s)
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [02] submit-or-issue moves document out of Drafts
+   .  STEP   capture pre-submit tab counts
+   .  DONE   capture pre-submit tab counts (3.8s)
+   .  STEP   open draft and submit (or issue)
+   .  DONE   open draft and submit (or issue) (28.3s)
+   .  STEP   document no longer in Drafts (with retry for server processing)
+   .  DONE   document no longer in Drafts (with retry for server processing) (16.1s)
+OK PASS    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [02] submit-or-issue moves document out of Drafts (49.0s)
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [03] document landed in Approvals (or directly Issued)
+   .  STEP   Drafts no longer contains the document
+   X  DONE   Drafts no longer contains the document (10.0s) -- Error: Timeout 10000ms exceeded while waiting on the predicate
+X  FAIL    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [03] document landed in Approvals (or directly Issued) (15.5s) -- Error: Timeout 10000ms exceeded while waiting on the predicate
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [04] requesting changes from Approvals moves document to Change Requests
+-  SKIP    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [04] requesting changes from Approvals moves document to Change Requests
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [05] document appears in Change Requests tab
+-  SKIP    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [05] document appears in Change Requests tab
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [06] revising from Change Requests sends document back to Approvals
+-  SKIP    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [06] revising from Change Requests sends document back to Approvals
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [07] revised document returns to Approvals
+-  SKIP    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [07] revised document returns to Approvals
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [08] approving the revised document issues it
+-  SKIP    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [08] approving the revised document issues it
+>  START   [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [09] document is Issued and cleared from Approvals/Change Requests
+-  SKIP    [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [09] document is Issued and cleared from Approvals/Change Requests
+>  START   [docuquest-workflow] @e2e Revision Cycle with Version History > [10] Upload and issue document -- version 1
+OK PASS    [docuquest-isolated] @regression Upload -- File Type Validation > [12] Upload PNG image file is accepted or gracefully handled (134.5s)
+>  START   [docuquest-isolated] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation
+OK PASS    [docuquest-workflow] @e2e Revision Cycle with Version History > [10] Upload and issue document -- version 1 (178.1s)
+>  START   [docuquest-workflow] @e2e Revision Cycle with Version History > [11] Request change on issued document
+OK PASS    [docuquest-isolated] @regression Upload -- File Type Validation > [13] File with renamed extension (PDF content as .txt) is handled by MIME validation (130.8s)
+>  START   [docuquest-isolated] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form
+-  SKIP    [docuquest-workflow] @e2e Revision Cycle with Version History > [11] Request change on issued document (Document still in Issued table after Request Changes -- wizard may not have completed fully in QA)
+>  START   [docuquest-workflow] @e2e Revision Cycle with Version History > [12] Revise the document from Change Requests
+-  SKIP    [docuquest-workflow] @e2e Revision Cycle with Version History > [12] Revise the document from Change Requests (Document "E2E-RevisionHistory-1779873268556" not in Change Requests -- prior Request Changes step did not complete on this env)
+>  START   [docuquest-workflow] @e2e Revision Cycle with Version History > [13] Re-issue revised document
+-  SKIP    [docuquest-workflow] @e2e Revision Cycle with Version History > [13] Re-issue revised document (Document "E2E-RevisionHistory-1779873268556" already in Issued -- Revise issued directly (no approval workflow on this env))
+>  START   [docuquest-workflow] @e2e Revision Cycle with Version History > [14] Revision History tab shows both versions
+X  FAIL    [docuquest-workflow] @e2e Revision Cycle with Version History > [14] Revision History tab shows both versions (30.7s) -- Error: Revision history list not visible after opening Revisions tab
+>  START   [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [15] Upload a new document
+OK PASS    [docuquest-isolated] @regression Upload -- File Type Validation > [14] Uploading different file types in sequence does not corrupt the upload form (96.7s)
+>  START   [docuquest-isolated] @regression Upload -- Post-Upload Integration > [15] Upload API call returns 200 and is captured by the API monitor
+OK PASS    [docuquest-isolated] @regression Upload -- Post-Upload Integration > [15] Upload API call returns 200 and is captured by the API monitor (128.3s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Form Validation > [16] Submitting without any fields filled shows AngularJS validation indicators (6.1s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Form Validation > [17] Skipping the title field: form blocks submission or shows title validation error (34.3s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Form Validation > [18] Skipping the file attachment: form blocks submission or shows file validation error (36.8s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Form Validation > [19] Skipping the document profile: form blocks submission or shows profile validation error (40.1s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error
+OK PASS    [docuquest-isolated] @critical @regression Upload -- Form Validation > [20] Skipping the department: form blocks submission or shows department validation error (35.8s)
+>  START   [docuquest-isolated] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+OK PASS    [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [15] Upload a new document (296.8s)
+>  START   [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [16] Issue rev #0 -- it becomes the active Issued version
+X  FAIL    [docuquest-isolated] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts (18.9s) -- Error: Timeout 10000ms exceeded while waiting on the predicate
+>  START   [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [22] Profile selection populates dependent Document Type dropdown
+OK PASS    [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [22] Profile selection populates dependent Document Type dropdown (9.2s)
+>  START   [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [23] Reference Number field becomes enabled after Document Type selection
+OK PASS    [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [23] Reference Number field becomes enabled after Document Type selection (10.2s)
+>  START   [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [24] Switching profile clears dependent Document Type selection
+X  FAIL    [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [16] Issue rev #0 -- it becomes the active Issued version (38.5s) -- Error: expect(locator).not.toContainText(expected) failed
+>  START   [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [17] Click Revise on Issued rev #0 -- creates a new Draft (rev #1)
+-  SKIP    [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [17] Click Revise on Issued rev #0 -- creates a new Draft (rev #1)
+>  START   [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [18] Issue rev #1 -- system should auto-archive rev #0
+-  SKIP    [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [18] Issue rev #1 -- system should auto-archive rev #0
+>  START   [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [19] Draft documents do NOT have an "Archive" button
+-  SKIP    [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [19] Draft documents do NOT have an "Archive" button
+>  START   [docuquest-workflow] @e2e Comments Persist Through Workflow > [20] Upload document and add comment on Draft
+OK PASS    [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [24] Switching profile clears dependent Document Type selection (11.7s)
+>  START   [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [25] Document owner search returns filtered results
+-  SKIP    [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [25] Document owner search returns filtered results (Owner search for "a" returned only 1 result(s) -- too few to verify filter narrowing on this env)
+>  START   [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [26] Full wizard upload ? navigate to detail ? verify all metadata persisted
+-  SKIP    [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [26] Full wizard upload ? navigate to detail ? verify all metadata persisted (Upload modal title input not visible -- modal may not have opened or session expired)
+>  START   [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [27] Metadata fields on detail page match what was entered in the wizard
+OK PASS    [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [27] Metadata fields on detail page match what was entered in the wizard (33.4s)
+>  START   [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [28] Second profile produces different document types than first profile
+OK PASS    [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [28] Second profile produces different document types than first profile (10.5s)
+>  START   [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [29] Upload with "Test" profile name verifies profile-specific behavior
+-  SKIP    [docuquest-workflow] @e2e Comments Persist Through Workflow > [20] Upload document and add comment on Draft (Comment input not exposed on this document profile -- env config required)
+>  START   [docuquest-workflow] @e2e Comments Persist Through Workflow > [21] Submit document for approval
+OK PASS    [docuquest-workflow] @e2e Comments Persist Through Workflow > [21] Submit document for approval (43.0s)
+>  START   [docuquest-workflow] @e2e Comments Persist Through Workflow > [22] Comment persists in next state and add second comment
+-  SKIP    [docuquest-isolated] @e2e Upload Wizard -- Field Interactions & Metadata Verification > [29] Upload with "Test" profile name verifies profile-specific behavior (Profile picker selected "Chicago Work Instructions" instead of "Test" -- "Test" profile likely not visible to this user on this env)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected
+X  FAIL    [docuquest-workflow] @e2e Comments Persist Through Workflow > [22] Comment persists in next state and add second comment (15.3s) -- Error: Draft comment "Draft-comment-1779873876710" should persist after state transition
+>  START   [docuquest-workflow] @e2e Comments Persist Through Workflow > [23] Approve document and verify comments persist on Issued document
+-  SKIP    [docuquest-workflow] @e2e Comments Persist Through Workflow > [23] Approve document and verify comments persist on Issued document
+>  START   [docuquest-workflow] @e2e Comments Persist Through Workflow > [24] Add comment on Issued document and verify persistence after reload
+-  SKIP    [docuquest-workflow] @e2e Comments Persist Through Workflow > [24] Add comment on Issued document and verify persistence after reload
+>  START   [docuquest-workflow] @e2e Approval History Audit Trail > [25] Upload and submit document for approval
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [30] Upload DOCX (Word document) is accepted or gracefully rejected (138.0s)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected
+OK PASS    [docuquest-workflow] @e2e Approval History Audit Trail > [25] Upload and submit document for approval (171.7s)
+>  START   [docuquest-workflow] @e2e Approval History Audit Trail > [26] Reject document with reason (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Approval History Audit Trail > [26] Reject document with reason (or verify Issued) (5.1s)
+>  START   [docuquest-workflow] @e2e Approval History Audit Trail > [27] Revise and re-submit document (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Approval History Audit Trail > [27] Revise and re-submit document (or verify Issued) (5.3s)
+>  START   [docuquest-workflow] @e2e Approval History Audit Trail > [28] Approve the revised document (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Approval History Audit Trail > [28] Approve the revised document (or verify Issued) (5.7s)
+>  START   [docuquest-workflow] @e2e Approval History Audit Trail > [29] Final history shows audit trail on Issued document
+OK PASS    [docuquest-workflow] @e2e Approval History Audit Trail > [29] Final history shows audit trail on Issued document (16.8s)
+>  START   [docuquest-workflow] @regression Full Revision Cycle -- Reject, Revise, Resubmit > [30] Upload a document that will go through the revision cycle
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [31] Upload legacy DOC (Word 97-2003) is accepted or gracefully rejected (140.1s)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected
+OK PASS    [docuquest-workflow] @regression Full Revision Cycle -- Reject, Revise, Resubmit > [30] Upload a document that will go through the revision cycle (147.7s)
+>  START   [docuquest-workflow] @regression Document Comments -- CRUD > [31] CREATE -- submit a comment and verify it appears
+-  SKIP    [docuquest-workflow] @regression Document Comments -- CRUD > [31] CREATE -- submit a comment and verify it appears (Comment input not exposed on this document profile -- env config required)
+>  START   [docuquest-workflow] @regression Document Comments -- CRUD > [32] CREATE -- submit a second comment to verify multiple comments
+X  FAIL    [docuquest-workflow] @regression Document Comments -- CRUD > [32] CREATE -- submit a second comment to verify multiple comments (8.2s) -- Error: Comment input should be available on document detail page
+>  START   [docuquest-workflow] @regression Document Comments -- CRUD > [33] Comment input clears after successful submission
+-  SKIP    [docuquest-workflow] @regression Document Comments -- CRUD > [33] Comment input clears after successful submission
+>  START   [docuquest-workflow] @regression Archive Workflow -- Document Archival Process > [34] Clicking an archived document row opens its details
+-  SKIP    [docuquest-workflow] @regression Archive Workflow -- Document Archival Process > [34] Clicking an archived document row opens its details (No archived documents available in Archive approvals tab)
+>  START   [docuquest-workflow] @regression Periodic Review -- Review Cycle & Actions > [35] Clicking a periodic review document navigates to detail
+OK PASS    [docuquest-workflow] @regression Periodic Review -- Review Cycle & Actions > [35] Clicking a periodic review document navigates to detail (7.1s)
+>  START   [docuquest-workflow] @regression Feedback Requests -- Request & Collection Flow > [36] Feedback Requests table displays data or proper empty state
+OK PASS    [docuquest-workflow] @regression Feedback Requests -- Request & Collection Flow > [36] Feedback Requests table displays data or proper empty state (4.3s)
+>  START   [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [37] Upload a new Draft document for periodic review configuration
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [32] Upload XLSX (Excel spreadsheet) is accepted or gracefully rejected (142.2s)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected
+OK PASS    [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [37] Upload a new Draft document for periodic review configuration (150.0s)
+>  START   [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [38] Navigate to Draft detail -- Periodic Review section or tab exists
+OK PASS    [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [38] Navigate to Draft detail -- Periodic Review section or tab exists (9.1s)
+>  START   [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [39] Edit Periodic Review section -- set 365 days, save, reload and verify persisted
+-  SKIP    [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [39] Edit Periodic Review section -- set 365 days, save, reload and verify persisted (Review period input is disabled (depends on EnableExpirationArchivalScheduleSetting) -- env config required)
+>  START   [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [40] Issue the document -- verify it leaves Draft and appears in Issued
+OK PASS    [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [40] Issue the document -- verify it leaves Draft and appears in Issued (43.8s)
+>  START   [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [41] Periodic Review section persists and is read-only on Issued documents
+X  FAIL    [docuquest-workflow] @e2e Periodic Review Schedule -- Configure, Issue & Verify > [41] Periodic Review section persists and is read-only on Issued documents (12.4s) -- Error: Review period value should be found after issue. Snippet: "
+>  START   [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [42] Upload a new document and issue it
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [33] Upload PPTX (PowerPoint presentation) is accepted or gracefully rejected (308.5s)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected
+OK PASS    [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [42] Upload a new document and issue it (175.9s)
+>  START   [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [43] Navigate to Issued document detail -- Follow flag icon is visible
+-  SKIP    [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [43] Navigate to Issued document detail -- Follow flag icon is visible (Follow flag icon not exposed on this document type -- env config)
+>  START   [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [44] Click Follow flag -- toast appears and state changes
+-  SKIP    [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [44] Click Follow flag -- toast appears and state changes (Follow button not visible on this document)
+>  START   [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [45] Reload page -- follow state persists
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [34] Upload TXT (plain text) is accepted or gracefully rejected (131.5s)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected
+-  SKIP    [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [45] Reload page -- follow state persists (Follow/Unfollow button not visible after reload -- feature may not be available on this document)
+>  START   [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [46] Click Unfollow -- toast appears and state reverts
+-  SKIP    [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [46] Click Unfollow -- toast appears and state reverts (Unfollow button not visible -- Follow feature not enabled on this document type -- env config required)
+>  START   [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [47] Reload page -- unfollow state persists
+-  SKIP    [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [47] Reload page -- unfollow state persists (Follow button not exposed after reload -- matches [43][44][45] env skips)
+>  START   [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [48] FrontPage shows follow flag icons on document links
+-  SKIP    [docuquest-workflow] @e2e Follow/Unfollow Document -- Flag Icon Lifecycle > [48] FrontPage shows follow flag icons on document links (FrontPage has no document links)
+>  START   [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [49] Upload a new Draft document for feedback testing
+OK PASS    [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [49] Upload a new Draft document for feedback testing (143.9s)
+>  START   [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [50] Navigate to Draft detail -- "Request Feedback" action is available
+OK PASS    [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [50] Navigate to Draft detail -- "Request Feedback" action is available (7.6s)
+>  START   [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [51] Initiate feedback request -- fill recipient and message, submit
+OK PASS    [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [51] Initiate feedback request -- fill recipient and message, submit (31.9s)
+>  START   [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [52] Reload and verify feedback appears on its Feedbacks tab
+OK PASS    [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [52] Reload and verify feedback appears on its Feedbacks tab (8.4s)
+>  START   [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [53] Navigate to Feedback section via sidebar left navigation
+OK PASS    [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [53] Navigate to Feedback section via sidebar left navigation (5.6s)
+>  START   [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [54] Open feedback request from Feedbacks tab and post a reply
+OK PASS    [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [54] Open feedback request from Feedbacks tab and post a reply (9.6s)
+>  START   [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [55] Verify "Request Feedback" is NOT available on Issued documents
+OK PASS    [docuquest-workflow] @e2e Feedback Request Flow -- Initiate, Reply & Verify > [55] Verify "Request Feedback" is NOT available on Issued documents (6.6s)
+>  START   [docuquest-workflow] @e2e Role-Based Action Verification > [56] Upload document to Draft
+OK PASS    [docuquest-workflow] @e2e Role-Based Action Verification > [56] Upload document to Draft (139.1s)
+>  START   [docuquest-workflow] @e2e Role-Based Action Verification > [57] Standard user sees Submit but NOT Approve/Reject on own Draft
+OK PASS    [docuquest-workflow] @e2e Role-Based Action Verification > [57] Standard user sees Submit but NOT Approve/Reject on own Draft (41.4s)
+>  START   [docuquest-workflow] @e2e Role-Based Action Verification > [58] Submit for approval and verify actions change
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [35] Upload CSV (comma-separated values) is accepted or gracefully rejected (461.4s)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected
+OK PASS    [docuquest-workflow] @e2e Role-Based Action Verification > [58] Submit for approval and verify actions change (32.1s)
+>  START   [docuquest-workflow] @e2e Role-Based Action Verification > [59] Admin user sees different action set on Approvals document (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Role-Based Action Verification > [59] Admin user sees different action set on Approvals document (or verify Issued) (5.2s)
+>  START   [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [60] Upload document
+OK PASS    [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [60] Upload document (134.1s)
+>  START   [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [61] Submit for approval
+OK PASS    [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [61] Submit for approval (33.6s)
+>  START   [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [62] Approve document (or verify already Issued)
+OK PASS    [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [62] Approve document (or verify already Issued) (4.9s)
+>  START   [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [63] Archive issued document and verify it leaves Issued table
+OK PASS    [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [63] Archive issued document and verify it leaves Issued table (15.0s)
+>  START   [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [64] Document appears in Archive Approvals tab
+-  SKIP    [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [64] Document appears in Archive Approvals tab (Document "E2E-RolesArchive-B-1779875426724" not in Archive Approvals tab -- archive workflow may not be configured on this env (direct-archive path))
+>  START   [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [65] Dashboard fully functional after archive lifecycle
+OK PASS    [docuquest-workflow] @e2e Archive Workflow: Upload -> Submit -> Approve -> Issue -> Archive > [65] Dashboard fully functional after archive lifecycle (4.0s)
+>  START   [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents
+OK PASS    [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [66] Periodic Review History tab is visible on issued documents (7.6s)
+>  START   [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes
+-  SKIP    [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [67] Periodic Review tab shows review dates, reviewers, and outcomes (Periodic review history not available on this document)
+>  START   [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages
+OK PASS    [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [68] Retention policy displays category, period, and disposition stages (6.0s)
+>  START   [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible
+OK PASS    [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [69] Two disposition stages are visible (6.3s)
+>  START   [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions
+OK PASS    [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [70] Document with periodic review navigates to detail with review actions (16.0s)
+>  START   [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action
+OK PASS    [docuquest-workflow] @regression Periodic Review -- History, Retention & Disposition > [71] Disposition requires manual human action (6.5s)
+>  START   [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting)
+-  SKIP    [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [72] Workflow type indicator is visible (parallel/serial/voting) (Approvals tab is empty -- workflow indicator tests need a document under multi-stage approval)
+>  START   [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments
+-  SKIP    [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [73] Approval history log shows approver, action, date, and comments (Approvals tab is empty -- workflow indicator tests need a document under multi-stage approval)
+>  START   [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator
+-  SKIP    [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [74] Multi-stage workflow shows current stage indicator (Approvals tab is empty -- workflow indicator tests need a document under multi-stage approval)
+>  START   [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence
+-  SKIP    [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [75] Serial workflow shows approver sequence (Approvals tab is empty -- workflow indicator tests need a document under multi-stage approval)
+>  START   [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once
+-  SKIP    [docuquest-workflow] @regression Approval Workflows -- Types, History & Stages > [76] Parallel workflow shows all approvers at once (Approvals tab is empty -- workflow indicator tests need a document under multi-stage approval)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [01] Upload document for approval flow
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [01] Upload document for approval flow (133.7s)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [02] Upload document for rejection flow
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [36] Upload RTF (rich text format) is accepted or gracefully rejected (454.6s)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [02] Upload document for rejection flow (133.0s)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [03] Both documents appear in Draft table
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [03] Both documents appear in Draft table (10.5s)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [04] Submit approval document for approval (or issue directly)
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [37] Upload PNG (image) is accepted or gracefully rejected (130.2s)
+>  START   [docuquest-isolated] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [04] Submit approval document for approval (or issue directly) (48.3s)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [05] Submit rejection document for approval (or issue directly)
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [05] Submit rejection document for approval (or issue directly) (42.0s)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [06] Submitted documents no longer in Draft
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [06] Submitted documents no longer in Draft (21.4s)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [07] Quick Approval moves document from Approvals to Issued (or verify already Issued)
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [07] Quick Approval moves document from Approvals to Issued (or verify already Issued) (4.8s)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [08] Quick Rejection moves document from Approvals to Change Requests (or verify already Issued)
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [08] Quick Rejection moves document from Approvals to Change Requests (or verify already Issued) (4.5s)
+>  START   [docuquest-workflow] @e2e Workflow State Machine > [09] No document appears in both Approvals and Change Requests
+OK PASS    [docuquest-workflow] @e2e Workflow State Machine > [09] No document appears in both Approvals and Change Requests (6.4s)
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [10] Upload 3 documents with unique batch titles
+OK PASS    [docuquest-isolated] @regression @file-types Upload -- File Types > [38] Upload JPG (image) is accepted or gracefully rejected (136.3s)
+OK PASS    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [10] Upload 3 documents with unique batch titles (381.3s)
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [11] Submit all 3 documents for approval
+X  FAIL    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [11] Submit all 3 documents for approval (112.8s) -- Error: Timeout 30000ms exceeded while waiting on the predicate
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [12] Verify all 3 documents appear in Approvals or Issued
+-  SKIP    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [12] Verify all 3 documents appear in Approvals or Issued
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [13] Approve document A from detail page (or verify already Issued)
+-  SKIP    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [13] Approve document A from detail page (or verify already Issued)
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [14] Reject document B with reason from detail page (or verify already Issued)
+-  SKIP    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [14] Reject document B with reason from detail page (or verify already Issued)
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [15] Approve document C from detail page (or verify already Issued)
+-  SKIP    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [15] Approve document C from detail page (or verify already Issued)
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [16] Verify A and C in Issued, B not in Approvals
+-  SKIP    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [16] Verify A and C in Issued, B not in Approvals
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [17] Approvals tab no longer contains any batch documents
+-  SKIP    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [17] Approvals tab no longer contains any batch documents
+>  START   [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [18] Final dashboard integrity after batch review session
+-  SKIP    [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [18] Final dashboard integrity after batch review session
+>  START   [docuquest-workflow] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar
+OK PASS    [docuquest-workflow] @regression Workflow Tabs -- Tab Navigation & Data > [19] All 6 workflow tabs are visible in the tabs bar (3.6s)
+>  START   [docuquest-workflow] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers
+OK PASS    [docuquest-workflow] @regression Workflow Tabs -- Tab Navigation & Data > [20] Each tab loads a table with contextually appropriate headers (26.1s)
+>  START   [docuquest-workflow] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal
+OK PASS    [docuquest-workflow] @regression Workflow Tabs -- Tab Navigation & Data > [21] Clicking a row in each tab navigates to document detail or opens modal (35.8s)
+>  START   [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected
+OK PASS    [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [22] Quick Approval button is disabled when zero documents are selected (3.8s)
+>  START   [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected
+OK PASS    [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [23] Quick Rejection button is disabled when zero documents are selected (3.0s)
+>  START   [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons
+-  SKIP    [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [24] Selecting one document enables both Quick Approval and Quick Rejection buttons (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled
+-  SKIP    [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [25] Selecting multiple documents keeps batch action buttons enabled (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button
+-  SKIP    [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [26] Deselecting all checkboxes re-disables the Quick Approval button (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload
+-  SKIP    [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [27] Button state resets after page reload (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval
+-  SKIP    [docuquest-workflow] @regression Batch Operations -- Quick Approval & Rejection Controls > [28] Badge count reflects changes after batch Quick Approval (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval
+-  SKIP    [docuquest-workflow] @regression Quick Approval Flow -- Processing & State Verification > [29] Approvals row count decreases AND document appears in Issued after approval (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors
+-  SKIP    [docuquest-workflow] @regression Quick Rejection -- Change Request Flow > [30] Quick Rejection on a selected document does not produce server errors (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title)
+-  SKIP    [docuquest-workflow] @regression Quick Rejection -- Change Request Flow > [31] Rejected document moves from Approvals to Change Requests (tracked by title) (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting
+-  SKIP    [docuquest-workflow] @regression Quick Rejection -- Change Request Flow > [32] A rejection reason or confirmation dialog appears when rejecting (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents
+OK PASS    [docuquest-workflow] @regression Quick Rejection -- Change Request Flow > [33] Rejecting without selection does not affect any documents (3.9s)
+>  START   [docuquest-workflow] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests
+-  SKIP    [docuquest-workflow] @regression Rejection Path: Approve Queue -> Quick Reject -> Change Request > [34] Reject a document from Approvals and verify it moves to Change Requests (Approvals table is empty -- earlier @e2e tests in this file or seed degradation drained it; rerun isolated to validate)
+>  START   [docuquest-workflow] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect
+OK PASS    [docuquest-workflow] @regression Document Workflow Actions -- No-Selection & Detail Navigation > [35] Quick Approval without selection is disabled or has no effect (3.4s)
+>  START   [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [36] Standard user uploads a document and it appears in Drafts
+OK PASS    [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [36] Standard user uploads a document and it appears in Drafts (125.5s)
+>  START   [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [37] Standard user submits document for approval
+OK PASS    [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [37] Standard user submits document for approval (37.8s)
+>  START   [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [38] Admin user sees the document in Approvals and approves it (or verify already Issued)
+OK PASS    [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [38] Admin user sees the document in Approvals and approves it (or verify already Issued) (4.8s)
+>  START   [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [39] Approved document appears in Issued Documents for standard user
+OK PASS    [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [39] Approved document appears in Issued Documents for standard user (4.4s)
+>  START   [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [40] Admin user rejects a document and it moves to Change Requests (or verify direct issue)
+OK PASS    [docuquest-workflow] @e2e Multi-User Approval -- Standard User Upload, Admin Approval > [40] Admin user rejects a document and it moves to Change Requests (or verify direct issue) (5.0s)
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [41] Standard user uploads and submits a document for approval
+OK PASS    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [41] Standard user uploads and submits a document for approval (160.3s)
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [42] Admin user rejects the submitted document with a reason (or verify already Issued)
+OK PASS    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [42] Admin user rejects the submitted document with a reason (or verify already Issued) (12.1s)
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [43] Standard user sees the rejected document in Change Requests (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [43] Standard user sees the rejected document in Change Requests (or verify Issued) (4.8s)
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [44] Standard user revises the rejected document (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [44] Standard user revises the rejected document (or verify Issued) (4.8s)
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued)
+OK PASS    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [45] Admin user approves the revised document (or verify already Issued) (5.2s)
+>  START   [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [46] Approved revised document appears in Issued Documents
+OK PASS    [docuquest-workflow] @e2e Multi-User Rejection -- Submit, Reject, Revise, Approve Cycle > [46] Approved revised document appears in Issued Documents (4.9s)
+>  START   [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [47] upload and submit document for approval
+OK PASS    [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [47] upload and submit document for approval (136.7s)
+>  START   [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [48] REJECTION #1 -- reject the submitted document (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [48] REJECTION #1 -- reject the submitted document (or verify Issued) (5.3s)
+>  START   [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [49] REVISE #1 -- revise from Change Requests (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [49] REVISE #1 -- revise from Change Requests (or verify Issued) (4.7s)
+>  START   [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [50] REJECTION #2 -- reject the revised document again (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [50] REJECTION #2 -- reject the revised document again (or verify Issued) (4.8s)
+>  START   [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [51] REVISE #2 -- revise from Change Requests again (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [51] REVISE #2 -- revise from Change Requests again (or verify Issued) (4.7s)
+>  START   [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [52] APPROVE -- approve after two rejection cycles (or verify Issued)
+OK PASS    [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [52] APPROVE -- approve after two rejection cycles (or verify Issued) (4.8s)
+>  START   [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [53] verify document is now Issued after double rejection cycle
+OK PASS    [docuquest-workflow] @e2e Double Rejection Cycle -- Reject, Revise, Reject Again, Approve > [53] verify document is now Issued after double rejection cycle (8.5s)
+>  START   [docuquest-workflow] @regression Duplicate Filename Upload -- System Handles Gracefully > [54] upload first document with a specific title
+OK PASS    [docuquest-workflow] @regression Duplicate Filename Upload -- System Handles Gracefully > [54] upload first document with a specific title (120.1s)
+>  START   [docuquest-workflow] @regression Duplicate Filename Upload -- System Handles Gracefully > [55] upload second document with SAME file but different title
+OK PASS    [docuquest-workflow] @regression Duplicate Filename Upload -- System Handles Gracefully > [55] upload second document with SAME file but different title (122.8s)
+>  START   [docuquest-workflow] @regression Duplicate Filename Upload -- System Handles Gracefully > [56] both documents exist independently in Draft table
+OK PASS    [docuquest-workflow] @regression Duplicate Filename Upload -- System Handles Gracefully > [56] both documents exist independently in Draft table (6.8s)
+[global-teardown] listDocuments returned 404 — no documents to clean.
+=== Test run finished status=failed ===
+
+=== Failure breakdown by category ===
+  env-data        3
+    - [docuquest-workflow] @e2e UI Revision Flow: Upload -> Request Changes -> Revise -> Approve > [03] document landed in Approvals (or directly Issued)
+    - [docuquest-isolated] @critical @regression Upload -- Form Validation > [21] Cancelling the upload modal does not create a document in drafts
+    - [docuquest-workflow] @e2e Batch Review Workflow -- Multi-Document Review > [11] Submit all 3 documents for approval
+  assertion       4
+    - [docuquest-workflow] @e2e Revision Cycle with Version History > [14] Revision History tab shows both versions
+    - [docuquest-workflow] @e2e Comments Persist Through Workflow > [22] Comment persists in next state and add second comment
+    - [docuquest-workflow] @regression Document Comments -- CRUD > [32] CREATE -- submit a second comment to verify multiple comments
+    ... and 1 more
+  other           1
+    - [docuquest-workflow] @e2e Auto-Archive on Revision -- Issued Rev0 -> Revise -> Issue Rev1 -> Auto-Archive Rev0 > [16] Issue rev #0 -- it becomes the active Issued version
+
+  Triage hint: env-network/env-data failures are typically qa-auto
+  noise (rerun isolated to confirm). assertion failures are likely
+  real regressions. timeout-action is ambiguous -- check the trace.
+=== HistoryReporter: appended to results\test-history.jsonl (runId=2026-05-27T08:55:33.083Z|5dbe27f, endedAt=2026-05-27T10:25:06.589Z) ===

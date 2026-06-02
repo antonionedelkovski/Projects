@@ -1,0 +1,19 @@
+
+Running 16 tests using 4 workers
+
+[1A[2K[1/16] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+node:internal/fs/promises:856
+  return await PromisePrototypeThen(
+         ^
+
+Error: ENOENT: no such file or directory, mkdir 'C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\test-results\.playwright-artifacts-2'
+    at Object.mkdir (node:internal/fs/promises:856:10)
+    at WorkerHost.start (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\node_modules\playwright\lib\runner\workerHost.js:68:5)
+    at Dispatcher._runJobInWorker (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\node_modules\playwright\lib\runner\dispatcher.js:103:20) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'mkdir',
+  path: 'C:\\Users\\AntonioNedelkovski\\OneDrive - IntellaQuest LLC\\Desktop\\docuquest-e2e\\test-results\\.playwright-artifacts-2'
+}
+
+Node.js v25.6.1

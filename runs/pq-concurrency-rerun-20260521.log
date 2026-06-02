@@ -1,0 +1,65 @@
+
+Running 16 tests using 4 workers
+
+[1A[2K[1/16] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[3/16] [auth-setup-admin] › tests\setup\auth.setup.ts:130:6 › authenticate admin via OIDC login
+[1A[2K[4/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[5/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[6/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[7/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[8/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[9/16] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[10/16] [ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+[1A[2K[ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+  [1/4] Loading Document Profiles list at /docuquest/sites/qa-auto/system-controls/document-profiles...
+
+[1A[2K  [2/4] Searching list for profile "Test"...
+
+[1A[2K  [findProfileGuidByName] No GUID in row HTML; clicking Edit on row 6...
+
+[1A[2K  Profile "Test" already exists (b698b535-e238-4fe9-959a-b44000a5662a). Reusing.
+
+[1A[2K[11/16] [approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+[1A[2K[approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+  [1/5] Navigating to Test profile edit page...
+
+[1A[2K  URL: https://qa-auto.intellaquest.com/docuquest/sites/qa-auto/system-controls/document-profiles/edit-document-profile/b698b535-e238-4fe9-959a-b44000a5662a
+
+[1A[2K  [2/5] Checking for existing approval stages...
+
+[1A[2K  ✅ Stage already configured with approver "× 
+            Automation Admin <automation_admin>" — keeping existing configuration.
+
+[1A[2K[12/16] [data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+[1A[2K[data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+  [seed] Cache is 10m old (<1h) -- skipping table scan.
+
+[1A[2K[13/16] [peoplequest] › tests\peoplequest\pq-concurrency.spec.ts:59:7 › @regression PQ — Two-Admin Concurrent Create › [01] two contexts submit the SAME job title — list contains at most one row
+[1A[2K[14/16] [peoplequest] › tests\peoplequest\pq-concurrency.spec.ts:112:7 › @regression PQ — Two-Admin Concurrent Create › [02] cleanup the shared row created in [01]
+[1A[2K[15/16] [peoplequest] › tests\peoplequest\pq-concurrency.spec.ts:140:7 › @regression PQ — Two-Admin Concurrent Edit › [03] both contexts open the same Course; admin saves first, user saves second — admin tag is visible OR user tag
+[1A[2K[16/16] [peoplequest] › tests\peoplequest\pq-concurrency.spec.ts:214:7 › @regression PQ — Double-Submit on Create Form › [04] double-clicking Save on the New Job form creates exactly one job
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  3 skipped
+  13 passed (1.4m)

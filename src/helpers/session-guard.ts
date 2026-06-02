@@ -6,7 +6,7 @@ const OIDC_LOGIN_HOST = new URL(ENV.authProvider).hostname;
 const BASE_URL_HOST = new URL(ENV.baseUrl).hostname;
 
 /** Roles that have their own browser-context fixtures and storage-state files. */
-type SessionRole = 'user' | 'admin' | 'reader' | 'contributor';
+type SessionRole = 'user' | 'admin' | 'reader' | 'contributor' | 'external';
 
 type SessionGuardOptions = {
   role?: SessionRole;
@@ -18,6 +18,7 @@ const DEFAULT_STORAGE_BY_ROLE: Record<SessionRole, string> = {
   admin: '.auth/admin.json',
   reader: '.auth/reader.json',
   contributor: '.auth/contributor.json',
+  external: '.auth/external.json',
 };
 
 /** Map session-guard's local role names to the canonical UserRole names in test-users.ts. */
@@ -26,6 +27,7 @@ const SESSION_TO_USER_ROLE: Record<SessionRole, UserRole> = {
   admin: 'admin',
   reader: 'reader',
   contributor: 'contributor',
+  external: 'externalApprover',
 };
 
 /**

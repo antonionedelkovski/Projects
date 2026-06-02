@@ -6,6 +6,7 @@ const AUTH_FILE = '.auth/user.json';
 const ADMIN_AUTH_FILE = '.auth/admin.json';
 const READER_AUTH_FILE = '.auth/reader.json';
 const CONTRIBUTOR_AUTH_FILE = '.auth/contributor.json';
+const EXTERNAL_AUTH_FILE = '.auth/external.json';
 
 /**
  * Save storage state and verify JSON validity. We've observed Playwright
@@ -233,4 +234,17 @@ setup('authenticate contributor via OIDC login', async ({ page }) => {
     return;
   }
   await authenticateRole(page, username, password, CONTRIBUTOR_AUTH_FILE, 'Contributor');
+});
+
+// GEN6-20707 — external user (DocuQuest Participant + Approver only) for the
+// Restricted-Readership permission-boundary regression suite.
+setup('authenticate external approver via OIDC login', async ({ page }) => {
+  setup.setTimeout(120_000);
+  const username = process.env.DQ_EXTERNAL_USERNAME;
+  const password = process.env.DQ_EXTERNAL_PASSWORD;
+  if (!username || !password) {
+    console.log('[auth-setup] DQ_EXTERNAL_USERNAME not set — skipping external auth');
+    return;
+  }
+  await authenticateRole(page, username, password, EXTERNAL_AUTH_FILE, 'External');
 });

@@ -13,6 +13,7 @@ export type UserRole =
   | 'admin'
   | 'reader'
   | 'contributor'
+  | 'externalApprover'
   | 'pqStandard'
   | 'pqAdmin'
   | 'ssAdmin';
@@ -23,6 +24,7 @@ const ROLE_ENV_VARS: Record<UserRole, readonly [string, string]> = {
   admin: ['DQ_ADMIN_USERNAME', 'DQ_ADMIN_PASSWORD'],
   reader: ['DQ_READER_USERNAME', 'DQ_READER_PASSWORD'],
   contributor: ['DQ_CONTRIBUTOR_USERNAME', 'DQ_CONTRIBUTOR_PASSWORD'],
+  externalApprover: ['DQ_EXTERNAL_USERNAME', 'DQ_EXTERNAL_PASSWORD'],
   pqStandard: ['PQ_USERNAME', 'PQ_PASSWORD'],
   pqAdmin: ['PQ_ADMIN_USERNAME', 'PQ_ADMIN_PASSWORD'],
   ssAdmin: ['SS_ADMIN_USERNAME', 'SS_ADMIN_PASSWORD'],

@@ -1,0 +1,1069 @@
+
+Running 210 tests using 4 workers
+
+[1A[2K[1/210] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/210] [auth-setup-admin] › tests\setup\auth.setup.ts:130:6 › authenticate admin via OIDC login
+[1A[2K[3/210] [ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[1A[2K[4/210] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[5/210] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[ss-seed] Starting SS seed setup at 2026-05-20T13:14:56.665Z
+
+[1A[2K[ss-seed] Cache found — 69m old (TTL: 240m). Verifying cached entities...
+
+[1A[2K[ss-seed] Verifying cached Department: "E2E-Shared-Dept-1779278727635"...
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[6/210] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[7/210] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[8/210] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[9/210] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[10/210] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[ss-seed] › tests\setup\ss-seed.setup.ts:19:6 › seed shared SS entities
+[ss-seed]   Department "E2E-Shared-Dept-1779278727635" in table: false
+
+[1A[2K[ss-seed]   Department not found — will re-seed
+
+[1A[2K[ss-seed] === Creating shared Department ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Dept-1779282896665"
+
+[1A[2K[ss-seed] Navigating to Departments page...
+
+[1A[2K[ss-seed] Departments page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with name...
+
+[1A[2K[ss-seed] Form filled. Saving...
+
+[1A[2K[ss-seed] Save succeeded (toast received).
+
+[1A[2K[ss-seed] Navigating back to Departments to verify creation...
+
+[1A[2K[ss-seed] Department "E2E-Shared-Dept-1779282896665" found in table: true
+
+[1A[2K[SS] Created Department: "E2E-Shared-Dept-1779282896665"
+
+[1A[2K[ss-seed] ✓ Department "E2E-Shared-Dept-1779282896665" created and verified successfully
+
+[1A[2K[ss-seed] === Creating shared Permission Profile ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Profile-1779282896665"
+
+[1A[2K[ss-seed] Navigating to Permission Profiles page...
+
+[1A[2K[ss-seed] Permission Profiles page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with Title...
+
+[1A[2K[ss-seed] Form filled. Clicking Save (no toast expected in QA)...
+
+[1A[2K[ss-seed] Save clicked.
+
+[1A[2K[ss-seed] Navigating back to Permission Profiles to verify creation...
+
+[1A[2K[ss-seed] Profile "E2E-Shared-Profile-1779282896665" found in table: true
+
+[1A[2K[SS] Created Permission Profile: "E2E-Shared-Profile-1779282896665"
+
+[1A[2K[ss-seed] ✓ Profile "E2E-Shared-Profile-1779282896665" created and verified successfully
+
+[1A[2K[ss-seed] === Creating shared Process ===
+
+[1A[2K[ss-seed] Target name: "E2E-Shared-Process-1779282896665"
+
+[1A[2K[ss-seed] Navigating to Processes page...
+
+[1A[2K[ss-seed] Processes page loaded. Clicking Add...
+
+[1A[2K[ss-seed] Add modal opened. Filling form with title...
+
+[1A[2K[ss-seed] Form filled. Saving...
+
+[1A[2K[ss-seed] Save succeeded (toast received).
+
+[1A[2K[ss-seed] Navigating back to Processes to verify creation...
+
+[1A[2K[ss-seed] Process "E2E-Shared-Process-1779282896665" found in table: true
+
+[1A[2K[SS] Created Workflow (Process): "E2E-Shared-Process-1779282896665"
+
+[1A[2K[ss-seed] ✓ Process "E2E-Shared-Process-1779282896665" created and verified successfully
+
+[1A[2K[ss-seed] === Seed Summary ===
+
+[1A[2K[ss-seed]   Department: E2E-Shared-Dept-1779282896665
+
+[1A[2K[ss-seed]   Profile:    E2E-Shared-Profile-1779282896665
+
+[1A[2K[ss-seed]   Process:    E2E-Shared-Process-1779282896665
+
+[1A[2K[ss-seed]   Timestamp:  1779282896665
+
+[1A[2K[ss-seed] Registry written to .ss-entities/shared.json
+
+[1A[2K[11/210] [ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+[1A[2K[12/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:97:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [01] create new problem — wizard POST succeeds and modal closes
+[1A[2K[13/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:34:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [01] Phase 1: Create a new Department
+[1A[2K[14/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:22:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [01] create new PPAP via wizard — Step 1 (Details)
+[1A[2K[ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+  [1/4] Loading Document Profiles list at /docuquest/sites/qa-auto/system-controls/document-profiles...
+
+[1A[2K[ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:22:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [01] create new PPAP via wizard — Step 1 (Details)
+[ppap-lifecycle] Creating PPAP with title: E2E-PPAP-1779282995727
+
+[1A[2K[pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:97:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [01] create new problem — wizard POST succeeds and modal closes
+[ppr-lifecycle] Creating problem: E2E-PPR-1779282996502
+
+[1A[2K[ensure-test-profile] › tests\setup\ensure-test-profile.setup.ts:38:6 › ensure "Test" document profile exists
+  [2/4] Searching list for profile "Test"...
+
+[1A[2K  [findProfileGuidByName] No GUID in row HTML; clicking Edit on row 6...
+
+[1A[2K  Profile "Test" already exists (b698b535-e238-4fe9-959a-b44000a5662a). Reusing.
+
+[1A[2K[pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:97:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [01] create new problem — wizard POST succeeds and modal closes
+[ppr-wizard] Found 4 ui-select containers in modal
+
+[1A[2K[15/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:30:7 › @critical @e2e CIPQuest — Full Lifecycle › [01] create new idea via "Add new idea" — fill Title and required fields
+[1A[2K[ppr-wizard] ui-select #0: selected "Audit Finding (AuditQ)", filled=true
+
+[1A[2K[ppr-wizard] ui-select #1: selected "1-Chicago Service Center", filled=true
+
+[1A[2K[ppr-wizard] Description filled via iframe typing
+
+[1A[2K[cipquest] › tests\cipquest\cip-lifecycle.spec.ts:30:7 › @critical @e2e CIPQuest — Full Lifecycle › [01] create new idea via "Add new idea" — fill Title and required fields
+[cip-lifecycle] Creating idea: E2E-CIP-1779283012929
+
+[1A[2K[pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:97:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [01] create new problem — wizard POST succeeds and modal closes
+[ppr-lifecycle] Validation errors: *, *, Please specify a value for this required field!, *, *, (Disabled), Note that the responsible supplier will become a reporting supplier if left blank, *, Please specify a value for this required field!, Please specify a value for this required field!, The file type is not allowed, *
+
+[1A[2K[16/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:160:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [02] new problem has correct initial state — status, ID format, timeline
+[1A[2K[system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:34:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [01] Phase 1: Create a new Department
+[SS] Created Department: "E2E-Lifecycle-Dept-1779282992093"
+
+[1A[2K[17/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:56:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [02] Phase 1 Verify: Department appears in Departments table
+[1A[2K[pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:160:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [02] new problem has correct initial state — status, ID format, timeline
+[ppr-wizard] Found 4 ui-select containers in modal
+
+[1A[2K[ppr-wizard] ui-select #0: selected "Audit Finding (AuditQ)", filled=true
+
+[1A[2K[18/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:71:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [03] Phase 2: Create a Permission Profile
+[1A[2K[ppr-wizard] ui-select #1: selected "1-Chicago Service Center", filled=true
+
+[1A[2K[ppr-wizard] Description filled via iframe typing
+
+[1A[2K[19/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:225:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [03] wizard-entered data persists on detail page — title, description, corrective actions
+[1A[2K[cipquest] › tests\cipquest\cip-lifecycle.spec.ts:30:7 › @critical @e2e CIPQuest — Full Lifecycle › [01] create new idea via "Add new idea" — fill Title and required fields
+[cip-lifecycle] Form still open after save — additional required fields may exist
+
+[1A[2K[20/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:149:7 › @critical @e2e CIPQuest — Full Lifecycle › [02] verify idea appears in dashboard table
+[1A[2K[21/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:182:7 › @critical @e2e CIPQuest — Full Lifecycle › [03] click into idea/project detail — verify data
+[1A[2K[22/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:225:7 › @critical @e2e CIPQuest — Full Lifecycle › [04] navigate to Initiatives from sidebar
+[1A[2K[pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:225:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [03] wizard-entered data persists on detail page — title, description, corrective actions
+[ppr-wizard] Found 4 ui-select containers in modal
+
+[1A[2K[ppr-wizard] ui-select #0: selected "Audit Finding (AuditQ)", filled=true
+
+[1A[2K[system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:71:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [03] Phase 2: Create a Permission Profile
+[SS] Created Permission Profile: "E2E-Lifecycle-Profile-1779282992093"
+
+[1A[2K[pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:225:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [03] wizard-entered data persists on detail page — title, description, corrective actions
+[ppr-wizard] ui-select #1: selected "1-Chicago Service Center", filled=true
+
+[1A[2K[23/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:98:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [04] Phase 2 Verify: Permission Profile appears in table
+[1A[2K[ppr-wizard] Description filled via iframe typing
+
+[1A[2K[24/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:112:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [05] Phase 2 Detail: Permission Profile detail shows permissions section
+[1A[2K  1) [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:225:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [03] wizard-entered data persists on detail page — title, description, corrective actions 
+
+    Error: Problem should exist after ensureProblem
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      226 |     test.setTimeout(TIMEOUTS.e2e);
+      227 |     if (!problemCreated) await ensureProblem(pprDashboardPage, pprWizard, page);
+    > 228 |     expect(problemCreated, 'Problem should exist after ensureProblem').toBe(true);
+          |                                                                        ^
+      229 |
+      230 |     const found = await navigateToDetail(pprDashboardPage, page, problemTitle);
+      231 |     expect(found, `Problem "${problemTitle}" should be on dashboard after ensureProblem`).toBe(true);
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\pprquest\ppr-01-lifecycle.spec.ts:228:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\pprquest-ppr-01-lifecycle--9ad6c-cription-corrective-actions-pprquest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\pprquest-ppr-01-lifecycle--9ad6c-cription-corrective-actions-pprquest\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\pprquest-ppr-01-lifecycle--9ad6c-cription-corrective-actions-pprquest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\pprquest-ppr-01-lifecycle--9ad6c-cription-corrective-actions-pprquest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[25/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:298:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [04] all 7 detail tabs present with correct names
+[1A[2K[26/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:348:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [05] business rules — no CP integration, no EHS on newly created problem
+[1A[2K[27/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:368:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [06] accept problem responsibility — status transitions from pending to accepted
+[1A[2K[28/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:422:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [07] edit problem details — changes persist across navigation
+[1A[2K[29/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:468:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [08] history tab tracks creation and modifications with timestamps (audit trail)
+[1A[2K[30/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:501:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [09] problem appears in All Problems with consistent title and status
+[1A[2K[31/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:537:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [10] delete the created problem
+[1A[2K[32/210] [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:574:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [11] deleted problem shows soft-delete status in All Problems
+[1A[2K[33/210] [pprquest] › tests\pprquest\ppr-03-detail-features.spec.ts:349:7 › @critical PPRQuest — Business Rule Enforcement › [08] NO Collaboration Portal integration — no CP action buttons or module links
+[1A[2K[34/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:258:7 › @critical @e2e CIPQuest — Full Lifecycle › [05] navigate to Projects from sidebar — verify table structure
+[1A[2K[ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:22:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [01] create new PPAP via wizard — Step 1 (Details)
+[ppap-wizard] navigateToStepByOffset(1): {"clicked":true,"debug":"selector=[class*=\"step\"]:not([class*=\"stepper-content\"]):not([class*=\"step-content\"]) (6 matches), active=0, target=1, steps=[[0]UL.steps-indicator steps-4(ACTIVE), [1]DIV.step-indicator, [2]DIV.step-indicator, [3]DIV.step-indicator, [4]DIV.step-indicator, [5]DIV.wizard-steps horizontal]"}
+
+[1A[2K[ppap-lifecycle] After Step 1 Next: (5M / 5M-G008) 5M Automotive
+
+[1A[2K[35/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:80:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [02] wizard Step 2 — fill additional details
+[1A[2K[36/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:97:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [03] wizard Step 3 — assign PPAP Team
+[1A[2K  2) [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:112:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [05] Phase 2 Detail: Permission Profile detail shows permissions section 
+
+    Error: No row found containing "E2E-Lifecycle-Profile-1779282992093"
+
+       at ..\src\pages\components\data-table.component.ts:233
+
+      231 |     if (idx < 0) {
+      232 |       idx = await this.findRowAcrossPages(searchText, 3);
+    > 233 |       if (idx < 0) throw new Error(`No row found containing "${searchText}"`);
+          |                          ^
+      234 |     }
+      235 |     const row = this.root.locator('tbody tr').nth(idx);
+      236 |     const action = row.locator(`a:has-text("${actionText}"), button:has-text("${actionText}")`).first();
+        at DataTableComponent.clickRowActionByText (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\pages\components\data-table.component.ts:233:26)
+        at SSRolesPage.clickRole (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\pages\system-setup\ss-roles.page.ts:53:5)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\system-setup\ss-admin-lifecycle.spec.ts:123:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\system-setup-ss-admin-life-68a16-l-shows-permissions-section-system-setup\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\system-setup-ss-admin-life-68a16-l-shows-permissions-section-system-setup\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\system-setup-ss-admin-life-68a16-l-shows-permissions-section-system-setup\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\system-setup-ss-admin-life-68a16-l-shows-permissions-section-system-setup\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[37/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:139:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [06] Phase 3: Verify an existing Site
+[1A[2K[38/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:155:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [07] Phase 3 Verify: Site exists in Sites table
+[1A[2K[39/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:174:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [08] Phase 4: Create a Process
+[1A[2K[40/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:208:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [09] Phase 4 Verify: Process appears in Processes table
+[1A[2K[41/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:227:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [10] Phase 4 Detail: Process detail shows detail section
+[1A[2K[42/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:260:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [11] Phase 5: All created entities exist in their respective tables
+[1A[2K[43/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:314:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [12] Phase 6: Dashboard remains functional after all operations
+[1A[2K[44/210] [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:354:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [13] Phase 7: Cleanup — delete created entities in reverse order
+[1A[2K[45/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:131:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [04] wizard Step 4 — configure Requirements and Save
+[1A[2K[46/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:34:7 › @critical @e2e GageQuest — Full Lifecycle › [01] create new equipment via "New equipment" — fill required fields
+[1A[2K[47/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:162:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [05] new PPAP appears in dashboard and detail page loads
+[1A[2K[48/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:190:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [06] detail page shows correct data (timeline, title, team)
+[1A[2K[49/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:216:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [07] all tabs are visible on detail page
+[1A[2K[50/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:231:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [08] edit PPAP details and team
+[1A[2K[51/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:276:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [09] PPAP appears in "All PPAP" list page
+[1A[2K[52/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:292:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [10] delete the created PPAP
+[1A[2K[53/210] [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:323:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [11] deleted PPAP no longer appears in All PPAP
+[1A[2K  3) [pprquest] › tests\pprquest\ppr-03-detail-features.spec.ts:349:7 › @critical PPRQuest — Business Rule Enforcement › [08] NO Collaboration Portal integration — no CP action buttons or module links 
+
+    TimeoutError: page.originalGoto: Timeout 60000ms exceeded.
+    Call log:
+    [2m  - navigating to "https://qa-auto.intellaquest.com/prrquest/sites/qa-auto/dashboard", waiting until "domcontentloaded"[22m
+
+
+       at ..\src\helpers\session-guard.ts:148
+
+      146 |   ) => {
+      147 |     try {
+    > 148 |       return await originalGoto(url, options);
+          |                    ^
+      149 |     } catch (err) {
+      150 |       const msg = String(err);
+      151 |       if (!isTransientNavError(msg)) throw err;
+        at gotoWithTransientRetry (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\session-guard.ts:148:20)
+        at Page.goto (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\session-guard.ts:213:24)
+        at PPRDashboardPage.goto (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\pages\pprquest\ppr-dashboard.page.ts:62:21)
+        at navigateToFirstProblem (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\pprquest\ppr-03-detail-features.spec.ts:27:26)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\pprquest\ppr-03-detail-features.spec.ts:351:25
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\pprquest-ppr-03-detail-fea-a2e44-ion-buttons-or-module-links-pprquest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\pprquest-ppr-03-detail-fea-a2e44-ion-buttons-or-module-links-pprquest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K  4) [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:258:7 › @critical @e2e CIPQuest — Full Lifecycle › [05] navigate to Projects from sidebar — verify table structure 
+
+    TimeoutError: page.originalGoto: Timeout 60000ms exceeded.
+    Call log:
+    [2m  - navigating to "https://qa-auto.intellaquest.com/cipquest/sites/qa-auto/dashboard", waiting until "load"[22m
+
+
+       at ..\src\helpers\session-guard.ts:148
+
+      146 |   ) => {
+      147 |     try {
+    > 148 |       return await originalGoto(url, options);
+          |                    ^
+      149 |     } catch (err) {
+      150 |       const msg = String(err);
+      151 |       if (!isTransientNavError(msg)) throw err;
+        at gotoWithTransientRetry (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\session-guard.ts:148:20)
+        at Page.goto (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\session-guard.ts:213:24)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\cipquest\cip-lifecycle.spec.ts:260:16
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\cipquest-cip-lifecycle--cr-35adc-ar-—-verify-table-structure-cipquest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\cipquest-cip-lifecycle--cr-35adc-ar-—-verify-table-structure-cipquest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[54/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:326:7 › @critical @e2e CIPQuest — Full Lifecycle › [06] navigate to Benefits from sidebar
+[1A[2K[55/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:368:7 › @critical @e2e CIPQuest — Full Lifecycle › [07] navigate to Standard work from sidebar
+[1A[2K[56/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:410:7 › @critical @e2e CIPQuest — Full Lifecycle › [08] tab switching on dashboard (Ideas, My approvals, Active projects, etc.)
+[1A[2K[57/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:458:7 › @critical @e2e CIPQuest — Full Lifecycle › [09] System Controls — navigate to at least 2 sub-pages
+[1A[2K[58/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:528:7 › @critical @e2e CIPQuest — Full Lifecycle › [10] Settings page loads with tabs
+[1A[2K[59/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:570:7 › @critical @e2e CIPQuest — Full Lifecycle › [11] verify table sorting on Projects table
+[1A[2K[60/210] [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:655:7 › @critical @e2e CIPQuest — Full Lifecycle › [12] cleanup — delete created idea if possible
+[1A[2K[61/210] [pprquest] › tests\pprquest\ppr-03-detail-features.spec.ts:370:7 › @critical PPRQuest — Business Rule Enforcement › [09] NO EHS visibility — no EHS integration toggles or module links
+[1A[2K[62/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:31:7 › @critical @e2e RecordQuest — Full Lifecycle › [01] create new record via "New Record from form" — fill required fields
+[1A[2K  5) [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:34:7 › @critical @e2e GageQuest — Full Lifecycle › [01] create new equipment via "New equipment" — fill required fields 
+
+    TimeoutError: page.originalGoto: Timeout 60000ms exceeded.
+    Call log:
+    [2m  - navigating to "https://qa-auto.intellaquest.com/gagequest/sites/qa-auto/dashboard", waiting until "load"[22m
+
+
+       at ..\src\helpers\session-guard.ts:148
+
+      146 |   ) => {
+      147 |     try {
+    > 148 |       return await originalGoto(url, options);
+          |                    ^
+      149 |     } catch (err) {
+      150 |       const msg = String(err);
+      151 |       if (!isTransientNavError(msg)) throw err;
+        at gotoWithTransientRetry (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\session-guard.ts:148:20)
+        at Page.goto (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\session-guard.ts:213:24)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\gagequest\gage-lifecycle.spec.ts:36:16
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\gagequest-gage-lifecycle---e037c-ment-—-fill-required-fields-gagequest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\gagequest-gage-lifecycle---e037c-ment-—-fill-required-fields-gagequest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[63/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:176:7 › @critical @e2e GageQuest — Full Lifecycle › [02] verify equipment appears in "My equipment" tab
+[1A[2K[64/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:224:7 › @critical @e2e GageQuest — Full Lifecycle › [03] click into equipment detail — verify fields
+[1A[2K[65/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:280:7 › @critical @e2e GageQuest — Full Lifecycle › [04] navigate to Calibration records from sidebar
+[1A[2K[66/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:315:7 › @critical @e2e GageQuest — Full Lifecycle › [05] tab switching (My equipment, Overdue, New due, Running due, etc.)
+[1A[2K[67/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:361:7 › @critical @e2e GageQuest — Full Lifecycle › [06] System Controls — Equipment groups, Equipment locations, Measurement units
+[1A[2K[68/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:425:7 › @critical @e2e GageQuest — Full Lifecycle › [07] Settings page loads
+[1A[2K[69/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:445:7 › @critical @e2e GageQuest — Full Lifecycle › [08] "Add quick calibration" button opens form
+[1A[2K[70/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:482:7 › @critical @e2e GageQuest — Full Lifecycle › [09] search/filter equipment by name if search available
+[1A[2K[71/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:522:7 › @critical @e2e GageQuest — Full Lifecycle › [10] verify equipment status indicators
+[1A[2K[72/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:568:7 › @critical @e2e GageQuest — Full Lifecycle › [11] navigate to "My active problems" tab
+[1A[2K[73/210] [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:610:7 › @critical @e2e GageQuest — Full Lifecycle › [12] cleanup — delete created equipment if possible
+[1A[2K[74/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:30:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [01] navigate to Projects from sidebar — verify table
+[1A[2K  6) [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:323:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [11] deleted PPAP no longer appears in All PPAP 
+
+    TimeoutError: page.originalGoto: Timeout 60000ms exceeded.
+    Call log:
+    [2m  - navigating to "https://qa-auto.intellaquest.com/ppapquest/sites/qa-auto/dashboard", waiting until "domcontentloaded"[22m
+
+
+       at ..\src\helpers\session-guard.ts:148
+
+      146 |   ) => {
+      147 |     try {
+    > 148 |       return await originalGoto(url, options);
+          |                    ^
+      149 |     } catch (err) {
+      150 |       const msg = String(err);
+      151 |       if (!isTransientNavError(msg)) throw err;
+        at gotoWithTransientRetry (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\session-guard.ts:148:20)
+        at Page.goto (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\helpers\session-guard.ts:213:24)
+        at PPAPNavigationPage.navigateToDashboard (C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\src\pages\ppapquest\ppap-navigation.page.ts:23:21)
+        at C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\tests\ppapquest\ppap-01-lifecycle.spec.ts:328:30
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ppapquest-ppap-01-lifecycl-5f8d8--longer-appears-in-All-PPAP-ppapquest\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ppapquest-ppap-01-lifecycl-5f8d8--longer-appears-in-All-PPAP-ppapquest\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[1A[2K[75/210] [pmquest] › tests\pmquest\pm-lifecycle.spec.ts:24:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [01] dashboard loads with equipment tabs
+[1A[2K[recordquest] › tests\recordquest\record-lifecycle.spec.ts:31:7 › @critical @e2e RecordQuest — Full Lifecycle › [01] create new record via "New Record from form" — fill required fields
+[record-lifecycle] Creating record: E2E-REC-1779283200524
+
+[1A[2K[pmquest] › tests\pmquest\pm-lifecycle.spec.ts:24:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [01] dashboard loads with equipment tabs
+[pm-lifecycle] Dashboard tabs: My items, All items, My scheduled items, All scheduled items, Equipment0Coming due0Now due0OverdueWork orders0Coming due0Now due0OverdueMaintenance requests0 Initiated0 In progressEquipment IDEquipment nameEquipment locationMaintenance statusPM Service statusLast maintenance dateNext maintenance dateKey equipmentTool equipmentFacilityDepartmentTagsOwnersEquipment groupEquipment statusModified byDate modifiedNo records found
+
+[1A[2K[76/210] [pmquest] › tests\pmquest\pm-lifecycle.spec.ts:72:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [02] navigate to Equipment from sidebar
+[1A[2K[projectquest] › tests\projectquest\project-lifecycle.spec.ts:30:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [01] navigate to Projects from sidebar — verify table
+[project-lifecycle] Projects table headers: Color Risk, Project ID, Project name, Status, Percent complete, Maturity status, Project category, Technology family, Target start date, Target end date, Actual start date, Actual end date, Facility
+
+[1A[2K[77/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:87:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [02] click "Make Project Charter" button — verify form opens
+[1A[2K[78/210] [pmquest] › tests\pmquest\pm-lifecycle.spec.ts:111:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [03] click first equipment entry (or skip if empty)
+[1A[2K[projectquest] › tests\projectquest\project-lifecycle.spec.ts:87:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [02] click "Make Project Charter" button — verify form opens
+[project-lifecycle] Form opened: modal=false, form=false
+
+[1A[2K[79/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:140:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [03] fill project form with title and required fields, save
+[1A[2K[80/210] [pmquest] › tests\pmquest\pm-lifecycle.spec.ts:147:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [04] verify equipment detail has fields
+[1A[2K[projectquest] › tests\projectquest\project-lifecycle.spec.ts:140:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [03] fill project form with title and required fields, save
+[project-lifecycle] No title input found in form
+
+[1A[2K[81/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:265:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [04] verify project appears in list
+[1A[2K[82/210] [pprquest] › tests\pprquest\ppr-03-detail-features.spec.ts:384:7 › @critical PPRQuest — Business Rule Enforcement › [10] export dropdown offers standard document formats
+[1A[2K[83/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:312:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [05] click into project detail — verify heading and fields
+[1A[2K[84/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:364:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [06] navigate to Action Items from sidebar
+[1A[2K[85/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:389:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [07] navigate to Initiatives from sidebar
+[1A[2K[86/210] [pmquest] › tests\pmquest\pm-lifecycle.spec.ts:191:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [05] navigate to System Controls
+[1A[2K[recordquest] › tests\recordquest\record-lifecycle.spec.ts:31:7 › @critical @e2e RecordQuest — Full Lifecycle › [01] create new record via "New Record from form" — fill required fields
+[record-lifecycle] Auto-fill detected=8 filled=5 skipped=3
+
+[1A[2K[record-lifecycle] Detected fields: Facility | Record profile | Record type | Record title | Record ID | Record set | Retention category | [model]
+
+[1A[2K[record-lifecycle] Filled: Facility | Record title | Record ID | Retention category | [model]
+
+[1A[2K[record-lifecycle] Skipped (could not fill): Record profile | Record type | Record set
+
+[1A[2K[record-lifecycle] Form still open after save — additional required fields may exist
+
+[1A[2K[87/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:164:7 › @critical @e2e RecordQuest — Full Lifecycle › [02] verify record appears in "My Records" tab
+[1A[2K[88/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:212:7 › @critical @e2e RecordQuest — Full Lifecycle › [03] click into record detail — verify Record ID and fields
+[1A[2K[89/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:274:7 › @critical @e2e RecordQuest — Full Lifecycle › [04] navigate to Disposition stage 1 from sidebar — verify count
+[1A[2K[recordquest] › tests\recordquest\record-lifecycle.spec.ts:274:7 › @critical @e2e RecordQuest — Full Lifecycle › [04] navigate to Disposition stage 1 from sidebar — verify count
+[record-lifecycle] Disposition stage 1 heading: "Dashboard"
+
+[1A[2K[90/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:412:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [08] navigate to Templates from sidebar
+[1A[2K[91/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:321:7 › @critical @e2e RecordQuest — Full Lifecycle › [05] navigate to Follow up items
+[1A[2K[pmquest] › tests\pmquest\pm-lifecycle.spec.ts:191:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [05] navigate to System Controls
+[pm-lifecycle] System Controls navigation successful
+
+[1A[2K[92/210] [pmquest] › tests\pmquest\pm-lifecycle.spec.ts:211:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [06] Settings page loads
+[1A[2K[93/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:435:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [09] System Controls and Settings navigation
+[1A[2K[pmquest] › tests\pmquest\pm-lifecycle.spec.ts:211:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [06] Settings page loads
+[pm-lifecycle] Settings page heading: "Settings"
+
+[1A[2K[94/210] [pmquest] › tests\pmquest\pm-lifecycle.spec.ts:233:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [07] tab switching on dashboard
+[1A[2K[95/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:349:7 › @critical @e2e RecordQuest — Full Lifecycle › [06] navigate to Reports
+[1A[2K[recordquest] › tests\recordquest\record-lifecycle.spec.ts:349:7 › @critical @e2e RecordQuest — Full Lifecycle › [06] navigate to Reports
+[record-lifecycle] Reports page heading: "Dashboard"
+
+[1A[2K[96/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:381:7 › @critical @e2e RecordQuest — Full Lifecycle › [07] tab switching on dashboard (Waiting, Late, Overdue, My Records)
+[1A[2K[pmquest] › tests\pmquest\pm-lifecycle.spec.ts:233:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [07] tab switching on dashboard
+[pm-lifecycle] First tab: "My items"
+
+[1A[2K[pm-lifecycle] Switched to second tab: "All items"
+
+[1A[2K[pm-lifecycle] Switched back to first tab
+
+[1A[2K[97/210] [pmquest] › tests\pmquest\pm-lifecycle.spec.ts:272:7 › @critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation › [08] verify table sorting
+[1A[2K[recordquest] › tests\recordquest\record-lifecycle.spec.ts:381:7 › @critical @e2e RecordQuest — Full Lifecycle › [07] tab switching on dashboard (Waiting, Late, Overdue, My Records)
+[record-lifecycle] Dashboard tabs (4): Waiting for my response 0, My records - late approval 1, My overdue records 0, My Records 11
+
+[1A[2K[record-lifecycle] Matched tab keywords: waiting, late, overdue, my record
+
+[1A[2K[98/210] [surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:27:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [01] navigate to Surveys from sidebar (or main content)
+[1A[2K[99/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:427:7 › @critical @e2e RecordQuest — Full Lifecycle › [08] System Controls page loads
+[1A[2K[recordquest] › tests\recordquest\record-lifecycle.spec.ts:427:7 › @critical @e2e RecordQuest — Full Lifecycle › [08] System Controls page loads
+[record-lifecycle] System Controls sub-menu items: 29
+
+[1A[2K[projectquest] › tests\projectquest\project-lifecycle.spec.ts:435:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [09] System Controls and Settings navigation
+[project-lifecycle] SC sub-menu/heading not visible within 15s — URL: https://qa-auto.intellaquest.com/projectquest/sites/qa-auto/dashboard
+
+[1A[2K[100/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:464:7 › @critical @e2e RecordQuest — Full Lifecycle › [09] Settings page loads
+[1A[2K[project-lifecycle] Settings navigation successful
+
+[1A[2K[101/210] [projectquest] › tests\projectquest\project-lifecycle.spec.ts:517:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [10] cleanup — delete created project if applicable
+[1A[2K[projectquest] › tests\projectquest\project-lifecycle.spec.ts:517:7 › @critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Verify › [10] cleanup — delete created project if applicable
+[project-lifecycle] No project to clean up
+
+[1A[2K[recordquest] › tests\recordquest\record-lifecycle.spec.ts:464:7 › @critical @e2e RecordQuest — Full Lifecycle › [09] Settings page loads
+[record-lifecycle] Settings page heading: "RecordQuest Settings"
+
+[1A[2K[record-lifecycle] Settings tabs: 9, sections: 2
+
+[1A[2K[102/210] [recordquest] › tests\recordquest\record-lifecycle.spec.ts:494:7 › @critical @e2e RecordQuest — Full Lifecycle › [10] cleanup — delete created record if possible
+[1A[2K[surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:27:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [01] navigate to Surveys from sidebar (or main content)
+[survey-lifecycle] No explicit "Surveys" sidebar link — checking current page
+
+[1A[2K[survey-lifecycle] Surveys table headers: SS No., Survey Template, Survey type, Facility, Submission Details, Fields
+
+[1A[2K[103/210] [surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:78:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [02] look for "New Survey" or "Create" button
+[1A[2K[104/210] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:26:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [01] Board page loads (heading "Board" not "Dashboard")
+[1A[2K[105/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:32:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [01] create new change request via "New change request" button
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:26:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [01] Board page loads (heading "Board" not "Dashboard")
+[knowledge-lifecycle] Heading: "Board"
+
+[1A[2K[106/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:33:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [01] create new incident via "New Incident" button — fill required fields
+[1A[2K[knowledge-lifecycle] Board has 0 content sections
+
+[1A[2K[107/210] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:66:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [02] navigate through sidebar items
+[1A[2K[108/210] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:117:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [03] look for "New" or "Add" button for knowledge articles
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:117:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [03] look for "New" or "Add" button for knowledge articles
+[knowledge-lifecycle] Found create button: "What's new"
+
+[1A[2K[109/210] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:164:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [04] if available, create article with title
+[1A[2K[ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:33:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [01] create new incident via "New Incident" button — fill required fields
+[ehs-lifecycle] Auto-fill detected=0 filled=0 skipped=0
+
+[1A[2K[ehs-lifecycle] Detected: 
+
+[1A[2K[ehs-lifecycle] Filled:   
+
+[1A[2K[110/210] [surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:117:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [03] if button exists, click and verify form opens
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:164:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [04] if available, create article with title
+[knowledge-lifecycle] No title input found
+
+[1A[2K[111/210] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:276:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [05] verify article appears in board/list
+[1A[2K[112/210] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:319:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [06] System Controls navigation
+[1A[2K[ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:33:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [01] create new incident via "New Incident" button — fill required fields
+[ehs-lifecycle] Validation errors: Please specify a value for this required field!
+
+[1A[2K[113/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:216:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [02] verify incident appears in "My incidents" table
+[1A[2K[114/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:252:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [03] click into incident detail — verify heading and data
+[1A[2K[115/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:281:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [04] verify incident type and category fields have values
+[1A[2K[116/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:345:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [05] check maturity status indicator
+[1A[2K[117/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:404:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [06] navigate between incident tabs (if detail has tabs)
+[1A[2K[118/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:454:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [07] navigate to Safety Observations from sidebar
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:319:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [06] System Controls navigation
+[knowledge-lifecycle] System Controls navigation successful
+
+[1A[2K[119/210] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:339:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [07] Settings navigation
+[1A[2K[120/210] [surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:160:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [04] fill survey title, save
+[1A[2K[mocquest] › tests\mocquest\moc-lifecycle.spec.ts:32:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [01] create new change request via "New change request" button
+[moc-lifecycle] Validation errors: *, *, Please specify a value for this required field!
+
+[1A[2K[121/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:197:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [02] verify change request appears in dashboard table
+[1A[2K[122/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:235:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [03] click into change request detail — verify heading and status
+[1A[2K[123/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:278:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [04] verify detail page has tabs (if any)
+[1A[2K[124/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:325:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [05] verify status shows initial state (Draft or Open)
+[1A[2K[125/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:380:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [06] navigate to Tasks page and verify it loads
+[1A[2K[126/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:498:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [08] navigate to EHS Reports
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:339:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [07] Settings navigation
+[knowledge-lifecycle] Settings page heading: "Board"
+
+[1A[2K[127/210] [knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:357:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [08] cleanup — delete created article if applicable
+[1A[2K[knowledgequest] › tests\knowledgequest\knowledge-lifecycle.spec.ts:357:7 › @critical @e2e KnowledgeQuest — Lifecycle: Board, Navigate, Create › [08] cleanup — delete created article if applicable
+[knowledge-lifecycle] No article to clean up
+
+[1A[2K[128/210] [surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:245:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [05] verify survey appears in list
+[1A[2K[129/210] [surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:290:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [06] System Controls navigation
+[1A[2K[130/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:29:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [01] navigate to Suppliers list from sidebar
+[1A[2K[131/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:415:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [07] navigate to System Controls — verify at least one sub-page loads
+[1A[2K[supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:29:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [01] navigate to Suppliers list from sidebar
+[sq-lifecycle] Suppliers page heading: "Dashboard"
+
+[1A[2K[132/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:60:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [02] verify suppliers table has data or empty state
+[1A[2K[133/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:531:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [09] navigate to System Controls
+[1A[2K[mocquest] › tests\mocquest\moc-lifecycle.spec.ts:415:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [07] navigate to System Controls — verify at least one sub-page loads
+[moc-lifecycle] System Controls page: "Change request types"
+
+[1A[2K[surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:290:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [06] System Controls navigation
+[survey-lifecycle] SC sub-menu/heading not visible within 15s — URL: https://qa-auto.intellaquest.com/surveyquest/sites/qa-auto/dashboard
+
+[1A[2K[134/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:450:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [08] navigate to Settings — verify settings page structure
+[1A[2K[135/210] [surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:320:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [07] Settings navigation
+[1A[2K[surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:320:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [07] Settings navigation
+[survey-lifecycle] Settings page heading: "SurveyQuest Settings"
+
+[1A[2K[136/210] [surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:338:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [08] cleanup — delete created survey if applicable
+[1A[2K[surveyquest] › tests\surveyquest\survey-lifecycle.spec.ts:338:7 › @critical @e2e SurveyQuest — Lifecycle: Navigate, Create, Verify › [08] cleanup — delete created survey if applicable
+[survey-lifecycle] No survey to clean up
+
+[1A[2K[mocquest] › tests\mocquest\moc-lifecycle.spec.ts:450:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [08] navigate to Settings — verify settings page structure
+[moc-lifecycle] Settings page: "Settings", form elements: 0
+
+[1A[2K[137/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:475:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [09] navigate back to dashboard — verify all status cards have counts
+[1A[2K[supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:60:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [02] verify suppliers table has data or empty state
+[sq-lifecycle] No table found, content cards: 0
+
+[1A[2K[138/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:110:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [03] click first supplier to open detail
+[1A[2K[ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:531:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [09] navigate to System Controls
+[ehs-lifecycle] System Controls sub-items: Personnel groups, Regulations, Permit types, Regulation categories, GHS Pictograms, Agency / Legal Body, Injury type, Buildings, Locations, Hazardous substance types, Health hazards, Physical hazards, Environmental hazards, Other hazards, Body part, PPE Equipment, Wizard setup, Incident export options, Hazardous substance masters
+
+[1A[2K[ehs-lifecycle] System Controls page: "Personnel groups"
+
+[1A[2K[139/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:572:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [10] verify dashboard tab switching (INCIDENTS, Tickets, Tasks, Inspections)
+[1A[2K[mocquest] › tests\mocquest\moc-lifecycle.spec.ts:475:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [09] navigate back to dashboard — verify all status cards have counts
+[moc-lifecycle] Dashboard status cards: 3, matched statuses: open, waiting, due, overdue
+
+[1A[2K[moc-lifecycle] Dashboard has numeric counts
+
+[1A[2K[140/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:514:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [10] search/filter change requests if search is available
+[1A[2K[141/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:571:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [11] verify table sorting works on a column
+[1A[2K[ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:572:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [10] verify dashboard tab switching (INCIDENTS, Tickets, Tasks, Inspections)
+[ehs-lifecycle] Dashboard tabs: Incidents, Permits, Tasks, Approvals
+
+[1A[2K[ehs-lifecycle] Matched expected tabs: incident, task
+
+[1A[2K[ehs-lifecycle] Tab "Incidents": content=true, empty=true
+
+[1A[2K[142/210] [mocquest] › tests\mocquest\moc-lifecycle.spec.ts:623:7 › @critical @e2e MOCQuest — Full Change Request Lifecycle › [12] cleanup — delete created change request if possible
+[1A[2K[ehs-lifecycle] Tab "Permits": content=true, empty=true
+
+[1A[2K[ehs-lifecycle] Tab "Tasks": content=true, empty=true
+
+[1A[2K[ehs-lifecycle] Tab "Approvals": content=true, empty=true
+
+[1A[2K[143/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:622:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [11] verify "My incidents by maturity status" section has data
+[1A[2K[ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:622:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [11] verify "My incidents by maturity status" section has data
+[ehs-lifecycle] Maturity section: true, Type section: true
+
+[1A[2K[ehs-lifecycle] Section headings: Dashboard, My incidents by incident type, My incidents by maturity status
+
+[1A[2K[ehs-lifecycle] Dashboard tables: 0, total data rows: 0
+
+[1A[2K[144/210] [ehsquest] › tests\ehsquest\ehs-lifecycle.spec.ts:675:7 › @critical @e2e EHSQuest — Full Incident Lifecycle › [12] cleanup — delete created incident if possible
+[1A[2K[145/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:141:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [04] verify supplier detail has fields (name, category, status)
+[1A[2K[146/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:220:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [05] navigate to Performance data from sidebar
+[1A[2K[supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:220:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [05] navigate to Performance data from sidebar
+[sq-lifecycle] Performance data heading: "Dashboard"
+
+[1A[2K[sq-lifecycle] Performance content elements: 2, empty: true
+
+[1A[2K[147/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:254:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [06] verify performance page has scorecards or tables
+[1A[2K[supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:254:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [06] verify performance page has scorecards or tables
+[sq-lifecycle] Dashboard scorecards/panels: 14
+
+[1A[2K[sq-lifecycle] Charts on dashboard: 88
+
+[1A[2K[sq-lifecycle] Tables on dashboard: 0
+
+[1A[2K[sq-lifecycle] Dashboard has numeric content
+
+[1A[2K[148/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:298:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [07] dashboard tab switching — Performance, Risk, Records
+[1A[2K[149/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:349:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [08] navigate to Supplier Spending
+[1A[2K[150/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:378:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [09] navigate to Audit events
+[1A[2K[151/210] [supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:410:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [10] navigate to System Controls
+[1A[2K[supplierquest] › tests\supplierquest\sq-lifecycle.spec.ts:410:7 › @critical @e2e SupplierQuest — Full Supplier Lifecycle › [10] navigate to System Controls
+[sq-lifecycle] System Controls sub-items: Performance groups, Measure settings, Performance criteria, Distribution lists, Measure impact level, Badges, Record types, Record type categories, Regions, Supplier buyer lists, Organizational roles
+
+[1A[2K[sq-lifecycle] System Controls page: "Performance groups"
+
+[1A[2K[sq-lifecycle] System Controls content elements: 1
+
+[1A[2K[152/210] [approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+[1A[2K[153/210] [ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[1A[2K[ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[ss-cleanup] Starting SS cleanup teardown...
+
+[1A[2K[approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+  [1/5] Navigating to Test profile edit page...
+
+[1A[2K[ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[ss-cleanup] === Phase A: Deleting known shared entities ===
+
+[1A[2K[ss-cleanup] Registry contents: department="E2E-Shared-Dept-1779282896665", profile="E2E-Shared-Profile-1779282896665", process="E2E-Shared-Process-1779282896665"
+
+[1A[2K[ss-cleanup] Deleting shared Process: "E2E-Shared-Process-1779282896665"...
+
+[1A[2K[ss-cleanup]   Navigating to Processes page...
+
+[1A[2K[approval-setup] › tests\setup\configure-approval-workflow.setup.ts:55:6 › configure approval workflow on Test document profile
+  URL: https://qa-auto.intellaquest.com/docuquest/sites/qa-auto/system-controls/document-profiles/edit-document-profile/b698b535-e238-4fe9-959a-b44000a5662a
+
+[1A[2K  [2/5] Checking for existing approval stages...
+
+[1A[2K  ✅ Stage already configured with approver "× 
+            Automation Admin <automation_admin>" — keeping existing configuration.
+
+[1A[2K[ss-cleanup] › tests\setup\ss-cleanup.teardown.ts:24:9 › cleanup all E2E SS entities
+[ss-cleanup]   Process "E2E-Shared-Process-1779282896665" found in table: true
+
+[1A[2K[SS] Deleted Workflow (Process): "E2E-Shared-Process-1779282896665"
+
+[1A[2K[ss-cleanup]   ✓ Deleted shared Process: "E2E-Shared-Process-1779282896665"
+
+[1A[2K[ss-cleanup] Deleting shared Profile: "E2E-Shared-Profile-1779282896665"...
+
+[1A[2K[ss-cleanup]   Navigating to Permission Profiles page...
+
+[1A[2K[ss-cleanup]   Profile "E2E-Shared-Profile-1779282896665" found in table: true
+
+[1A[2K[ss-cleanup]   Clicking Delete row action...
+
+[1A[2K[ss-cleanup]   Confirm dialog visible: true
+
+[1A[2K[SS] Deleted Permission Profile: "E2E-Shared-Profile-1779282896665"
+
+[1A[2K[ss-cleanup]   ✓ Deleted shared Profile: "E2E-Shared-Profile-1779282896665"
+
+[1A[2K[ss-cleanup] Deleting shared Department: "E2E-Shared-Dept-1779282896665"...
+
+[1A[2K[ss-cleanup]     Navigating to Departments to delete "E2E-Shared-Dept-1779282896665"...
+
+[1A[2K[ss-cleanup]     Department "E2E-Shared-Dept-1779282896665" found in table: true
+
+[1A[2K[ss-cleanup]     Deactivating Department "E2E-Shared-Dept-1779282896665" before deletion...
+
+[1A[2K[ss-cleanup]     Edit modal opened
+
+[1A[2K[ss-cleanup]     Active checkbox visible: false
+
+[1A[2K[ss-cleanup]     No Active checkbox found — closing modal
+
+[1A[2K[ss-cleanup]     Deleting Department "E2E-Shared-Dept-1779282896665"...
+
+[1A[2K[SS] Deleted Department: "E2E-Shared-Dept-1779282896665"
+
+[1A[2K[ss-cleanup]     ✓ Deleted Department: "E2E-Shared-Dept-1779282896665"
+
+[1A[2K[ss-cleanup] === Phase B: Sweeping ALL leftover E2E-* entities ===
+
+[1A[2K[ss-cleanup] Sweeping Models (System Controls > Models)...
+
+[1A[2K[ss-cleanup]   Models page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Models
+
+[1A[2K[ss-cleanup]   Models: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Locations (System Controls > Locations)...
+
+[1A[2K[ss-cleanup]   Locations page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Locations
+
+[1A[2K[ss-cleanup]   Locations: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Programs (System Controls > Programs)...
+
+[1A[2K[ss-cleanup]   Programs page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Programs
+
+[1A[2K[ss-cleanup]   Programs: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Currencies (System Controls > Currencies)...
+
+[1A[2K[ss-cleanup]   Currencies page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Currencies
+
+[1A[2K[ss-cleanup]   Currencies: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Contacts (System Controls > Contacts)...
+
+[1A[2K[ss-cleanup]   Contacts page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Contacts
+
+[1A[2K[ss-cleanup]   Contacts: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Customers (System Controls > Customers > Customers)...
+
+[1A[2K[ss-cleanup]   Customers page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Customers
+
+[1A[2K[ss-cleanup]   Customers: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Suppliers (System Controls > Suppliers > Suppliers)...
+
+[1A[2K[ss-cleanup]   Suppliers page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Suppliers
+
+[1A[2K[ss-cleanup]   Suppliers: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Processes...
+
+[1A[2K[ss-cleanup]   Processes page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Processes
+
+[1A[2K[ss-cleanup]   Processes: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Permission Profiles...
+
+[1A[2K[ss-cleanup]   Permission Profiles page loaded
+
+[1A[2K[ss-cleanup]   Sorting Permission Profiles by Date Modified desc...
+
+[1A[2K[ss-cleanup]   Found 1 E2E-* rows in Permission Profiles
+
+[1A[2K[ss-cleanup]   Deleting "E2E-Lifecycle-Profile-1779282992093" from Permission Profiles (1 remaining)...
+
+[1A[2K[ss-cleanup]     Delete link visible: true
+
+[1A[2K[ss-cleanup]     Delete link clicked — confirming dialog...
+
+[1A[2K[SS] Deleted Permission Profiles entity: "E2E-Lifecycle-Profile-1779282992093"
+
+[1A[2K[ss-cleanup]     ✓ Deleted "E2E-Lifecycle-Profile-1779282992093" (1 total)
+
+[1A[2K[ss-cleanup]   Swept 1/1 E2E entities from Permission Profiles
+
+[1A[2K[ss-cleanup]   ✓ Permission Profiles clean — 0 E2E rows remain
+
+[1A[2K[ss-cleanup] Sweeping Sites...
+
+[1A[2K[ss-cleanup]   Sites page loaded
+
+[1A[2K[ss-cleanup]   Found 0 E2E-* rows in Sites
+
+[1A[2K[ss-cleanup]   Sites: no E2E entities to delete
+
+[1A[2K[ss-cleanup] Sweeping Departments (deactivate + delete)...
+
+[1A[2K[ss-cleanup]   Departments page loaded
+
+[1A[2K[ss-cleanup]   Found 1 E2E-* rows in Departments
+
+[1A[2K[ss-cleanup]   Deleting Department "E2E-Lifecycle-Dept-1779282992093" (1 remaining)...
+
+[1A[2K[ss-cleanup]     Navigating to Departments to delete "E2E-Lifecycle-Dept-1779282992093"...
+
+[1A[2K[ss-cleanup]     Department "E2E-Lifecycle-Dept-1779282992093" found in table: true
+
+[1A[2K[ss-cleanup]     Deactivating Department "E2E-Lifecycle-Dept-1779282992093" before deletion...
+
+[1A[2K[ss-cleanup]     Edit modal opened
+
+[1A[2K[ss-cleanup]     Active checkbox visible: false
+
+[1A[2K[ss-cleanup]     No Active checkbox found — closing modal
+
+[1A[2K[ss-cleanup]     Deleting Department "E2E-Lifecycle-Dept-1779282992093"...
+
+[1A[2K[SS] Deleted Department: "E2E-Lifecycle-Dept-1779282992093"
+
+[1A[2K[ss-cleanup]     ✓ Deleted Department: "E2E-Lifecycle-Dept-1779282992093"
+
+[1A[2K[ss-cleanup]   Swept 1/1 E2E Departments
+
+[1A[2K[ss-cleanup] === SS cleanup teardown complete ===
+
+[1A[2K[154/210] [data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+[1A[2K[data-seed] › tests\setup\data-seed.setup.ts:350:6 › seed workflow data via browser
+  [seed] Cache is 66m old -- verifying...
+
+[1A[2K  [seed] 1/6 missing -- re-seeding only those: Seed-Draft
+
+[1A[2K  [seed] Running 1 mission(s) at concurrency 3...
+
+[1A[2K  [seed] Uploading "E2E-SEED-A-Draft" (target: Draft)...
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K  [seed] Uploaded "E2E-SEED-A-Draft"
+
+[1A[2K  [seed] Missions complete in 141s
+
+[1A[2K  [seed] Wrote C:\Users\AntonioNedelkovski\OneDrive - IntellaQuest LLC\Desktop\docuquest-e2e\.test-data\seeded.json
+
+[1A[2K  [seed] Final: Seed-Draft=Draft, Seed-Approval=Issued, Seed-Issued=Issued, Seed-Draft-2=Draft, Seed-Archived=Archived, Seed-Commented=Issued
+
+[1A[2K[155/210] [integration] › tests\integration\cross-module.spec.ts:13:7 › @critical Four-App Round Trip: Session Persistence › [01] session persists across DQ → PQ → SS → AQ → DQ
+[1A[2K[156/210] [docuquest] › tests\docuquest\dq-auth.spec.ts:13:7 › @critical @smoke Authentication -- User Login › [01] Unauthenticated user is redirected to the login page with correct OIDC URL
+[1A[2K[157/210] [docuquest] › tests\docuquest\dq-auth.spec.ts:25:7 › @critical @smoke Authentication -- User Login › [02] Valid credentials log the user in and produce correct dashboard state
+[1A[2K[158/210] [docuquest] › tests\docuquest\dq-auth.spec.ts:81:7 › @critical @smoke Authentication -- User Login › [03] Invalid credentials show a specific error message on the login page
+[1A[2K[159/210] [integration] › tests\integration\deep-integration.spec.ts:24:7 › @critical Six-Module Session Persistence — All Applications › [01] authenticate and capture username
+[1A[2K[160/210] [docuquest] › tests\docuquest\dq-auth.spec.ts:110:7 › @critical @smoke Authentication -- User Login › [04] Forgot password link navigates to the account recovery page
+[1A[2K[161/210] [docuquest] › tests\docuquest\dq-auth.spec.ts:241:7 › @critical @regression Authentication -- User Logout › [06] Logging out redirects the user to the login page with correct auth URL
+[1A[2K[integration] › tests\integration\deep-integration.spec.ts:24:7 › @critical Six-Module Session Persistence — All Applications › [01] authenticate and capture username
+[integration] Username: "IntellaQuest System Account
+                        
+                        
+                    
+
+                    
+                        
+                            
+                                
+                                
+                                    My Profile
+                                
+                            
+                        
+
+                        
+                            
+                                
+                                    Retake Self-provisioning orientation
+                                
+                            
+                        
+
+                        
+                            
+                                
+                                    Log out"
+
+[1A[2K[162/210] [integration] › tests\integration\deep-integration.spec.ts:49:7 › @critical Six-Module Session Persistence — All Applications › [02] DocuQuest → PeopleQuest — session persists
+[1A[2K[163/210] [docuquest] › tests\docuquest\dq-auth.spec.ts:270:7 › @critical @regression Authentication -- User Logout › [07] Accessing the dashboard after logout requires re-authentication
+[1A[2K[integration] › tests\integration\deep-integration.spec.ts:49:7 › @critical Six-Module Session Persistence — All Applications › [02] DocuQuest → PeopleQuest — session persists
+[integration] PeopleQuest: session active
+
+[1A[2K[164/210] [integration] › tests\integration\deep-integration.spec.ts:64:7 › @critical Six-Module Session Persistence — All Applications › [03] PeopleQuest → AuditQuest — session persists
+[1A[2K[integration] › tests\integration\deep-integration.spec.ts:64:7 › @critical Six-Module Session Persistence — All Applications › [03] PeopleQuest → AuditQuest — session persists
+[integration] AuditQuest: session active
+
+[1A[2K[165/210] [integration] › tests\integration\deep-integration.spec.ts:77:7 › @critical Six-Module Session Persistence — All Applications › [04] AuditQuest → PPAPQuest — session persists
+[1A[2K[integration] › tests\integration\deep-integration.spec.ts:77:7 › @critical Six-Module Session Persistence — All Applications › [04] AuditQuest → PPAPQuest — session persists
+[integration] PPAPQuest: session active
+
+[1A[2K[166/210] [integration] › tests\integration\deep-integration.spec.ts:90:7 › @critical Six-Module Session Persistence — All Applications › [05] PPAPQuest → PPRQuest — session persists
+[1A[2K[docuquest] › tests\docuquest\dq-auth.spec.ts:270:7 › @critical @regression Authentication -- User Logout › [07] Accessing the dashboard after logout requires re-authentication
+[session-guard] Session expired — re-authenticating as user...
+
+[1A[2K[integration] › tests\integration\deep-integration.spec.ts:90:7 › @critical Six-Module Session Persistence — All Applications › [05] PPAPQuest → PPRQuest — session persists
+[integration] PPRQuest: session active
+
+[1A[2K[167/210] [integration] › tests\integration\deep-integration.spec.ts:103:7 › @critical Six-Module Session Persistence — All Applications › [06] PPRQuest → System Setup — session persists
+[1A[2K[docuquest] › tests\docuquest\dq-auth.spec.ts:270:7 › @critical @regression Authentication -- User Logout › [07] Accessing the dashboard after logout requires re-authentication
+[session-guard] Re-authentication complete — cookies saved to .auth/user.json
+
+[1A[2K[integration] › tests\integration\deep-integration.spec.ts:103:7 › @critical Six-Module Session Persistence — All Applications › [06] PPRQuest → System Setup — session persists
+[integration] System Setup: session active
+
+[1A[2K[168/210] [integration] › tests\integration\deep-integration.spec.ts:117:7 › @critical Six-Module Session Persistence — All Applications › [07] System Setup → DocuQuest — full round-trip session intact
+[1A[2K[169/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:65:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 1: Upload a new document with a unique lifecycle title
+[1A[2K[integration] › tests\integration\deep-integration.spec.ts:117:7 › @critical Six-Module Session Persistence — All Applications › [07] System Setup → DocuQuest — full round-trip session intact
+[integration] Full 6-module round-trip: session intact
+
+[1A[2K[170/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:46:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [01] start in System Setup — verify departments list loads with data
+[1A[2K[171/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:83:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [02] navigate to DocuQuest and upload new document
+[1A[2K[docuquest] › tests\docuquest\dq-lifecycle.spec.ts:65:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 1: Upload a new document with a unique lifecycle title
+[DQ] Created document: "E2E-FullLifecycle-1779283847041"
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[172/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:93:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 2: Verify the document appears in the Draft Documents table by title
+[1A[2K[173/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:120:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 3: Navigate to document detail and verify Draft state actions
+[1A[2K[174/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:199:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 4: Submit document for approval -- state transition from Draft to Approvals
+[1A[2K[docuquest] › tests\docuquest\dq-lifecycle.spec.ts:199:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 4: Submit document for approval -- state transition from Draft to Approvals
+[DQ] Issued document: "E2E-FullLifecycle-1779283847041"
+
+[1A[2K[175/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:239:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 5: Verify document left Drafts and appeared in Approvals or Issued
+[1A[2K[176/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:271:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 6: Navigate to document in Approvals (or Issued) and verify state actions
+[1A[2K[177/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:330:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 7: Approve document -- state transition from Approvals to Issued
+[1A[2K[178/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:366:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 8: Verify document left Approvals and appeared in Issued Documents
+[1A[2K[179/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:398:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 9: Upload a second document to verify system handles multiple uploads
+[1A[2K[integration] › tests\integration\quality-manager-daily-workflow.spec.ts:83:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [02] navigate to DocuQuest and upload new document
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[180/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:114:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [03] submit document for approval from detail page
+[1A[2K[181/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:142:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [04] navigate to PeopleQuest — verify Jobs page loads with data
+[1A[2K[182/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:162:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [05] navigate to PQ Dashboard — verify training widgets
+[1A[2K[183/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:183:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [06] navigate to AuditQuest — verify dashboard sections
+[1A[2K[184/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:203:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [07] navigate to AQ Audits — verify audit list accessible
+[1A[2K[185/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:223:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [08] return to DocuQuest — verify uploaded document in correct tab
+[1A[2K[186/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:250:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [09] verify document title matches across round-trip
+[1A[2K[187/210] [integration] › tests\integration\quality-manager-daily-workflow.spec.ts:288:7 › @critical @regression Quality Manager Daily Workflow — Four-App Data Flow › [10] verify cleanup — dashboard is intact after full workflow
+[1A[2K[docuquest] › tests\docuquest\dq-lifecycle.spec.ts:398:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 9: Upload a second document to verify system handles multiple uploads
+[DQ] Created document: "E2E-FullLifecycle-B-1779284093096"
+
+[1A[2K[188/210] [docuquest] › tests\docuquest\dq-lifecycle.spec.ts:434:7 › @critical @regression Full Document Lifecycle -- Upload to Archive › Step 10: Final verification -- both documents trackable, dashboard intact
+[1A[2K[189/210] [docuquest] › tests\docuquest\dq-security.spec.ts:43:7 › @critical @security XSS Prevention — Document Title Escaping › [01] XSS payload in document title is escaped on render
+[1A[2K[docuquest] › tests\docuquest\dq-security.spec.ts:43:7 › @critical @security XSS Prevention — Document Title Escaping › [01] XSS payload in document title is escaped on render
+[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[security] XSS title rendered as escaped text — SAFE
+
+[1A[2K[190/210] [docuquest] › tests\docuquest\dq-security.spec.ts:100:7 › @critical @security XSS Prevention — Document Title Escaping › [02] HTML entities in search do not execute
+[1A[2K[191/210] [docuquest] › tests\docuquest\dq-security.spec.ts:157:7 › @critical @security File Upload Validation — Edge Cases › [03] Zero-byte file upload is rejected or handled gracefully
+[1A[2K[192/210] [docuquest] › tests\docuquest\dq-security.spec.ts:199:7 › @critical @security File Upload Validation — Edge Cases › [04] File with special characters in name uploads without error
+[1A[2K[docuquest] › tests\docuquest\dq-security.spec.ts:199:7 › @critical @security File Upload Validation — Edge Cases › [04] File with special characters in name uploads without error
+[security] Special-char filename accepted — verifying rendering
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[193/210] [docuquest] › tests\docuquest\dq-security.spec.ts:252:7 › @critical @security SQL Injection Prevention — Search Fields › [05] SQL injection payloads in search do not cause errors
+[1A[2K[docuquest] › tests\docuquest\dq-security.spec.ts:252:7 › @critical @security SQL Injection Prevention — Search Fields › [05] SQL injection payloads in search do not cause errors
+[security] 4 SQL injection payloads tested — page remained stable
+
+[1A[2K[194/210] [docuquest] › tests\docuquest\dq-security.spec.ts:281:7 › @critical @security SQL Injection Prevention — Search Fields › [06] SQL injection in advanced search does not cause server errors
+[1A[2K[195/210] [docuquest] › tests\docuquest\dq-security.spec.ts:329:7 › @critical @security Permission Boundaries — Standard User Restrictions › [07] standard user cannot see admin-only System Setup sidebar items
+[1A[2K[docuquest] › tests\docuquest\dq-security.spec.ts:329:7 › @critical @security Permission Boundaries — Standard User Restrictions › [07] standard user cannot see admin-only System Setup sidebar items
+[security] Standard user redirected away from System Setup — access denied correctly
+
+[1A[2K[196/210] [docuquest] › tests\docuquest\dq-security.spec.ts:360:7 › @critical @security Permission Boundaries — Standard User Restrictions › [08] standard user cannot approve documents via direct URL manipulation
+[1A[2K[197/210] [docuquest] › tests\docuquest\dq-security.spec.ts:399:7 › @critical @security Double-Submit Prevention › [09] upload creates exactly one document — no duplicates
+[1A[2K[docuquest] › tests\docuquest\dq-security.spec.ts:399:7 › @critical @security Double-Submit Prevention › [09] upload creates exactly one document — no duplicates
+[security] Upload created exactly 1 document — no duplicates
+
+[1A[2K[198/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:38:7 › @critical @regression Upload — Draft Verification › [01] Upload a new document with a unique title
+[1A[2K[docuquest] › tests\docuquest\dq-upload.spec.ts:38:7 › @critical @regression Upload — Draft Verification › [01] Upload a new document with a unique title
+[DQ] Created document: "E2E-UploadDraft-1779284864021"
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[199/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:64:7 › @critical @regression Upload — Draft Verification › [02] Newly uploaded document appears in the Draft Documents table by its exact title
+[1A[2K[200/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:81:7 › @critical @regression Upload — Draft Verification › [03] Newly uploaded document is findable via search
+[1A[2K[201/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:103:7 › @critical @regression Upload — Draft Verification › [04] Draft document row contains the uploaded title and has populated metadata columns
+[1A[2K[202/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:154:7 › @critical @regression Upload — Draft Verification › [05] Uploading a second document: both documents appear in the Draft table
+[1A[2K[docuquest] › tests\docuquest\dq-upload.spec.ts:154:7 › @critical @regression Upload — Draft Verification › [05] Uploading a second document: both documents appear in the Draft table
+[DQ] Created document: "E2E-UploadDraft-Second-1779285009276"
+
+[1A[2K[toast-coverage] NONE  pattern=success  ctx="unspecified"
+
+[1A[2K[203/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:196:7 › @critical @regression Upload — Draft Verification › [06] Draft Documents table maintains correct column structure after uploads
+[1A[2K[204/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:221:7 › @critical @regression Upload — Draft Verification › [07] Dashboard remains fully functional after multiple uploads
+[1A[2K[205/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:651:7 › @critical @regression Upload — Form Validation › [16] Submitting without any fields filled shows AngularJS validation indicators
+[1A[2K[206/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:680:7 › @critical @regression Upload — Form Validation › [17] Skipping the title field: form blocks submission or shows title validation error
+[1A[2K[207/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:712:7 › @critical @regression Upload — Form Validation › [18] Skipping the file attachment: form blocks submission or shows file validation error
+[1A[2K[208/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:740:7 › @critical @regression Upload — Form Validation › [19] Skipping the document profile: form blocks submission or shows profile validation error
+[1A[2K[209/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:769:7 › @critical @regression Upload — Form Validation › [20] Skipping the department: form blocks submission or shows department validation error
+[1A[2K[210/210] [docuquest] › tests\docuquest\dq-upload.spec.ts:798:7 › @critical @regression Upload — Form Validation › [21] Cancelling the upload modal does not create a document in drafts
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  Slow test file: [docuquest] › tests\docuquest\dq-security.spec.ts (10.2m)
+  Slow test file: [docuquest] › tests\docuquest\dq-upload.spec.ts (7.0m)
+  Slow test file: [docuquest] › tests\docuquest\dq-lifecycle.spec.ts (6.7m)
+  Slow test file: [integration] › tests\integration\quality-manager-daily-workflow.spec.ts (6.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  6 failed
+    [system-setup] › tests\system-setup\ss-admin-lifecycle.spec.ts:112:7 › @critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> Process › [05] Phase 2 Detail: Permission Profile detail shows permissions section 
+    [ppapquest] › tests\ppapquest\ppap-01-lifecycle.spec.ts:323:7 › @critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Detail → Edit → Delete › [11] deleted PPAP no longer appears in All PPAP 
+    [pprquest] › tests\pprquest\ppr-01-lifecycle.spec.ts:225:7 › @critical @e2e PPRQuest — Full Problem Lifecycle with Business Logic › [03] wizard-entered data persists on detail page — title, description, corrective actions 
+    [pprquest] › tests\pprquest\ppr-03-detail-features.spec.ts:349:7 › @critical PPRQuest — Business Rule Enforcement › [08] NO Collaboration Portal integration — no CP action buttons or module links 
+    [cipquest] › tests\cipquest\cip-lifecycle.spec.ts:258:7 › @critical @e2e CIPQuest — Full Lifecycle › [05] navigate to Projects from sidebar — verify table structure 
+    [gagequest] › tests\gagequest\gage-lifecycle.spec.ts:34:7 › @critical @e2e GageQuest — Full Lifecycle › [01] create new equipment via "New equipment" — fill required fields 
+  62 skipped
+  34 did not run
+  108 passed (40.2m)

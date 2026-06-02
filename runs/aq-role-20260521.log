@@ -1,0 +1,51 @@
+
+Running 14 tests using 3 workers
+
+[1A[2K[1/14] [auth-setup] › tests\setup\auth.setup.ts:78:6 › authenticate via OIDC login
+[1A[2K[2/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[1A[2K[3/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[1A[2K[4/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:225:6 › ensure PeopleQuest Jobs have data
+[ensure-data] PQ Jobs: cache fresh -- skipping
+
+[1A[2K[5/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:283:6 › ensure PeopleQuest Courses have data
+[ensure-data] PQ Courses: cache fresh -- skipping
+
+[1A[2K[6/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:169:6 › ensure DocuQuest has data
+[ensure-data] DocuQuest: cache fresh -- skipping
+
+[1A[2K[7/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:336:6 › ensure PeopleQuest People have data
+[ensure-data] PQ People: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:401:6 › ensure AuditQuest has data
+[ensure-data] AuditQuest: cache fresh -- skipping
+
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:553:6 › ensure PPAPQuest has data
+[ensure-data] PPAPQuest: cache fresh -- skipping
+
+[1A[2K[8/14] [ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[1A[2K[ensure-data] › tests\setup\ensure-test-data.setup.ts:679:6 › ensure PPRQuest has data
+[ensure-data] PPRQuest: cache fresh -- skipping
+
+[1A[2K[9/14] [auditquest] › tests\auditquest\aq-role-boundaries.spec.ts:31:7 › @regression AQ — Reader Role Boundaries › [01] reader on AQ Dashboard sees NO "New audit" button
+[1A[2K[auditquest] › tests\auditquest\aq-role-boundaries.spec.ts:31:7 › @regression AQ — Reader Role Boundaries › [01] reader on AQ Dashboard sees NO "New audit" button
+[session-guard] Session expired — re-authenticating as reader...
+
+[1A[2K[session-guard] Re-authentication complete — cookies saved to .auth/reader.json
+
+[1A[2K[10/14] [auditquest] › tests\auditquest\aq-role-boundaries.spec.ts:47:7 › @regression AQ — Reader Role Boundaries › [02] reader on Findings page sees NO "New finding" / "Add" action
+[1A[2K[11/14] [auditquest] › tests\auditquest\aq-role-boundaries.spec.ts:65:7 › @regression AQ — Reader Role Boundaries › [03] reader landing on an audit detail page sees NO destructive actions (Delete / Close)
+[1A[2K[12/14] [auditquest] › tests\auditquest\aq-role-boundaries.spec.ts:95:7 › @regression AQ — Contributor Role Boundaries › [04] contributor sees the AQ Dashboard but cannot reach System Controls Add forms
+[1A[2K[auditquest] › tests\auditquest\aq-role-boundaries.spec.ts:95:7 › @regression AQ — Contributor Role Boundaries › [04] contributor sees the AQ Dashboard but cannot reach System Controls Add forms
+[session-guard] Session expired — re-authenticating as contributor...
+
+[1A[2K[session-guard] Re-authentication complete — cookies saved to .auth/contributor.json
+
+[1A[2K[13/14] [auditquest] › tests\auditquest\aq-role-boundaries.spec.ts:120:7 › @regression AQ — Contributor Role Boundaries › [05] contributor on Audits listing — no Delete column action on rows
+[1A[2K[14/14] [auditquest] › tests\auditquest\aq-role-boundaries.spec.ts:148:7 › @regression AQ — Standard User Baseline › [06] standard user DOES see New audit button (baseline — confirms reader tests are meaningful)
+[global-teardown] listDocuments did not return an array -- got: {"_status":404,"_ok":false}
+[1A[2K  3 skipped
+  11 passed (1.3m)
