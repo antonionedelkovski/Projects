@@ -174,10 +174,11 @@ test.describe('@regression MOCQuest — Tasks Page', () => {
     await test.step('Assert — table or empty state visible', async () => {
       const tableOrEmpty = page.locator(
         'table, .portlet, .card, :text("No records"), :text("No data")',
-      ).first();
-      const hasContent = await safeIsVisible(tableOrEmpty, 8_000);
-      test.skip(!hasContent, 'MOCQuest dashboard has no table or empty state');
-      expect(hasContent, 'Dashboard should show table or empty state').toBe(true);
+      ).filter({ visible: true }).first();
+      await expect(
+        tableOrEmpty,
+        'Dashboard should show table or empty state',
+      ).toBeVisible({ timeout: 8_000 });
 
       const bodyText = (await page.locator('body').textContent().catch(() => '')) ?? '';
       expect(/500 internal server error/i.test(bodyText)).toBe(false);

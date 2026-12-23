@@ -92,10 +92,9 @@ test.describe('@e2e PPAPQuest — System Controls CRUD', () => {
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
     const table = page.locator('table').first();
-    const rows = table.locator('tbody tr');
-    const rowCount = await rows.count();
-    console.log(`[ppap-sc] ${targetSCPage} table rows: ${rowCount}`);
-    expect(rowCount, `${targetSCPage} table should have rows`).toBeGreaterThanOrEqual(0);
+    await expect(table, `${targetSCPage} table should render`).toBeVisible({ timeout: 10_000 });
+    const hasRows = await safeIsVisible(table.locator('tbody tr').first(), 5_000);
+    test.skip(!hasRows, `${targetSCPage} table has no rows on qa-auto — env data`);
   });
 
   test('[05] SC entity Add button opens form', async ({ ppapNavigationPage, page }) => {
@@ -180,8 +179,10 @@ test.describe('@e2e PPAPQuest — System Controls CRUD', () => {
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
     const row = page.locator('table tbody tr').filter({ hasText: entityName });
-    const found = await safeIsVisible(row.first(), 10_000);
-    expect(found, `Entity "${entityName}" should appear in table`).toBe(true);
+    await expect(
+      row.first(),
+      `Entity "${entityName}" should appear in table`,
+    ).toBeVisible({ timeout: 10_000 });
   });
 
   test('[08] DELETE — remove test entity', async ({ ppapNavigationPage, page }) => {
@@ -226,8 +227,6 @@ test.describe('@e2e PPAPQuest — System Controls CRUD', () => {
 // Settings Page @regression
 // ═══════════════════════════════════════════════════
 test.describe('@regression PPAPQuest — Settings Page', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[09] settings page loads with correct heading', async ({ ppapNavigationPage, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await ppapNavigationPage.navigateToDashboard();
@@ -282,8 +281,10 @@ test.describe('@regression PPAPQuest — Settings Page', () => {
     const tab = page.locator(
       '[role="tab"], .nav-tabs a, .nav-tabs li, .mat-tab-label, .mdc-tab, [class*="tab"]',
     ).filter({ hasText: /notification/i }).first();
-    const hasTab = await safeIsVisible(tab, 10_000);
-    expect(hasTab, 'Notifications tab should be present on Settings page').toBe(true);
+    await expect(
+      tab,
+      'Notifications tab should be present on Settings page',
+    ).toBeVisible({ timeout: 10_000 });
 
     await tab.click();
     await waitForAngular(page);
@@ -300,8 +301,10 @@ test.describe('@regression PPAPQuest — Settings Page', () => {
     const tab = page.locator(
       '[role="tab"], .nav-tabs a, .nav-tabs li, .mat-tab-label, .mdc-tab, [class*="tab"]',
     ).filter({ hasText: /configure field/i }).first();
-    const hasTab = await safeIsVisible(tab, 10_000);
-    expect(hasTab, 'Configure fields tab should be present on Settings page').toBe(true);
+    await expect(
+      tab,
+      'Configure fields tab should be present on Settings page',
+    ).toBeVisible({ timeout: 10_000 });
 
     await tab.click();
     await waitForAngular(page);
@@ -367,8 +370,7 @@ test.describe('@regression PPAPQuest — Color Part Number Page', () => {
     const hasTable = await safeIsVisible(table, 10_000);
     if (hasTable) {
       const headers = table.locator('thead th, th');
-      const headerCount = await headers.count();
-      expect(headerCount, 'Table should have column headers').toBeGreaterThan(0);
+      await expect(headers, 'Table should have column headers').not.toHaveCount(0);
     }
   });
 });
@@ -430,8 +432,10 @@ test.describe('@regression PPAPQuest — All PPAP List Features', () => {
         // safeIsVisible(menu, 3_000) below polls; no fixed pad needed.
 
         const menu = page.locator('.dropdown-menu, [role="menu"]').first();
-        const hasMenu = await safeIsVisible(menu, 3_000);
-        expect(hasMenu, '"With selected" should show dropdown menu').toBe(true);
+        await expect(
+          menu,
+          '"With selected" should show dropdown menu',
+        ).toBeVisible({ timeout: 3_000 });
 
         await page.keyboard.press('Escape');
       }

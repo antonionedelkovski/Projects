@@ -29,7 +29,7 @@ test.describe('@permissions @regression @reader SurveyQuest — Reader', () => {
       !page.url().includes('surveyquest'),
       'reader role lacks SurveyQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('surveyquest');
+    await expect(page).toHaveURL(/surveyquest/);
   });
 
   test('[02] [R-SQ-02] reader: cannot see New survey button', async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe('@permissions @regression @contributor SurveyQuest — Contributor
       !page.url().includes('surveyquest'),
       'contributor role lacks SurveyQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('surveyquest');
+    await expect(page).toHaveURL(/surveyquest/);
   });
 
   test('[04] [C-SQ-02] contributor: SEES New survey button', async ({ page }) => {

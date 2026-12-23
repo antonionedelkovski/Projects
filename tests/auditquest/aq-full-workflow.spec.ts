@@ -63,8 +63,10 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
         'button[aria-label*="add" i], button[aria-label*="new" i]',
       )
       .first();
-    const addBtnVisible = await safeIsVisible(addBtn, 10_000);
-    expect(addBtnVisible, 'Add/New audit button should be visible on audits list').toBe(true);
+    await expect(
+      addBtn,
+      'Add/New audit button should be visible on audits list',
+    ).toBeVisible({ timeout: 10_000 });
 
     await addBtn.click();
     await page.waitForLoadState('networkidle').catch(() => {});
@@ -148,8 +150,10 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
     const firstRow = page.locator(
       'table tbody tr a, table tbody tr td a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
     ).first();
-    const hasRows = await safeIsVisible(firstRow, 15_000);
-    expect(hasRows, 'Audit rows must be visible (factory guarantees AQ data)').toBe(true);
+    await expect(
+      firstRow,
+      'Audit rows must be visible (factory guarantees AQ data)',
+    ).toBeVisible({ timeout: 15_000 });
 
     await firstRow.click();
     await page.waitForLoadState('domcontentloaded');
@@ -190,8 +194,10 @@ test.describe('@e2e AuditQuest — Full Audit Workflow', () => {
     const firstRow = page.locator(
       'table tbody tr a, table tbody tr td a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
     ).first();
-    const hasRows = await safeIsVisible(firstRow, 15_000);
-    expect(hasRows, 'Audit rows must be visible (factory guarantees AQ data)').toBe(true);
+    await expect(
+      firstRow,
+      'Audit rows must be visible (factory guarantees AQ data)',
+    ).toBeVisible({ timeout: 15_000 });
 
     await firstRow.click();
     await page.waitForLoadState('domcontentloaded');

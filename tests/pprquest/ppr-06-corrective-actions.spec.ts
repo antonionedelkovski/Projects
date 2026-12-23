@@ -18,8 +18,6 @@ import { waitForAngular, safeIsVisible } from '@helpers/waits';
 // Corrective Actions & Supplementary Pages @e2e
 // ═══════════════════════════════════════════════════
 test.describe('@e2e PPRQuest — Corrective Actions & Supplementary Pages', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] navigate to Corrective Action Tasks from sidebar', async ({
     pprNavigationPage,
     page,

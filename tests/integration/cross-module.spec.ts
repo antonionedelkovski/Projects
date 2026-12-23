@@ -75,8 +75,6 @@ test.describe('@e2e AuditQuest ↔ DocuQuest: Cross-App Navigation', () => {
 });
 
 test.describe('@e2e AuditQuest ↔ DocuQuest: Data Integration', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[03] AuditQuest dashboard loads after DocuQuest visit', async ({ dashboardPage, aqDashboardPage }) => {
     // Visit DocuQuest first
     await dashboardPage.goto();
@@ -93,8 +91,10 @@ test.describe('@e2e AuditQuest ↔ DocuQuest: Data Integration', () => {
     await expect(dashboardPage.page).toHaveURL(/dashboard/);
     await expect(dashboardPage.heading).toBeVisible();
 
-    const headingText = await dashboardPage.heading.textContent();
-    expect(headingText?.trim().length, 'Dashboard heading should persist after AQ visit').toBeGreaterThan(0);
+    await expect(
+      dashboardPage.heading,
+      'Dashboard heading should persist after AQ visit',
+    ).toHaveText(/\S/);
   });
 
   test('[05] DocuQuest draft table has data after cross-app navigation', async ({ dashboardPage }) => {
@@ -124,8 +124,7 @@ test.describe('@e2e DocuQuest ↔ PeopleQuest: Document-Training Integration', (
 
     // Verify at least one dashboard table has data
     const tableWithData = await dashboardPage.getFirstTableWithData();
-    const headingText = await dashboardPage.heading.textContent();
-    expect(headingText?.trim().length, 'Dashboard heading should have text').toBeGreaterThan(0);
+    await expect(dashboardPage.heading, 'Dashboard heading should have text').toHaveText(/\S/);
     if (tableWithData) {
       const rowCount = await tableWithData.getRowCount();
       expect(rowCount, 'Table with data should have rows').toBeGreaterThan(0);
@@ -184,8 +183,10 @@ test.describe('@e2e DocuQuest ↔ PeopleQuest: Document-Training Integration', (
     await expect(pqDashboardPage.pageContent).toBeVisible({ timeout: 30_000 });
 
     // Verify dashboard has actual content (not just an empty shell)
-    const contentText = await pqDashboardPage.pageContent.textContent();
-    expect(contentText?.trim().length, 'PQ dashboard should have content text').toBeGreaterThan(0);
+    await expect(
+      pqDashboardPage.pageContent,
+      'PQ dashboard should have content text',
+    ).toHaveText(/\S/);
 
     // Verify sidebar is present (header may be slow to load after cross-app nav)
     await pqDashboardPage.sidebar.expectVisible();
@@ -234,7 +235,9 @@ test.describe('@e2e DocuQuest ↔ PeopleQuest: Document-Training Integration', (
     ).toBeTruthy();
 
     // Verify heading text is meaningful
-    const headingText = await dashboardPage.heading.textContent();
-    expect(headingText?.trim().length, 'Dashboard heading should persist after PQ visit').toBeGreaterThan(0);
+    await expect(
+      dashboardPage.heading,
+      'Dashboard heading should persist after PQ visit',
+    ).toHaveText(/\S/);
   });
 });

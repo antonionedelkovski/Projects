@@ -138,10 +138,11 @@ test.describe('@regression PMQuest — System Controls Sub-pages', () => {
 
       const tableOrEmpty = page.locator(
         'table, .portlet, .card, :text("No records"), :text("No data")',
-      ).first();
-      const hasContent = await safeIsVisible(tableOrEmpty, 8_000);
-      test.skip(!hasContent, 'SC sub-page has no list or empty state');
-      expect(hasContent).toBe(true);
+      ).filter({ visible: true }).first();
+      await expect(
+        tableOrEmpty,
+        'SC sub-page should show a list or empty state',
+      ).toBeVisible({ timeout: 8_000 });
     });
   });
 

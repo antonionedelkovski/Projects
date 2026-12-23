@@ -29,8 +29,6 @@ async function aqFilterList(page: import('@playwright/test').Page, query: string
 // List Page Interactions (from aq-table-crud-interactions.spec.ts)
 // ═══════════════════════════════════════════════════
 test.describe('@e2e AQ — List Page Interactions', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] System Controls — click Add button and verify form opens', async ({
     aqNavigationPage,
     page,
@@ -76,8 +74,6 @@ test.describe('@e2e AQ — List Page Interactions', () => {
 // Search & Module Navigation (from aq-search-filter-flow.spec.ts)
 // ═══════════════════════════════════════════════════
 test.describe('@e2e AQ — Search & Module Navigation', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[03] dashboard search combobox is functional', async ({
     aqDashboardPage,
     page,
@@ -107,7 +103,7 @@ test.describe('@e2e AQ — Search & Module Navigation', () => {
 
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
-    expect(page.url()).toContain('audit');
+    await expect(page).toHaveURL(/audit/);
   });
 
   test('[05] navigate to Improvements via sub-menu', async ({
@@ -120,7 +116,7 @@ test.describe('@e2e AQ — Search & Module Navigation', () => {
 
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
-    expect(page.url()).toContain('improvement');
+    await expect(page).toHaveURL(/improvement/);
   });
 
   test('[06] navigate to Calendar via sub-menu', async ({
@@ -167,8 +163,6 @@ test.describe('@e2e AQ — Search & Module Navigation', () => {
 // Module Data Round-Trip (from aq-module-data-round-trip.spec.ts)
 // ═══════════════════════════════════════════════════
 test.describe('@e2e AQ — Module Data Round-Trip', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[08] dashboard content loads with sections', async ({ aqDashboardPage }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await aqDashboardPage.goto();
@@ -287,8 +281,7 @@ test.describe('@regression AQ — Audit CRUD', () => {
 
     const detailHeading = page.getByRole('heading', { level: 1 }).first();
     await expect(detailHeading).toBeVisible();
-    const detailText = await detailHeading.textContent();
-    expect(detailText?.trim().length, 'Detail heading should have text').toBeGreaterThan(0);
+    await expect(detailHeading, 'Detail heading should have text').toHaveText(/\S/);
   });
 
   test('[15] UPDATE — edit audit name', async ({ aqNavigationPage, page }) => {
@@ -712,8 +705,7 @@ test.describe('@regression AQ — Findings & Checklists Verification', () => {
     const detailHeading = aqFindingsPage.page.getByRole('heading', { level: 1 }).first();
     await expect(detailHeading).toBeVisible({ timeout: 15_000 });
 
-    const headingText = await detailHeading.textContent();
-    expect(headingText?.trim().length).toBeGreaterThan(0);
+    await expect(detailHeading).toHaveText(/\S/);
   });
 
   test('[24] checklist groups page loads with Add button and persists after reload', async ({
@@ -725,8 +717,7 @@ test.describe('@regression AQ — Findings & Checklists Verification', () => {
     const heading = aqChecklistsPage.page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Checklist groups heading should have text').toBeGreaterThan(0);
+    await expect(heading, 'Checklist groups heading should have text').toHaveText(/\S/);
 
     const addBtn = aqChecklistsPage.page
       .locator('button:has-text("Add"), a:has-text("Add"), button:has-text("New checklist")')

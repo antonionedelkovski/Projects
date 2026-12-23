@@ -33,7 +33,7 @@ test.describe('@permissions @regression @reader SupplierQuest — Reader', () =>
       !page.url().includes('supplierquest'),
       'reader role lacks SupplierQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('supplierquest');
+    await expect(page).toHaveURL(/supplierquest/);
   });
 
   test('[02] [R-SQST-02] reader: cannot see Add supplier button on Suppliers list', async ({ page }) => {
@@ -62,7 +62,7 @@ test.describe('@permissions @regression @contributor SupplierQuest — Contribut
       !page.url().includes('supplierquest'),
       'contributor role lacks SupplierQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('supplierquest');
+    await expect(page).toHaveURL(/supplierquest/);
   });
 
   test('[04] [C-SQST-02] contributor: SEES Add supplier button on Suppliers list', async ({ page }) => {

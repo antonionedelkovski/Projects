@@ -29,8 +29,7 @@ test.describe('@smoke @regression Search & Navigation', () => {
     const choices = page.locator('.ui-select-choices-row');
     await expect(choices.first()).toBeVisible({ timeout: 10_000 });
 
-    const count = await choices.count();
-    expect(count, 'Search for "Seed" should return at least one result').toBeGreaterThan(0);
+    await expect(choices, 'Search for "Seed" should return at least one result').not.toHaveCount(0);
 
     const firstResultText = await choices.first().textContent();
     expect(
@@ -51,8 +50,10 @@ test.describe('@smoke @regression Search & Navigation', () => {
     const choices = page.locator('.ui-select-choices-row');
     await expect(choices.first()).toBeVisible({ timeout: 10_000 });
 
-    const count = await choices.count();
-    expect(count, 'Partial search "E2E" should return at least one result').toBeGreaterThan(0);
+    await expect(
+      choices,
+      'Partial search "E2E" should return at least one result',
+    ).not.toHaveCount(0);
 
     const firstText = (await choices.first().textContent())?.toLowerCase() ?? '';
     const matchesPartial = firstText.includes('e2e') || firstText.includes('seed');
@@ -83,7 +84,7 @@ test.describe('@smoke @regression Search & Navigation', () => {
     await page.waitForLoadState('networkidle');
 
     expect(page.url()).not.toContain('dashboard');
-    expect(page.url()).toMatch(/document/i);
+    await expect(page).toHaveURL(/document/i);
 
     await documentDetailPage.expectLoaded();
 
@@ -217,9 +218,10 @@ test.describe('@smoke @regression Search & Navigation', () => {
     await dashboardPage.search('Seed');
     const choicesAfterReturn = page.locator('.ui-select-choices-row');
     await expect(choicesAfterReturn.first()).toBeVisible({ timeout: 10_000 });
-    const countAfterReturn = await choicesAfterReturn.count();
-
-    expect(countAfterReturn, 'Search should return results after round-trip navigation').toBeGreaterThan(0);
+    await expect(
+      choicesAfterReturn,
+      'Search should return results after round-trip navigation',
+    ).not.toHaveCount(0);
 
     const resultText = (await choicesAfterReturn.first().textContent())?.toLowerCase() ?? '';
     expect(resultText).toContain('seed');
@@ -555,8 +557,7 @@ test.describe('@regression Advanced Search — Multi-Criteria Search', () => {
     const firstOption = page.locator(
       'select option:not([value=""]), .ui-select-choices-row',
     ).first();
-    const optionVisible = await safeIsVisible(firstOption, 5_000);
-    expect(optionVisible, 'No document type options available').toBeTruthy();
+    await expect(firstOption, 'No document type options available').toBeVisible({ timeout: 5_000 });
 
     await firstOption.click();
     await frontpagePage.advancedSearch.submit();

@@ -211,8 +211,10 @@ test.describe('@regression EHSQuest — Incident CAPA / Corrective Action creati
 
     await test.step('verify corrective action appears', async () => {
       const capaEntry = page.locator('a, td').filter({ hasText: capaTitle }).first();
-      const found = await safeIsVisible(capaEntry, 10_000);
-      expect(found, `CAPA item "${capaTitle}" should appear in the list`).toBe(true);
+      await expect(
+        capaEntry,
+        `CAPA item "${capaTitle}" should appear in the list`,
+      ).toBeVisible({ timeout: 10_000 });
     });
   });
 });
@@ -319,8 +321,10 @@ test.describe('@regression EHSQuest — Incident status progression', () => {
       });
       console.log(`[ehs-incident-workflow] Status after action: "${statusAfter}"`);
 
-      const bodyText = await page.locator('body').textContent().catch(() => '') ?? '';
-      expect(bodyText.length, 'Page should have content after status action').toBeGreaterThan(0);
+      await expect(
+        page.locator('body'),
+        'Page should have content after status action',
+      ).toHaveText(/\S/);
 
       if (statusBefore && statusAfter && statusBefore !== statusAfter) {
         console.log(`[ehs-incident-workflow] Status transition: "${statusBefore}" → "${statusAfter}"`);

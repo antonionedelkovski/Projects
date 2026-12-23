@@ -241,11 +241,10 @@ test.describe('@critical @regression Upload — Draft Verification', () => {
 
     await dashboardPage.search('policy');
     const dropdown = page.locator('.ui-select-choices-row');
-    const searchResultCount = await dropdown.count();
-    expect(
-      searchResultCount,
+    await expect(
+      dropdown,
       'Search should return results for common term "policy"',
-    ).toBeGreaterThan(0);
+    ).not.toHaveCount(0);
 
     await page.keyboard.press('Escape');
     // Check for server error pages/banners (not generic body text which can match "500" in pagination)
@@ -590,7 +589,7 @@ test.describe('@regression Upload — File Type Validation', () => {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 test.describe('@regression Upload — Post-Upload Integration', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
+  test.describe.configure({ retries: 0 });
 
   test('[15] Upload API call returns 200 and is captured by the API monitor', async ({
     dashboardPage,
@@ -898,11 +897,10 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     const choices = page.locator('.ui-select-choices-row:visible');
     await choices.first().waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
 
-    const choiceCount = await choices.count();
-    expect(
-      choiceCount,
+    await expect(
+      choices,
       `Document Type dropdown should have options after selecting profile "${selectedProfile}" (had "${docTypeTextBefore}" before)`,
-    ).toBeGreaterThan(0);
+    ).not.toHaveCount(0);
 
     // Select the first document type
     await choices.first().click();
@@ -1023,12 +1021,16 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
     const ownerRow = modal.locator('.modal-body .row')
       .filter({ has: page.locator('label:has-text("Document owner")') })
       .first();
-    const ownerVisible = await ownerRow.isVisible().catch(() => false);
-    expect(ownerVisible, 'Document owner field not visible in upload modal — may be on a different wizard step').toBeTruthy();
+    await expect(
+      ownerRow,
+      'Document owner field not visible in upload modal — may be on a different wizard step',
+    ).toBeVisible();
 
     const ownerPicker = ownerRow.locator('.ui-select-container').first();
-    const pickerVisible = await ownerPicker.isVisible().catch(() => false);
-    expect(pickerVisible, 'Owner picker not visible — field may use a different input type').toBeTruthy();
+    await expect(
+      ownerPicker,
+      'Owner picker not visible — field may use a different input type',
+    ).toBeVisible();
 
     // Open the owner picker
     const toggle = ownerPicker.locator('span.btn.form-control.ui-select-toggle, .ui-select-toggle, .select2-choice').first();
@@ -1036,8 +1038,7 @@ test.describe('@e2e Upload Wizard — Field Interactions & Metadata Verification
 
     const searchInput = page.locator('input.ui-select-search:visible').first();
     await searchInput.waitFor({ state: 'visible', timeout: 5_000 }).catch(() => {});
-    const searchVisible = await searchInput.isVisible().catch(() => false);
-    expect(searchVisible, 'Owner search input not visible after opening picker').toBeTruthy();
+    await expect(searchInput, 'Owner search input not visible after opening picker').toBeVisible();
 
     // Search for "a" (common letter, should return results)
     await searchInput.pressSequentially('a', { delay: 50 });

@@ -40,8 +40,7 @@ test.describe('@e2e PeopleQuest — Course Categories CRUD', () => {
 
     await test.step('Verify table renders with column headers', async () => {
       const tableHeaders = page.locator('th, .table-header');
-      const headerCount = await tableHeaders.count();
-      expect(headerCount).toBeGreaterThan(0);
+      await expect(tableHeaders).not.toHaveCount(0);
     });
   });
 
@@ -265,8 +264,6 @@ test.describe('@e2e PeopleQuest — Test Groups CRUD', () => {
 // Course Schedules — List, Search, Detail Navigation
 // ═══════════════════════════════════════════════════
 test.describe('@e2e PeopleQuest — Course Schedules', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[08] navigate to Course Schedules and verify heading text', async ({
     pqCourseSchedulesPage,
     page,
@@ -297,8 +294,7 @@ test.describe('@e2e PeopleQuest — Course Schedules', () => {
 
     await test.step('Verify table has column headers', async () => {
       const headers = table.locator('th');
-      const headerCount = await headers.count();
-      expect(headerCount).toBeGreaterThan(0);
+      await expect(headers).not.toHaveCount(0);
     });
 
     await test.step('Table shows data rows or empty state message', async () => {

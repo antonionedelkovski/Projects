@@ -228,8 +228,10 @@ test.describe('@e2e AQ — Corrective Action Creation from Finding', () => {
     await waitForAngular(page);
 
     const corrEntry = page.locator(`text="${corrActionTitle}"`).first();
-    const found = await safeIsVisible(corrEntry, 10_000);
-    expect(found, `Corrective action "${corrActionTitle}" should appear on finding detail`).toBe(true);
+    await expect(
+      corrEntry,
+      `Corrective action "${corrActionTitle}" should appear on finding detail`,
+    ).toBeVisible({ timeout: 10_000 });
   });
 });
 

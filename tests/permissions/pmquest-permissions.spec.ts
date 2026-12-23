@@ -29,7 +29,7 @@ test.describe('@permissions @regression @reader PMQuest — Reader', () => {
       !page.url().includes('pmquest'),
       'reader role lacks PMQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('pmquest');
+    await expect(page).toHaveURL(/pmquest/);
   });
 
   test('[02] [R-PM-02] reader: cannot see New PM task button', async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe('@permissions @regression @contributor PMQuest — Contributor', (
       !page.url().includes('pmquest'),
       'contributor role lacks PMQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('pmquest');
+    await expect(page).toHaveURL(/pmquest/);
   });
 
   test('[04] [C-PM-02] contributor: SEES New PM task button', async ({ page }) => {

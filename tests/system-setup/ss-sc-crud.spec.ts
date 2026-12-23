@@ -274,8 +274,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     test('[01] Models table loads with data', async ({ ssNavigationPage, page }) => {
       await navigateToSC(ssNavigationPage, page, 'System Controls', 'Models');
       const headers = page.locator(`${SEL.ssDataTable} thead th`);
-      const count = await headers.count();
-      expect(count, 'Models table should have columns').toBeGreaterThan(0);
+      await expect(headers, 'Models table should have columns').not.toHaveCount(0);
     });
 
     test('[02] CREATE — add new model', async ({ ssNavigationPage, page }) => {
@@ -322,8 +321,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     test('[05] Locations table loads', async ({ ssNavigationPage, page }) => {
       await navigateToSC(ssNavigationPage, page, 'System Controls', 'Locations');
       const headers = page.locator(`${SEL.ssDataTable} thead th`);
-      const count = await headers.count();
-      expect(count, 'Locations table should have columns').toBeGreaterThan(0);
+      await expect(headers, 'Locations table should have columns').not.toHaveCount(0);
     });
 
     test('[06] CREATE — add new location', async ({ ssNavigationPage, page }) => {
@@ -370,8 +368,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     test('[09] Programs table loads', async ({ ssNavigationPage, page }) => {
       await navigateToSC(ssNavigationPage, page, 'System Controls', 'Programs');
       const headers = page.locator(`${SEL.ssDataTable} thead th`);
-      const count = await headers.count();
-      expect(count, 'Programs table should have columns').toBeGreaterThan(0);
+      await expect(headers, 'Programs table should have columns').not.toHaveCount(0);
     });
 
     test('[10] CREATE — add new program', async ({ ssNavigationPage, page }) => {
@@ -418,8 +415,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     test('[13] Currencies table loads', async ({ ssNavigationPage, page }) => {
       await navigateToSC(ssNavigationPage, page, 'System Controls', 'Currencies');
       const headers = page.locator(`${SEL.ssDataTable} thead th`);
-      const count = await headers.count();
-      expect(count, 'Currencies table should have columns').toBeGreaterThan(0);
+      await expect(headers, 'Currencies table should have columns').not.toHaveCount(0);
     });
 
     test('[14] CREATE — add new currency', async ({ ssNavigationPage, page }) => {
@@ -466,8 +462,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     test('[17] Contacts table loads', async ({ ssNavigationPage, page }) => {
       await navigateToSC(ssNavigationPage, page, 'System Controls', 'Contacts');
       const headers = page.locator(`${SEL.ssDataTable} thead th`);
-      const count = await headers.count();
-      expect(count, 'Contacts table should have columns').toBeGreaterThan(0);
+      await expect(headers, 'Contacts table should have columns').not.toHaveCount(0);
     });
 
     test('[18] CREATE — add new contact', async ({ ssNavigationPage, page }) => {
@@ -524,8 +519,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
     test('[21] Customers table loads', async ({ ssNavigationPage, page }) => {
       await navigateToSC3Level(ssNavigationPage, page, 'System Controls', 'Customers', 'Customers');
       const headers = page.locator(`${SEL.ssDataTable} thead th`);
-      const count = await headers.count();
-      expect(count, 'Customers table should have columns').toBeGreaterThan(0);
+      await expect(headers, 'Customers table should have columns').not.toHaveCount(0);
     });
 
     test('[22] CREATE — add new customer', async ({ ssNavigationPage, page }) => {
@@ -580,8 +574,7 @@ test.describe('@regression System Setup — System Controls Inline CRUD', () => 
       const tableVisible = await safeIsVisible(table, 15_000);
       test.skip(!tableVisible, 'Suppliers table did not load after 3-level navigation');
       const headers = page.locator(`${SEL.ssDataTable} thead th`);
-      const count = await headers.count();
-      expect(count, 'Suppliers table should have columns').toBeGreaterThan(0);
+      await expect(headers, 'Suppliers table should have columns').not.toHaveCount(0);
     });
 
     test('[26] CREATE — add new supplier', async ({ ssNavigationPage, page }) => {

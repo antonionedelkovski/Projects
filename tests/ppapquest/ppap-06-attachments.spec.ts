@@ -84,8 +84,6 @@ async function navigateToFirstPpap(
 // Attachment & Evidence @regression
 // ═══════════════════════════════════════════════════
 test.describe('@regression PPAPQuest — Attachment & Evidence', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] navigate to first PPAP detail', async ({
     ppapDashboardPage,
     page,
@@ -100,7 +98,7 @@ test.describe('@regression PPAPQuest — Attachment & Evidence', () => {
     const headingText = await heading.textContent();
     console.log(`[ppap-attach] Detail page heading: "${headingText?.trim()}"`);
 
-    expect(page.url()).toContain('ppap');
+    await expect(page).toHaveURL(/ppap/);
   });
 
   test('[02] Attachments tab is accessible', async ({
@@ -124,8 +122,10 @@ test.describe('@regression PPAPQuest — Attachment & Evidence', () => {
         )
         .filter({ hasText: /Attach/i })
         .first();
-      const attachVisible = await safeIsVisible(attachTab, 10_000);
-      expect(attachVisible, 'Attachments tab should be visible on PPAP detail page').toBe(true);
+      await expect(
+        attachTab,
+        'Attachments tab should be visible on PPAP detail page',
+      ).toBeVisible({ timeout: 10_000 });
       await attachTab.click();
       await waitForAngular(page);
     }
@@ -212,8 +212,10 @@ test.describe('@regression PPAPQuest — Attachment & Evidence', () => {
         )
         .filter({ hasText: /Requirement/i })
         .first();
-      const reqVisible = await safeIsVisible(reqTab, 10_000);
-      expect(reqVisible, 'Requirements tab should be visible on PPAP detail page').toBe(true);
+      await expect(
+        reqTab,
+        'Requirements tab should be visible on PPAP detail page',
+      ).toBeVisible({ timeout: 10_000 });
       await reqTab.click();
       await waitForAngular(page);
     }

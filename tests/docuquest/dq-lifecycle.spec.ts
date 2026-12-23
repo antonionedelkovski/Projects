@@ -1082,13 +1082,17 @@ test.describe('@e2e Revision Cycle with Version History', () => {
     await page.waitForLoadState('networkidle');
     await documentDetailPage.expectLoaded();
 
-    const revisionsTabVisible = await safeIsVisible(documentDetailPage.revisionsTab, 10_000);
-    expect(revisionsTabVisible, 'Revisions tab not visible — feature may not be available').toBeTruthy();
+    await expect(
+      documentDetailPage.revisionsTab,
+      'Revisions tab not visible — feature may not be available',
+    ).toBeVisible({ timeout: 10_000 });
 
     await documentDetailPage.openRevisionsTab();
 
-    const revListVisible = await safeIsVisible(documentDetailPage.revisionHistory.list, 10_000);
-    expect(revListVisible, 'Revision history list not visible after opening Revisions tab').toBeTruthy();
+    await expect(
+      documentDetailPage.revisionHistory.list,
+      'Revision history list not visible after opening Revisions tab',
+    ).toBeVisible({ timeout: 10_000 });
 
     const entryCount = await documentDetailPage.revisionHistory.getEntryCount();
     expect(
@@ -1972,7 +1976,7 @@ test.describe('@e2e Approval History Audit Trail', () => {
 // ============================================================================
 
 test.describe('@regression Full Revision Cycle -- Reject, Revise, Resubmit', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
+  test.describe.configure({ retries: 0 });
 
   const docTitle = `E2E-Revision-${Date.now()}`;
 
@@ -2279,8 +2283,10 @@ test.describe('@regression Feedback Requests -- Request & Collection Flow', () =
     } else {
       // Table exists but has no meaningful data — this is a valid empty state.
       // Accept any form: colspan placeholder, zero rows, or "no data" text.
-      const tableVisible = await table.root.isVisible().catch(() => false);
-      expect(tableVisible, 'Feedback Requests table should be visible even when empty').toBe(true);
+      await expect(
+        table.root,
+        'Feedback Requests table should be visible even when empty',
+      ).toBeVisible();
     }
   });
 });
@@ -2451,8 +2457,7 @@ test.describe('@e2e Periodic Review Schedule -- Configure, Issue & Verify', () =
     const saveBtn = page.locator(
       'button:has-text("Save"), button:has-text("Apply"), button[type="submit"]',
     ).first();
-    const saveBtnVisible = await safeIsVisible(saveBtn, 5_000);
-    expect(saveBtnVisible, 'Save button should be visible').toBeTruthy();
+    await expect(saveBtn, 'Save button should be visible').toBeVisible({ timeout: 5_000 });
     await saveBtn.click();
     await waitForAngular(page);
     await page.waitForLoadState('networkidle');
@@ -2594,8 +2599,10 @@ test.describe('@e2e Periodic Review Schedule -- Configure, Issue & Verify', () =
 
     // Periodic review section should be visible
     const reviewSection = page.getByText('Periodic review & Retention policy').first();
-    const reviewVisible = await safeIsVisible(reviewSection, 10_000);
-    expect(reviewVisible, 'Periodic review section should be visible').toBeTruthy();
+    await expect(
+      reviewSection,
+      'Periodic review section should be visible',
+    ).toBeVisible({ timeout: 10_000 });
 
     // Verify the review period value (set in [39]) is still displayed after issue.
     // Value may be normalized: "365", "1 year", "12 months" — accept any form.
@@ -3794,16 +3801,20 @@ test.describe('@regression Periodic Review — History, Retention & Disposition'
   test('[66] Periodic Review History tab is visible on issued documents', async ({
     documentDetailPage,
   }) => {
-    const tabVisible = await safeIsVisible(documentDetailPage.periodicReviewTab, 10_000);
-    expect(tabVisible, 'Periodic Review tab should be available on issued document').toBe(true);
+    await expect(
+      documentDetailPage.periodicReviewTab,
+      'Periodic Review tab should be available on issued document',
+    ).toBeVisible({ timeout: 10_000 });
   });
 
   test('[67] Periodic Review tab shows review dates, reviewers, and outcomes', async ({
     documentDetailPage,
     page,
   }) => {
-    const tabVisible = await documentDetailPage.periodicReviewTab.isVisible().catch(() => false);
-    expect(tabVisible, 'Periodic Review tab should be available on issued document').toBe(true);
+    await expect(
+      documentDetailPage.periodicReviewTab,
+      'Periodic Review tab should be available on issued document',
+    ).toBeVisible();
 
     await documentDetailPage.openPeriodicReviewTab();
 
@@ -3815,8 +3826,7 @@ test.describe('@regression Periodic Review — History, Retention & Disposition'
     const count = await entries.count();
     test.skip(count === 0, 'No periodic review entries found on this document');
 
-    const firstEntry = (await entries.first().textContent())?.trim() ?? '';
-    expect(firstEntry.length, 'Review entry should have content').toBeGreaterThan(0);
+    await expect(entries.first(), 'Review entry should have content').toHaveText(/\S/);
   });
 
   test('[68] Retention policy displays category, period, and disposition stages', async ({
@@ -3985,8 +3995,7 @@ test.describe('@regression Approval Workflows — Types, History & Stages', () =
       'Stage indicator should be visible (may be single-stage workflow)',
     ).toBeVisible({ timeout: 10_000 });
 
-    const text = (await stageIndicator.textContent())?.trim() ?? '';
-    expect(text.length, 'Stage indicator should show current stage').toBeGreaterThan(0);
+    await expect(stageIndicator, 'Stage indicator should show current stage').toHaveText(/\S/);
   });
 
   test('[75] Serial workflow shows approver sequence', async ({

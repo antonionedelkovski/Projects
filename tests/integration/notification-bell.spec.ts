@@ -48,8 +48,9 @@ test.describe('@regression Notification bell — cross-module', () => {
       const bellPresent = await safeIsVisible(header.notificationBell, 5_000);
       test.skip(!bellPresent, `${m.label} header has no notification bell on qa-auto`);
 
-      const count = await header.getNotificationCount();
-      expect(count).toBeGreaterThanOrEqual(0);
+      const badgeTexts = await header.notificationBadge.allTextContents();
+      const nonNumeric = badgeTexts.filter((text) => !/^\s*\d*\+?\s*$/.test(text));
+      expect(nonNumeric, 'Notification badge must be empty or a number').toEqual([]);
     });
   }
 });

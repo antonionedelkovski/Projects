@@ -598,8 +598,7 @@ test.describe('@smoke SupplierQuest — Supplier list has expected columns and i
         const rowCount = await rows.count();
 
         if (rowCount > 0) {
-          const firstRowText = (await rows.first().textContent().catch(() => '')) ?? '';
-          expect(firstRowText.trim().length, 'First supplier row should have text').toBeGreaterThan(0);
+          await expect(rows.first(), 'First supplier row should have text').toHaveText(/\S/);
           console.log(`[sq-qualification] Supplier list has ${rowCount} rows`);
         } else {
           // Empty table — no rows. Verify a "no records" message is shown, not a crash.

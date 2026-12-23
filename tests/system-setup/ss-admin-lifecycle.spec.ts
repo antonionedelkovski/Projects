@@ -345,8 +345,7 @@ test.describe('@critical @e2e Full Admin Lifecycle: Dept -> Profile -> Site -> P
     const links = await ssDashboardPage.sidebar.getLinkTexts();
     expect(links.length, 'Dashboard sidebar should have navigation links').toBeGreaterThanOrEqual(1);
 
-    const contentText = await ssDashboardPage.pageContent.textContent();
-    expect(contentText?.trim().length).toBeGreaterThan(0);
+    await expect(ssDashboardPage.pageContent).toHaveText(/\S/);
   });
 
   // ═══════════ PHASE 7: CLEANUP ═══════════

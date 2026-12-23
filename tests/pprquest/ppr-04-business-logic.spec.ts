@@ -60,8 +60,10 @@ test.describe('@e2e PPRQuest — Browser Refresh During Wizard Does Not Create P
     test.setTimeout(TIMEOUTS.lifecycle);
     await pprDashboardPage.goto();
 
-    const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    expect(isNewBtnVisible, '"New Problem" button should be visible').toBe(true);
+    await expect(
+      pprDashboardPage.newProblemButton,
+      '"New Problem" button should be visible',
+    ).toBeVisible({ timeout: 10_000 });
 
     // Open wizard and fill ONLY the title (partial data)
     await pprDashboardPage.clickNewProblem();
@@ -135,8 +137,7 @@ test.describe('@regression PPRQuest — Table Sorting and Filtering', () => {
 
     // Table should still have data after sorting
     const rows = page.locator('table tbody tr');
-    const rowCount = await rows.count();
-    expect(rowCount, 'Table should still have rows after sorting').toBeGreaterThan(0);
+    await expect(rows, 'Table should still have rows after sorting').not.toHaveCount(0);
   });
 
   test('[03] search filters results and clear restores full list', async ({
@@ -160,8 +161,10 @@ test.describe('@regression PPRQuest — Table Sorting and Filtering', () => {
       ':text("Search"):not(table *):not(nav *), button[aria-label*="search" i], ' +
       'button:has(i.fa-search), [class*="search"]:visible:not(table *):not(nav *)',
     ).first();
-    const hasSearch = await safeIsVisible(searchToggle, 10_000);
-    expect(hasSearch, 'Search toggle/button should be present').toBe(true);
+    await expect(
+      searchToggle,
+      'Search toggle/button should be present',
+    ).toBeVisible({ timeout: 10_000 });
 
     await searchToggle.click();
     await waitForAngular(page);
@@ -245,8 +248,10 @@ test.describe('@regression PPRQuest — Detail Page Deep Validation', () => {
 
       // Verify page didn't break
       const heading = page.locator('h1, h2, h3, [role="heading"]').first();
-      const headingVisible = await safeIsVisible(heading, 5_000);
-      expect(headingVisible, `Page should remain functional after clicking "${tabName}" tab`).toBe(true);
+      await expect(
+        heading,
+        `Page should remain functional after clicking "${tabName}" tab`,
+      ).toBeVisible({ timeout: 5_000 });
     }
 
     console.log(`[ppr-biz] All ${tabNames.length} tabs loaded without errors`);

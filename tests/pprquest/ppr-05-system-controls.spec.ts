@@ -112,10 +112,9 @@ test.describe('@e2e PPRQuest — System Controls CRUD', () => {
     test.skip(!activeSCPage, 'No System Controls sub-page could be navigated to');
 
     const table = page.locator('table').first();
-    const rows = table.locator('tbody tr');
-    const rowCount = await rows.count();
-    console.log(`[ppr-sc] ${activeSCPage} table rows: ${rowCount}`);
-    expect(rowCount, `${activeSCPage} table should have rows`).toBeGreaterThanOrEqual(0);
+    await expect(table, `${activeSCPage} table should render`).toBeVisible({ timeout: 10_000 });
+    const hasRows = await safeIsVisible(table.locator('tbody tr').first(), 5_000);
+    test.skip(!hasRows, `${activeSCPage} table has no rows on qa-auto — env data`);
   });
 
   test('[05] SC entity Add button opens form', async ({ pprNavigationPage, page }) => {
@@ -335,8 +334,6 @@ test.describe('@e2e PPRQuest — System Controls CRUD', () => {
 // Settings Page @regression
 // ═══════════════════════════════════════════════════
 test.describe('@regression PPRQuest — Settings Page', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[09] settings page loads with correct heading', async ({ pprNavigationPage, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await pprNavigationPage.navigateToDashboard();
@@ -421,8 +418,7 @@ test.describe('@regression PPRQuest — Settings Page', () => {
 
     // Verify settings page has expected tabs
     const tabs = page.locator('[role="tab"], .nav-tabs a, .nav-tabs li, a[data-toggle="tab"], a[data-bs-toggle="tab"]');
-    const tabCount = await tabs.count();
-    expect(tabCount, 'Settings page should have configuration tabs').toBeGreaterThan(0);
+    await expect(tabs, 'Settings page should have configuration tabs').not.toHaveCount(0);
   });
 
   test('[12] notifications tab is accessible', async ({ pprNavigationPage, page }) => {
@@ -433,8 +429,10 @@ test.describe('@regression PPRQuest — Settings Page', () => {
     const tab = page.locator(
       '[role="tab"], .nav-tabs a, .nav-tabs li, .mat-tab-label, .mdc-tab, [class*="tab"]',
     ).filter({ hasText: /notification/i }).first();
-    const hasTab = await safeIsVisible(tab, 10_000);
-    expect(hasTab, 'Notifications tab should be present on Settings page').toBe(true);
+    await expect(
+      tab,
+      'Notifications tab should be present on Settings page',
+    ).toBeVisible({ timeout: 10_000 });
 
     await tab.click();
     await waitForAngular(page);
@@ -452,8 +450,10 @@ test.describe('@regression PPRQuest — Settings Page', () => {
     const tab = page.locator(
       '[role="tab"], .nav-tabs a, .nav-tabs li, .mat-tab-label, .mdc-tab, [class*="tab"]',
     ).filter({ hasText: /PRR Fields|configure field/i }).first();
-    const hasTab = await safeIsVisible(tab, 10_000);
-    expect(hasTab, 'PRR Fields tab should be present on Settings page').toBe(true);
+    await expect(
+      tab,
+      'PRR Fields tab should be present on Settings page',
+    ).toBeVisible({ timeout: 10_000 });
 
     await tab.click();
     await waitForAngular(page);
@@ -562,8 +562,10 @@ test.describe('@regression PPRQuest — All Problems List Features', () => {
         // safeIsVisible(menu, 3_000) below polls; no fixed pad needed.
 
         const menu = page.locator('.dropdown-menu, [role="menu"]').first();
-        const hasMenu = await safeIsVisible(menu, 3_000);
-        expect(hasMenu, '"With selected" should show dropdown menu').toBe(true);
+        await expect(
+          menu,
+          '"With selected" should show dropdown menu',
+        ).toBeVisible({ timeout: 3_000 });
 
         await page.keyboard.press('Escape');
       }

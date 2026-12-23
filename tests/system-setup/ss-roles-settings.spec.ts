@@ -107,11 +107,10 @@ test.describe('@e2e System Setup Permission Profiles Flow', () => {
       firstPermissionLabel = labels[0];
     } else {
       // Checkboxes exist but not in labels — get role names from adjacent text
-      const checkboxCount = await ssRolesPage.page.locator('input[type="checkbox"]').count();
-      expect(
-        checkboxCount,
+      await expect(
+        ssRolesPage.page.locator('input[type="checkbox"]'),
         'Permission profile should have at least one permission checkbox',
-      ).toBeGreaterThan(0);
+      ).not.toHaveCount(0);
       // Use the first role sub-text as the permission label for toggling
       const roleTexts = ssRolesPage.page.locator('.modal.in td, [role="dialog"] td').filter({ hasText: /administrator|contributor|reader/i });
       const roleCount = await roleTexts.count();

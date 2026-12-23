@@ -304,7 +304,6 @@ test.describe('@regression PeopleQuest -- Organization Chart', () => {
 // ============================================================================
 
 test.describe('@e2e PeopleQuest Table Structure & Navigation', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
   test.setTimeout(TIMEOUTS.e2e);
 
   test('[03] Training Records table has proper column structure with data', async ({
@@ -339,8 +338,10 @@ test.describe('@e2e PeopleQuest Table Structure & Navigation', () => {
     if (urlChanged) {
       // Navigated to detail page — verify detail section visible
       const detailSection = page.locator('.detail-section, .page-content .portlet-body, .page-content .panel-body');
-      const detailVisible = await safeIsVisible(detailSection.first(), 5_000);
-      expect(detailVisible, 'Detail section should be visible after navigation').toBe(true);
+      await expect(
+        detailSection.first(),
+        'Detail section should be visible after navigation',
+      ).toBeVisible({ timeout: 5_000 });
     } else {
       // Inline detail — clicking the row didn't navigate. Verify the click was registered.
       test.info().annotations.push({ type: 'info', description: 'Training Record click did not navigate — detail may be inline or modal-based' });
@@ -398,7 +399,6 @@ test.describe('@e2e PeopleQuest Table Structure & Navigation', () => {
 // ============================================================================
 
 test.describe('@e2e PeopleQuest Search & Filter Flow', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
   test.setTimeout(TIMEOUTS.extended);
 
   test('[06] Search for non-existent entity returns no results', async ({

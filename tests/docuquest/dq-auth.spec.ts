@@ -61,11 +61,10 @@ test.describe('@critical @smoke Authentication -- User Login', () => {
     ).toBe(true);
 
     if (usernameVisible) {
-      const username = (await usernameEl.textContent())?.trim() ?? '';
-      expect(
-        username.length,
+      await expect(
+        usernameEl,
         'After login, the header should display a non-empty username',
-      ).toBeGreaterThan(0);
+      ).toHaveText(/\S/);
     }
 
     // Verify session cookies were set (at least one cookie from the app domain)

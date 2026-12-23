@@ -95,18 +95,16 @@ test.describe('@regression DQ — Notification Bell & Panel', () => {
 
     if (itemCount > 0) {
       // At least one item — verify it has actual text content, not an empty <li>
-      const firstText = (await items.first().textContent())?.trim() ?? '';
-      expect(
-        firstText.length,
+      await expect(
+        items.first(),
         'Notification items must have non-empty text content',
-      ).toBeGreaterThan(0);
+      ).toHaveText(/\S/);
     } else {
       // Zero items — verify some empty-state message is shown, not blank
-      const panelText = (await panel.textContent())?.trim() ?? '';
-      expect(
-        panelText.length,
+      await expect(
+        panel,
         'Empty notification panel must show an empty-state message (not be blank)',
-      ).toBeGreaterThan(0);
+      ).toHaveText(/\S/);
     }
   });
 

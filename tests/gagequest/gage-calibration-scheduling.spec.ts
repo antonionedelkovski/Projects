@@ -250,8 +250,10 @@ test.describe('@regression GageQuest — Calibration records — filter by date 
         await test.step('interact with search filter — fill and clear', async () => {
           await searchFilter.fill('E2E');
           await waitForAngular(page);
-          const tableStillVisible = await safeIsVisible(page.locator('table, [role="grid"], .page-content').first(), 5_000);
-          expect(tableStillVisible, 'Table/content should remain visible after search filter interaction').toBe(true);
+          await expect(
+            page.locator('table, [role="grid"], .page-content').first(),
+            'Table/content should remain visible after search filter interaction',
+          ).toBeVisible({ timeout: 5_000 });
           await searchFilter.clear();
           await waitForAngular(page);
           console.log('[gage-cal-sched] Search filter interaction completed');
@@ -260,8 +262,10 @@ test.describe('@regression GageQuest — Calibration records — filter by date 
         await test.step('interact with date filter — observe response', async () => {
           await dateFilter.fill('2025-01-01');
           await waitForAngular(page);
-          const tableStillVisible = await safeIsVisible(page.locator('table, [role="grid"], .page-content').first(), 5_000);
-          expect(tableStillVisible, 'Table/content should remain visible after date filter interaction').toBe(true);
+          await expect(
+            page.locator('table, [role="grid"], .page-content').first(),
+            'Table/content should remain visible after date filter interaction',
+          ).toBeVisible({ timeout: 5_000 });
           console.log('[gage-cal-sched] Date filter interaction completed');
         });
       } else if (hasUiSelect) {

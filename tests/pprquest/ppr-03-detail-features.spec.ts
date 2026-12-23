@@ -308,8 +308,10 @@ test.describe('@regression PPRQuest — Progress Timeline & Workflow Logic', () 
       await hideFieldsBtn.click();
       // safeIsVisible(showFieldsBtn, 3_000) below polls; no fixed pad needed.
       const showFieldsBtn = page.locator('button:has-text("Show Fields")').first();
-      const toggled = await safeIsVisible(showFieldsBtn, 3_000);
-      expect(toggled, '"Hide Fields" should toggle to "Show Fields"').toBe(true);
+      await expect(
+        showFieldsBtn,
+        '"Hide Fields" should toggle to "Show Fields"',
+      ).toBeVisible({ timeout: 3_000 });
       await showFieldsBtn.click();
       return;
     }

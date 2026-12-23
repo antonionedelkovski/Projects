@@ -24,8 +24,6 @@ import { waitForAngular, safeIsVisible } from '@helpers/waits';
 // Safety Manager daily workflow @e2e
 // ═══════════════════════════════════════════════════
 test.describe('@e2e Safety Manager — EHS → Inspection → PPR workflow', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] EHSQuest — dashboard loads with incident sections', async ({ page }) => {
     test.setTimeout(60_000);
     await test.step('Navigate to EHSQuest', async () => {
@@ -42,16 +40,15 @@ test.describe('@e2e Safety Manager — EHS → Inspection → PPR workflow', () 
 
     await test.step('Verify dashboard has heading and incident content', async () => {
       const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
-      const hasHeading = await safeIsVisible(heading, 10_000);
-      test.skip(!hasHeading, 'EHSQuest heading not visible — env config');
-      expect(hasHeading).toBe(true);
+      await expect(heading, 'EHSQuest heading should be visible').toBeVisible({ timeout: 10_000 });
 
       const dashboardContent = page.locator(
         'table, .portlet, .card, [class*="dashboard"], .widget',
-      ).first();
-      const hasContent = await safeIsVisible(dashboardContent, 8_000);
-      test.skip(!hasContent, 'EHSQuest dashboard content not visible — env config');
-      expect(hasContent).toBe(true);
+      ).filter({ visible: true }).first();
+      await expect(
+        dashboardContent,
+        'EHSQuest dashboard content should be visible',
+      ).toBeVisible({ timeout: 8_000 });
     });
   });
 
@@ -73,9 +70,10 @@ test.describe('@e2e Safety Manager — EHS → Inspection → PPR workflow', () 
 
     await test.step('Verify InspectionQuest dashboard content', async () => {
       const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
-      const hasHeading = await safeIsVisible(heading, 10_000);
-      test.skip(!hasHeading, 'InspectionQuest heading not visible — env config');
-      expect(hasHeading).toBe(true);
+      await expect(
+        heading,
+        'InspectionQuest heading should be visible',
+      ).toBeVisible({ timeout: 10_000 });
     });
   });
 
@@ -92,16 +90,15 @@ test.describe('@e2e Safety Manager — EHS → Inspection → PPR workflow', () 
 
     await test.step('Verify PPRQuest dashboard content', async () => {
       const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
-      const hasHeading = await safeIsVisible(heading, 10_000);
-      test.skip(!hasHeading, 'PPRQuest heading not visible — env config');
-      expect(hasHeading).toBe(true);
+      await expect(heading, 'PPRQuest heading should be visible').toBeVisible({ timeout: 10_000 });
 
       const dashboardSections = page.locator(
         '[class*="portlet"], [class*="widget"], table, .card',
-      );
-      const count = await dashboardSections.count();
-      console.log(`[safety-ops] PPRQuest dashboard sections: ${count}`);
-      expect(count).toBeGreaterThanOrEqual(0);
+      ).filter({ visible: true });
+      await expect(
+        dashboardSections.first(),
+        'PPRQuest dashboard should show at least one section',
+      ).toBeVisible({ timeout: 8_000 });
     });
   });
 
@@ -120,7 +117,7 @@ test.describe('@e2e Safety Manager — EHS → Inspection → PPR workflow', () 
       return;
     }
     test.skip(!page.url().includes('ehsquest'), 'EHSQuest session lost after round-trip — env config');
-    expect(page.url()).toContain('ehsquest');
+    await expect(page).toHaveURL(/ehsquest/);
     console.log('[safety-ops] Safety Manager round-trip complete — session intact');
   });
 });
@@ -129,8 +126,6 @@ test.describe('@e2e Safety Manager — EHS → Inspection → PPR workflow', () 
 // Operations Manager daily workflow @e2e
 // ═══════════════════════════════════════════════════
 test.describe('@e2e Operations Manager — Gage → PM → MOC workflow', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[05] GageQuest — overdue/upcoming calibrations dashboard', async ({ page }) => {
     test.setTimeout(60_000);
     await test.step('Navigate to GageQuest', async () => {
@@ -142,14 +137,14 @@ test.describe('@e2e Operations Manager — Gage → PM → MOC workflow', () => 
 
     await test.step('Verify GageQuest dashboard tabs', async () => {
       const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
-      const hasHeading = await safeIsVisible(heading, 10_000);
-      test.skip(!hasHeading, 'GageQuest heading not visible — env config');
-      expect(hasHeading).toBe(true);
+      await expect(heading, 'GageQuest heading should be visible').toBeVisible({ timeout: 10_000 });
 
-      const tabs = page.locator('.nav-tabs a, [role="tab"], .nav-pills a');
-      const tabCount = await tabs.count();
-      console.log(`[safety-ops] GageQuest tabs: ${tabCount}`);
-      expect(tabCount).toBeGreaterThanOrEqual(0);
+      const tabs = page.locator('.nav-tabs a, [role="tab"], .nav-pills a')
+        .filter({ visible: true });
+      await expect(
+        tabs.first(),
+        'GageQuest dashboard should show at least one tab',
+      ).toBeVisible({ timeout: 8_000 });
     });
   });
 
@@ -166,14 +161,13 @@ test.describe('@e2e Operations Manager — Gage → PM → MOC workflow', () => 
 
     await test.step('Verify PMQuest dashboard content', async () => {
       const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
-      const hasHeading = await safeIsVisible(heading, 10_000);
-      test.skip(!hasHeading, 'PMQuest heading not visible — env config');
-      expect(hasHeading).toBe(true);
+      await expect(heading, 'PMQuest heading should be visible').toBeVisible({ timeout: 10_000 });
 
-      const dashboardContent = page.locator('table, .portlet, .card, [class*="dashboard"]').first();
-      const hasContent = await safeIsVisible(dashboardContent, 8_000);
-      test.skip(!hasContent, 'PMQuest dashboard content not visible — env config');
-      expect(hasContent).toBe(true);
+      const dashboardContent = page.locator('table, .portlet, .card, [class*="dashboard"]').filter({ visible: true }).first();
+      await expect(
+        dashboardContent,
+        'PMQuest dashboard content should be visible',
+      ).toBeVisible({ timeout: 8_000 });
     });
   });
 
@@ -190,14 +184,13 @@ test.describe('@e2e Operations Manager — Gage → PM → MOC workflow', () => 
 
     await test.step('Verify MOCQuest dashboard has change request content', async () => {
       const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
-      const hasHeading = await safeIsVisible(heading, 10_000);
-      test.skip(!hasHeading, 'MOCQuest heading not visible — env config');
-      expect(hasHeading).toBe(true);
+      await expect(heading, 'MOCQuest heading should be visible').toBeVisible({ timeout: 10_000 });
 
-      const table = page.locator('table, .portlet, .card').first();
-      const hasTable = await safeIsVisible(table, 8_000);
-      test.skip(!hasTable, 'MOCQuest dashboard has no table content — env config');
-      expect(hasTable).toBe(true);
+      const table = page.locator('table, .portlet, .card').filter({ visible: true }).first();
+      await expect(
+        table,
+        'MOCQuest dashboard should show table content',
+      ).toBeVisible({ timeout: 8_000 });
     });
   });
 
@@ -211,7 +204,7 @@ test.describe('@e2e Operations Manager — Gage → PM → MOC workflow', () => 
     });
 
     test.skip(!page.url().includes('gagequest'), 'GageQuest session lost after round-trip — env config');
-    expect(page.url()).toContain('gagequest');
+    await expect(page).toHaveURL(/gagequest/);
     console.log('[safety-ops] Operations Manager round-trip complete — session intact');
   });
 });

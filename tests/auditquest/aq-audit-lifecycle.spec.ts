@@ -47,7 +47,7 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
     // Verify we navigated to creation form
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
-    expect(page.url()).toContain('auditquest');
+    await expect(page).toHaveURL(/auditquest/);
   });
 
   test('[02] verify audit creation wizard opens and is fillable', async ({ aqNavigationPage, page }) => {
@@ -99,8 +99,7 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
 
     const ourAudit = page.getByText(AUDIT_NAME).first();
     await ourAudit.waitFor({ state: 'visible', timeout: 15_000 }).catch(() => {});
-    const isVisible = await ourAudit.isVisible().catch(() => false);
-    expect(isVisible, `Created audit "${AUDIT_NAME}" should be visible in list`).toBe(true);
+    await expect(ourAudit, `Created audit "${AUDIT_NAME}" should be visible in list`).toBeVisible();
 
     await ourAudit.click();
 
@@ -110,11 +109,10 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
     // Verify detail page loaded with content
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Audit detail heading should have text').toBeGreaterThan(0);
+    await expect(heading, 'Audit detail heading should have text').toHaveText(/\S/);
 
     // Verify URL changed to audit detail
-    expect(page.url()).toContain('audit');
+    await expect(page).toHaveURL(/audit/);
   });
 
   test('[05] navigate to Improvements and verify module loads', async ({
@@ -211,7 +209,7 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
 
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
-    expect(page.url()).toContain('settings');
+    await expect(page).toHaveURL(/settings/);
   });
 
   test('[11] return to dashboard — verify all sections still present', async ({
@@ -292,8 +290,6 @@ test.describe('@e2e AuditQuest — Full Audit Lifecycle', () => {
 // ═══════════════════════════════════════════════════
 
 test.describe('@e2e AuditQuest — Audit Detail Interaction', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[14] audit detail — check action buttons are present', async ({ aqNavigationPage, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
 
@@ -316,18 +312,16 @@ test.describe('@e2e AuditQuest — Audit Detail Interaction', () => {
 
     // If specific action buttons exist, verify they have visible text
     if (btnCount > 0) {
-      const firstBtnText = await actionButtons.first().textContent();
-      expect(firstBtnText?.trim().length, 'Action button should have label').toBeGreaterThan(0);
+      await expect(actionButtons.first(), 'Action button should have label').toHaveText(/\S/);
     } else {
       // Even without named action buttons, the detail page should have some interactive elements
       const interactiveElements = page.locator(
         'button, a[href]:not([href=""]), input, select, [role="button"]',
       );
-      const interactiveCount = await interactiveElements.count();
-      expect(
-        interactiveCount,
+      await expect(
+        interactiveElements,
         'Audit detail page should have interactive elements (buttons, links, inputs)',
-      ).toBeGreaterThan(0);
+      ).not.toHaveCount(0);
     }
   });
 
@@ -444,8 +438,7 @@ test.describe('@e2e AuditQuest — Full Audit Execution Workflow', () => {
     const auditLinks = page.locator(
       'table tbody tr a, [role="grid"] a, .data-grid a, a[href*="/audit/"]',
     );
-    const linkCount = await auditLinks.count();
-    expect(linkCount, 'Audit list should contain audit entries').toBeGreaterThan(0);
+    await expect(auditLinks, 'Audit list should contain audit entries').not.toHaveCount(0);
   });
 
   // ======= STEP 3: OPEN FIRST AUDIT DETAIL =======
@@ -472,8 +465,7 @@ test.describe('@e2e AuditQuest — Full Audit Execution Workflow', () => {
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Audit detail should have a title').toBeGreaterThan(0);
+    await expect(heading, 'Audit detail should have a title').toHaveText(/\S/);
   });
 
   // ======= STEP 4: VERIFY HEADING, BREADCRUMBS, STATUS =======
@@ -611,13 +603,11 @@ test.describe('@e2e AuditQuest — Full Audit Execution Workflow', () => {
     const rowCount = await tableRows.count();
 
     // Even if no data rows, the page heading should be visible
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Improvements heading should have text').toBeGreaterThan(0);
+    await expect(heading, 'Improvements heading should have text').toHaveText(/\S/);
 
     // If there are data rows, verify they have text content
     if (rowCount > 0) {
-      const firstRowText = await tableRows.first().textContent();
-      expect(firstRowText?.trim().length, 'First data row should have content').toBeGreaterThan(0);
+      await expect(tableRows.first(), 'First data row should have content').toHaveText(/\S/);
     }
   });
 
@@ -653,8 +643,7 @@ test.describe('@e2e AuditQuest — Full Audit Execution Workflow', () => {
 
     // Verify detail page has interactive elements (form fields, buttons)
     const formElements = page.locator('input, select, textarea, [role="combobox"]');
-    const elementCount = await formElements.count();
-    expect(elementCount, 'Improvement detail should have form fields').toBeGreaterThan(0);
+    await expect(formElements, 'Improvement detail should have form fields').not.toHaveCount(0);
   });
 
   // ======= STEP 8: SCHEDULE PLANS =======
@@ -673,8 +662,7 @@ test.describe('@e2e AuditQuest — Full Audit Execution Workflow', () => {
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Schedule page should have a heading').toBeGreaterThan(0);
+    await expect(heading, 'Schedule page should have a heading').toHaveText(/\S/);
 
     // Verify page has content (table or data grid)
     const contentArea = heading.locator('..');

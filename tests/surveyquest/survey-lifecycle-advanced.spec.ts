@@ -20,7 +20,7 @@ const SURVEY_DASHBOARD = ENV.surveyDashboardPath;
 // Survey editing and field update @regression
 // ═══════════════════════════════════════════════════
 test.describe('@regression SurveyQuest — Survey editing and field update', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
+  test.describe.configure({ retries: 0 });
 
   test('[01] find an existing survey, open edit mode, update and save', async ({ page }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
@@ -424,8 +424,10 @@ test.describe('@smoke SurveyQuest — Survey dashboard section structure', () =>
       const surveysLink = page.locator(
         '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
       ).filter({ hasText: /surveys/i }).first();
-      const hasSurveysLink = await safeIsVisible(surveysLink, 8_000);
-      expect(hasSurveysLink, 'Sidebar should contain a "Surveys" navigation link').toBe(true);
+      await expect(
+        surveysLink,
+        'Sidebar should contain a "Surveys" navigation link',
+      ).toBeVisible({ timeout: 8_000 });
     });
 
     await test.step('verify table has at least a Title column', async () => {

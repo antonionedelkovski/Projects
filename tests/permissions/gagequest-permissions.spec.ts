@@ -28,7 +28,7 @@ test.describe('@permissions @regression @reader GageQuest — Reader', () => {
       !page.url().includes('gagequest'),
       'reader role lacks GageQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('gagequest');
+    await expect(page).toHaveURL(/gagequest/);
   });
 
   test('[02] [R-GQ-02] reader: cannot see New equipment button', async ({ page }) => {
@@ -52,7 +52,7 @@ test.describe('@permissions @regression @contributor GageQuest — Contributor',
       !page.url().includes('gagequest'),
       'contributor role lacks GageQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('gagequest');
+    await expect(page).toHaveURL(/gagequest/);
   });
 
   test('[04] [C-GQ-02] contributor: SEES New equipment button', async ({ page }) => {

@@ -306,7 +306,6 @@ test.describe('@e2e PQ Reports — Page Structure & Report Types', () => {
 // =============================================================================
 
 test.describe('@e2e PQ Reports — Drill-Down & Export', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
   test.setTimeout(TIMEOUTS.e2e);
 
   test('[08] Report table rows are clickable for drill-down analysis', async ({
@@ -750,8 +749,10 @@ test.describe('@regression PQ Reports — Page Basics', () => {
     const reportLinks = pqReportsPage.page.locator(
       'a[href*="report"], [class*="report-type"], .nav-tabs a',
     );
-    const linkCount = await reportLinks.count();
-    expect(linkCount, 'Reports page should have report type selector or navigation links').toBeGreaterThan(0);
+    await expect(
+      reportLinks,
+      'Reports page should have report type selector or navigation links',
+    ).not.toHaveCount(0);
   });
 
   test('[22] Report table has column headers', async ({ pqReportsPage }) => {

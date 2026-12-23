@@ -14,8 +14,6 @@ import { safeIsVisible, waitForAngular } from '@helpers/waits';
 // Findings List & Navigation
 // ═══════════════════════════════════════════════════
 test.describe('@e2e AQ — Findings List Interactions', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] navigate to All Improvements and verify page loads', async ({
     aqNavigationPage,
     aqFindingsPage,
@@ -28,8 +26,7 @@ test.describe('@e2e AQ — Findings List Interactions', () => {
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length).toBeGreaterThan(0);
+    await expect(heading).toHaveText(/\S/);
   });
 
   test('[02] findings page has Add/New improvement button', async ({
@@ -53,8 +50,7 @@ test.describe('@e2e AQ — Findings List Interactions', () => {
     test.skip(!hasIndicators, 'No category indicators — env has no findings data');
 
     const listContent = page.locator('.page-content, [class*="content"]').first();
-    const text = await listContent.textContent().catch(() => '');
-    expect(text?.trim().length).toBeGreaterThan(0);
+    await expect(listContent).toHaveText(/\S/);
   });
 
   test('[04] search findings by keyword', async ({
@@ -137,8 +133,7 @@ test.describe('@e2e AQ — Findings List Interactions', () => {
         'label, .badge, .label, .form-group, [class*="field"], ' +
         '[class*="status"], [class*="category"]',
       );
-      const count = await dataElements.count();
-      expect(count).toBeGreaterThan(0);
+      await expect(dataElements).not.toHaveCount(0);
     });
   });
 
@@ -304,8 +299,7 @@ test.describe('@e2e AQ — Findings CRUD Lifecycle', () => {
     await aqFindingsPage.search(findingName);
 
     const findingLink = page.locator(`a:has-text("${findingName}")`).first();
-    const found = await safeIsVisible(findingLink, 10_000);
-    expect(found).toBe(true);
+    await expect(findingLink).toBeVisible({ timeout: 10_000 });
   });
 
   test('[11] DELETE — clean up test finding', async ({
@@ -370,9 +364,7 @@ test.describe('@regression AQ — Findings Category Filtering', () => {
     await aqFindingsPage.filterByCategory('non-conformity');
 
     const contentAfter = page.locator('.page-content, [class*="content"]').first();
-    const textAfter = await contentAfter.textContent().catch(() => '');
-
-    expect(textAfter?.trim().length).toBeGreaterThan(0);
+    await expect(contentAfter).toHaveText(/\S/);
   });
 });
 
@@ -425,8 +417,6 @@ test.describe('@regression AQ — Findings Negative Scenarios', () => {
     await page.waitForLoadState('networkidle').catch(() => {});
 
     const headingAfter = page.getByRole('heading', { level: 1 }).first();
-    const textAfter = await headingAfter.textContent().catch(() => '');
-
-    expect(textAfter?.trim().length).toBeGreaterThan(0);
+    await expect(headingAfter).toHaveText(/\S/);
   });
 });

@@ -31,7 +31,7 @@ test.describe('@permissions @reader PPAPQuest — Reader', () => {
       !page.url().includes('ppapquest'),
       'reader role lacks PPAPQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('ppapquest');
+    await expect(page).toHaveURL(/ppapquest/);
   });
 
   test('[02] [R-PP-02] reader: cannot see New PPAP button', async ({ page }) => {
@@ -55,7 +55,7 @@ test.describe('@permissions @contributor PPAPQuest — Contributor', () => {
       !page.url().includes('ppapquest'),
       'contributor role lacks PPAPQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('ppapquest');
+    await expect(page).toHaveURL(/ppapquest/);
   });
 
   test('[04] [C-PP-02] contributor: SEES New PPAP button', async ({ page }) => {

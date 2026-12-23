@@ -20,8 +20,6 @@ import { waitForAngular, safeIsVisible } from '@helpers/waits';
 // ════════════════════════════════════════════════════════════════════════════
 
 test.describe('@e2e SS — Users List & Profile Assignment View', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] SS Personnel (Users) page loads with table', async ({ ssUsersPage, page }) => {
     test.setTimeout(TIMEOUTS.e2e);
 
@@ -80,8 +78,7 @@ test.describe('@e2e SS — Users List & Profile Assignment View', () => {
       await expect(heading).toBeVisible({ timeout: 15_000 });
 
       const formFields = page.locator('input, select, [class*="form-group"], label');
-      const fieldCount = await formFields.count();
-      expect(fieldCount, 'User detail should have form fields').toBeGreaterThan(0);
+      await expect(formFields, 'User detail should have form fields').not.toHaveCount(0);
     });
   });
 

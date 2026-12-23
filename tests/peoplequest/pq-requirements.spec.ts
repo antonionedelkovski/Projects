@@ -146,13 +146,13 @@ test.describe('@e2e PQ Job-Course Linkage', () => {
     expect(selected, 'Should find a ui-select to link Course to Job').toBe(true);
 
     const saveBtn = page.locator('button:has-text("Save"), button[type="submit"]').first();
-    const saveBtnVisible = await safeIsVisible(saveBtn, 3_000);
-    expect(saveBtnVisible, 'Save button should be visible to save training linkage').toBe(true);
-    if (saveBtnVisible) {
-      await saveBtn.click();
-      await waitForAngular(page);
-      linkageCreated = true;
-    }
+    await expect(
+      saveBtn,
+      'Save button should be visible to save training linkage',
+    ).toBeVisible({ timeout: 3_000 });
+    await saveBtn.click();
+    await waitForAngular(page);
+    linkageCreated = true;
     // Re-register whatsNewDismisser
     await page.addLocatorHandler(whatsNewLocator, async (overlay) => {
       await overlay.locator('button.close, [data-dismiss="modal"], button:has-text("Close"), button:has-text("OK"), button:has-text("Got it")').first()
@@ -457,13 +457,13 @@ test.describe('@e2e PQ Person-Job Training Cascade', () => {
     expect(selected, 'Should link Course to Job via ui-select').toBe(true);
 
     const saveBtn = page.locator('button:has-text("Save"), button[type="submit"]').first();
-    const saveBtnVisible = await safeIsVisible(saveBtn, 3_000);
-    expect(saveBtnVisible, 'Save button should be visible to save Course-Job linkage').toBe(true);
-    if (saveBtnVisible) {
-      await saveBtn.click();
-      await waitForAngular(page);
-      courseLinkedToJob = true;
-    }
+    await expect(
+      saveBtn,
+      'Save button should be visible to save Course-Job linkage',
+    ).toBeVisible({ timeout: 3_000 });
+    await saveBtn.click();
+    await waitForAngular(page);
+    courseLinkedToJob = true;
     // Re-register whatsNewDismisser
     await page.addLocatorHandler(whatsNewLocator, async (overlay) => {
       await overlay.locator('button.close, [data-dismiss="modal"], button:has-text("Close"), button:has-text("OK"), button:has-text("Got it")').first()
@@ -835,13 +835,13 @@ test.describe('@e2e PQ Multi-Job Assignment & Cascade', () => {
     expect(selected, 'Should link Course A to Job A').toBe(true);
 
     const saveBtn = page.locator(SEL.pqSaveButton).first();
-    const saveBtnVisible = await safeIsVisible(saveBtn, 3_000);
-    expect(saveBtnVisible, 'Save button should be visible to save Course A linkage to Job A').toBe(true);
-    if (saveBtnVisible) {
-      await saveBtn.click();
-      await waitForAngular(page);
-      jobALinked = true;
-    }
+    await expect(
+      saveBtn,
+      'Save button should be visible to save Course A linkage to Job A',
+    ).toBeVisible({ timeout: 3_000 });
+    await saveBtn.click();
+    await waitForAngular(page);
+    jobALinked = true;
     // Re-register whatsNewDismisser
     await page.addLocatorHandler(whatsNewLocator, async (overlay) => {
       await overlay.locator('button.close, [data-dismiss="modal"], button:has-text("Close"), button:has-text("OK"), button:has-text("Got it")').first()
@@ -1474,12 +1474,12 @@ test.describe('@e2e PQ Training Record Compliance', () => {
     expect(courseLinkedToJob, 'Should link Course to Job').toBe(true);
 
     const saveBtn = page.locator('button:has-text("Save"), button[type="submit"]').first();
-    const saveBtnVisible = await safeIsVisible(saveBtn, 3_000);
-    expect(saveBtnVisible, 'Save button should be visible to save Course-Job linkage').toBe(true);
-    if (saveBtnVisible) {
-      await saveBtn.click();
-      await waitForAngular(page);
-    }
+    await expect(
+      saveBtn,
+      'Save button should be visible to save Course-Job linkage',
+    ).toBeVisible({ timeout: 3_000 });
+    await saveBtn.click();
+    await waitForAngular(page);
     // Re-register whatsNewDismisser
     await page.addLocatorHandler(whatsNewLocator, async (overlay) => {
       await overlay.locator('button.close, [data-dismiss="modal"], button:has-text("Close"), button:has-text("OK"), button:has-text("Got it")').first()
@@ -1982,12 +1982,12 @@ test.describe('@e2e PQ Compliance Data Flow', () => {
     expect(courseLinkedToJob, 'Should link Course to Job').toBe(true);
 
     const saveBtn = page.locator('button:has-text("Save"), button[type="submit"]').first();
-    const saveBtnVisible = await safeIsVisible(saveBtn, 3_000);
-    expect(saveBtnVisible, 'Save button should be visible to save Course-Job linkage').toBe(true);
-    if (saveBtnVisible) {
-      await saveBtn.click();
-      await waitForAngular(page);
-    }
+    await expect(
+      saveBtn,
+      'Save button should be visible to save Course-Job linkage',
+    ).toBeVisible({ timeout: 3_000 });
+    await saveBtn.click();
+    await waitForAngular(page);
     // Re-register whatsNewDismisser
     await page.addLocatorHandler(whatsNewLocator, async (overlay) => {
       await overlay.locator('button.close, [data-dismiss="modal"], button:has-text("Close"), button:has-text("OK"), button:has-text("Got it")').first()

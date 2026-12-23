@@ -233,11 +233,10 @@ test.describe('@regression InspectionQuest — Dashboard Data', () => {
       const sections = page.locator(
         '.nav-tabs a, [role="tab"], .panel-heading, .card-header, h3, h4, [class*="section-title"]',
       );
-      const sectionCount = await sections.count();
-      expect(
-        sectionCount,
+      await expect(
+        sections,
         'Dashboard should have sections if no tables are present',
-      ).toBeGreaterThan(0);
+      ).not.toHaveCount(0);
       test.info().annotations.push({
         type: 'info',
         description: 'No table headers found — dashboard may be empty',

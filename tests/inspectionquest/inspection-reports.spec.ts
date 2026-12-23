@@ -130,10 +130,11 @@ test.describe('@regression InspectionQuest — Inspection Templates Page', () =>
 
       const tableOrEmpty = page.locator(
         'table, .portlet, .card, :text("No records"), :text("No data")',
-      ).first();
-      const hasContent = await safeIsVisible(tableOrEmpty, 5_000);
-      test.skip(!hasContent, 'Findings page has no list or empty state');
-      expect(hasContent).toBe(true);
+      ).filter({ visible: true }).first();
+      await expect(
+        tableOrEmpty,
+        'Findings page should show a list or empty state',
+      ).toBeVisible({ timeout: 5_000 });
     });
   });
 

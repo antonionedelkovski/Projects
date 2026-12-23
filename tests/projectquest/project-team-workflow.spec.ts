@@ -335,8 +335,10 @@ test.describe('@smoke ProjectQuest — System Controls sub-pages are all reachab
       const scLink = page.locator(
         '.page-sidebar-menu > li > a, .page-sidebar-wrapper .page-sidebar a',
       ).filter({ hasText: /system controls/i }).first();
-      const hasSC = await safeIsVisible(scLink, 10_000);
-      expect(hasSC, 'System Controls must be accessible in ProjectQuest sidebar').toBe(true);
+      await expect(
+        scLink,
+        'System Controls must be accessible in ProjectQuest sidebar',
+      ).toBeVisible({ timeout: 10_000 });
 
       await scLink.click();
       await page.waitForLoadState('domcontentloaded');

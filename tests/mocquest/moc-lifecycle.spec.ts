@@ -212,8 +212,10 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
       await page.waitForLoadState('domcontentloaded');
       await waitForAngular(page);
       const crLinkRetry = page.locator('a, td').filter({ hasText: changeRequestTitle }).first();
-      const foundRetry = await safeIsVisible(crLinkRetry, 10_000);
-      expect(foundRetry, `Change request "${changeRequestTitle}" should be in dashboard table`).toBe(true);
+      await expect(
+        crLinkRetry,
+        `Change request "${changeRequestTitle}" should be in dashboard table`,
+      ).toBeVisible({ timeout: 10_000 });
     }
 
     // Verify row exists in a table context
@@ -241,8 +243,10 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await page.keyboard.press('Escape');
 
     const crLink = page.locator('a').filter({ hasText: changeRequestTitle }).first();
-    const found = await safeIsVisible(crLink, 15_000);
-    expect(found, `Change request "${changeRequestTitle}" should be on dashboard`).toBe(true);
+    await expect(
+      crLink,
+      `Change request "${changeRequestTitle}" should be on dashboard`,
+    ).toBeVisible({ timeout: 15_000 });
 
     await crLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -284,8 +288,10 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await page.keyboard.press('Escape');
 
     const crLink = page.locator('a').filter({ hasText: changeRequestTitle }).first();
-    const found = await safeIsVisible(crLink, 15_000);
-    expect(found, `Change request "${changeRequestTitle}" should be on dashboard`).toBe(true);
+    await expect(
+      crLink,
+      `Change request "${changeRequestTitle}" should be on dashboard`,
+    ).toBeVisible({ timeout: 15_000 });
 
     await crLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -331,8 +337,10 @@ test.describe('@critical @e2e MOCQuest — Full Change Request Lifecycle', () =>
     await page.keyboard.press('Escape');
 
     const crLink = page.locator('a').filter({ hasText: changeRequestTitle }).first();
-    const found = await safeIsVisible(crLink, 15_000);
-    expect(found, `Change request "${changeRequestTitle}" should be on dashboard`).toBe(true);
+    await expect(
+      crLink,
+      `Change request "${changeRequestTitle}" should be on dashboard`,
+    ).toBeVisible({ timeout: 15_000 });
 
     await crLink.click();
     await page.waitForLoadState('domcontentloaded');

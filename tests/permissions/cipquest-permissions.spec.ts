@@ -28,7 +28,7 @@ test.describe('@permissions @regression @reader CIPQuest — Reader', () => {
       !page.url().includes('cipquest'),
       'reader role lacks CIPQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('cipquest');
+    await expect(page).toHaveURL(/cipquest/);
   });
 
   test('[02] [R-CIP-02] reader: cannot see Add new idea button', async ({ page }) => {
@@ -52,7 +52,7 @@ test.describe('@permissions @regression @contributor CIPQuest — Contributor', 
       !page.url().includes('cipquest'),
       'contributor role lacks CIPQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('cipquest');
+    await expect(page).toHaveURL(/cipquest/);
   });
 
   test('[04] [C-CIP-02] contributor: SEES Add new idea button', async ({ page }) => {

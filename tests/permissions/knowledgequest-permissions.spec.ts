@@ -29,7 +29,7 @@ test.describe('@permissions @regression @reader KnowledgeQuest — Reader', () =
       !page.url().includes('knowledgequest'),
       'reader role lacks KnowledgeQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('knowledgequest');
+    await expect(page).toHaveURL(/knowledgequest/);
   });
 
   test('[02] [R-KQ-02] reader: cannot see New article button', async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe('@permissions @regression @contributor KnowledgeQuest — Contribu
       !page.url().includes('knowledgequest'),
       'contributor role lacks KnowledgeQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('knowledgequest');
+    await expect(page).toHaveURL(/knowledgequest/);
   });
 
   test('[04] [C-KQ-02] contributor: SEES New article button', async ({ page }) => {

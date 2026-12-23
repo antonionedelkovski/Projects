@@ -32,7 +32,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
     if (await safeIsVisible(userEl, 5_000)) {
       capturedUsername = (await userEl.textContent())?.trim() ?? '';
     }
-    expect(page.url()).toContain('docuquest');
+    await expect(page).toHaveURL(/docuquest/);
   });
 
   test('[02] EHSQuest → MOCQuest — session persists', async ({ page }) => {
@@ -49,7 +49,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('mocquest'),
       'MOCQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('mocquest');
+    await expect(page).toHaveURL(/mocquest/);
   });
 
   test('[03] MOCQuest → GageQuest — session persists', async ({ page }) => {
@@ -62,7 +62,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('gagequest'),
       'GageQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('gagequest');
+    await expect(page).toHaveURL(/gagequest/);
   });
 
   test('[04] GageQuest → PMQuest — session persists', async ({ page }) => {
@@ -75,7 +75,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('pmquest'),
       'PMQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('pmquest');
+    await expect(page).toHaveURL(/pmquest/);
   });
 
   test('[05] PMQuest → ProjectQuest — session persists', async ({ page }) => {
@@ -88,7 +88,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('projectquest'),
       'ProjectQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('projectquest');
+    await expect(page).toHaveURL(/projectquest/);
   });
 
   test('[06] ProjectQuest → SupplierQuest — session persists', async ({ page }) => {
@@ -101,7 +101,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('supplierquest'),
       'SupplierQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('supplierquest');
+    await expect(page).toHaveURL(/supplierquest/);
   });
 
   test('[07] SupplierQuest → RecordQuest — session persists', async ({ page }) => {
@@ -114,7 +114,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('recordquest'),
       'RecordQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('recordquest');
+    await expect(page).toHaveURL(/recordquest/);
   });
 
   test('[08] RecordQuest → SurveyQuest — session persists', async ({ page }) => {
@@ -127,7 +127,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('surveyquest'),
       'SurveyQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('surveyquest');
+    await expect(page).toHaveURL(/surveyquest/);
   });
 
   test('[09] SurveyQuest → KnowledgeQuest — session persists', async ({ page }) => {
@@ -140,7 +140,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('knowledgequest'),
       'KnowledgeQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('knowledgequest');
+    await expect(page).toHaveURL(/knowledgequest/);
   });
 
   test('[10] KnowledgeQuest → CIPQuest — session persists', async ({ page }) => {
@@ -153,7 +153,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
       !page.url().includes('cipquest'),
       'CIPQuest not accessible on qa-auto — env config',
     );
-    expect(page.url()).toContain('cipquest');
+    await expect(page).toHaveURL(/cipquest/);
   });
 
   test('[11] CIPQuest → DocuQuest — full round-trip session intact', async ({ page }) => {
@@ -162,7 +162,7 @@ test.describe('@regression Newer modules — session persistence chain', () => {
     await waitForAngular(page);
     await page.goto(ENV.dashboardPath, { waitUntil: 'domcontentloaded' });
     await waitForAngular(page);
-    expect(page.url()).toContain('docuquest');
+    await expect(page).toHaveURL(/docuquest/);
     if (capturedUsername) {
       const userEl = page.locator(
         '[class*="username"], [class*="user-name"], .dropdown-user .username, ' +
@@ -213,9 +213,10 @@ test.describe('@regression Newer modules — direct URL access', () => {
       );
 
       const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
-      const hasHeading = await safeIsVisible(heading, 10_000);
-      test.skip(!hasHeading, `${m.label} heading not visible on qa-auto — env config`);
-      expect(hasHeading).toBe(true);
+      await expect(
+        heading,
+        `${m.label} heading should be visible`,
+      ).toBeVisible({ timeout: 10_000 });
       console.log(`[newer-modules-session] ${m.label} heading: ${await heading.textContent()}`);
     });
   }

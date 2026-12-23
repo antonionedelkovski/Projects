@@ -58,7 +58,7 @@ test.describe('@permissions @reader DocuQuest — Reader', () => {
       !page.url().includes('dashboard'),
       'reader role lacks DocuQuest dashboard access on qa-auto — env config',
     );
-    expect(page.url()).toContain('dashboard');
+    await expect(page).toHaveURL(/dashboard/);
     const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
   });
@@ -125,7 +125,7 @@ test.describe('@permissions @contributor DocuQuest — Contributor', () => {
       !page.url().includes('dashboard'),
       'contributor role lacks DocuQuest dashboard access on qa-auto — env config',
     );
-    expect(page.url()).toContain('dashboard');
+    await expect(page).toHaveURL(/dashboard/);
   });
 
   test('[07] [C-DQ-02] contributor: SEES Upload Document button', async ({ page }) => {

@@ -19,8 +19,6 @@ const PM_DASHBOARD = ENV.pmDashboardPath;
 // Full PMQuest Lifecycle @critical @e2e
 // ═══════════════════════════════════════════════════
 test.describe('@critical @e2e PMQuest — Lifecycle: Dashboard, Equipment, Navigation', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] dashboard loads with equipment tabs', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await page.goto(PM_DASHBOARD);

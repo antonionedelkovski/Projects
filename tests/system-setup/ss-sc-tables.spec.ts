@@ -36,8 +36,10 @@ test.describe('@e2e System Setup — System Controls Tables', () => {
 
     // Verify table has column headers
     const headers = table.locator('thead th');
-    const headerCount = await headers.count();
-    expect(headerCount, 'Engineering change numbers table should have column headers').toBeGreaterThan(0);
+    await expect(
+      headers,
+      'Engineering change numbers table should have column headers',
+    ).not.toHaveCount(0);
   });
 
   // Representative: 3-level sidebar item
@@ -59,8 +61,7 @@ test.describe('@e2e System Setup — System Controls Tables', () => {
     await expect(table, 'Customers page should have a data table').toBeVisible({ timeout: 10_000 });
 
     const headers = table.locator('thead th');
-    const headerCount = await headers.count();
-    expect(headerCount, 'Customers table should have column headers').toBeGreaterThan(0);
+    await expect(headers, 'Customers table should have column headers').not.toHaveCount(0);
   });
 
   // Representative: Facility System Controls

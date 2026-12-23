@@ -113,8 +113,7 @@ test.describe('@e2e AuditQuest — Schedule Plan CRUD', () => {
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
     // Verify the list page heading text is meaningful
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Schedule list heading should have text').toBeGreaterThan(0);
+    await expect(heading, 'Schedule list heading should have text').toHaveText(/\S/);
 
     // Verify the schedule list has actual content — table rows or list items
     const tableOrList = aqAuditSchedulePage.page.locator(
@@ -167,11 +166,10 @@ test.describe('@e2e AuditQuest — Schedule Plan CRUD', () => {
     await expect(breadcrumbs, 'Breadcrumb nav should be visible on sub-page').toBeVisible({
       timeout: 10_000,
     });
-    const breadcrumbText = await breadcrumbs.textContent();
-    expect(
-      breadcrumbText?.trim().length,
+    await expect(
+      breadcrumbs,
       'Breadcrumbs should have text on About to expire sub-page',
-    ).toBeGreaterThan(0);
+    ).toHaveText(/\S/);
 
     // Verify the page has a content area (table, list, or empty-state message)
     const contentArea = page.locator(
@@ -195,11 +193,7 @@ test.describe('@e2e AuditQuest — Schedule Plan CRUD', () => {
     await expect(breadcrumbs, 'Breadcrumb nav should be visible on sub-page').toBeVisible({
       timeout: 10_000,
     });
-    const breadcrumbText = await breadcrumbs.textContent();
-    expect(
-      breadcrumbText?.trim().length,
-      'Breadcrumbs should have text on Expired sub-page',
-    ).toBeGreaterThan(0);
+    await expect(breadcrumbs, 'Breadcrumbs should have text on Expired sub-page').toHaveText(/\S/);
 
     // Verify the page has a content area (table, list, or empty-state message)
     const contentArea = page.locator(
@@ -285,8 +279,6 @@ test.describe('@e2e AuditQuest — Schedule Plan CRUD', () => {
 // Findings Management (from aq-findings-management.spec.ts)
 // ═══════════════════════════════════════════════════
 test.describe('@e2e AuditQuest — Findings Management', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[09] navigate to All Improvements and verify list content', async ({ aqFindingsPage }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await aqFindingsPage.goto();
@@ -334,8 +326,7 @@ test.describe('@e2e AuditQuest — Findings Management', () => {
     const findingLink = aqFindingsPage.page
       .locator('a[href*="improvement"]')
       .first();
-    const linkCount = await findingLink.count();
-    expect(linkCount, 'Improvements should exist in list').toBeGreaterThan(0);
+    await expect(findingLink, 'Improvements should exist in list').not.toHaveCount(0);
 
     await expect(findingLink).toBeVisible({ timeout: 5_000 });
     await findingLink.click();
@@ -346,8 +337,7 @@ test.describe('@e2e AuditQuest — Findings Management', () => {
     const heading = aqFindingsPage.page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Detail heading should have content').toBeGreaterThan(0);
+    await expect(heading, 'Detail heading should have content').toHaveText(/\S/);
 
     // Check for form fields on detail page
     const url = aqFindingsPage.page.url();
@@ -355,8 +345,7 @@ test.describe('@e2e AuditQuest — Findings Management', () => {
       const fields = aqFindingsPage.page.locator(
         'input[type="text"], textarea, select, [role="combobox"]',
       );
-      const fieldCount = await fields.count();
-      expect(fieldCount, 'Detail page should have form fields').toBeGreaterThan(0);
+      await expect(fields, 'Detail page should have form fields').not.toHaveCount(0);
     }
 
     // Navigate back via breadcrumb and verify list page loads
@@ -491,8 +480,6 @@ test.describe('@e2e AuditQuest — Findings Management', () => {
 // Audit Views (from aq-follow-up-closure.spec.ts)
 // ═══════════════════════════════════════════════════
 test.describe('@e2e AuditQuest — Audit Views', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[17] My audits page loads with content and breadcrumbs', async ({
     aqNavigationPage,
     page,
@@ -506,8 +493,7 @@ test.describe('@e2e AuditQuest — Audit Views', () => {
 
     // The page should have either data items or an empty state
     const content = heading.locator('..');
-    const contentText = await content.textContent();
-    expect(contentText?.trim().length).toBeGreaterThan(0);
+    await expect(content).toHaveText(/\S/);
 
     // Verify breadcrumbs — hard assertion, not optional
     const breadcrumbs = page.locator('nav[aria-label="breadcrumb"]');
@@ -529,8 +515,7 @@ test.describe('@e2e AuditQuest — Audit Views', () => {
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Heading should have text').toBeGreaterThan(0);
+    await expect(heading, 'Heading should have text').toHaveText(/\S/);
 
     const addBtn = page
       .locator(

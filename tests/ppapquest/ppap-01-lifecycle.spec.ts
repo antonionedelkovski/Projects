@@ -28,8 +28,10 @@ test.describe('@critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Deta
     ppapTitle = `E2E-PPAP-${Date.now()}`;
     console.log(`[ppap-lifecycle] Creating PPAP with title: ${ppapTitle}`);
 
-    const isNewBtnVisible = await safeIsVisible(ppapDashboardPage.newPpapButton, 10_000);
-    expect(isNewBtnVisible, '"New PPAP" button should be visible to create PPAP').toBe(true);
+    await expect(
+      ppapDashboardPage.newPpapButton,
+      '"New PPAP" button should be visible to create PPAP',
+    ).toBeVisible({ timeout: 10_000 });
 
     await ppapDashboardPage.clickNewPpap();
     await page.waitForLoadState('domcontentloaded');
@@ -172,8 +174,10 @@ test.describe('@critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Deta
 
     // Verify PPAP appears
     const ppapLink = page.locator('a').filter({ hasText: ppapTitle }).first();
-    const found = await safeIsVisible(ppapLink, 10_000);
-    expect(found, `PPAP "${ppapTitle}" should appear on dashboard`).toBe(true);
+    await expect(
+      ppapLink,
+      `PPAP "${ppapTitle}" should appear on dashboard`,
+    ).toBeVisible({ timeout: 10_000 });
 
     // Navigate to detail
     await ppapLink.click();
@@ -308,8 +312,10 @@ test.describe('@critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Deta
 
     // Delete
     const deleteBtn = ppapDetailPage.deleteButton;
-    const canDelete = await safeIsVisible(deleteBtn, 5_000);
-    expect(canDelete, 'Delete button should be visible on PPAP detail').toBe(true);
+    await expect(
+      deleteBtn,
+      'Delete button should be visible on PPAP detail',
+    ).toBeVisible({ timeout: 5_000 });
 
     console.log(`[ppap-lifecycle] Deleting PPAP "${ppapTitle}"...`);
     await ppapDetailPage.clickDelete();
@@ -338,14 +344,16 @@ test.describe('@critical @e2e PPAPQuest — Full PPAP Lifecycle: Create → Deta
 // Wizard Validation & Edge Cases @regression
 // ═══════════════════════════════════════════════════
 test.describe('@regression PPAPQuest — Wizard Validation & Edge Cases', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
+  test.describe.configure({ retries: 0 });
 
   test('[12] wizard validation, cancel, back, and auto-ID', async ({ ppapDashboardPage, ppapWizard, page }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
     await ppapDashboardPage.goto();
 
-    const isNewBtnVisible = await safeIsVisible(ppapDashboardPage.newPpapButton, 10_000);
-    expect(isNewBtnVisible, '"New PPAP" button should be visible').toBe(true);
+    await expect(
+      ppapDashboardPage.newPpapButton,
+      '"New PPAP" button should be visible',
+    ).toBeVisible({ timeout: 10_000 });
 
     // --- Check PPAP Id is auto-generated/readonly ---
     await ppapDashboardPage.clickNewPpap();

@@ -205,8 +205,10 @@ test.describe('@regression RecordQuest — Dashboard Data', () => {
     if (!hasTable) {
       // Check for tabs or cards instead
       const tabs = page.locator('.nav-tabs a, [role="tab"]');
-      const tabCount = await tabs.count();
-      expect(tabCount, 'Dashboard should have tabs if no table is directly visible').toBeGreaterThan(0);
+      await expect(
+        tabs,
+        'Dashboard should have tabs if no table is directly visible',
+      ).not.toHaveCount(0);
       console.log('[record-dashboard] No direct table found — dashboard uses tabs');
       return;
     }

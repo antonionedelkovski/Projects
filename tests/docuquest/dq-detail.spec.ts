@@ -378,8 +378,7 @@ test.describe('@e2e Document Metadata Edit Workflow — Controller Actions', () 
     await waitForAngular(page);
 
     const formFields = page.locator('input:not([type="hidden"]), select, textarea');
-    const fieldCount = await formFields.count();
-    expect(fieldCount, 'Edit form should have input fields').toBeGreaterThan(0);
+    await expect(formFields, 'Edit form should have input fields').not.toHaveCount(0);
 
     const cancelBtn = page.locator('button:has-text("Cancel"), a:has-text("Cancel")').first();
     if (await safeIsVisible(cancelBtn, 3_000)) {
@@ -715,8 +714,10 @@ test.describe('@regression Revision History — Versions, Dates & Authors', () =
   test('[18] each revision entry shows version, date, and author', async ({
     documentDetailPage,
   }) => {
-    const tabVisible = await safeIsVisible(documentDetailPage.revisionHistory.tab, 5_000);
-    expect(tabVisible, 'Revision history tab should be visible on this document').toBeTruthy();
+    await expect(
+      documentDetailPage.revisionHistory.tab,
+      'Revision history tab should be visible on this document',
+    ).toBeVisible({ timeout: 5_000 });
 
     // Check the badge count
     const badgeCount = await documentDetailPage.revisionHistory.getTabBadgeCount();
@@ -737,8 +738,10 @@ test.describe('@regression Revision History — Versions, Dates & Authors', () =
   test('[19] past revision comments are visible', async ({
     documentDetailPage,
   }) => {
-    const tabVisible = await safeIsVisible(documentDetailPage.revisionHistory.tab, 5_000);
-    expect(tabVisible, 'Revision history tab should be visible on this document').toBeTruthy();
+    await expect(
+      documentDetailPage.revisionHistory.tab,
+      'Revision history tab should be visible on this document',
+    ).toBeVisible({ timeout: 5_000 });
 
     const badgeCount = await documentDetailPage.revisionHistory.getTabBadgeCount();
     test.skip(badgeCount === 0, 'No revisions available on this document');
@@ -762,8 +765,10 @@ test.describe('@regression Revision History — Versions, Dates & Authors', () =
   test('[20] revisions follow sequential numbering pattern', async ({
     documentDetailPage,
   }) => {
-    const tabVisible = await safeIsVisible(documentDetailPage.revisionHistory.tab, 5_000);
-    expect(tabVisible, 'Revision history tab should be visible on this document').toBeTruthy();
+    await expect(
+      documentDetailPage.revisionHistory.tab,
+      'Revision history tab should be visible on this document',
+    ).toBeVisible({ timeout: 5_000 });
 
     const badgeCount = await documentDetailPage.revisionHistory.getTabBadgeCount();
     test.skip(badgeCount === 0, 'No revisions available on this document');
@@ -810,15 +815,19 @@ test.describe('@regression Sticky Notes — CRUD & Reminders', () => {
     page,
   }) => {
     // Switch to the Sticky Notes tab
-    const hasStickyTab = await safeIsVisible(documentDetailPage.stickyNoteTab, 10_000);
-    expect(hasStickyTab, 'Sticky notes tab should be available on document detail').toBe(true);
+    await expect(
+      documentDetailPage.stickyNoteTab,
+      'Sticky notes tab should be available on document detail',
+    ).toBeVisible({ timeout: 10_000 });
 
     await documentDetailPage.openStickyNotesTab();
     await waitForAngular(page);
 
     // Click "+ Add sticky note" button
-    const hasAddBtn = await safeIsVisible(documentDetailPage.stickyNoteAddButton, 10_000);
-    expect(hasAddBtn, '"Add sticky note" button should be found').toBeTruthy();
+    await expect(
+      documentDetailPage.stickyNoteAddButton,
+      '"Add sticky note" button should be found',
+    ).toBeVisible({ timeout: 10_000 });
 
     await documentDetailPage.openStickyNoteForm();
     await documentDetailPage.createStickyNote(TEST_NOTE_TEXT);
@@ -871,8 +880,10 @@ test.describe('@regression Sticky Notes — CRUD & Reminders', () => {
     page,
   }) => {
     // Switch to Sticky Notes tab
-    const hasStickyTab = await safeIsVisible(documentDetailPage.stickyNoteTab, 5_000);
-    expect(hasStickyTab, 'Sticky notes tab should be available').toBeTruthy();
+    await expect(
+      documentDetailPage.stickyNoteTab,
+      'Sticky notes tab should be available',
+    ).toBeVisible({ timeout: 5_000 });
 
     await documentDetailPage.openStickyNotesTab();
 
@@ -1168,8 +1179,6 @@ test.describe('@e2e Document Licensing — Additional Document Properties', () =
 // ╚══════════════════════════════════════════════════════════════════════╝
 
 test.describe('@regression QR Code Modal — Sharing & Download', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[31] QR code button is visible on document toolbar', async ({
     dashboardPage,
     documentDetailPage,
@@ -1618,19 +1627,16 @@ test.describe('@regression Archive Workflow — Button & State Verification', ()
     await page.waitForLoadState('networkidle');
     await documentDetailPage.expectLoaded();
 
-    // Check if archive button exists
-    const archiveBtn = documentDetailPage.archiveButton.first();
-    const hasArchive = await safeIsVisible(archiveBtn, 5_000);
-
-    // Archive may not be available on all documents/roles — just verify the page loaded
-    if (hasArchive) {
-      expect(hasArchive).toBe(true);
-    } else {
-      // Check for any action buttons to confirm we're on the detail page
-      const actionBtns = page.locator('a[href="javascript:;"], button.btn').filter({ hasText: /archive|revise|follow/i });
-      const anyAction = await actionBtns.count();
-      expect(anyAction, 'Document detail should have at least some action buttons').toBeGreaterThanOrEqual(0);
-    }
+    // Archive depends on role/profile, so any lifecycle action proves the toolbar rendered.
+    const lifecycleActions = page
+      .locator('a[href="javascript:;"], button.btn')
+      .filter({ hasText: /archive|revise|follow/i })
+      .or(documentDetailPage.archiveButton)
+      .filter({ visible: true });
+    await expect(
+      lifecycleActions.first(),
+      'Issued document detail should offer Archive, Revise or Follow',
+    ).toBeVisible({ timeout: 10_000 });
   });
 
   test('[42] archive approvals tab exists on dashboard', async ({
@@ -1657,18 +1663,11 @@ test.describe('@regression Archive Workflow — Button & State Verification', ()
         '.page-content .no-data, .page-content .empty-state, ' +
         '.tab-content table, .tab-pane.active table, ' +
         '.tab-content .no-data, .tab-pane.active .no-data',
-      ).first();
-      const tabContentVisible = await safeIsVisible(tableOrEmpty, 10_000);
-
-      if (!tabContentVisible) {
-        // Archive Approvals tab may render differently — verify at least the tab is active
-        test.info().annotations.push({
-          type: 'note',
-          description: 'Archive approvals tab content selector did not match — tab UI may have changed',
-        });
-      }
-      // Soft assertion: tab was clickable and page did not error
-      expect(true).toBe(true);
+      ).filter({ visible: true }).first();
+      await expect(
+        tableOrEmpty,
+        'Archive tab should show a table or an empty state',
+      ).toBeVisible({ timeout: 10_000 });
     } else {
       // Archive tab may not be available in QA
       const tabCount = await page.locator('.nav-tabs li, [role="tab"]').count();
@@ -1906,8 +1905,10 @@ test.describe('@regression @share-permalink @issued Document Sharing — Permali
     });
 
     // Menu should contain at least one actionable item.
-    const itemCount = await page.locator(SHARE_MENU_ITEM).count();
-    expect(itemCount, 'Share menu should expose at least one action').toBeGreaterThan(0);
+    await expect(
+      page.locator(SHARE_MENU_ITEM),
+      'Share menu should expose at least one action',
+    ).not.toHaveCount(0);
   });
 
   // ─────────────────────────────────────────────────────────────────────
@@ -3011,8 +3012,10 @@ test.describe('@regression @download @issued Document Download — Issued', () =
     }
 
     // Detail page should still be intact after the click.
-    const hasToggleAfter = await safeIsVisible(documentDetailPage.downloadDropdownToggle, 5_000);
-    expect(hasToggleAfter, 'Download dropdown should still be visible after click').toBe(true);
+    await expect(
+      documentDetailPage.downloadDropdownToggle,
+      'Download dropdown should still be visible after click',
+    ).toBeVisible({ timeout: 5_000 });
   });
 
   // ─────────────────────────────────────────────────────────────────────
@@ -3048,7 +3051,9 @@ test.describe('@regression @download @issued Document Download — Issued', () =
       expect(filename.length, 'Native download should supply a filename').toBeGreaterThan(0);
     }
 
-    const hasToggleAfter = await safeIsVisible(documentDetailPage.downloadDropdownToggle, 5_000);
-    expect(hasToggleAfter, 'Download dropdown should still be visible after click').toBe(true);
+    await expect(
+      documentDetailPage.downloadDropdownToggle,
+      'Download dropdown should still be visible after click',
+    ).toBeVisible({ timeout: 5_000 });
   });
 });

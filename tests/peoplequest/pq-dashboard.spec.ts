@@ -27,7 +27,7 @@ test.describe('@smoke PeopleQuest — Navigation Smoke', () => {
       await pqNavigationPage.navigateToDashboard();
     }
 
-    expect(page.url()).toContain('peoplequest');
+    await expect(page).toHaveURL(/peoplequest/);
   });
 });
 
@@ -460,8 +460,6 @@ test.describe('@regression PeopleQuest — Accessibility', () => {
 
 // — Person Detail — Training Status —
 test.describe('@regression PeopleQuest — Person Detail View', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[19] person list loads with data', async ({ pqPeoplePage }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await pqPeoplePage.goto();
@@ -506,8 +504,7 @@ test.describe('@regression PeopleQuest — Person Detail View', () => {
     const trainingSections = pqPeoplePage.page.locator(
       '[class*="training"], [class*="status"], .portlet, .panel, table',
     );
-    const sectionCount = await trainingSections.count();
-    expect(sectionCount, 'Person detail should have content sections').toBeGreaterThan(0);
+    await expect(trainingSections, 'Person detail should have content sections').not.toHaveCount(0);
   });
 
   test('[22] navigate back to person list from detail', async ({ pqPeoplePage }) => {
@@ -565,8 +562,6 @@ test.describe('@regression PeopleQuest — Person Detail View', () => {
 
 // — Course Detail — Linked Jobs —
 test.describe('@regression PeopleQuest — Course Detail View', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[23] course list loads with data', async ({ pqCoursesPage }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await pqCoursesPage.goto();
@@ -611,15 +606,12 @@ test.describe('@regression PeopleQuest — Course Detail View', () => {
     const sections = pqCoursesPage.page.locator(
       '.portlet, .panel, table, .form-group',
     );
-    const sectionCount = await sections.count();
-    expect(sectionCount, 'Course detail should have content sections').toBeGreaterThan(0);
+    await expect(sections, 'Course detail should have content sections').not.toHaveCount(0);
   });
 });
 
 // — Job Detail — Training Requirements —
 test.describe('@regression PeopleQuest — Job Detail View', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[26] job list loads with data', async ({ pqJobsPage }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await pqJobsPage.goto();
@@ -661,8 +653,7 @@ test.describe('@regression PeopleQuest — Job Detail View', () => {
     const sections = pqJobsPage.page.locator(
       '[class*="training"], [class*="requirement"], .portlet, .panel, table, .form-group',
     );
-    const sectionCount = await sections.count();
-    expect(sectionCount, 'Job detail should have content sections').toBeGreaterThan(0);
+    await expect(sections, 'Job detail should have content sections').not.toHaveCount(0);
   });
 
   test('[29] job detail has sub-section with Add capability', async ({ pqJobsPage }) => {
@@ -701,8 +692,7 @@ test.describe('@regression PeopleQuest — Dashboard Data', () => {
     const widgetCount = await pqDashboardPage.getWidgetCount();
     if (widgetCount === 0) {
       const content = pqDashboardPage.page.locator('.page-content');
-      const text = await content.textContent().catch(() => '');
-      expect(text?.trim().length, 'Dashboard should have some content').toBeGreaterThan(0);
+      await expect(content, 'Dashboard should have some content').toHaveText(/\S/);
     }
 
     const content = pqDashboardPage.page.locator('.page-content');
@@ -866,8 +856,10 @@ test.describe('@regression PeopleQuest — Training Records Business Logic', () 
     await waitForAngular(page);
 
     // Table should still be visible after filter — the key assertion is no crash
-    const tableVisible = await safeIsVisible(pqTrainingRecordsPage.trainingTable, 10_000);
-    expect(tableVisible, 'Table should remain visible after status filter').toBe(true);
+    await expect(
+      pqTrainingRecordsPage.trainingTable,
+      'Table should remain visible after status filter',
+    ).toBeVisible({ timeout: 10_000 });
   });
 
   test('[42] training record search filters results', async ({ pqTrainingRecordsPage, page }) => {
@@ -882,8 +874,10 @@ test.describe('@regression PeopleQuest — Training Records Business Logic', () 
     await waitForAngular(page);
 
     // Table may show zero rows or "no data" message — either is acceptable
-    const tableVisible = await safeIsVisible(pqTrainingRecordsPage.trainingTable, 5_000);
-    expect(tableVisible, 'Table should remain visible after search').toBe(true);
+    await expect(
+      pqTrainingRecordsPage.trainingTable,
+      'Table should remain visible after search',
+    ).toBeVisible({ timeout: 5_000 });
   });
 });
 

@@ -231,8 +231,10 @@ test.describe('@regression GageQuest — New Equipment Modal Tabs', () => {
       const tabContent = page.locator(
         '[role="tabpanel"]:not([hidden]), .tab-pane.active, .tab-content .active',
       ).first();
-      const hasContent = await safeIsVisible(tabContent, 5_000);
-      expect(hasContent, '"Additional information" tab pane should be visible after click').toBe(true);
+      await expect(
+        tabContent,
+        '"Additional information" tab pane should be visible after click',
+      ).toBeVisible({ timeout: 5_000 });
     });
 
     await test.step('Cleanup — close modal', async () => {

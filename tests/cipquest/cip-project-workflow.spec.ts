@@ -263,8 +263,10 @@ test.describe('@regression CIPQuest — Make Project Charter Workflow', () => {
 
     await test.step('Project row is visible in the table', async () => {
       const projectLink = page.locator('a').filter({ hasText: projectTitle }).first();
-      const found = await safeIsVisible(projectLink, 10_000);
-      expect(found, `Project "${projectTitle}" must appear in the dashboard table after charter creation`).toBe(true);
+      await expect(
+        projectLink,
+        `Project "${projectTitle}" must appear in the dashboard table after charter creation`,
+      ).toBeVisible({ timeout: 10_000 });
       console.log(`[cip-charter] Project found on dashboard: "${projectTitle}"`);
     });
   });

@@ -24,8 +24,6 @@ import { findSidebarLink, tryNavigateToSidebar } from '@helpers/sidebar-nav';
 // Full Supplier Lifecycle @critical @e2e
 // ═══════════════════════════════════════════════════
 test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] navigate to Suppliers list from sidebar', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await page.goto(ENV.supplierDashboardPath);
@@ -90,8 +88,7 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
         expect(headerTexts.length).toBeGreaterThan(0);
 
         // First row should have data
-        const firstRowText = await rows.first().textContent().catch(() => '') ?? '';
-        expect(firstRowText.trim().length, 'First row should have content').toBeGreaterThan(0);
+        await expect(rows.first(), 'First row should have content').toHaveText(/\S/);
       } else {
         // Empty table — check for "No records" message
         const noRecords = page.locator(':text("No records"), :text("No suppliers"), :text("no data")').first();
@@ -100,10 +97,12 @@ test.describe('@critical @e2e SupplierQuest — Full Supplier Lifecycle', () => 
       }
     } else {
       // May use cards or list layout instead of table
-      const content = page.locator('.page-content .card, .page-content .panel, .page-content .portlet');
-      const contentCount = await content.count();
-      console.log(`[sq-lifecycle] No table found, content cards: ${contentCount}`);
-      expect(contentCount, 'Should have either a table or content cards').toBeGreaterThanOrEqual(0);
+      const content = page.locator('.page-content .card, .page-content .panel, .page-content .portlet')
+        .filter({ visible: true });
+      await expect(
+        content.first(),
+        'Should have either a table or content cards',
+      ).toBeVisible({ timeout: 5_000 });
     }
   });
 

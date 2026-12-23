@@ -2147,8 +2147,7 @@ test.describe('@regression PQ Evaluation of Competence', () => {
     await expect(table).toBeVisible({ timeout: 20_000 });
 
     const headers = table.locator('thead th');
-    const headerCount = await headers.count();
-    expect(headerCount).toBeGreaterThan(0);
+    await expect(headers).not.toHaveCount(0);
   });
 
   test('[54] click record shows detail', async ({ pqNavigationPage, page }) => {
@@ -2165,8 +2164,7 @@ test.describe('@regression PQ Evaluation of Competence', () => {
     await expect(table).toBeVisible({ timeout: 15_000 });
 
     const rows = table.locator('tbody tr');
-    const rowCount = await rows.count();
-    expect(rowCount, 'Should have competence records to click').toBeGreaterThan(0);
+    await expect(rows, 'Should have competence records to click').not.toHaveCount(0);
 
     const link = rows.first().locator('td a').first();
     if ((await link.count()) > 0) {
@@ -2219,8 +2217,7 @@ test.describe('@regression PQ Evaluation of Competence', () => {
     await expect(table).toBeVisible({ timeout: 15_000 });
 
     const rows = table.locator('tbody tr');
-    const rowCount = await rows.count();
-    expect(rowCount, 'Should have records to navigate to').toBeGreaterThan(0);
+    await expect(rows, 'Should have records to navigate to').not.toHaveCount(0);
 
     const link = rows.first().locator('td a').first();
     if ((await link.count()) > 0) {
@@ -2292,8 +2289,7 @@ test.describe('@regression PQ Training Effectiveness', () => {
     await expect(table).toBeVisible({ timeout: 15_000 });
 
     const headers = table.locator('thead th');
-    const headerCount = await headers.count();
-    expect(headerCount).toBeGreaterThan(0);
+    await expect(headers).not.toHaveCount(0);
   });
 
   test('[60] click evaluation shows detail', async ({ pqNavigationPage, page }) => {
@@ -2310,8 +2306,7 @@ test.describe('@regression PQ Training Effectiveness', () => {
     await expect(table).toBeVisible({ timeout: 15_000 });
 
     const rows = table.locator('tbody tr');
-    const rowCount = await rows.count();
-    expect(rowCount, 'Should have effectiveness records to click').toBeGreaterThan(0);
+    await expect(rows, 'Should have effectiveness records to click').not.toHaveCount(0);
 
     const link = rows.first().locator('td a').first();
     const hasClickableLink = (await link.count()) > 0;
@@ -2365,8 +2360,7 @@ test.describe('@regression PQ Training Effectiveness', () => {
     await expect(table).toBeVisible({ timeout: 15_000 });
 
     const rows = table.locator('tbody tr');
-    const rowCount = await rows.count();
-    expect(rowCount, 'Should have records to navigate to').toBeGreaterThan(0);
+    await expect(rows, 'Should have records to navigate to').not.toHaveCount(0);
 
     const link = rows.first().locator('td a').first();
     if ((await link.count()) > 0) {
@@ -2417,7 +2411,6 @@ test.describe('@regression PQ Training Effectiveness', () => {
 // Training Effectiveness @e2e
 // ═══════════════════════════════════════════════════
 test.describe('@e2e PQ Training Effectiveness & Reporting', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
   test.setTimeout(TIMEOUTS.e2e);
 
   test('[64] navigate to Training Effectiveness page', async ({

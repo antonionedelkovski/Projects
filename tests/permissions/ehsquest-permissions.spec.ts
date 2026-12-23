@@ -28,7 +28,7 @@ test.describe('@permissions @regression @reader EHSQuest — Reader', () => {
       !page.url().includes('ehsquest'),
       'reader role lacks EHSQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('ehsquest');
+    await expect(page).toHaveURL(/ehsquest/);
   });
 
   test('[02] [R-EHS-02] reader: cannot see New Incident button', async ({ page }) => {
@@ -52,7 +52,7 @@ test.describe('@permissions @regression @contributor EHSQuest — Contributor', 
       !page.url().includes('ehsquest'),
       'contributor role lacks EHSQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('ehsquest');
+    await expect(page).toHaveURL(/ehsquest/);
   });
 
   test('[04] [C-EHS-02] contributor: SEES New Incident button', async ({ page }) => {

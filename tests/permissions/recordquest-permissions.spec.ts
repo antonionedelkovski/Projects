@@ -29,7 +29,7 @@ test.describe('@permissions @regression @reader RecordQuest — Reader', () => {
       !page.url().includes('recordquest'),
       'reader role lacks RecordQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('recordquest');
+    await expect(page).toHaveURL(/recordquest/);
   });
 
   test('[02] [R-RQ-02] reader: cannot see New Record button', async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe('@permissions @regression @contributor RecordQuest — Contributor
       !page.url().includes('recordquest'),
       'contributor role lacks RecordQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('recordquest');
+    await expect(page).toHaveURL(/recordquest/);
   });
 
   test('[04] [C-RQ-02] contributor: SEES New Record button', async ({ page }) => {

@@ -489,8 +489,7 @@ test.describe('@e2e AQ Logic — Findings Search & Detail Workflow', () => {
     const rows = page.locator(
       'table tbody tr, .page-content a[href*="/detail"], .page-content a[href*="javascript"]',
     );
-    const rowCount = await rows.count();
-    expect(rowCount, 'Findings list should have data after round-trip').toBeGreaterThan(0);
+    await expect(rows, 'Findings list should have data after round-trip').not.toHaveCount(0);
   });
 });
 
@@ -521,8 +520,10 @@ test.describe('@e2e AQ Logic — Audit Detail Tab & Action Workflow', () => {
     const auditLink = page.locator(
       'a[href*="audit/details"], a[href*="audit/edit"], table tbody tr a, [role="grid"] a, .data-grid a',
     ).first();
-    const hasLink = await safeIsVisible(auditLink, 15_000);
-    expect(hasLink, 'AuditQuest dashboard should have audit data rows (ensure-data seeds them)').toBe(true);
+    await expect(
+      auditLink,
+      'AuditQuest dashboard should have audit data rows (ensure-data seeds them)',
+    ).toBeVisible({ timeout: 15_000 });
 
     await auditLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -583,8 +584,10 @@ test.describe('@e2e AQ Logic — Audit Detail Tab & Action Workflow', () => {
     const auditLink = page.locator(
       'a[href*="audit/details"], a[href*="audit/edit"], table tbody tr a, [role="grid"] a, .data-grid a',
     ).first();
-    const hasLink = await safeIsVisible(auditLink, 10_000);
-    expect(hasLink, 'AuditQuest dashboard should have audit data rows (ensure-data seeds them)').toBe(true);
+    await expect(
+      auditLink,
+      'AuditQuest dashboard should have audit data rows (ensure-data seeds them)',
+    ).toBeVisible({ timeout: 10_000 });
 
     await auditLink.click();
     await page.waitForLoadState('domcontentloaded');

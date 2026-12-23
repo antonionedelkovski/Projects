@@ -214,8 +214,7 @@ test.describe('@regression AuditQuest — System Controls CRUD', () => {
     await expect(addBtn).toBeVisible({ timeout: 10_000 });
 
     // Verify the page heading has meaningful text (data table may be empty in QA env)
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Audit types heading should have text').toBeGreaterThan(0);
+    await expect(heading, 'Audit types heading should have text').toHaveText(/\S/);
   });
 
   test('[09] Audit types — verify Add form opens and is fillable', async ({
@@ -338,8 +337,7 @@ test.describe('@regression AuditQuest — Certifications Functional', () => {
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
     // Verify heading has meaningful text (data table may be empty in QA env)
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Certifications heading should have text').toBeGreaterThan(0);
+    await expect(heading, 'Certifications heading should have text').toHaveText(/\S/);
   });
 
   test('[12] click first certification to open detail', async ({
@@ -360,8 +358,7 @@ test.describe('@regression AuditQuest — Certifications Functional', () => {
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
 
-    const headingText = await heading.textContent();
-    expect(headingText?.trim().length, 'Detail heading should have text').toBeGreaterThan(0);
+    await expect(heading, 'Detail heading should have text').toHaveText(/\S/);
 
     // Navigate back via breadcrumb
     const breadcrumbLink = page.locator('nav[aria-label="breadcrumb"] a').first();

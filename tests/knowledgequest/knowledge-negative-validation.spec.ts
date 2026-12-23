@@ -20,8 +20,6 @@ const KNOWLEDGE_DASHBOARD = ENV.knowledgeDashboardPath;
 // ════════════════════════════════════════════════════════════════════════════
 
 test.describe('@regression Knowledge — Form Validation', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] submitting empty article form shows validation error', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await page.goto(KNOWLEDGE_DASHBOARD);
@@ -219,8 +217,7 @@ test.describe('@regression Knowledge — Business Logic', () => {
     await waitForAngular(page);
 
     const formElements = page.locator('input, select, textarea, [class*="form-group"], label');
-    const elementCount = await formElements.count();
-    expect(elementCount, 'Article detail should have form fields').toBeGreaterThan(0);
+    await expect(formElements, 'Article detail should have form fields').not.toHaveCount(0);
 
     const bodyText = await page.locator('body').textContent().catch(() => '');
     expect(bodyText).not.toContain('Internal Server Error');

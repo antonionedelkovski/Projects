@@ -21,7 +21,7 @@ const RECORD_DASHBOARD = ENV.recordDashboardPath;
 // Disposition stage navigation and workflow @regression
 // ═══════════════════════════════════════════════════
 test.describe('@regression RecordQuest — Disposition stage navigation and workflow', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
+  test.describe.configure({ retries: 0 });
 
   test('[01] navigate to Disposition stages sidebar — verify stage detail loads', async ({ page }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
@@ -76,8 +76,10 @@ test.describe('@regression RecordQuest — Disposition stage navigation and work
         await waitForAngular(page);
 
         const stageHeading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
-        const stageHeadingVisible = await safeIsVisible(stageHeading, 8_000);
-        expect(stageHeadingVisible, 'Stage detail heading should be visible after navigation').toBe(true);
+        await expect(
+          stageHeading,
+          'Stage detail heading should be visible after navigation',
+        ).toBeVisible({ timeout: 8_000 });
         console.log(
           `[record-disposition] Stage detail heading: "${(await stageHeading.textContent() ?? '').trim()}"`,
         );

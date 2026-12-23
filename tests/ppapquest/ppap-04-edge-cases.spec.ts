@@ -24,8 +24,10 @@ test.describe('@regression PPAPQuest — Wizard Cancel at Each Step', () => {
     test.setTimeout(TIMEOUTS.e2e);
     await ppapDashboardPage.goto();
 
-    const isNewBtnVisible = await safeIsVisible(ppapDashboardPage.newPpapButton, 10_000);
-    expect(isNewBtnVisible, '"New PPAP" button should be visible').toBe(true);
+    await expect(
+      ppapDashboardPage.newPpapButton,
+      '"New PPAP" button should be visible',
+    ).toBeVisible({ timeout: 10_000 });
 
     // Open wizard
     await ppapDashboardPage.clickNewPpap();
@@ -75,8 +77,10 @@ test.describe('@regression PPAPQuest — Detail Page Rapid Tab Switching', () =>
     const firstLink = page.locator(
       'table tbody tr a, [role="grid"] a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
     ).first();
-    const hasRow = await safeIsVisible(firstLink, 10_000);
-    expect(hasRow, 'PPAP dashboard must have entries (factory guarantees PPAP data)').toBe(true);
+    await expect(
+      firstLink,
+      'PPAP dashboard must have entries (factory guarantees PPAP data)',
+    ).toBeVisible({ timeout: 10_000 });
 
     await firstLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -111,8 +115,10 @@ test.describe('@regression PPAPQuest — Detail Page Rapid Tab Switching', () =>
     const firstLink = page.locator(
       'table tbody tr a, [role="grid"] a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
     ).first();
-    const hasRow = await safeIsVisible(firstLink, 10_000);
-    expect(hasRow, 'PPAP must have entries (factory guarantees PPAP data)').toBe(true);
+    await expect(
+      firstLink,
+      'PPAP must have entries (factory guarantees PPAP data)',
+    ).toBeVisible({ timeout: 10_000 });
 
     await firstLink.click();
     await page.waitForLoadState('domcontentloaded');

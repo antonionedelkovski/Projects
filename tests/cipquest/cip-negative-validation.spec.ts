@@ -20,8 +20,6 @@ const CIP_DASHBOARD = ENV.cipDashboardPath;
 // ════════════════════════════════════════════════════════════════════════════
 
 test.describe('@regression CIP — Form Validation', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] submitting empty idea form shows validation error', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await page.goto(CIP_DASHBOARD);
@@ -218,8 +216,7 @@ test.describe('@regression CIP — Idea/Project Business Logic', () => {
     await waitForAngular(page);
 
     const formElements = page.locator('input, select, textarea, [class*="form-group"], label');
-    const elementCount = await formElements.count();
-    expect(elementCount, 'Idea/project detail should have form fields').toBeGreaterThan(0);
+    await expect(formElements, 'Idea/project detail should have form fields').not.toHaveCount(0);
 
     const bodyText = await page.locator('body').textContent().catch(() => '');
     expect(bodyText).not.toContain('Internal Server Error');

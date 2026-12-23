@@ -740,7 +740,10 @@ test.describe('@regression Workflow Tabs — Tab Navigation & Data', () => {
       ).toBeTruthy();
 
       if (urlChanged) {
-        expect(page.url(), `Tab "${tab.linkText}": navigation URL should contain "document"`).toMatch(/document/i);
+        await expect(
+          page,
+          `Tab "${tab.linkText}": navigation URL should contain "document"`,
+        ).toHaveURL(/document/i);
       }
     }
   });

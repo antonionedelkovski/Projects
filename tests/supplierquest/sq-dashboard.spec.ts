@@ -93,8 +93,10 @@ test.describe('@smoke SupplierQuest — Dashboard Load & Layout', () => {
 
     if (sectionCount === 0) {
       const containers = page.locator('.card, .panel, .widget, [class*="dashboard-section"], table, .nav-tabs, [role="tablist"]');
-      const containerCount = await containers.count();
-      expect(containerCount, 'Dashboard should have content sections or cards').toBeGreaterThan(0);
+      await expect(
+        containers,
+        'Dashboard should have content sections or cards',
+      ).not.toHaveCount(0);
       return;
     }
 

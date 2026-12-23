@@ -28,7 +28,7 @@ test.describe('@permissions @regression @reader MOCQuest — Reader', () => {
       !page.url().includes('mocquest'),
       'reader role lacks MOCQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('mocquest');
+    await expect(page).toHaveURL(/mocquest/);
   });
 
   test('[02] [R-MOC-02] reader: cannot see New change request button', async ({ page }) => {
@@ -52,7 +52,7 @@ test.describe('@permissions @regression @contributor MOCQuest — Contributor', 
       !page.url().includes('mocquest'),
       'contributor role lacks MOCQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('mocquest');
+    await expect(page).toHaveURL(/mocquest/);
   });
 
   test('[04] [C-MOC-02] contributor: SEES New change request button', async ({ page }) => {

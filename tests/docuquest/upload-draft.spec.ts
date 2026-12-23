@@ -139,8 +139,10 @@ test.describe('@migrated Upload — Draft Verification', () => {
       await expect(dashboardPage.quickRejectionButton).toBeVisible();
 
       await dashboardPage.search('policy');
-      const dropdownCount = await page.locator('.ui-select-choices-row').count();
-      expect(dropdownCount, 'Search should return results for common term').toBeGreaterThan(0);
+      await expect(
+        page.locator('.ui-select-choices-row'),
+        'Search should return results for common term',
+      ).not.toHaveCount(0);
       await page.keyboard.press('Escape');
 
       // Server error banner — narrow selector, NOT bare body-text "500" (pagination matches that).

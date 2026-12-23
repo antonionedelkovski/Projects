@@ -14,8 +14,6 @@ import { dismissWhatsNewModal, safeIsVisible, waitForAngular } from '@helpers/wa
 // Landing & Content
 // ═══════════════════════════════════════════════════
 test.describe('@e2e DocuQuest — Landing Page', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] navigating to root URL redirects to dashboard with content', async ({
     page,
   }) => {
@@ -46,8 +44,7 @@ test.describe('@e2e DocuQuest — Landing Page', () => {
     await dismissWhatsNewModal(page);
 
     await expect(dashboardPage.heading).toBeVisible({ timeout: 10_000 });
-    const text = await dashboardPage.heading.textContent();
-    expect(text?.trim().length).toBeGreaterThan(0);
+    await expect(dashboardPage.heading).toHaveText(/\S/);
   });
 
   test('[03] dashboard has document table sections', async ({
@@ -88,7 +85,7 @@ test.describe('@e2e DocuQuest — Landing Page', () => {
     await waitForAngular(page);
 
     // Should navigate to a detail page
-    expect(page.url()).toMatch(/document|detail/i);
+    await expect(page).toHaveURL(/document|detail/i);
   });
 
   test('[05] breadcrumb navigation returns to dashboard', async ({
@@ -297,8 +294,7 @@ test.describe('@e2e DocuQuest — Dashboard Features', () => {
     test.skip(!sidebarVisible, 'Sidebar unavailable — env config');
 
     const links = sidebar.locator('a').filter({ hasText: /\w{3,}/ });
-    const linkCount = await links.count();
-    expect(linkCount).toBeGreaterThan(0);
+    await expect(links).not.toHaveCount(0);
   });
 
   test('[15] my facility documents link exists', async ({

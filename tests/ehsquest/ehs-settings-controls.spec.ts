@@ -197,10 +197,11 @@ test.describe('@regression EHSQuest — System Controls Sub-pages', () => {
 
       const tableOrEmpty = page.locator(
         'table, .portlet, .card, .panel, :text("No records"), :text("No data")',
-      ).first();
-      const hasContent = await safeIsVisible(tableOrEmpty, 8_000);
-      test.skip(!hasContent, 'System Controls sub-page has no table or empty state — env config');
-      expect(hasContent, 'System Controls sub-page should show a list or empty state').toBe(true);
+      ).filter({ visible: true }).first();
+      await expect(
+        tableOrEmpty,
+        'System Controls sub-page should show a list or empty state',
+      ).toBeVisible({ timeout: 8_000 });
     });
   });
 
@@ -272,10 +273,8 @@ test.describe('@regression EHSQuest — System Controls Sub-pages', () => {
       const headingText = (await heading.textContent()) ?? '';
       console.log(`[ehs-settings-controls] Incident types heading: "${headingText.trim()}"`);
 
-      const list = page.locator('table, .portlet, .card').first();
-      const hasList = await safeIsVisible(list, 5_000);
-      test.skip(!hasList, 'Incident types page has no list');
-      expect(hasList, 'Incident types should show a list').toBe(true);
+      const list = page.locator('table, .portlet, .card').filter({ visible: true }).first();
+      await expect(list, 'Incident types should show a list').toBeVisible({ timeout: 5_000 });
     });
   });
 

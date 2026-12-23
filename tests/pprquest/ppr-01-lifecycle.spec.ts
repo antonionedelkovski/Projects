@@ -103,8 +103,10 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     problemTitle = `E2E-PPR-${Date.now()}`;
     console.log(`[ppr-lifecycle] Creating problem: ${problemTitle}`);
 
-    const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    expect(isNewBtnVisible, '"New Problem" button should be visible to create problem').toBe(true);
+    await expect(
+      pprDashboardPage.newProblemButton,
+      '"New Problem" button should be visible to create problem',
+    ).toBeVisible({ timeout: 10_000 });
 
     // Intercept the API POST to verify server accepts the problem
     const apiPromise = page.waitForResponse(
@@ -428,8 +430,10 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     expect(found, `Problem "${problemTitle}" should be on dashboard after ensureProblem`).toBe(true);
 
     const editBtn = pprDetailPage.detailsEditButton;
-    const isEditable = await safeIsVisible(editBtn, 10_000);
-    expect(isEditable, 'Edit button should be visible on Problem detail').toBe(true);
+    await expect(
+      editBtn,
+      'Edit button should be visible on Problem detail',
+    ).toBeVisible({ timeout: 10_000 });
 
     // BUSINESS LOGIC: Edit a specific description and VERIFY it persists
     const editMarker = `EDITED-${Date.now()}`;
@@ -544,16 +548,20 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
     await pprAllPage.searchByTitle(problemTitle);
 
     const problemLink = page.locator('a').filter({ hasText: problemTitle }).first();
-    const found = await safeIsVisible(problemLink, 10_000);
-    expect(found, `Problem "${problemTitle}" should be findable for deletion`).toBe(true);
+    await expect(
+      problemLink,
+      `Problem "${problemTitle}" should be findable for deletion`,
+    ).toBeVisible({ timeout: 10_000 });
 
     await problemLink.click();
     await page.waitForLoadState('domcontentloaded');
     await waitForAngular(page);
 
     const deleteBtn = pprDetailPage.deleteButton;
-    const canDelete = await safeIsVisible(deleteBtn, 10_000);
-    expect(canDelete, 'Delete button should be visible on Problem detail').toBe(true);
+    await expect(
+      deleteBtn,
+      'Delete button should be visible on Problem detail',
+    ).toBeVisible({ timeout: 10_000 });
 
     const urlBefore = page.url();
 
@@ -601,14 +609,14 @@ test.describe('@critical @e2e PPRQuest — Full Problem Lifecycle with Business 
 // Wizard Validation & Business Rules @regression
 // ═══════════════════════════════════════════════════
 test.describe('@regression PPRQuest — Wizard Validation & Business Rules', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[12] required field validation — empty form blocks submission, partial fill still blocks', async ({ pprDashboardPage, pprWizard, page }) => {
     test.setTimeout(TIMEOUTS.lifecycle);
     await pprDashboardPage.goto();
 
-    const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    expect(isNewBtnVisible, '"New Problem" button should be visible').toBe(true);
+    await expect(
+      pprDashboardPage.newProblemButton,
+      '"New Problem" button should be visible',
+    ).toBeVisible({ timeout: 10_000 });
 
     await pprDashboardPage.clickNewProblem();
     const isOpen = await pprWizard.isVisible();
@@ -676,8 +684,10 @@ test.describe('@regression PPRQuest — Wizard Validation & Business Rules', () 
     test.setTimeout(TIMEOUTS.lifecycle);
     await pprDashboardPage.goto();
 
-    const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    expect(isNewBtnVisible, '"New Problem" button should be visible').toBe(true);
+    await expect(
+      pprDashboardPage.newProblemButton,
+      '"New Problem" button should be visible',
+    ).toBeVisible({ timeout: 10_000 });
 
     await pprDashboardPage.clickNewProblem();
     const isOpen = await pprWizard.isVisible();

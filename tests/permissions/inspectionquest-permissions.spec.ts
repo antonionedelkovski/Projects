@@ -40,7 +40,7 @@ test.describe('@permissions @regression @reader InspectionQuest — Reader', () 
       !page.url().includes('inspectionquest'),
       'reader role lacks InspectionQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('inspectionquest');
+    await expect(page).toHaveURL(/inspectionquest/);
   });
 
   test('[02] [R-IQ-02] reader: cannot see New inspection button', async ({ page }) => {
@@ -72,7 +72,7 @@ test.describe('@permissions @regression @contributor InspectionQuest — Contrib
       !page.url().includes('inspectionquest'),
       'contributor role lacks InspectionQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('inspectionquest');
+    await expect(page).toHaveURL(/inspectionquest/);
   });
 
   test('[04] [C-IQ-02] contributor: SEES New inspection button', async ({ page }) => {

@@ -259,8 +259,10 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     await page.keyboard.press('Escape');
 
     const incidentLink = page.locator('a').filter({ hasText: incidentTitle }).first();
-    const found = await safeIsVisible(incidentLink, 15_000);
-    expect(found, `Incident "${incidentTitle}" should be found on dashboard`).toBe(true);
+    await expect(
+      incidentLink,
+      `Incident "${incidentTitle}" should be found on dashboard`,
+    ).toBeVisible({ timeout: 15_000 });
 
     await incidentLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -288,8 +290,10 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     await page.keyboard.press('Escape');
 
     const incidentLink = page.locator('a').filter({ hasText: incidentTitle }).first();
-    const found = await safeIsVisible(incidentLink, 15_000);
-    expect(found, `Incident "${incidentTitle}" should be found on dashboard`).toBe(true);
+    await expect(
+      incidentLink,
+      `Incident "${incidentTitle}" should be found on dashboard`,
+    ).toBeVisible({ timeout: 15_000 });
 
     await incidentLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -352,8 +356,10 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     await page.keyboard.press('Escape');
 
     const incidentLink = page.locator('a').filter({ hasText: incidentTitle }).first();
-    const found = await safeIsVisible(incidentLink, 15_000);
-    expect(found, `Incident "${incidentTitle}" should be found on dashboard`).toBe(true);
+    await expect(
+      incidentLink,
+      `Incident "${incidentTitle}" should be found on dashboard`,
+    ).toBeVisible({ timeout: 15_000 });
 
     await incidentLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -411,8 +417,10 @@ test.describe('@critical @e2e EHSQuest — Full Incident Lifecycle', () => {
     await page.keyboard.press('Escape');
 
     const incidentLink = page.locator('a').filter({ hasText: incidentTitle }).first();
-    const found = await safeIsVisible(incidentLink, 15_000);
-    expect(found, `Incident "${incidentTitle}" should be found on dashboard`).toBe(true);
+    await expect(
+      incidentLink,
+      `Incident "${incidentTitle}" should be found on dashboard`,
+    ).toBeVisible({ timeout: 15_000 });
 
     await incidentLink.click();
     await page.waitForLoadState('domcontentloaded');

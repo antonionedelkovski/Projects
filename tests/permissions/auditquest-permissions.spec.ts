@@ -33,7 +33,7 @@ test.describe('@permissions @reader AuditQuest — Reader', () => {
       !page.url().includes('auditquest'),
       'reader role lacks AuditQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('auditquest');
+    await expect(page).toHaveURL(/auditquest/);
   });
 
   test('[02] [R-AQ-02] reader: cannot see New audit button', async ({ page }) => {
@@ -63,7 +63,7 @@ test.describe('@permissions @contributor AuditQuest — Contributor', () => {
       !page.url().includes('auditquest'),
       'contributor role lacks AuditQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('auditquest');
+    await expect(page).toHaveURL(/auditquest/);
   });
 
   test('[04] [C-AQ-02] contributor: SEES New audit button', async ({ page }) => {

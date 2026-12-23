@@ -29,7 +29,7 @@ test.describe('@permissions @regression @reader ProjectQuest — Reader', () => 
       !page.url().includes('projectquest'),
       'reader role lacks ProjectQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('projectquest');
+    await expect(page).toHaveURL(/projectquest/);
   });
 
   test('[02] [R-PJQ-02] reader: cannot see New project button', async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe('@permissions @regression @contributor ProjectQuest — Contributo
       !page.url().includes('projectquest'),
       'contributor role lacks ProjectQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('projectquest');
+    await expect(page).toHaveURL(/projectquest/);
   });
 
   test('[04] [C-PJQ-02] contributor: SEES New project button', async ({ page }) => {

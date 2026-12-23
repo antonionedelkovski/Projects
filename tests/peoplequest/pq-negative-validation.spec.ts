@@ -14,8 +14,6 @@ import { dismissWhatsNewModal, safeIsVisible, waitForAngular } from '@helpers/wa
 // Job — Empty Form Submit & Cancel
 // ═══════════════════════════════════════════════════
 test.describe('@regression PeopleQuest — Job Negative Scenarios', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] submitting empty Job form does NOT create a Job', async ({
     pqJobsPage,
     page,
@@ -98,8 +96,6 @@ test.describe('@regression PeopleQuest — Job Negative Scenarios', () => {
 // Course — Empty Form Submit & Cancel
 // ═══════════════════════════════════════════════════
 test.describe('@regression PeopleQuest — Course Negative Scenarios', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[03] submitting empty Course form does NOT create a Course', async ({
     pqCoursesPage,
     page,

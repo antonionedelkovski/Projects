@@ -577,8 +577,10 @@ test.describe('System Setup Table CRUD Interactions @e2e', () => {
     if (!navigated) {
       // Processes use inline edit modals rather than separate detail pages
       const modal = page.locator('.modal.in, .modal.show, [role="dialog"]').first();
-      const modalOpened = await safeIsVisible(modal, 3_000);
-      expect(modalOpened, 'Process row click should navigate to detail page or open an edit modal').toBe(true);
+      await expect(
+        modal,
+        'Process row click should navigate to detail page or open an edit modal',
+      ).toBeVisible({ timeout: 3_000 });
       return;
     }
 
@@ -609,7 +611,6 @@ test.describe('System Setup Table CRUD Interactions @e2e', () => {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 test.describe('System Setup Search & Filter Flow @e2e', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
   test.setTimeout(TIMEOUTS.e2e);
 
   // Read shared Department from ss-seed instead of creating new entities
@@ -781,7 +782,6 @@ test.describe('System Setup Search & Filter Flow @e2e', () => {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 test.describe('System Setup Dashboard Data Verification @e2e', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
   test.setTimeout(TIMEOUTS.lifecycle);
 
   // Read shared Department from ss-seed instead of creating a new one

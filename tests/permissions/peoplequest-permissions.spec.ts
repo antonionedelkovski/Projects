@@ -43,7 +43,7 @@ test.describe('@permissions @reader PeopleQuest — Reader', () => {
       !page.url().includes('peoplequest'),
       'reader role lacks PeopleQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('peoplequest');
+    await expect(page).toHaveURL(/peoplequest/);
   });
 
   test('[02] [R-PQ-02] reader: cannot see Add buttons on Courses', async ({ page }) => {
@@ -84,7 +84,7 @@ test.describe('@permissions @contributor PeopleQuest — Contributor', () => {
       !page.url().includes('peoplequest'),
       'contributor role lacks PeopleQuest access on qa-auto — env config',
     );
-    expect(page.url()).toContain('peoplequest');
+    await expect(page).toHaveURL(/peoplequest/);
   });
 
   test('[05] [C-PQ-02] contributor: SEES Add button on Courses', async ({ page }) => {

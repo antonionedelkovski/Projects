@@ -114,8 +114,10 @@ test.describe('@regression PPAPQuest — Detail Page Tabs', () => {
       // Tab-specific content checks
       if (tabName === 'Requirements') {
         const content = page.locator('table, [class*="requirement"], [class*="list"]').first();
-        const hasContent = await safeIsVisible(content, 10_000);
-        expect(hasContent, 'Requirements tab should show content').toBe(true);
+        await expect(
+          content,
+          'Requirements tab should show content',
+        ).toBeVisible({ timeout: 10_000 });
       } else if (tabName === 'History') {
         const entries = page.locator('table tbody tr, [class*="history-entry"], [class*="timeline-item"]');
         const count = await entries.count();
@@ -173,8 +175,7 @@ test.describe('@regression PPAPQuest — Actions & Timeline', () => {
       const hasDropdown = await safeIsVisible(dropdown, 3_000);
       if (hasDropdown) {
         const options = dropdown.locator('a, button, [role="menuitem"]');
-        const optionCount = await options.count();
-        expect(optionCount, 'Export dropdown should have options').toBeGreaterThan(0);
+        await expect(options, 'Export dropdown should have options').not.toHaveCount(0);
       }
       await page.keyboard.press('Escape');
     }
@@ -221,8 +222,10 @@ test.describe('@regression PPAPQuest — Actions & Timeline', () => {
       // safeIsVisible(showBtn, 3_000) below polls; no fixed pad needed.
 
       const showBtn = page.locator('a:has-text("Show progress"), button:has-text("Show progress")').first();
-      const toggled = await safeIsVisible(showBtn, 3_000);
-      expect(toggled, 'Toggle should switch to "Show progress"').toBe(true);
+      await expect(
+        showBtn,
+        'Toggle should switch to "Show progress"',
+      ).toBeVisible({ timeout: 3_000 });
 
       await showBtn.click();
       // Toggle triggers AngularJS digest; wait before reading state.
@@ -320,7 +323,6 @@ test.describe('@e2e PPAPQuest — Detail Field Values & Status Badges', () => {
 
     const heading = page.getByRole('heading', { level: 1 }).first();
     await expect(heading).toBeVisible({ timeout: 15_000 });
-    const text = await heading.textContent();
-    expect(text?.trim().length, 'Heading should have content').toBeGreaterThan(0);
+    await expect(heading, 'Heading should have content').toHaveText(/\S/);
   });
 });

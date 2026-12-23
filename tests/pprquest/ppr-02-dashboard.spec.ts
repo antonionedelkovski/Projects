@@ -78,8 +78,10 @@ test.describe('@smoke PPRQuest — Dashboard Load & Layout', () => {
 
     if (tabCount === 0) {
       const statusText = page.locator(':text("open"), :text("in progress"), :text("resolved"), :text("closed")').first();
-      const hasStatus = await safeIsVisible(statusText, 5_000);
-      expect(hasStatus, 'Dashboard should have status indicators').toBe(true);
+      await expect(
+        statusText,
+        'Dashboard should have status indicators',
+      ).toBeVisible({ timeout: 5_000 });
       return;
     }
 
@@ -187,8 +189,10 @@ test.describe('@e2e PPRQuest — Dashboard Search & Navigation', () => {
     test.setTimeout(TIMEOUTS.e2e);
     await pprDashboardPage.goto();
 
-    const isNewBtnVisible = await safeIsVisible(pprDashboardPage.newProblemButton, 10_000);
-    expect(isNewBtnVisible, '"New Problem" button should be visible on PPR dashboard').toBe(true);
+    await expect(
+      pprDashboardPage.newProblemButton,
+      '"New Problem" button should be visible on PPR dashboard',
+    ).toBeVisible({ timeout: 10_000 });
 
     await pprDashboardPage.clickNewProblem();
     await page.waitForLoadState('domcontentloaded');
@@ -297,8 +301,7 @@ test.describe('@regression PPRQuest — Dashboard Data & Status', () => {
     const pagination = page.locator('.pagination, [class*="paginator"], nav[aria-label*="pagination" i]').first();
     const hasPagination = await safeIsVisible(pagination, 5_000);
     if (hasPagination) {
-      const paginationText = await pagination.textContent();
-      expect(paginationText?.trim().length, 'Pagination should have content').toBeGreaterThan(0);
+      await expect(pagination, 'Pagination should have content').toHaveText(/\S/);
     } else {
       test.info().annotations.push({
         type: 'info',

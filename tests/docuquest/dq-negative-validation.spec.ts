@@ -31,7 +31,7 @@ import {
 // ════════════════════════════════════════════════════════════════════════════
 
 test.describe('@regression DQ — Workflow Violations', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
+  test.describe.configure({ retries: 0 });
 
   test('[01] rejecting a document without a reason keeps the reject modal open', async ({
     documentFactory,

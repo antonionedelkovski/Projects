@@ -71,8 +71,10 @@ test.describe('@regression PMQuest — PM Task Creation Workflow', () => {
 
       if (modalVisible) {
         const formInputs = modal.locator('input, select, textarea');
-        const inputCount = await formInputs.count();
-        expect(inputCount, 'New task form should have at least one input field').toBeGreaterThan(0);
+        await expect(
+          formInputs,
+          'New task form should have at least one input field',
+        ).not.toHaveCount(0);
       } else {
         const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
         await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
@@ -211,8 +213,7 @@ test.describe('@regression PMQuest — PM Task Creation Workflow', () => {
 
     await test.step('Assert form fields are present in detail', async () => {
       const formElements = page.locator('input, select, textarea, [class*="form-group"], label');
-      const elementCount = await formElements.count();
-      expect(elementCount, 'PM task detail should have form fields').toBeGreaterThan(0);
+      await expect(formElements, 'PM task detail should have form fields').not.toHaveCount(0);
 
       const bodyText = await page.locator('.page-content').textContent().catch(() => '');
       expect(bodyText).not.toContain('Internal Server Error');

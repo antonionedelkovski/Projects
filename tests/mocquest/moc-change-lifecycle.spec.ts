@@ -194,8 +194,10 @@ test.describe('@regression MOCQuest — Change request tasks — add and verify'
 
     await test.step('verify task appears in list', async () => {
       const taskEntry = page.locator('a, td').filter({ hasText: taskTitle }).first();
-      const found = await safeIsVisible(taskEntry, 10_000);
-      expect(found, `Task "${taskTitle}" should appear in the Tasks list`).toBe(true);
+      await expect(
+        taskEntry,
+        `Task "${taskTitle}" should appear in the Tasks list`,
+      ).toBeVisible({ timeout: 10_000 });
     });
   });
 });
@@ -296,8 +298,10 @@ test.describe('@regression MOCQuest — Phase transition workflow', () => {
       console.log(`[moc-change-lifecycle] Status after action: "${statusAfter}"`);
 
       // The page must not crash regardless of whether status changed.
-      const bodyText = await page.locator('body').textContent().catch(() => '') ?? '';
-      expect(bodyText.length, 'Page should have content after phase action').toBeGreaterThan(0);
+      await expect(
+        page.locator('body'),
+        'Page should have content after phase action',
+      ).toHaveText(/\S/);
 
       if (statusBefore && statusAfter && statusBefore !== statusAfter) {
         console.log(`[moc-change-lifecycle] Status transition confirmed: "${statusBefore}" → "${statusAfter}"`);

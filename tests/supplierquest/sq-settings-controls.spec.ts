@@ -161,10 +161,11 @@ test.describe('@regression SupplierQuest — System Controls Sub-pages', () => {
 
       const tableOrEmpty = page.locator(
         'table, .portlet, .card, :text("No records"), :text("No data")',
-      ).first();
-      const hasContent = await safeIsVisible(tableOrEmpty, 8_000);
-      test.skip(!hasContent, 'SC sub-page has no list or empty state');
-      expect(hasContent).toBe(true);
+      ).filter({ visible: true }).first();
+      await expect(
+        tableOrEmpty,
+        'SC sub-page should show a list or empty state',
+      ).toBeVisible({ timeout: 8_000 });
     });
   });
 
@@ -193,10 +194,8 @@ test.describe('@regression SupplierQuest — System Controls Sub-pages', () => {
     await test.step('Assert — heading and list visible', async () => {
       const heading = page.locator('h1, h2, h3, h4, [role="heading"]').first();
       await expect(heading).toBeVisible({ timeout: TIMEOUTS.expect });
-      const list = page.locator('table, .portlet, .card').first();
-      const hasList = await safeIsVisible(list, 5_000);
-      test.skip(!hasList, 'Supplier types page has no list');
-      expect(hasList).toBe(true);
+      const list = page.locator('table, .portlet, .card').filter({ visible: true }).first();
+      await expect(list, 'Supplier types page should show a list').toBeVisible({ timeout: 5_000 });
     });
   });
 

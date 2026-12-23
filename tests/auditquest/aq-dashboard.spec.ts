@@ -33,7 +33,7 @@ test.describe('@smoke AuditQuest — Navigation Smoke', () => {
       await aqNavigationPage.navigateToDashboard();
     }
 
-    expect(page.url()).toContain('auditquest');
+    await expect(page).toHaveURL(/auditquest/);
   });
 });
 
@@ -297,8 +297,7 @@ test.describe('@regression AuditQuest — Audit Detail Tabs', () => {
     await expect(breadcrumbs).toBeVisible({ timeout: 5_000 });
 
     const breadLinks = breadcrumbs.locator('a');
-    const linkCount = await breadLinks.count();
-    expect(linkCount, 'Breadcrumbs should have navigation links').toBeGreaterThan(0);
+    await expect(breadLinks, 'Breadcrumbs should have navigation links').not.toHaveCount(0);
 
     // Click first breadcrumb to navigate back
     await breadLinks.first().click();

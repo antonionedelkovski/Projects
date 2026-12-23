@@ -66,8 +66,10 @@ test.describe('@smoke PPAPQuest — Dashboard Load & Layout', () => {
 
     if (tabCount === 0) {
       const statusText = page.locator(':text("pending"), :text("in progress"), :text("closed")').first();
-      const hasStatus = await safeIsVisible(statusText, 5_000);
-      expect(hasStatus, 'Dashboard should have status indicators').toBe(true);
+      await expect(
+        statusText,
+        'Dashboard should have status indicators',
+      ).toBeVisible({ timeout: 5_000 });
       return;
     }
 
@@ -86,8 +88,10 @@ test.describe('@e2e PPAPQuest — Dashboard Search & Navigation', () => {
     await ppapDashboardPage.goto();
 
     const searchBox = ppapDashboardPage.searchBox;
-    const isSearchVisible = await safeIsVisible(searchBox, 10_000);
-    expect(isSearchVisible, 'Search combobox should be visible on PPAP dashboard').toBe(true);
+    await expect(
+      searchBox,
+      'Search combobox should be visible on PPAP dashboard',
+    ).toBeVisible({ timeout: 10_000 });
 
     await searchBox.click();
     await searchBox.fill('test');
@@ -109,8 +113,10 @@ test.describe('@e2e PPAPQuest — Dashboard Search & Navigation', () => {
     const firstLink = page.locator(
       'table tbody tr a, [role="grid"] a, .data-grid a, .page-content a[href*="/detail"], .page-content a[href*="/edit"]',
     ).first();
-    const hasRow = await safeIsVisible(firstLink, 10_000);
-    expect(hasRow, 'PPAP dashboard must have data rows (factory guarantees PPAP data)').toBe(true);
+    await expect(
+      firstLink,
+      'PPAP dashboard must have data rows (factory guarantees PPAP data)',
+    ).toBeVisible({ timeout: 10_000 });
 
     await firstLink.click();
     await page.waitForLoadState('domcontentloaded');
@@ -124,8 +130,10 @@ test.describe('@e2e PPAPQuest — Dashboard Search & Navigation', () => {
     test.setTimeout(TIMEOUTS.e2e);
     await ppapDashboardPage.goto();
 
-    const isNewBtnVisible = await safeIsVisible(ppapDashboardPage.newPpapButton, 10_000);
-    expect(isNewBtnVisible, '"New PPAP" button should be visible on dashboard').toBe(true);
+    await expect(
+      ppapDashboardPage.newPpapButton,
+      '"New PPAP" button should be visible on dashboard',
+    ).toBeVisible({ timeout: 10_000 });
 
     await ppapDashboardPage.clickNewPpap();
     await page.waitForLoadState('domcontentloaded');
@@ -194,8 +202,7 @@ test.describe('@regression PPAPQuest — Dashboard Data & Status', () => {
     const badgeCount = await badges.count();
     if (badgeCount > 0) {
       for (let i = 0; i < Math.min(badgeCount, 5); i++) {
-        const text = await badges.nth(i).textContent();
-        expect(text?.trim().length, `Badge ${i} should have text content`).toBeGreaterThan(0);
+        await expect(badges.nth(i), `Badge ${i} should have text content`).toHaveText(/\S/);
       }
     }
   });
@@ -212,8 +219,7 @@ test.describe('@regression PPAPQuest — Dashboard Data & Status', () => {
     const pagination = page.locator('.pagination, [class*="paginator"], nav[aria-label*="pagination" i]').first();
     const hasPagination = await safeIsVisible(pagination, 5_000);
     if (hasPagination) {
-      const paginationText = await pagination.textContent();
-      expect(paginationText?.trim().length, 'Pagination should have content').toBeGreaterThan(0);
+      await expect(pagination, 'Pagination should have content').toHaveText(/\S/);
     } else {
       test.info().annotations.push({
         type: 'info',

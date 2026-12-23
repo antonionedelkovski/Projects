@@ -374,8 +374,10 @@ test.describe('@regression KnowledgeQuest — Article categories and tags: navig
         await waitForAngular(page);
 
         const contentArea = page.locator('.page-content, [role="main"], main').first();
-        const isVisible = await safeIsVisible(contentArea, 5_000);
-        expect(isVisible, 'Content area should remain visible after category tab click').toBe(true);
+        await expect(
+          contentArea,
+          'Content area should remain visible after category tab click',
+        ).toBeVisible({ timeout: 5_000 });
         console.log('[knowledge-publishing] Category tab interaction — content area still visible');
         return;
       }
@@ -393,8 +395,10 @@ test.describe('@regression KnowledgeQuest — Article categories and tags: navig
           await waitForAngular(page);
 
           const contentArea = page.locator('.page-content, [role="main"], main').first();
-          const isVisible = await safeIsVisible(contentArea, 5_000);
-          expect(isVisible, 'Content area should remain visible after category filter selection').toBe(true);
+          await expect(
+            contentArea,
+            'Content area should remain visible after category filter selection',
+          ).toBeVisible({ timeout: 5_000 });
           console.log(`[knowledge-publishing] Category ui-select interaction with "${optionText.trim()}" — content area still visible`);
           return;
         }
@@ -441,8 +445,10 @@ test.describe('@regression KnowledgeQuest — Article search by keyword: full-te
 
       // Results area must still be visible.
       const contentArea = page.locator('.page-content, [role="main"], main').first();
-      const isVisible = await safeIsVisible(contentArea, 5_000);
-      expect(isVisible, 'Content area should remain visible after keyword search').toBe(true);
+      await expect(
+        contentArea,
+        'Content area should remain visible after keyword search',
+      ).toBeVisible({ timeout: 5_000 });
 
       const tableOrGrid = page.locator('table, [role="grid"], .card, .panel').first();
       const tableVisible = await safeIsVisible(tableOrGrid, 5_000);
@@ -454,8 +460,10 @@ test.describe('@regression KnowledgeQuest — Article search by keyword: full-te
       await waitForAngular(page);
 
       const contentArea = page.locator('.page-content, [role="main"], main').first();
-      const isVisible = await safeIsVisible(contentArea, 5_000);
-      expect(isVisible, 'Content area should remain visible after clearing search').toBe(true);
+      await expect(
+        contentArea,
+        'Content area should remain visible after clearing search',
+      ).toBeVisible({ timeout: 5_000 });
       console.log('[knowledge-publishing] Search cleared — content area still visible');
     });
   });
@@ -494,8 +502,10 @@ test.describe('@regression KnowledgeQuest — Article search by keyword: full-te
       expect(hasError, 'No error overlay should appear on non-matching search').toBe(false);
 
       const pageContent = page.locator('.page-content, [role="main"], main').first();
-      const contentVisible = await safeIsVisible(pageContent, 5_000);
-      expect(contentVisible, 'Page content should remain visible during non-matching search').toBe(true);
+      await expect(
+        pageContent,
+        'Page content should remain visible during non-matching search',
+      ).toBeVisible({ timeout: 5_000 });
 
       const bodyText = (await page.locator('.page-content, [role="main"], main').first().textContent().catch(() => '')) ?? '';
       const hasNoResultsLabel = /no records|no results|no data|not found/i.test(bodyText);

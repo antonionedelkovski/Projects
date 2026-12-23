@@ -20,8 +20,6 @@ const EHS_DASHBOARD = ENV.ehsDashboardPath;
 // ════════════════════════════════════════════════════════════════════════════
 
 test.describe('@regression EHS — Form Validation', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] submitting empty incident/record form shows validation error', async ({ page }) => {
     test.setTimeout(TIMEOUTS.e2e);
     await page.goto(EHS_DASHBOARD);
@@ -220,8 +218,7 @@ test.describe('@regression EHS — Incident Detail Business Logic', () => {
 
     // Detail should have form fields (incident type, date, status)
     const formElements = page.locator('input, select, textarea, [class*="form-group"], label');
-    const elementCount = await formElements.count();
-    expect(elementCount, 'EHS incident detail should have form fields').toBeGreaterThan(0);
+    await expect(formElements, 'EHS incident detail should have form fields').not.toHaveCount(0);
 
     const bodyText = await page.locator('body').textContent().catch(() => '');
     expect(bodyText).not.toContain('Internal Server Error');

@@ -14,8 +14,6 @@ import { closeNewAuditWizardIfOpen } from '@helpers/aq-wizard';
 // Audit Wizard — Validation
 // ═══════════════════════════════════════════════════
 test.describe('@regression AQ — Audit Wizard Validation', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] open new audit wizard and verify required fields are indicated', async ({
     aqDashboardPage,
     page,
@@ -37,8 +35,7 @@ test.describe('@regression AQ — Audit Wizard Validation', () => {
       const requiredIndicators = page.locator(
         '[required], .required, label:has-text("*"), [class*="required"]',
       );
-      const count = await requiredIndicators.count();
-      expect(count).toBeGreaterThan(0);
+      await expect(requiredIndicators).not.toHaveCount(0);
     });
 
     await test.step('close wizard', async () => {

@@ -19,7 +19,7 @@ const CIP_DASHBOARD = ENV.cipDashboardPath;
 // Idea submission and approval workflow @regression
 // ═══════════════════════════════════════════════════
 test.describe('@regression CIPQuest — Idea submission and approval workflow', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
+  test.describe.configure({ retries: 0 });
 
   test('[01] existing idea detail has Submit-for-review / Request-approval button and state changes', async ({ page }) => {
     test.setTimeout(TIMEOUTS.lifecycle);

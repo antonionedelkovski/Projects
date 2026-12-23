@@ -56,8 +56,7 @@ test.describe('@e2e AQ — Certifications Module', () => {
     test.skip(!certificationsAvailable, 'Certifications module unavailable — env config');
 
     const heading = page.getByRole('heading', { level: 1 }).first();
-    const text = await heading.textContent();
-    expect(text?.trim().length).toBeGreaterThan(0);
+    await expect(heading).toHaveText(/\S/);
   });
 
   test('[02] certifications list has content or empty state', async ({
@@ -71,8 +70,7 @@ test.describe('@e2e AQ — Certifications Module', () => {
     await aqNavigationPage.navigateToSubItem('Certifications', 'All certifications');
 
     const content = page.locator('.page-content, [class*="content"]').first();
-    const text = await content.textContent().catch(() => '');
-    expect(text?.trim().length).toBeGreaterThan(0);
+    await expect(content).toHaveText(/\S/);
   });
 
   test('[03] click first certification to open detail', async ({
@@ -124,8 +122,7 @@ test.describe('@e2e AQ — Certifications Module', () => {
       await page.waitForLoadState('networkidle').catch(() => {});
 
       const dataElements = page.locator('label, .form-group, [class*="field"], dt, th');
-      const count = await dataElements.count();
-      expect(count).toBeGreaterThan(0);
+      await expect(dataElements).not.toHaveCount(0);
     });
   });
 
@@ -337,8 +334,7 @@ test.describe('@e2e AQ — Calendar Module', () => {
     calendarAvailable = await safeIsVisible(heading, 10_000);
     test.skip(!calendarAvailable, 'Calendar module unavailable — env config');
 
-    const text = await heading.textContent();
-    expect(text?.trim().length).toBeGreaterThan(0);
+    await expect(heading).toHaveText(/\S/);
   });
 
   test('[13] calendar has date navigation controls', async ({

@@ -18,8 +18,6 @@ import { waitForAngular, safeIsVisible, dismissWhatsNewModal } from '@helpers/wa
 // ════════════════════════════════════════════════════════════════════════════
 
 test.describe('@e2e PQ — Person Detail Compliance View', () => {
-  test.describe.configure({ mode: 'serial', retries: 0 });
-
   test('[01] navigate to All Personnel Profiles and table is populated', async ({
     pqNavigationPage,
     pqPeoplePage,
@@ -329,8 +327,7 @@ test.describe('@regression PQ — Training Records List', () => {
 
     await test.step('Detail page has form fields (date, status, score)', async () => {
       const formFields = page.locator('input, select, textarea, [class*="form-group"], label');
-      const fieldCount = await formFields.count();
-      expect(fieldCount, 'Training record detail should have form fields').toBeGreaterThan(0);
+      await expect(formFields, 'Training record detail should have form fields').not.toHaveCount(0);
 
       const bodyText = await page.locator('body').textContent().catch(() => '');
       expect(bodyText).not.toContain('Internal Server Error');

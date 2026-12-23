@@ -45,8 +45,10 @@ test.describe('@critical @e2e ProjectQuest — Lifecycle: Navigate, Create, Veri
     if (!hasProjectsLink) {
       // Fallback: try any link with "project" text
       const fallback = page.locator('a').filter({ hasText: /projects/i }).first();
-      const hasFallback = await safeIsVisible(fallback, 5_000);
-      expect(hasFallback, 'Projects sidebar link should be found (module enabled)').toBe(true);
+      await expect(
+        fallback,
+        'Projects sidebar link should be found (module enabled)',
+      ).toBeVisible({ timeout: 5_000 });
       await fallback.click();
     } else {
       await projectsLink.click();

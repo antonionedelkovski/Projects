@@ -292,8 +292,7 @@ test.describe('@regression System Setup — Dashboard Content', () => {
     await ssDashboardPage.goto();
 
     await expect(ssDashboardPage.pageContent).toBeVisible({ timeout: 15_000 });
-    const content = await ssDashboardPage.pageContent.textContent();
-    expect(content?.trim().length, 'Dashboard should have content').toBeGreaterThan(0);
+    await expect(ssDashboardPage.pageContent, 'Dashboard should have content').toHaveText(/\S/);
   });
 });
 
@@ -370,8 +369,10 @@ test.describe('@regression System Setup — Workflows Business Logic', () => {
     await waitForAngular(page);
 
     // Table should still render (no crash)
-    const tableVisible = await safeIsVisible(ssWorkflowsPage.workflowsTable, 5_000);
-    expect(tableVisible, 'Table should remain visible after search').toBe(true);
+    await expect(
+      ssWorkflowsPage.workflowsTable,
+      'Table should remain visible after search',
+    ).toBeVisible({ timeout: 5_000 });
   });
 });
 
@@ -409,8 +410,10 @@ test.describe('@regression System Setup — Departments Business Logic', () => {
 
     // Verify modal/form opened with name field
     const nameInput = page.locator('input[name*="name" i], input[name*="Name" i]').first();
-    const modalVisible = await safeIsVisible(nameInput, 10_000);
-    expect(modalVisible, 'Department edit modal should show name field').toBe(true);
+    await expect(
+      nameInput,
+      'Department edit modal should show name field',
+    ).toBeVisible({ timeout: 10_000 });
 
     // Read the current value to verify it's populated
     const nameValue = await nameInput.inputValue().catch(() => '');
