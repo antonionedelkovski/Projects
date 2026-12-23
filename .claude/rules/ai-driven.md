@@ -307,12 +307,12 @@ LOCATOR GOVERNANCE RULES
 
 Selector priority MUST be:
 
-1. getByTestId
-2. getByRole
-3. getByLabel
-4. getByPlaceholder
-5. getByText
-6. CSS selectors
+1. getByRole
+2. getByLabel
+3. getByPlaceholder
+4. getByText
+5. data-* attributes (getByTestId only where the app has one)
+6. CSS selectors, centralized in SEL
 
 STRICTLY FORBIDDEN:
 

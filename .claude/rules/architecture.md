@@ -54,8 +54,8 @@
 
 ## Selectors
 
-22. **MUST** centralize new selectors in `SEL` (`src/helpers/selectors.ts`). **NEVER** duplicate a CSS selector across two files.
-23. **MUST** prefer `data-*` attributes. **NEVER** add a selector that depends on text content for an element that has a stable attribute.
+22. **MUST** follow the locator order in `authoring.md` rule 30 (user-facing locators first). **MUST** centralize any CSS selector in `SEL` (`src/helpers/selectors.ts`). **NEVER** duplicate a CSS selector across two files.
+23. **MUST** prefer `data-*` attributes over class or structure when a CSS selector is needed. **NEVER** use CSS text matching (`:has-text()`, `:text()`) where `getByRole` with a name works.
 
 ## Helpers
 

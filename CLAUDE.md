@@ -256,8 +256,8 @@ QA document profiles may not have approval workflows configured. Tests use a fal
 - TypeScript strict mode, no `any`
 - Single quotes, trailing commas, 100 char print width
 - Unused params prefixed with `_`
-- Selectors centralized in `SEL` object (`src/helpers/selectors.ts`)
-- Prefer `data-*` attributes, avoid brittle XPath
+- CSS selectors centralized in `SEL` object (`src/helpers/selectors.ts`)
+- Locator order for new/edited code: `getByRole` → `getByLabel` / `getByPlaceholder` → `getByText` → stable `data-*` attribute → `SEL.*` CSS. No XPath
 
 ## Environment Variables
 

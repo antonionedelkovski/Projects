@@ -69,11 +69,10 @@ Group findings into three buckets and apply only the first without confirmation:
 
 ## Locator Strategy
 
-Project-specific priority (overrides generic Playwright order):
-1. `SEL.*` constants from `@helpers/selectors` (centralized)
+Priority (see `.claude/rules/authoring.md` rule 30):
+1. `getByRole`, `getByLabel`, `getByPlaceholder`, `getByText`
 2. `data-*` attributes
-3. `getByRole`, `getByLabel`, `getByPlaceholder`, `getByText`
-4. CSS selectors
+3. CSS selectors, only as `SEL.*` constants from `@helpers/selectors`
 
 STRICTLY AVOID: XPath, `nth-child`, long CSS chains >2 levels, unstable DOM selectors, dynamic class names. When `SEL.*` already covers a selector, never duplicate it.
 

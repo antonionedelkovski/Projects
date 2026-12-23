@@ -35,7 +35,7 @@ Playwright-based end-to-end test suite for the **IntellaQuest Portal** — cover
 
 ## Prerequisites
 
-- **Node.js** >= 20
+- **Node.js** >= 22 (latest 22.x, 24.x or 26.x)
 - **npm** >= 10
 
 ## Setup
@@ -44,8 +44,10 @@ Playwright-based end-to-end test suite for the **IntellaQuest Portal** — cover
 git clone <repo-url>
 cd docuquest-e2e
 npm ci
-npx playwright install --with-deps
+npx playwright install --with-deps chromium
 ```
+
+To update Playwright, run `npm install -D @playwright/test@latest`, then the install command above.
 
 ## Environment Variables
 
@@ -125,9 +127,12 @@ npm run test:debug
 # Interactive UI mode
 npm run test:ui
 
-# Codegen (record selectors)
-npm run codegen -- https://portalqa.isoquestonline.com
+# Codegen (record actions, or use "Pick locator" to get a resilient locator)
+npm run codegen -- https://qa-auto.intellaquest.com
+npm run codegen:auth   # already signed in; needs .auth/user.json from auth-setup
 ```
+
+Codegen output is a starting point: move it into page objects and add assertions before committing.
 
 ---
 
@@ -725,8 +730,8 @@ Defined in `.github/workflows/e2e.yml`.
 
 | Trigger            | Condition                                     |
 | ------------------ | --------------------------------------------- |
-| Push               | `main` or `develop` branches                  |
-| Pull Request       | To `main`                                     |
+| Push               | `main`, `master` or `develop` branches        |
+| Pull Request       | To `main` or `master`                         |
 | Schedule (nightly) | Full regression — 2:00 AM UTC daily           |
 | Schedule (weekly)  | Flakiness detection — 4:00 AM UTC Sundays     |
 | Schedule (weekly)  | Data cleanup — 5:00 AM UTC Sundays            |
@@ -735,15 +740,16 @@ Defined in `.github/workflows/e2e.yml`.
 ### Jobs
 
 ```
-lint-and-typecheck  →  e2e-tests  →  publish-report
-                                  →  notify-on-failure
+lint-and-typecheck  →  changed-tests (PRs only)  →  e2e-tests  →  publish-report
+                                                               →  notify-on-failure
                     →  flakiness-detection (weekly only)
                     →  weekly-cleanup (weekly only)
 ```
 
 1. **lint-and-typecheck** — ESLint + TypeScript validation gate
-2. **e2e-tests** — Matrix: Chromium (3 shards) + Firefox (1) + WebKit (1)
-3. **publish-report** — Merge reports → deploy to GitHub Pages (main only)
+2. **changed-tests** — `@critical`/`@smoke` tests affected by the PR, for fast feedback; then
+   **e2e-tests** — Chromium matrix: smoke, e2e (2 shards), regression (3 shards)
+3. **publish-report** — Merge blob reports into one HTML report → deploy to GitHub Pages (main only)
 4. **flakiness-detection** — Runs `--repeat-each=3`, outputs JSON
 5. **weekly-cleanup** — Runs auth-setup then cleanup script
 6. **notify-on-failure** — Posts to webhook on failure
@@ -752,10 +758,10 @@ lint-and-typecheck  →  e2e-tests  →  publish-report
 
 | Artifact            | Retention |
 | ------------------- | --------- |
-| HTML reports        | 14 days   |
-| Test traces         | 7 days    |
+| Merged HTML report  | 30 days   |
+| Test traces         | 14 days   |
 | JUnit XML           | 14 days   |
-| Flakiness JSON      | 14 days   |
+| Flakiness JSON      | 30 days   |
 
 ---
 

@@ -98,12 +98,12 @@ Requirements:
 
 Refactor selectors using priority:
 
-1. data-testid
-2. getByRole
-3. getByLabel
-4. getByPlaceholder
-5. text
-6. css
+1. getByRole
+2. getByLabel
+3. getByPlaceholder
+4. getByText
+5. data-* attributes
+6. css, centralized in `SEL`
 
 Eliminate:
 

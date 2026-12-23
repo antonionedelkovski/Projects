@@ -62,8 +62,8 @@
 
 ## Selectors
 
-30. **MUST** use centralized selectors from `SEL` in `@helpers/selectors`. **NEVER** introduce new inline CSS selectors when one already exists in `SEL`.
-31. **MUST** prefer `data-*` attributes. **NEVER** write XPath (`//...` or `xpath=`) when a CSS/data selector exists.
+30. **MUST** pick locators in this order for new or edited code: `getByRole` → `getByLabel` / `getByPlaceholder` → `getByText` → stable `data-*` attribute → `SEL.*` CSS. Drop to CSS only when the AngularJS markup exposes no usable role, label or text. **NEVER** bulk-migrate untouched locators.
+31. **MUST** put any CSS selector in `SEL` (`@helpers/selectors`), never inline in a spec. Use `npm run codegen:auth` and "Pick locator" to find a resilient one. **NEVER** write XPath (`//...` or `xpath=`). The app has almost no `data-testid`; verify one exists before using `getByTestId`.
 
 ## Style
 

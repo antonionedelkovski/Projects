@@ -65,8 +65,8 @@ The list `/audit-spec` checks against. Each entry: detection pattern → why it'
 
 ### AP-12 — XPath selector
 - **Detect:** `page.locator\(['"]//` or `'xpath='`.
-- **Why:** Brittle, hard to read; this project prefers data attributes + `SEL.*`.
-- **Fix:** Replace with CSS / data selector. If a `SEL.*` constant exists, use it.
+- **Why:** Brittle, hard to read; this project prefers user-facing locators (`authoring.md` rule 30).
+- **Fix:** Replace with `getByRole` / `getByLabel`; otherwise a data attribute or `SEL.*` constant.
 
 ### AP-13 — `any` type
 - **Detect:** `: any\b`, `as any\b`, `<any>`.

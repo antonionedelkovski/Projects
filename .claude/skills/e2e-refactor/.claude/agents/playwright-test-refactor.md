@@ -29,7 +29,7 @@ This project has specific rules in `.claude/rules/` (authoring.md, refactoring.m
 - Selectors centralized in `SEL` (`@helpers/selectors`).
 - Timeouts via `TIMEOUTS.*` from `@config/timeouts` — never raw ms.
 - `waitForTimeout` is banned by ESLint (`AP-19`). Legitimate keeps require `// eslint-disable-next-line no-restricted-syntax -- AP-OK: <reason>`.
-- The app lacks reliable `data-testid` attributes in many places — prefer `data-*` attributes that already exist, then `SEL.*` constants, then role-based locators. Only suggest adding `data-testid` to source if the user can modify the app (usually they cannot — this is a test repo).
+- The app lacks reliable `data-testid` attributes in many places — prefer role-based and label locators, then `data-*` attributes that already exist, then `SEL.*` constants. Only suggest adding `data-testid` to source if the user can modify the app (usually they cannot — this is a test repo).
 - `getTableRowCount()` has a false-zero bug — use `await table.hasData()`.
 - Env-config gates: convert `expect(...).toBe(true)` to `test.skip(!cond, '<reason>')`.
 - Approver picker excludes current user — hardcode swap (`isoadmin` ↔ `automation_admin`).
@@ -49,7 +49,7 @@ This project has specific rules in `.claude/rules/` (authoring.md, refactoring.m
 ### 2. Brittle Selectors
 - Replace XPath (`//...`, `xpath=`) with CSS/data selectors.
 - Replace deep inline locator chains (>2 levels) with POM methods or `SEL.*` constants.
-- Prefer (in order): existing `data-*` attribute → `SEL.*` constant → `getByRole`/`getByLabel` → `getByTestId` (only if attribute exists) → text-based as last resort.
+- Prefer (in order): `getByRole` → `getByLabel` / `getByPlaceholder` → `getByText` → stable `data-*` attribute → `SEL.*` CSS.
 - NEVER blindly inject `getByTestId` if the underlying DOM has no `data-testid` — the app is AngularJS and largely lacks them. Verify first.
 - Centralize duplicated selectors into `SEL` (`src/helpers/selectors.ts`).
 
