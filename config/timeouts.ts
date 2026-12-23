@@ -32,4 +32,7 @@ export const TIMEOUTS = {
 
   /** Navigation timeout (page.goto, waitForURL). */
   navigation: 60_000,
+
+  /** Whole-run limit on CI, in minutes. Keep below the 240-minute Azure shard limit. */
+  ciRunMinutes: 210,
 } as const;

@@ -55,9 +55,7 @@ parameters:
 
 variables:
   - name: NODE_VERSION
-    value: '20.x'
-  - name: PLAYWRIGHT_BROWSERS_PATH
-    value: $(Pipeline.Workspace)/.cache/ms-playwright
+    value: '22.x'
   - name: npm_config_cache
     value: $(Pipeline.Workspace)/.npm
   # Wire your secrets here. Easiest: create a variable group named
@@ -73,9 +71,9 @@ stages:
         pool:
           vmImage: ubuntu-latest
         steps:
-          - task: NodeTool@0
+          - task: UseNode@1
             inputs:
-              versionSpec: $(NODE_VERSION)
+              version: $(NODE_VERSION)
             displayName: Use Node $(NODE_VERSION)
 
           - task: Cache@2
@@ -117,9 +115,9 @@ stages:
           ${{ if eq(parameters.skipCleanup, true) }}:
             SKIP_CLEANUP: '1'
         steps:
-          - task: NodeTool@0
+          - task: UseNode@1
             inputs:
-              versionSpec: $(NODE_VERSION)
+              version: $(NODE_VERSION)
             displayName: Use Node $(NODE_VERSION)
 
           - task: Cache@2
@@ -133,20 +131,8 @@ stages:
           - script: npm ci
             displayName: npm ci
 
-          - task: Cache@2
-            inputs:
-              key: 'playwright | "$(Agent.OS)" | package-lock.json'
-              path: $(PLAYWRIGHT_BROWSERS_PATH)
-              cacheHitVar: PW_CACHE_HIT
-            displayName: Cache Playwright browsers
-
           - script: npx playwright install --with-deps chromium
             displayName: Install Playwright (Chromium + deps)
-            condition: ne(variables.PW_CACHE_HIT, 'true')
-
-          - script: npx playwright install-deps chromium
-            displayName: Install Playwright system deps (cache hit)
-            condition: eq(variables.PW_CACHE_HIT, 'true')
 
           - script: |
               set -e
@@ -175,17 +161,17 @@ stages:
               NODE_OPTIONS: '--max-old-space-size=4096'
 
           - task: PublishTestResults@2
-            condition: always()
+            condition: succeededOrFailed()
             inputs:
               testResultsFormat: JUnit
               testResultsFiles: results/junit.xml
               testRunTitle: 'Playwright — targeted — ${{ parameters.testEnv }} ($(Build.SourceBranchName))'
               mergeTestResults: true
-              failTaskOnFailedTests: false
+              failTaskOnFailedTests: true
             displayName: Publish JUnit results
 
           - task: PublishPipelineArtifact@1
-            condition: always()
+            condition: succeededOrFailed()
             inputs:
               targetPath: playwright-report
               artifact: playwright-report-targeted
@@ -193,7 +179,7 @@ stages:
             displayName: Publish HTML report
 
           - task: PublishPipelineArtifact@1
-            condition: always()
+            condition: succeededOrFailed()
             inputs:
               targetPath: results
               artifact: results-targeted
@@ -243,9 +229,9 @@ stages:
           ${{ if eq(parameters.skipCleanup, true) }}:
             SKIP_CLEANUP: '1'
         steps:
-          - task: NodeTool@0
+          - task: UseNode@1
             inputs:
-              versionSpec: $(NODE_VERSION)
+              version: $(NODE_VERSION)
             displayName: Use Node $(NODE_VERSION)
 
           - task: Cache@2
@@ -259,20 +245,8 @@ stages:
           - script: npm ci
             displayName: npm ci
 
-          - task: Cache@2
-            inputs:
-              key: 'playwright | "$(Agent.OS)" | package-lock.json'
-              path: $(PLAYWRIGHT_BROWSERS_PATH)
-              cacheHitVar: PW_CACHE_HIT
-            displayName: Cache Playwright browsers
-
           - script: npx playwright install --with-deps chromium
             displayName: Install Playwright (Chromium + deps)
-            condition: ne(variables.PW_CACHE_HIT, 'true')
-
-          - script: npx playwright install-deps chromium
-            displayName: Install Playwright system deps (cache hit)
-            condition: eq(variables.PW_CACHE_HIT, 'true')
 
           - script: |
               set -e
@@ -302,17 +276,17 @@ stages:
               NODE_OPTIONS: '--max-old-space-size=4096'
 
           - task: PublishTestResults@2
-            condition: always()
+            condition: succeededOrFailed()
             inputs:
               testResultsFormat: JUnit
               testResultsFiles: results/junit.xml
               testRunTitle: 'Playwright — $(SHARD_LABEL) — ${{ parameters.testEnv }} ($(Build.SourceBranchName))'
               mergeTestResults: true
-              failTaskOnFailedTests: false
+              failTaskOnFailedTests: true
             displayName: Publish JUnit results
 
           - task: PublishPipelineArtifact@1
-            condition: always()
+            condition: succeededOrFailed()
             inputs:
               targetPath: playwright-report
               artifact: 'playwright-report-$(System.JobAttempt)-$(System.JobPositionInPhase)'
@@ -320,7 +294,7 @@ stages:
             displayName: Publish HTML report
 
           - task: PublishPipelineArtifact@1
-            condition: always()
+            condition: succeededOrFailed()
             inputs:
               targetPath: results
               artifact: 'results-$(System.JobAttempt)-$(System.JobPositionInPhase)'
@@ -338,7 +312,7 @@ stages:
             continueOnError: true
 
           - task: PublishPipelineArtifact@1
-            condition: always()
+            condition: succeededOrFailed()
             inputs:
               targetPath: allure-results
               artifact: 'allure-$(System.JobAttempt)-$(System.JobPositionInPhase)'

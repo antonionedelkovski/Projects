@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "E2E automation suite for DocuQuest QA Dashboard — IntellaQuest",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "npx playwright test",
     "test:smoke": "npx playwright test --grep @smoke",
@@ -44,6 +47,7 @@
     "test:skip-monitor": "npx ts-node scripts/skip-monitor.ts",
     "report": "npx playwright show-report",
     "codegen": "npx playwright codegen",
+    "codegen:auth": "npx playwright codegen --load-storage=.auth/user.json https://qa-auto.intellaquest.com",
     "lint": "eslint src/ tests/ --ext .ts",
     "lint:fix": "eslint src/ tests/ --ext .ts --fix",
     "typecheck": "tsc --noEmit",
@@ -59,7 +63,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
     "@playwright/mcp": "^0.0.28",
-    "@playwright/test": "^1.58.2",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^25.3.0",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",

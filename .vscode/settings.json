@@ -4,6 +4,6 @@
   "playwright.reuseBrowser": true,
   "playwright.showTrace": false,
   "playwright.env": {
-    "BASE_URL": "https://portalqa.isoquestonline.com"
+    "BASE_URL": "https://qa-auto.intellaquest.com"
   }
 }

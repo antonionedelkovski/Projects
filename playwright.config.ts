@@ -76,7 +76,11 @@ export default defineConfig({
   // CI: 50% of vCPUs (typically 1-2 on ubuntu-latest). Local: 8 workers default
   // (16 caused OOM with 22 worker exits on a 16GB dev machine — full-20260518 run).
   // Override locally: PLAYWRIGHT_WORKERS=12 npx playwright test
-  workers: process.env.CI ? '50%' : Number(process.env.PLAYWRIGHT_WORKERS ?? 8),
+  workers: Number(process.env.PLAYWRIGHT_WORKERS ?? (process.env.CI ? 1 : 8)),
+  // Stop before the CI job limit kills the run, so reports are still written.
+  globalTimeout: process.env.CI
+    ? Number(process.env.PW_GLOBAL_TIMEOUT_MIN ?? TIMEOUTS.ciRunMinutes) * 60_000
+    : 0,
 
   reporter: [
     // No `list` reporter: it emits Unicode glyphs (› ✓ ✘) that mojibake when
@@ -90,7 +94,7 @@ export default defineConfig({
       ['junit', { outputFile: 'results/junit.xml' }] as ['junit', { outputFile: string }],
       ['allure-playwright'] as ['allure-playwright'],
     ] : []),
-    ...(process.env.CI ? [['github'] as [string]] : []),
+    ...(process.env.CI ? [['github'] as [string], ['blob'] as [string]] : []),
   ],
 
   expect: {

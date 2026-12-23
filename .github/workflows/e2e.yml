@@ -2,9 +2,9 @@ name: E2E Tests — DocuQuest
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, master, develop]
   pull_request:
-    branches: [main]
+    branches: [main, master]
   schedule:
     - cron: '0 2 * * *' # Nightly full regression at 2:00 AM UTC
     - cron: '0 4 * * 0' # Weekly flakiness detection at 4:00 AM UTC Sunday
@@ -37,19 +37,50 @@ jobs:
     name: Lint & Type Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
 
+  # Fast PR feedback only: --only-changed is a heuristic, so e2e-tests still runs in full.
+  changed-tests:
+    name: Changed specs (fail fast)
+    needs: lint-and-typecheck
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run critical and smoke tests affected by this PR
+        run: >
+          npx playwright test
+          --only-changed=origin/$GITHUB_BASE_REF
+          --grep="@critical|@smoke"
+          --max-failures=5
+          --pass-with-no-tests
+        env:
+          CI: true
+
   e2e-tests:
     name: E2E — ${{ matrix.suite }}${{ matrix.shard && format(' (shard {0})', matrix.shard) || '' }}
-    needs: lint-and-typecheck
-    if: github.event.schedule != '0 4 * * 0' && github.event.schedule != '0 5 * * 0'
+    needs: [lint-and-typecheck, changed-tests]
+    if: >-
+      ${{ !cancelled()
+      && needs.lint-and-typecheck.result == 'success'
+      && (needs.changed-tests.result == 'success' || needs.changed-tests.result == 'skipped')
+      && github.event.schedule != '0 4 * * 0' && github.event.schedule != '0 5 * * 0' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -80,20 +111,14 @@ jobs:
             grep: '@regression'
             shard: '3/3'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - run: npm ci
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
@@ -153,6 +178,9 @@ jobs:
           npx playwright test $PROJECT_FLAGS $SHARD_FLAG $GREP_FLAG
         env:
           CI: true
+          FULL_REPORT: '1'
+          # Suites reuse shard numbers, so the default blob names would collide on merge.
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-${{ matrix.suite }}-${{ strategy.job-index }}.zip
 
       - name: Surface failure breakdown to job summary
         if: always()
@@ -183,31 +211,24 @@ jobs:
         run: npx ts-node scripts/flakiness-report.ts
         continue-on-error: true
 
-      - name: Upload HTML report
-        if: always()
-        uses: actions/upload-artifact@v4
+      # Artifact names cannot contain "/", so use the job index rather than matrix.shard.
+      - name: Upload blob report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
         with:
-          name: playwright-report-${{ matrix.suite }}${{ matrix.shard && format('-shard-{0}', matrix.shard) || '' }}
-          path: playwright-report/
-          retention-days: 14
+          name: blob-report-${{ matrix.suite }}-${{ strategy.job-index }}
+          path: blob-report/
+          retention-days: 1
 
-      - name: Upload test results (JSON + JUnit)
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Upload test results (JSON + JUnit + traces)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
         with:
-          name: test-results-${{ matrix.suite }}${{ matrix.shard && format('-shard-{0}', matrix.shard) || '' }}
+          name: test-results-${{ matrix.suite }}-${{ strategy.job-index }}
           path: |
             results/
             test-results/
           retention-days: 14
-
-      - name: Upload traces on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: traces-${{ matrix.suite }}${{ matrix.shard && format('-shard-{0}', matrix.shard) || '' }}
-          path: test-results/**/trace.zip
-          retention-days: 7
 
   # ── Weekly flakiness detection (--repeat-each=3) ──
   flakiness-detection:
@@ -216,17 +237,12 @@ jobs:
     if: github.event.schedule == '0 4 * * 0'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
       # Reuse seed markers from the main e2e-tests job's cache (R13).
@@ -252,12 +268,15 @@ jobs:
           --repeat-each=3 --reporter=json
         env:
           CI: true
+          PLAYWRIGHT_JSON_OUTPUT_FILE: results/results.json
+          # Repeats every test 3x; stay just under GitHub's 6h job limit.
+          PW_GLOBAL_TIMEOUT_MIN: 330
         continue-on-error: true
       - name: Analyze flakiness
         run: npx ts-node scripts/flakiness-report.ts
       - name: Upload flakiness results
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
         with:
           name: flakiness-report
           path: results/
@@ -269,10 +288,10 @@ jobs:
     if: github.event.schedule == '0 5 * * 0'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Install Playwright browsers
@@ -289,21 +308,38 @@ jobs:
   publish-report:
     name: Publish Report
     needs: e2e-tests
-    if: always() && needs.e2e-tests.result != 'skipped'
+    if: ${{ !cancelled() && needs.e2e-tests.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          pattern: playwright-report-*
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: blob-report-*
           merge-multiple: true
-          path: merged-report
+          path: all-blob-reports
+
+      - name: Merge shards into one HTML report
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 30
 
       - name: Deploy report to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         if: github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: merged-report
+          publish_dir: playwright-report
           destination_dir: e2e-reports/${{ github.run_id }}
 
   # ── Failure notification ──
